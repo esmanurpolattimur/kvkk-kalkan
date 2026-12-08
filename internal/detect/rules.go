@@ -19,7 +19,8 @@ type rule struct {
 	shrink   int  // >0: on failure, retry shorter candidates down to this many bytes
 	valid    func(string) bool
 	context  func(text string, start int) bool
-	trimLead bool // drop leading greeting/stop words from a name
+	trimLead bool     // drop leading greeting/stop words from a name
+	notAfter []string // reject if the word continues with one of these ("kanser" + "ojen")
 }
 
 func (r *rule) findAll(text string) []Finding {
@@ -64,6 +65,14 @@ func (r *rule) accept(text string, s, e int) (int, int, bool) {
 	}
 	if r.context != nil && !r.context(text, s) {
 		return 0, 0, false
+	}
+	if len(r.notAfter) > 0 {
+		tail := lowerTR(text[e:min(len(text), e+16)])
+		for _, x := range r.notAfter {
+			if strings.HasPrefix(tail, x) {
+				return 0, 0, false
+			}
+		}
 	}
 	try := func(end int) bool {
 		if r.edges && !edgeAfter(text, end) {
@@ -167,6 +176,11 @@ func keywords(detail string, words ...string) rule {
 		re: regexp.MustCompile(tr("(" + strings.Join(alts, "|") + ")")), group: 1}
 }
 
+func withNotAfter(r rule, xs ...string) rule {
+	r.notAfter = xs
+	return r
+}
+
 func injection(src string) rule {
 	return rule{kind: ENJEKSIYON, cat: Enjeksiyon, detail: "talimat_gecersiz_kilma",
 		re: regexp.MustCompile(tr(src)), start: true}
@@ -205,9 +219,9 @@ var rules = []rule{
 		context: contextBefore(40, "vergi", "vkn", "v.k.n"),
 		re:      regexp.MustCompile(`\d(?:[ .\-]?\d){9}`)},
 	{kind: TELEFON, cat: Kisisel, detail: "mobil", prio: 50, edges: true, valid: ValidMobile,
-		re: regexp.MustCompile(`(?:\+90[ \-]?|0[ \-]?)?\(?5\d{2}\)?[ \-]?\d{3}[ \-]?\d{2}[ \-]?\d{2}`)},
+		re: regexp.MustCompile(`(?:\+90[ \-.]?|\(?0[ \-.]?)?\(?5\d{2}\)?[ \-.]?\d{3}[ \-.]?\d{2}[ \-.]?\d{2}`)},
 	{kind: TELEFON, cat: Kisisel, detail: "sabit", prio: 50, edges: true, valid: ValidLandline,
-		re: regexp.MustCompile(`(?:\+90[ \-]?|0[ \-]?)\(?[2-4]\d{2}\)?[ \-]?\d{3}[ \-]?\d{2}[ \-]?\d{2}`)},
+		re: regexp.MustCompile(`(?:\+90[ \-.]?|\(?0[ \-.]?)\(?[2-4]\d{2}\)?[ \-.]?\d{3}[ \-.]?\d{2}[ \-.]?\d{2}`)},
 	{kind: EPOSTA, cat: Kisisel, prio: 40,
 		re: regexp.MustCompile(`[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}`)},
 
@@ -222,15 +236,15 @@ var rules = []rule{
 	{kind: ADRES, cat: Kisisel, detail: "posta_kodu", prio: 30, start: true, valid: validProvince,
 		re: regexp.MustCompile(`[0-8]\d{4}[ 	]+(?:\p{Lu}\p{Ll}+[ 	]*/[ 	]*)?\p{Lu}\p{L}+`)},
 	{kind: KISI, cat: Kisisel, detail: "unvan", prio: 20, group: 1, trimLead: true,
-		re: regexp.MustCompile(`(?:Sayın|Ad[ıi]?[ \t]*Soyad[ıi]?|İsim|Hasta|Müşteri|Öğrenci|Personel|Bay|Bayan|Dr\.|Av\.|Prof\.)[ \t]*:?[ \t]+(` + namePart + `(?:` + nameNext + `){1,2})`)},
+		re: regexp.MustCompile(`(?:Sayın|Ad[ıi]?[ \t]*Soyad[ıi]?|İsim|Hasta|Müşteri|Öğrenci|Personel|Bay|Bayan|Dr\.|Av\.|Prof\.|(?i:hesap[ \t]+sahibi|alıcı|gönderen|yetkili|davacı|davalı|sanık|tanık|aday|çalışan|sorumlu|veli|kiracı|ev[ \t]+sahibi|sigortalı|abone|sürücü|danışan|başvuran))[ \t]*:?[ \t]+(` + namePart + `(?:` + nameNext + `){1,2})`)},
 	{kind: KISI, cat: Kisisel, detail: "hitap", prio: 20, group: 1, trimLead: true,
 		re: regexp.MustCompile(`(` + namePart + `(?:` + nameNext + `){0,2})[ \t]+(?:Hanım|Bey)`)},
 
 	// --- Özel nitelikli veri sinyalleri (KVKK md. 6) ---
-	keywords("saglik", "kanser", "tümör", "hiv", "aids", "diyabet", "şeker hastası", "şeker hastalığı",
+	withNotAfter(keywords("saglik", "kanser", "tümör", "hiv", "aids", "diyabet", "şeker hastası", "şeker hastalığı",
 		"depresyon", "şizofreni", "bipolar", "epilepsi", "hamile", "gebelik", "kürtaj", "teşhis",
 		"tanısı", "tanı kondu", "reçete", "ameliyat", "kemoterapi", "psikiyatri", "engelli",
-		"kan grubu", "hepatit", "rapor aldı", "ilaç kullan"),
+		"kan grubu", "hepatit", "rapor aldı", "ilaç kullan"), "ojen"),
 	keywords("din_inanc", "dini inanç", "mezhep", "din değiştir", "ibadet"),
 	keywords("siyasi", "siyasi görüş", "parti üyesi", "parti üyeliği", "sendika"),
 	keywords("cinsel", "cinsel yönelim", "cinsel hayat", "cinsel yaşam"),

@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/bench"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
@@ -32,6 +33,7 @@ Kullanım:
   kalkan tara    [-yapilandirma kalkan.yaml] [-json] [dosya | -]
   kalkan denetim dogrula [-dosya kalkan-denetim.jsonl]
   kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
+  kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan surum
 `
 
@@ -48,6 +50,8 @@ func main() {
 		err = runScan(os.Args[2:])
 	case "denetim":
 		err = runAudit(os.Args[2:])
+	case "olc":
+		err = runBench(os.Args[2:])
 	case "surum", "version", "-v", "--version":
 		fmt.Println("kalkan", version)
 	case "-h", "--help", "yardim":
@@ -230,4 +234,34 @@ func runAudit(args []string) error {
 		return nil
 	}
 	return fmt.Errorf("bilinmeyen alt komut %q", args[0])
+}
+
+func runBench(args []string) error {
+	fs := flag.NewFlagSet("olc", flag.ExitOnError)
+	show := fs.Int("hatalar", 20, "gösterilecek hata sayısı (0 = hiç)")
+	fs.Parse(args)
+	files := fs.Args()
+	if len(files) == 0 {
+		files = []string{"bench/veri/tr-pii-bench-v1.tsv"}
+	}
+	var exs []bench.Example
+	for _, f := range files {
+		e, err := bench.Load(f)
+		if err != nil {
+			return err
+		}
+		exs = append(exs, e...)
+	}
+	r := bench.Evaluate(exs)
+	fmt.Print(r.Markdown())
+	if *show > 0 && len(r.Misses) > 0 {
+		fmt.Printf("\nHatalar (%d, ilk %d):\n", len(r.Misses), min(*show, len(r.Misses)))
+		for i, m := range r.Misses {
+			if i >= *show {
+				break
+			}
+			fmt.Printf("  %s %-12s %-10s %q  ←  %s\n", m.ID, m.Tip, m.Tur, m.Deger, m.Metin)
+		}
+	}
+	return nil
 }

@@ -61,7 +61,63 @@ type Finding struct {
 // Scan returns all findings in text, sorted by position. Maskable
 // findings never overlap; when two candidates collide the higher
 // priority (then the longer) one wins.
+//
+// Text is first folded against evasion: full-width digits and letters
+// become ASCII and zero-width characters are ignored, while returned
+// offsets and values still refer to the original text.
 func Scan(text string) []Finding {
+	norm, offsets := foldEvasion(text)
+	if offsets == nil {
+		return scan(text)
+	}
+	fs := scan(norm)
+	for i := range fs {
+		s, e := offsets[fs[i].Start], offsets[fs[i].End]
+		fs[i].Start, fs[i].End, fs[i].Value = s, e, text[s:e]
+	}
+	return fs
+}
+
+func invisible(r rune) bool {
+	switch r {
+	case 0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x00AD:
+		return true
+	}
+	return false
+}
+
+// foldEvasion returns the folded text and, for every byte offset in it,
+// the matching offset in text. It returns nil offsets when nothing changes.
+func foldEvasion(text string) (string, []int) {
+	needed := false
+	for _, r := range text {
+		if invisible(r) || r >= 0xFF01 && r <= 0xFF5E {
+			needed = true
+			break
+		}
+	}
+	if !needed {
+		return text, nil
+	}
+	var b strings.Builder
+	offsets := make([]int, 0, len(text)+1)
+	for o, r := range text {
+		if invisible(r) {
+			continue
+		}
+		if r >= 0xFF01 && r <= 0xFF5E {
+			r -= 0xFEE0 // full-width ASCII block
+		}
+		for i := 0; i < utf8.RuneLen(r); i++ {
+			offsets = append(offsets, o)
+		}
+		b.WriteRune(r)
+	}
+	offsets = append(offsets, len(text))
+	return b.String(), offsets
+}
+
+func scan(text string) []Finding {
 	var spans, signals []Finding
 	for i := range rules {
 		for _, f := range rules[i].findAll(text) {

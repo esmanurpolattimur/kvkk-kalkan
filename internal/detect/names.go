@@ -122,7 +122,7 @@ func scanDictNames(text string) []Finding {
 		}
 		for len(chain) > 1 {
 			l := lowerTR(chain[len(chain)-1].text)
-			if nameStops[l] || provinces[l] {
+			if nameStops[l] || provinces[l] && !surnames[l] { // "Aydın" hem il hem soyad
 				chain = chain[:len(chain)-1]
 				continue
 			}
@@ -136,7 +136,7 @@ func scanDictNames(text string) []Finding {
 		if !ok && !ambiguous[lf] {
 			// An unambiguous given name followed by a capitalised word that
 			// is not itself a common word is accepted as a full name.
-			ok = !nameStops[last] && !provinces[last]
+			ok = !nameStops[last] && (!provinces[last] || surnames[last])
 		}
 		if !ok {
 			continue

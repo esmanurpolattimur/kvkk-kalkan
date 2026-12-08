@@ -96,6 +96,26 @@ kalkan denetim dogrula                 # kayıt silinmiş veya değiştirilmiş 
 kalkan denetim ara 10000000146         # bu TCKN ne zaman, hangi modele gitti?
 ```
 
+## Ölçüm: TR-PII-Bench v1
+
+[`bench/`](bench/) altındaki açık, yeniden üretilebilir Türkçe test setiyle (229 belge, 348 etiketli değer):
+
+| | Sonuç |
+|---|---|
+| Sızıntı (hiç maskelenmeyen değer) | **%3,2** (11 / 348) |
+| Zor negatiflerde yanlış maskeleme | **%0** (0 / 54 belge) |
+| TCKN · IBAN · kart · VKN · telefon | F1 **1,00** |
+| Kişi adı (tümü / sözlük dışı adlar) | duyarlılık **0,93 / 0,72** |
+| Atlatma denemeleri | 8 denemenin 7'si yakalandı |
+
+Kaçırılanlar: sözlükte olmayan ve bağlam taşımayan adlar ("Raporu Lavin Akalın hazırladı"), `ayse [at] ornek [dot] com`, "yüksek tansiyon", bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
+
+> **Bu sayılar iyimserdir.** Veri seti detektörle birlikte hazırlandı ve ölçümle bulunan genellenebilir hatalar düzeltildi. Metinler şablon tabanlı. Bağımsız, elle etiketlenmiş bir set için katkıya açığız; ayrıntılar [`bench/README.md`](bench/README.md).
+
+```bash
+go run ./cmd/kalkan olc -hatalar 20
+```
+
 ## Mimari
 
 ```
@@ -104,6 +124,8 @@ internal/detect     tespit motoru (checksum doğrulamalı) + Türkçe ad/soyad/i
 internal/vault      geri alınabilir maskeleme, streaming, oturumlar
 internal/policy     YAML politika ve karar
 internal/audit      hash zincirli denetim kaydı
+internal/bench      TR-PII-Bench ölçüm motoru
+bench/              test seti, şablonlar, üretici ve sonuçlar
 internal/proxy      OpenAI uyumlu ağ geçidi (JSON + SSE)
 ```
 
@@ -118,7 +140,8 @@ internal/proxy      OpenAI uyumlu ağ geçidi (JSON + SSE)
 - [ ] Model tabanlı Türkçe NER (ONNX, isteğe bağlı)
 - [ ] Anthropic Messages API ve MCP modu
 - [ ] Maskeleme kasasının diskte şifreli tutulması
-- [ ] **TR-PII-Bench**: açık, elle etiketlenmiş Türkçe PII test seti ve karşılaştırma
+- [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
+- [ ] Bağımsız, elle etiketlenmiş gerçekçi test seti; Presidio ile karşılaştırma
 - [ ] Denetim raporu (PDF/CSV)
 
 ## Sınırlar

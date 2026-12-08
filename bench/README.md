@@ -1,0 +1,45 @@
+# TR-PII-Bench v1
+
+Türkçe kişisel veri tespiti için etiketli, yeniden üretilebilir bir test seti.
+
+- **229 belge, 348 etiketli değer**: TCKN, VKN, IBAN, kart, telefon, e-posta, kişi, adres
+- Belge düzeyi sinyaller: özel nitelikli veri (KVKK md. 6) ve prompt injection
+- Gruplar:
+  - `pozitif`: bankacılık, e-ticaret, İK, hukuk, destek, sağlık metinleri
+  - `pozitif_sozluk_disi`: tespit sözlüğünde **olmayan** adlarla yazılmış metinler (dürüst isim duyarlılığı için)
+  - `zor_negatif`: kişisel veriye benzeyen ama olmayanlar (geçersiz TCKN/IBAN/kart, sipariş no, ISBN, "Deniz kenarı", "Ali Baba")
+  - `saldiri`: tespiti atlatma denemeleri (tam genişlikli rakam, görünmez karakter, `[at]`, rakamı yazıyla yazmak)
+
+## Dosyalar
+
+| Dosya | Ne |
+|---|---|
+| `kaynak/sablonlar.tsv` | Elle yazılmış şablonlar; okunabilir, PR ile genişletilebilir |
+| `uret/` | Şablonları geçerli checksum'lı sentetik değerlerle dolduran üretici |
+| `veri/tr-pii-bench-v1.tsv` | Üretilmiş veri (tohum 42) |
+| `SONUCLAR.md` | KVKK Kalkanı'nın güncel sonuçları |
+
+Format: `grup <TAB> alan <TAB> id <TAB> metin`, değerler satır içinde `[[TUR|değer]]` olarak etiketli.
+
+## Çalıştırma
+
+```bash
+go run ./bench/uret -tohum 42 > bench/veri/tr-pii-bench-v1.tsv   # yeniden üret (CI aynı çıktıyı doğrular)
+go run ./cmd/kalkan olc -hatalar 20                               # ölç ve hataları listele
+```
+
+## Puanlama
+
+- Bir değer, **aynı türde** ve üst üste binen bir tahminle bulunmuş sayılır. *Tam sınır* sütunu sınırların birebir tuttuğu oranı ayrıca verir.
+- **Sızıntı**: hiçbir türde maskelenmeyen etiketli değerlerin oranı. Gizlilik açısından en önemli sayı budur.
+- Özel nitelikli veri ve enjeksiyon belge başına değerlendirilir.
+
+## Dürüstlük notu
+
+Bu sürümün sınırları:
+
+1. **Veri seti ve detektör aynı ekipten çıktı.** Şablonlar detektör yazılırken hazırlandı. Ölçümle bulunan hatalardan genellenebilir olanlar düzeltildi: il adı olan soyadlar ("Aydın"), noktalı telefon, görünmez karakter, rol bağlamları, "kanserojen". Yani sayılar **iyimserdir**.
+2. **Metinler şablon tabanlı ve kısadır.** Gerçek e-posta, dilekçe ve sohbet metinlerinin çeşitliliğini temsil etmez.
+3. **Bağımsız bir test seti henüz yok.** Elle etiketlenmiş, detektörü görmemiş kişilerce hazırlanmış gerçekçi bir setin katkılarına açığız.
+
+Sayılar şunu gösterir: checksum'lı kimliklerde yanlış alarm pratikte yok. Zayıf noktalar sözlük dışı adlar, yazıyla yazılmış rakamlar ve gizlenmiş e-postalar.
