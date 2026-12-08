@@ -1,0 +1,162 @@
+// Package detect finds personal data, secrets, special-category (KVKK
+// madde 6) signals and prompt-injection attempts in Turkish-first text.
+//
+// Structured identifiers are never accepted on shape alone: a T.C. Kimlik
+// No, IBAN, card or tax number must pass its official checksum. This is
+// what keeps the false-positive rate of the masking layer close to zero.
+package detect
+
+import (
+	"sort"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
+
+// Category groups findings the way the KVKK policy reasons about them.
+type Category string
+
+const (
+	Kisisel       Category = "kisisel"        // kişisel veri
+	OzelNitelikli Category = "ozel_nitelikli" // özel nitelikli kişisel veri (KVKK md. 6)
+	Sir           Category = "sir"            // kurumsal sır: API anahtarı, parola, özel anahtar
+	Enjeksiyon    Category = "enjeksiyon"     // prompt injection girişimi
+)
+
+// Kind is the concrete type of a finding. Kinds double as token names,
+// so they are ASCII on purpose: models copy "[KISI_1]" more reliably than
+// "[KİŞİ_1]".
+type Kind string
+
+const (
+	TCKN       Kind = "TCKN"
+	VKN        Kind = "VKN"
+	IBAN       Kind = "IBAN"
+	KART       Kind = "KART"
+	TELEFON    Kind = "TELEFON"
+	EPOSTA     Kind = "EPOSTA"
+	KISI       Kind = "KISI"
+	ADRES      Kind = "ADRES"
+	SIR        Kind = "SIR"
+	OZEL       Kind = "OZEL"
+	ENJEKSIYON Kind = "ENJEKSIYON"
+)
+
+// Maskable reports whether a finding of this kind is a span that can be
+// replaced by a token. OZEL and ENJEKSIYON are request-level signals.
+func (k Kind) Maskable() bool { return k != OZEL && k != ENJEKSIYON }
+
+// Finding is one detected span. Value holds the raw text and is never
+// serialised, so findings can be logged safely.
+type Finding struct {
+	Kind     Kind     `json:"tur"`
+	Category Category `json:"kategori"`
+	Start    int      `json:"baslangic"`
+	End      int      `json:"bitis"`
+	Detail   string   `json:"ayrinti,omitempty"`
+	Value    string   `json:"-"`
+	prio     int
+}
+
+// Scan returns all findings in text, sorted by position. Maskable
+// findings never overlap; when two candidates collide the higher
+// priority (then the longer) one wins.
+func Scan(text string) []Finding {
+	var spans, signals []Finding
+	for i := range rules {
+		for _, f := range rules[i].findAll(text) {
+			if f.Kind.Maskable() {
+				spans = append(spans, f)
+			} else {
+				signals = append(signals, f)
+			}
+		}
+	}
+	spans = resolve(spans)
+	spans = propagateNames(text, spans)
+	all := append(spans, signals...)
+	sort.SliceStable(all, func(i, j int) bool { return all[i].Start < all[j].Start })
+	return all
+}
+
+func resolve(fs []Finding) []Finding {
+	sort.SliceStable(fs, func(i, j int) bool {
+		if fs[i].prio != fs[j].prio {
+			return fs[i].prio > fs[j].prio
+		}
+		return fs[i].End-fs[i].Start > fs[j].End-fs[j].Start
+	})
+	var out []Finding
+	for _, f := range fs {
+		if !overlapsAny(f.Start, f.End, out) {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+func overlapsAny(s, e int, fs []Finding) bool {
+	for _, g := range fs {
+		if s < g.End && g.Start < e {
+			return true
+		}
+	}
+	return false
+}
+
+// propagateNames masks every later mention of a name that was found once
+// with strong context ("Sayın Ayşe Demir ... Ayşe Demir'in dosyası").
+func propagateNames(text string, fs []Finding) []Finding {
+	var names []Finding
+	for _, f := range fs {
+		if f.Kind == KISI {
+			names = append(names, f)
+		}
+	}
+	for _, n := range names {
+		from := 0
+		for {
+			i := strings.Index(text[from:], n.Value)
+			if i < 0 {
+				break
+			}
+			s := from + i
+			e := s + len(n.Value)
+			from = e
+			if !edgeBefore(text, s) || !nameEdgeAfter(text, e) || overlapsAny(s, e, fs) {
+				continue
+			}
+			fs = append(fs, Finding{Kind: KISI, Category: Kisisel, Start: s, End: e,
+				Detail: "tekrar", Value: n.Value, prio: n.prio})
+		}
+	}
+	return fs
+}
+
+// nameEdgeAfter allows Turkish suffixes after an apostrophe
+// ("Demir'in") but not glued letters ("Demirci").
+func nameEdgeAfter(text string, e int) bool {
+	if e >= len(text) {
+		return true
+	}
+	r, _ := utf8.DecodeRuneInString(text[e:])
+	return !isWordRune(r)
+}
+
+func isWordRune(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
+
+func edgeBefore(text string, s int) bool {
+	if s <= 0 {
+		return true
+	}
+	r, _ := utf8.DecodeLastRuneInString(text[:s])
+	return !isWordRune(r)
+}
+
+func edgeAfter(text string, e int) bool {
+	if e >= len(text) {
+		return true
+	}
+	r, _ := utf8.DecodeRuneInString(text[e:])
+	return !isWordRune(r)
+}
