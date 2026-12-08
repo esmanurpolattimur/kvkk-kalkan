@@ -5,6 +5,7 @@
 package vault
 
 import (
+	"encoding/json"
 	"regexp"
 	"sort"
 	"strconv"
@@ -80,7 +81,18 @@ var tokenRe = regexp.MustCompile(`(?i)\[\s*(TCKN|VKN|IBAN|KART|TELEFON|EPOSTA|KI
 
 // Unmask restores original values for every known token in text.
 // Unknown tokens are left untouched.
-func (v *Vault) Unmask(text string) string {
+func (v *Vault) Unmask(text string) string { return v.unmask(text, nil) }
+
+// UnmaskJSON is Unmask for text that sits inside a JSON string literal,
+// such as a streamed tool-call argument: values are JSON-escaped.
+func (v *Vault) UnmaskJSON(text string) string { return v.unmask(text, jsonEscape) }
+
+func jsonEscape(s string) string {
+	b, _ := json.Marshal(s)
+	return string(b[1 : len(b)-1])
+}
+
+func (v *Vault) unmask(text string, esc func(string) string) string {
 	if !strings.Contains(text, "[") {
 		return text
 	}
@@ -89,6 +101,9 @@ func (v *Vault) Unmask(text string) string {
 	return tokenRe.ReplaceAllStringFunc(text, func(m string) string {
 		sub := tokenRe.FindStringSubmatch(m)
 		if orig, ok := v.byToken[strings.ToUpper(sub[1])+"_"+sub[2]]; ok {
+			if esc != nil {
+				return esc(orig)
+			}
 			return orig
 		}
 		return m
@@ -111,10 +126,21 @@ const maxTokenLen = 24
 type StreamUnmasker struct {
 	v       *Vault
 	pending string
+	json    bool
 }
 
 // NewStream returns a StreamUnmasker bound to v.
 func (v *Vault) NewStream() *StreamUnmasker { return &StreamUnmasker{v: v} }
+
+// NewJSONStream unmasks a streamed JSON fragment (tool-call arguments).
+func (v *Vault) NewJSONStream() *StreamUnmasker { return &StreamUnmasker{v: v, json: true} }
+
+func (s *StreamUnmasker) out(t string) string {
+	if s.json {
+		return s.v.UnmaskJSON(t)
+	}
+	return s.v.Unmask(t)
+}
 
 // Push consumes a chunk and returns the text that is safe to emit.
 func (s *StreamUnmasker) Push(chunk string) string {
@@ -124,12 +150,12 @@ func (s *StreamUnmasker) Push(chunk string) string {
 		s.pending = data[i:]
 		data = data[:i]
 	}
-	return s.v.Unmask(data)
+	return s.out(data)
 }
 
 // Flush returns any held-back text.
 func (s *StreamUnmasker) Flush() string {
-	out := s.v.Unmask(s.pending)
+	out := s.out(s.pending)
 	s.pending = ""
 	return out
 }

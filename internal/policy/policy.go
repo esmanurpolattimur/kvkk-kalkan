@@ -24,13 +24,25 @@ const (
 	Uyar    Action = "uyar"    // gönder, ama başlık ve denetim kaydına işle
 )
 
-// Target is an OpenAI-compatible upstream.
+// Target is an upstream model API.
 type Target struct {
 	URL        string `yaml:"url"`
-	Tur        string `yaml:"tur"` // "bulut" veya "yerel"
+	Tur        string `yaml:"tur"`           // "bulut" veya "yerel"
+	API        string `yaml:"api,omitempty"` // "openai" (varsayılan) veya "anthropic"
 	Model      string `yaml:"model,omitempty"`
 	AnahtarEnv string `yaml:"api_anahtari_env,omitempty"`
 }
+
+// APIType returns the wire format the target speaks.
+func (t Target) APIType() string {
+	if t.API == "" {
+		return "openai"
+	}
+	return t.API
+}
+
+// Route names the default and local targets for one API.
+type Route struct{ Default, Local string }
 
 // Policy is the YAML configuration.
 type Policy struct {
@@ -38,8 +50,12 @@ type Policy struct {
 	Hedefler        map[string]Target          `yaml:"hedefler"`
 	VarsayilanHedef string                     `yaml:"varsayilan_hedef"`
 	YerelHedef      string                     `yaml:"yerel_hedef"`
-	YereldeMaskele  bool                       `yaml:"yerelde_maskele"`
-	Denetim         struct {
+	// Anthropic Messages API (/v1/messages) için hedefler. Yerel hedef
+	// boşsa özel nitelikli veri içeren istekler engellenir.
+	AnthropicHedef      string `yaml:"anthropic_hedef"`
+	AnthropicYerelHedef string `yaml:"anthropic_yerel_hedef"`
+	YereldeMaskele      bool   `yaml:"yerelde_maskele"`
+	Denetim             struct {
 		Dosya      string `yaml:"dosya"`
 		AnahtarEnv string `yaml:"anahtar_env"`
 	} `yaml:"denetim"`
@@ -59,7 +75,10 @@ func Default() *Policy {
 		Hedefler: map[string]Target{
 			"bulut": {URL: "https://api.openai.com/v1", Tur: "bulut", AnahtarEnv: "OPENAI_API_KEY"},
 			"yerel": {URL: "http://127.0.0.1:11434/v1", Tur: "yerel"},
+			"anthropic": {URL: "https://api.anthropic.com/v1", Tur: "bulut", API: "anthropic",
+				AnahtarEnv: "ANTHROPIC_API_KEY"},
 		},
+		AnthropicHedef:  "anthropic",
 		VarsayilanHedef: "bulut",
 		YerelHedef:      "yerel",
 		OturumDakika:    60,
@@ -97,7 +116,12 @@ func (p *Policy) Validate() error {
 			return fmt.Errorf("%s yerel'e yönlendiriliyor ama yerel_hedef tanımlı değil", c)
 		}
 	}
-	for _, name := range []string{p.VarsayilanHedef, p.YerelHedef} {
+	for name, t := range p.Hedefler {
+		if a := t.APIType(); a != "openai" && a != "anthropic" {
+			return fmt.Errorf("hedef %q: bilinmeyen api %q", name, a)
+		}
+	}
+	for _, name := range []string{p.VarsayilanHedef, p.YerelHedef, p.AnthropicHedef, p.AnthropicYerelHedef} {
 		if name == "" {
 			continue
 		}
@@ -136,9 +160,20 @@ func (p *Policy) Action(c detect.Category) Action {
 	return Maskele
 }
 
-// Decide applies the policy to all findings of a request.
-func (p *Policy) Decide(fs []detect.Finding) Decision {
-	d := Decision{TargetName: p.VarsayilanHedef, mask: map[detect.Category]bool{}}
+// OpenAIRoute is used for /v1/chat/completions.
+func (p *Policy) OpenAIRoute() Route { return Route{p.VarsayilanHedef, p.YerelHedef} }
+
+// AnthropicRoute is used for /v1/messages.
+func (p *Policy) AnthropicRoute() Route { return Route{p.AnthropicHedef, p.AnthropicYerelHedef} }
+
+// Decide applies the policy for the OpenAI-compatible route.
+func (p *Policy) Decide(fs []detect.Finding) Decision { return p.DecideRoute(fs, p.OpenAIRoute()) }
+
+// DecideRoute applies the policy to all findings of a request. When the
+// route has no local target, data that must stay local is blocked
+// instead of being sent to the cloud.
+func (p *Policy) DecideRoute(fs []detect.Finding, r Route) Decision {
+	d := Decision{TargetName: r.Default, mask: map[detect.Category]bool{}}
 	var blocked, local []string
 	warn := map[string]bool{}
 	for _, f := range fs {
@@ -166,8 +201,13 @@ func (p *Policy) Decide(fs []detect.Finding) Decision {
 		d.Reason = "engellenen veri: " + strings.Join(uniq(blocked), ", ")
 		return d
 	}
+	if len(local) > 0 && r.Local == "" {
+		d.Block = true
+		d.Reason = "yerel hedef tanımlı değil, buluta gönderilmedi: " + strings.Join(uniq(local), ", ")
+		return d
+	}
 	if len(local) > 0 {
-		d.TargetName = p.YerelHedef
+		d.TargetName = r.Local
 		d.Reason = "yerel modele yönlendirildi: " + strings.Join(uniq(local), ", ")
 		if !p.YereldeMaskele {
 			d.mask = map[detect.Category]bool{}

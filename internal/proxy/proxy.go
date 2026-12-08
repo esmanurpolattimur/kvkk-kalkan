@@ -43,6 +43,8 @@ func (s *Server) Handler() http.Handler {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /v1/chat/completions", s.chat)
+	mux.HandleFunc("POST /v1/messages", s.messages)
+	mux.HandleFunc("POST /v1/messages/count_tokens", s.countTokens)
 	mux.HandleFunc("GET /v1/models", s.models)
 	mux.HandleFunc("GET /saglik", func(w http.ResponseWriter, _ *http.Request) {
 		io.WriteString(w, "tamam\n")
@@ -100,85 +102,119 @@ func toolArgs(m map[string]any) []textRef {
 	return refs
 }
 
-func (s *Server) chat(w http.ResponseWriter, r *http.Request) {
-	reqID := newID()
-	w.Header().Set("X-Kalkan-Istek", reqID)
+// prepared is a scanned, decided and masked request.
+type prepared struct {
+	id     string
+	body   map[string]any
+	vault  *vault.Vault
+	dec    policy.Decision
+	masked int
+}
+
+// prepare reads the body, scans every text that collect returns, applies
+// the policy for route, masks and audits. It writes the error response
+// itself and returns false when the request must not go on.
+func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(map[string]any) []textRef,
+	route policy.Route, session func(map[string]any) string) (*prepared, bool) {
+	p := &prepared{id: newID()}
+	w.Header().Set("X-Kalkan-Istek", p.id)
 
 	raw, err := io.ReadAll(io.LimitReader(r.Body, maxBody+1))
 	if err != nil || len(raw) > maxBody {
 		writeErr(w, http.StatusRequestEntityTooLarge, "istek_cok_buyuk", "İstek gövdesi okunamadı veya 10 MB sınırını aşıyor.")
-		return
+		return nil, false
 	}
-	body, err := decode(raw)
-	if err != nil {
+	if p.body, err = decode(raw); err != nil {
 		writeErr(w, http.StatusBadRequest, "gecersiz_json", "Geçersiz JSON: "+err.Error())
-		return
+		return nil, false
 	}
 
-	refs := collectTexts(body)
+	refs := collect(p.body)
 	per := make([][]detect.Finding, len(refs))
 	var all []detect.Finding
 	for i, ref := range refs {
 		per[i] = detect.Scan(ref.val)
 		all = append(all, per[i]...)
 	}
-	dec := s.Policy.Decide(all)
-	session := r.Header.Get("X-Kalkan-Oturum")
-
-	if dec.Block {
-		s.record(reqID, session, dec, all, "engellendi")
-		s.Log.Warn("istek engellendi", "istek", reqID, "gerekce", dec.Reason)
-		writeErr(w, http.StatusForbidden, "kalkan_engelledi", "Kalkan bu isteği engelledi: "+dec.Reason)
-		return
+	p.dec = s.Policy.DecideRoute(all, route)
+	sid := r.Header.Get("X-Kalkan-Oturum")
+	if sid == "" && session != nil {
+		sid = session(p.body)
 	}
 
-	v := s.Store.Get(session)
-	masked := 0
+	if p.dec.Block {
+		s.record(p.id, sid, p.dec, all, "engellendi")
+		s.Log.Warn("istek engellendi", "istek", p.id, "gerekce", p.dec.Reason)
+		writeErr(w, http.StatusForbidden, "kalkan_engelledi", "Kalkan bu isteği engelledi: "+p.dec.Reason)
+		return nil, false
+	}
+
+	p.vault = s.Store.Get(sid)
 	for i, ref := range refs {
-		if out, n := v.Mask(ref.val, per[i], dec.ShouldMask); n > 0 {
+		if out, n := p.vault.Mask(ref.val, per[i], p.dec.ShouldMask); n > 0 {
 			ref.set(out)
-			masked += n
+			p.masked += n
 		}
 	}
-	s.record(reqID, session, dec, all, "iletildi")
+	s.record(p.id, sid, p.dec, all, "iletildi")
 
-	w.Header().Set("X-Kalkan-Hedef", dec.TargetName)
-	w.Header().Set("X-Kalkan-Maskelenen", strconv.Itoa(masked))
-	if len(dec.Warnings) > 0 {
-		w.Header().Set("X-Kalkan-Uyari", strings.Join(dec.Warnings, ","))
+	w.Header().Set("X-Kalkan-Hedef", p.dec.TargetName)
+	w.Header().Set("X-Kalkan-Maskelenen", strconv.Itoa(p.masked))
+	if len(p.dec.Warnings) > 0 {
+		w.Header().Set("X-Kalkan-Uyari", strings.Join(p.dec.Warnings, ","))
 	}
-	if dec.Target.Model != "" {
-		body["model"] = dec.Target.Model
+	if p.dec.Target.Model != "" {
+		p.body["model"] = p.dec.Target.Model
 	}
-	payload, _ := encode(body)
+	return p, true
+}
 
+// forward sends the prepared body to path on the decided target. It
+// relays error statuses itself and returns nil in that case.
+func (s *Server) forward(w http.ResponseWriter, r *http.Request, p *prepared, path string) *http.Response {
+	payload, _ := encode(p.body)
 	up, err := http.NewRequestWithContext(r.Context(), http.MethodPost,
-		strings.TrimRight(dec.Target.URL, "/")+"/chat/completions", bytes.NewReader(payload))
+		strings.TrimRight(p.dec.Target.URL, "/")+path, bytes.NewReader(payload))
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, "hedef_hatasi", err.Error())
-		return
+		return nil
 	}
 	up.Header.Set("Content-Type", "application/json")
-	setAuth(up, r, dec.Target)
-
+	setAuth(up, r, p.dec.Target)
 	resp, err := s.Client.Do(up)
 	if err != nil {
 		writeErr(w, http.StatusBadGateway, "hedef_ulasilamadi", "Hedef modele ulaşılamadı: "+err.Error())
-		return
+		return nil
 	}
-	defer resp.Body.Close()
-
 	if resp.StatusCode/100 != 2 {
+		defer resp.Body.Close()
 		w.Header().Set("Content-Type", resp.Header.Get("Content-Type"))
 		w.WriteHeader(resp.StatusCode)
 		io.Copy(w, resp.Body)
+		return nil
+	}
+	return resp
+}
+
+func (s *Server) chat(w http.ResponseWriter, r *http.Request) {
+	p, ok := s.prepare(w, r, collectTexts, s.Policy.OpenAIRoute(), nil)
+	if !ok {
 		return
 	}
+	if p.dec.Target.APIType() != "openai" {
+		writeErr(w, http.StatusBadGateway, "hedef_hatasi", "hedef "+p.dec.TargetName+" OpenAI uyumlu değil")
+		return
+	}
+	resp := s.forward(w, r, p, "/chat/completions")
+	if resp == nil {
+		return
+	}
+	defer resp.Body.Close()
 	if strings.HasPrefix(resp.Header.Get("Content-Type"), "text/event-stream") {
-		s.relayStream(w, resp, v)
+		s.relayStream(w, resp, p.vault)
 		return
 	}
-	s.relayJSON(w, resp, v)
+	s.relayJSON(w, resp, p.vault)
 }
 
 func (s *Server) record(id, session string, d policy.Decision, fs []detect.Finding, action string) {
@@ -238,6 +274,13 @@ func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vaul
 		}
 		return streams[idx]
 	}
+	tools := map[string]*vault.StreamUnmasker{}
+	getTool := func(key string) *vault.StreamUnmasker {
+		if tools[key] == nil {
+			tools[key] = v.NewJSONStream()
+		}
+		return tools[key]
+	}
 	br := bufio.NewReader(resp.Body)
 	for {
 		line, err := br.ReadString('\n')
@@ -255,7 +298,7 @@ func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vaul
 						}
 					}
 					io.WriteString(w, line)
-				} else if out, ok := rewriteChunk(payload, get); ok {
+				} else if out, ok := rewriteChunk(payload, get, getTool); ok {
 					io.WriteString(w, "data: "+out+"\n")
 				} else {
 					io.WriteString(w, line)
@@ -273,7 +316,7 @@ func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vaul
 	}
 }
 
-func rewriteChunk(payload string, get func(string) *vault.StreamUnmasker) (string, bool) {
+func rewriteChunk(payload string, get, getTool func(string) *vault.StreamUnmasker) (string, bool) {
 	m, err := decode([]byte(payload))
 	if err != nil {
 		return "", false
@@ -296,8 +339,49 @@ func rewriteChunk(payload string, get func(string) *vault.StreamUnmasker) (strin
 				text = u.Push(t)
 			}
 		}
+		finished := false
 		if fr, ok := cm["finish_reason"].(string); ok && fr != "" {
 			text += u.Flush()
+			finished = true
+		}
+		// Streamed tool-call arguments are JSON fragments: unmask with escaping.
+		seen := map[string]bool{}
+		if delta != nil {
+			tcs, _ := delta["tool_calls"].([]any)
+			for _, tc := range tcs {
+				tm, _ := tc.(map[string]any)
+				fn, _ := tm["function"].(map[string]any)
+				ti, _ := tm["index"].(json.Number)
+				key := idx + "/" + ti.String()
+				seen[key] = true
+				if a, ok := fn["arguments"].(string); ok {
+					a = getTool(key).Push(a)
+					if finished {
+						a += getTool(key).Flush()
+					}
+					fn["arguments"] = a
+				}
+			}
+		}
+		if finished {
+			var extra []any
+			for _, n := range []string{"0", "1", "2", "3", "4", "5", "6", "7"} {
+				key := idx + "/" + n
+				if seen[key] {
+					continue
+				}
+				if rest := getTool(key).Flush(); rest != "" {
+					ti, _ := strconv.Atoi(n)
+					extra = append(extra, map[string]any{"index": ti, "function": map[string]any{"arguments": rest}})
+				}
+			}
+			if len(extra) > 0 {
+				if delta == nil {
+					delta = map[string]any{}
+					cm["delta"] = delta
+				}
+				delta["tool_calls"] = extra
+			}
 		}
 		if delta != nil {
 			if _, had := delta["content"]; had || text != "" {
@@ -331,15 +415,34 @@ func (s *Server) models(w http.ResponseWriter, r *http.Request) {
 	io.Copy(w, resp.Body)
 }
 
+// setAuth uses the target's own key when its environment variable is
+// set, and otherwise passes the client's credentials through unchanged.
 func setAuth(up, in *http.Request, t policy.Target) {
+	anthropic := t.APIType() == "anthropic"
+	if anthropic {
+		for _, h := range []string{"Anthropic-Version", "Anthropic-Beta"} {
+			if v := in.Header.Get(h); v != "" {
+				up.Header.Set(h, v)
+			}
+		}
+		if up.Header.Get("Anthropic-Version") == "" {
+			up.Header.Set("Anthropic-Version", "2023-06-01")
+		}
+	}
 	if t.AnahtarEnv != "" {
 		if k := os.Getenv(t.AnahtarEnv); k != "" {
-			up.Header.Set("Authorization", "Bearer "+k)
+			if anthropic {
+				up.Header.Set("X-Api-Key", k)
+			} else {
+				up.Header.Set("Authorization", "Bearer "+k)
+			}
 			return
 		}
 	}
-	if a := in.Header.Get("Authorization"); a != "" {
-		up.Header.Set("Authorization", a)
+	for _, h := range []string{"Authorization", "X-Api-Key"} {
+		if v := in.Header.Get(h); v != "" {
+			up.Header.Set(h, v)
+		}
 	}
 }
 

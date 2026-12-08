@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"os/exec"
 	"os/signal"
 	"strings"
 	"text/tabwriter"
@@ -19,6 +20,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/bench"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/mcpwrap"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
@@ -33,6 +35,7 @@ Kullanım:
   kalkan tara    [-yapilandirma kalkan.yaml] [-json] [dosya | -]
   kalkan denetim dogrula [-dosya kalkan-denetim.jsonl]
   kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
+  kalkan mcp-sar [-yapilandirma kalkan.yaml] -- <mcp sunucu komutu> [argümanlar]
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan surum
 `
@@ -50,6 +53,8 @@ func main() {
 		err = runScan(os.Args[2:])
 	case "denetim":
 		err = runAudit(os.Args[2:])
+	case "mcp-sar":
+		err = runMCPWrap(os.Args[2:])
 	case "olc":
 		err = runBench(os.Args[2:])
 	case "surum", "version", "-v", "--version":
@@ -264,4 +269,57 @@ func runBench(args []string) error {
 		}
 	}
 	return nil
+}
+
+func runMCPWrap(args []string) error {
+	fs := flag.NewFlagSet("mcp-sar", flag.ExitOnError)
+	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML)")
+	fs.Parse(args)
+	cmdArgs := fs.Args()
+	if len(cmdArgs) > 0 && cmdArgs[0] == "--" {
+		cmdArgs = cmdArgs[1:]
+	}
+	if len(cmdArgs) == 0 {
+		return errors.New("sarılacak MCP sunucu komutu gerekli: kalkan mcp-sar -- npx -y <sunucu>")
+	}
+	p, err := policy.Load(*cfg)
+	if err != nil {
+		return err
+	}
+	// stdout is the MCP channel: logs must go to stderr only.
+	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	w := &mcpwrap.Wrapper{Policy: p, Log: logger}
+	if p.Denetim.Dosya != "" {
+		key, err := audit.LoadKey(p.Denetim.Dosya, p.Denetim.AnahtarEnv)
+		if err != nil {
+			return err
+		}
+		l, err := audit.Open(p.Denetim.Dosya, key)
+		if err != nil {
+			return err
+		}
+		defer l.Close()
+		w.Audit = l
+	}
+
+	cmd := exec.Command(cmdArgs[0], cmdArgs[1:]...)
+	cmd.Stderr = os.Stderr
+	stdin, err := cmd.StdinPipe()
+	if err != nil {
+		return err
+	}
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return err
+	}
+	if err := cmd.Start(); err != nil {
+		return fmt.Errorf("MCP sunucusu başlatılamadı: %w", err)
+	}
+	logger.Info("KVKK Kalkanı MCP sarmalayıcı çalışıyor", "sunucu", strings.Join(cmdArgs, " "))
+	runErr := w.Run(os.Stdin, os.Stdout, stdin, stdout)
+	waitErr := cmd.Wait()
+	if runErr != nil {
+		return runErr
+	}
+	return waitErr
 }

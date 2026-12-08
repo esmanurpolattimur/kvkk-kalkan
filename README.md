@@ -6,7 +6,7 @@
 ![Go](https://img.shields.io/badge/go-1.26-00ADD8)
 ![Lisans](https://img.shields.io/badge/lisans-MIT-blue)
 
-Uygulamanız ile LLM arasına girer. OpenAI uyumlu bir API sunar; mevcut kodunuzda sadece `base_url` değişir.
+Uygulamanız ile LLM arasına girer. **OpenAI** ve **Anthropic (Claude)** API'lerini konuşur, **MCP sunucularını** sarmalar; mevcut kodunuzda sadece adres değişir.
 
 ```
 Kullanıcı:  "Sayın Ayşe Demir, TC 10000000146 ile başvurdu. Özetle."
@@ -45,6 +45,37 @@ client = OpenAI(base_url="http://127.0.0.1:8787/v1")
 ```
 
 Çok turlu sohbette tutarlı tokenler için `X-Kalkan-Oturum: <oturum-id>` başlığını gönderin.
+
+### Claude Code ile
+
+```bash
+kalkan baslat
+ANTHROPIC_BASE_URL=http://127.0.0.1:8787 claude
+```
+
+Claude Code'un gönderdiği her istem, okunan her dosya ve her araç sonucu taranır. Model `[KISI_1]`, `[TCKN_1]` görür; ekranda gerçek değerler çıkar. Akış (streaming) cevaplar ve araç çağrısı argümanları da geri çevrilir. Aynı sohbette tokenler tutarlı kalır.
+
+Özel nitelikli veri (sağlık, din, biyometrik…) içeren istekler, Anthropic API'si konuşan yerel bir hedef tanımlı değilse **buluta gönderilmez, engellenir**.
+
+### MCP sunucularını sarmalamak
+
+Herhangi bir MCP sunucusunun önüne geçer:
+
+```json
+{
+  "mcpServers": {
+    "crm": {
+      "command": "kalkan",
+      "args": ["mcp-sar", "--", "npx", "-y", "ornek-crm-mcp"]
+    }
+  }
+}
+```
+
+- Araç sonuçlarındaki kişisel veri **modele ulaşmadan** maskelenir.
+- Model token ile araç çağırdığında (`eposta_gonder(alici="[KISI_1]")`) araç **gerçek değeri** alır. Ajan müşteriyi bulup e-posta atabilir, model ise kim olduğunu hiç görmez.
+- Sır içeren araç sonuçları engellenir.
+- Araç sonucunda gizli talimat varsa (web sayfası, belge içinden **dolaylı prompt injection**) modele uyarı eklenir.
 
 ### Bir metni denemek
 
@@ -119,14 +150,15 @@ go run ./cmd/kalkan olc -hatalar 20
 ## Mimari
 
 ```
-cmd/kalkan          CLI: baslat, tara, denetim
+cmd/kalkan          CLI: baslat, tara, mcp-sar, denetim, olc
 internal/detect     tespit motoru (checksum doğrulamalı) + Türkçe ad/soyad/il sözlükleri
 internal/vault      geri alınabilir maskeleme, streaming, oturumlar
 internal/policy     YAML politika ve karar
 internal/audit      hash zincirli denetim kaydı
 internal/bench      TR-PII-Bench ölçüm motoru
 bench/              test seti, şablonlar, üretici ve sonuçlar
-internal/proxy      OpenAI uyumlu ağ geçidi (JSON + SSE)
+internal/proxy      OpenAI ve Anthropic uyumlu ağ geçidi (JSON + SSE)
+internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 ```
 
 ## Yol haritası
@@ -138,7 +170,8 @@ internal/proxy      OpenAI uyumlu ağ geçidi (JSON + SSE)
 - [x] OpenAI uyumlu proxy
 - [x] Sözlük tabanlı Türkçe NER: bağlamsız isim ve adres tespiti
 - [ ] Model tabanlı Türkçe NER (ONNX, isteğe bağlı)
-- [ ] Anthropic Messages API ve MCP modu
+- [x] Anthropic Messages API (Claude Code), streaming ve araç çağrıları
+- [x] MCP sarmalayıcı: sonuçları maskeler, argümanları geri çevirir, dolaylı enjeksiyonu işaretler
 - [ ] Maskeleme kasasının diskte şifreli tutulması
 - [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
 - [ ] Bağımsız, elle etiketlenmiş gerçekçi test seti; Presidio ile karşılaştırma

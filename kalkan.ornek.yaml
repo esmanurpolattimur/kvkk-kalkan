@@ -16,9 +16,17 @@ hedefler:
     url: http://127.0.0.1:11434/v1   # Ollama
     tur: yerel
     model: gemma3:4b
+  anthropic:
+    url: https://api.anthropic.com/v1
+    tur: bulut
+    api: anthropic
+    api_anahtari_env: ANTHROPIC_API_KEY   # boşsa istemcinin anahtarı iletilir
 
 varsayilan_hedef: bulut
 yerel_hedef: yerel
+anthropic_hedef: anthropic
+# anthropic_yerel_hedef: ""   # Anthropic API konuşan yerel bir model yoksa boş bırakın:
+#                             # özel nitelikli veri içeren istekler buluta gitmez, engellenir.
 yerelde_maskele: false      # yerel modele giden veri de maskelensin mi?
 
 denetim:
