@@ -2,6 +2,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -36,6 +37,7 @@ Kullanım:
   kalkan denetim dogrula [-dosya kalkan-denetim.jsonl]
   kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
   kalkan mcp-sar [-yapilandirma kalkan.yaml] -- <mcp sunucu komutu> [argümanlar]
+  kalkan kasa durum|sil <oturum>|imha [-yapilandirma kalkan.yaml]
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan surum
 `
@@ -55,6 +57,8 @@ func main() {
 		err = runAudit(os.Args[2:])
 	case "mcp-sar":
 		err = runMCPWrap(os.Args[2:])
+	case "kasa":
+		err = runVault(os.Args[2:])
 	case "olc":
 		err = runBench(os.Args[2:])
 	case "surum", "version", "-v", "--version":
@@ -101,9 +105,33 @@ func runServe(args []string) error {
 		srv.Audit = l
 	}
 
-	hs := &http.Server{Addr: *addr, Handler: srv.Handler(), ReadHeaderTimeout: 10 * time.Second}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
+
+	persisted := make(chan struct{})
+	if p.Kasa.Dosya != "" {
+		key, err := vault.LoadKey(p.Kasa.Dosya, p.Kasa.AnahtarEnv)
+		if err != nil {
+			return err
+		}
+		if err := srv.Store.Load(p.Kasa.Dosya, key); err != nil {
+			return fmt.Errorf("%s: %w", p.Kasa.Dosya, err)
+		}
+		n, vals := srv.Store.Stats()
+		logger.Info("şifreli kasa yüklendi", "dosya", p.Kasa.Dosya, "oturum", n, "deger", vals)
+		every := time.Duration(max(p.Kasa.KayitSaniye, 1)) * time.Second
+		go func() {
+			srv.Store.Persist(ctx, p.Kasa.Dosya, key, every, func(err error) {
+				logger.Error("kasa kaydedilemedi", "hata", err)
+			})
+			close(persisted)
+		}()
+	} else {
+		close(persisted)
+	}
+	defer func() { <-persisted }() // kapanışta son kayıt bitsin
+
+	hs := &http.Server{Addr: *addr, Handler: srv.Handler(), ReadHeaderTimeout: 10 * time.Second}
 	go func() {
 		<-ctx.Done()
 		sh, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -111,7 +139,8 @@ func runServe(args []string) error {
 		hs.Shutdown(sh)
 	}()
 	logger.Info("KVKK Kalkanı çalışıyor", "adres", "http://"+*addr+"/v1",
-		"varsayilan_hedef", p.VarsayilanHedef, "yerel_hedef", p.YerelHedef, "denetim", p.Denetim.Dosya)
+		"varsayilan_hedef", p.VarsayilanHedef, "yerel_hedef", p.YerelHedef, "denetim", p.Denetim.Dosya,
+		"kasa", cmp.Or(p.Kasa.Dosya, "yalnız bellek"))
 	if err := hs.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
@@ -208,7 +237,7 @@ func runAudit(args []string) error {
 	fs := flag.NewFlagSet("denetim", flag.ExitOnError)
 	file := fs.String("dosya", "kalkan-denetim.jsonl", "denetim kaydı")
 	keyEnv := fs.String("anahtar-env", "KALKAN_DENETIM_ANAHTARI", "HMAC anahtarının ortam değişkeni")
-	fs.Parse(args[1:])
+	parseInterleaved(fs, args[1:])
 	switch args[0] {
 	case "dogrula":
 		n, err := audit.Verify(*file)
@@ -322,4 +351,87 @@ func runMCPWrap(args []string) error {
 		return runErr
 	}
 	return waitErr
+}
+
+func runVault(args []string) error {
+	if len(args) == 0 {
+		return errors.New("alt komut gerekli: durum | sil <oturum> | imha")
+	}
+	fs := flag.NewFlagSet("kasa", flag.ExitOnError)
+	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML)")
+	yes := fs.Bool("evet", false, "imha için onay")
+	parseInterleaved(fs, args[1:])
+	p, err := policy.Load(*cfg)
+	if err != nil {
+		return err
+	}
+	path := p.Kasa.Dosya
+	if path == "" {
+		return errors.New("kasa kapalı: politika dosyasında kasa.dosya tanımlı değil (eşleşmeler yalnız bellekte)")
+	}
+	keyFile := path + ".anahtar"
+
+	switch args[0] {
+	case "imha":
+		if !*yes {
+			return errors.New("bu işlem geri alınamaz; tüm eşleşmeler okunamaz hale gelir. Onaylamak için: kalkan kasa imha -evet")
+		}
+		for _, f := range []string{keyFile, path} {
+			if err := os.Remove(f); err != nil && !errors.Is(err, os.ErrNotExist) {
+				return err
+			}
+		}
+		fmt.Println("✔ Kasa anahtarı ve dosyası silindi. Kalan yedek kopyalar da artık çözülemez.")
+		if os.Getenv(p.Kasa.AnahtarEnv) != "" {
+			fmt.Printf("! Anahtar %s ortam değişkeninden geliyor; onu da silin.\n", p.Kasa.AnahtarEnv)
+		}
+		return nil
+	case "durum", "sil":
+	default:
+		return fmt.Errorf("bilinmeyen alt komut %q", args[0])
+	}
+
+	key, err := vault.LoadKey(path, p.Kasa.AnahtarEnv)
+	if err != nil {
+		return err
+	}
+	store := vault.NewStore(time.Duration(p.OturumDakika) * time.Minute)
+	if err := store.Load(path, key); err != nil {
+		return err
+	}
+	if args[0] == "sil" {
+		if fs.NArg() == 0 {
+			return errors.New("silinecek oturum kimliği gerekli")
+		}
+		if !store.Delete(fs.Arg(0)) {
+			return fmt.Errorf("oturum %q bulunamadı", fs.Arg(0))
+		}
+		if err := store.Save(path, key); err != nil {
+			return err
+		}
+		fmt.Printf("✔ %q oturumunun eşleşmeleri silindi.\n", fs.Arg(0))
+		return nil
+	}
+	n, vals := store.Stats()
+	fmt.Printf("Kasa: %s (AES-256-GCM)\nOturum: %d, saklanan değer: %d\n", path, n, vals)
+	for id, last := range store.Sessions() {
+		fmt.Printf("  %-40s son kullanım %s\n", id, last.Local().Format("2006-01-02 15:04"))
+	}
+	return nil
+}
+
+// parseInterleaved accepts flags before or after positional arguments
+// ("sil oturum-1 -yapilandirma k.yaml"); fs.Args() then holds only the
+// positional ones.
+func parseInterleaved(fs *flag.FlagSet, args []string) {
+	var pos []string
+	for {
+		fs.Parse(args)
+		if fs.NArg() == 0 {
+			break
+		}
+		pos = append(pos, fs.Arg(0))
+		args = fs.Args()[1:]
+	}
+	fs.Parse(append([]string{"--"}, pos...))
 }

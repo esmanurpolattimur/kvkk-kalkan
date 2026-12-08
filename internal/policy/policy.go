@@ -60,6 +60,13 @@ type Policy struct {
 		AnahtarEnv string `yaml:"anahtar_env"`
 	} `yaml:"denetim"`
 	OturumDakika int `yaml:"oturum_dakika"`
+	// Kasa: token↔değer eşleşmelerinin diskte şifreli tutulması. Dosya
+	// boşsa (varsayılan) eşleşmeler yalnız bellekte durur.
+	Kasa struct {
+		Dosya       string `yaml:"dosya"`
+		AnahtarEnv  string `yaml:"anahtar_env"`
+		KayitSaniye int    `yaml:"kayit_saniye"`
+	} `yaml:"kasa"`
 }
 
 // Default returns a safe built-in policy: personal data is masked,
@@ -85,6 +92,8 @@ func Default() *Policy {
 	}
 	p.Denetim.Dosya = "kalkan-denetim.jsonl"
 	p.Denetim.AnahtarEnv = "KALKAN_DENETIM_ANAHTARI"
+	p.Kasa.AnahtarEnv = "KALKAN_KASA_ANAHTARI"
+	p.Kasa.KayitSaniye = 30
 	return p
 }
 

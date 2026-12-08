@@ -23,6 +23,7 @@ type Vault struct {
 	byValue  map[string]string // normalised value -> token
 	byToken  map[string]string // token key (KIND_N) -> original value
 	counters map[detect.Kind]int
+	changes  uint64 // bumped on every new value, so the store knows when to save
 }
 
 // New returns an empty vault.
@@ -44,6 +45,7 @@ func (v *Vault) Token(kind detect.Kind, value string) string {
 		return t
 	}
 	v.counters[kind]++
+	v.changes++
 	id := string(kind) + "_" + strconv.Itoa(v.counters[kind])
 	v.byValue[key] = "[" + id + "]"
 	v.byToken[id] = value
@@ -163,9 +165,10 @@ func (s *StreamUnmasker) Flush() string {
 // Store keeps one vault per session id, so a multi-turn conversation
 // keeps consistent tokens. Idle sessions expire after ttl.
 type Store struct {
-	mu  sync.Mutex
-	ttl time.Duration
-	m   map[string]*entry
+	mu    sync.Mutex
+	ttl   time.Duration
+	m     map[string]*entry
+	saved uint64 // change counter at the last save
 }
 
 type entry struct {
@@ -186,11 +189,7 @@ func (s *Store) Get(id string) *Vault {
 	now := time.Now()
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	for k, e := range s.m {
-		if now.Sub(e.last) > s.ttl {
-			delete(s.m, k)
-		}
-	}
+	s.pruneLocked(now)
 	e, ok := s.m[id]
 	if !ok {
 		e = &entry{v: New()}
@@ -198,4 +197,12 @@ func (s *Store) Get(id string) *Vault {
 	}
 	e.last = now
 	return e.v
+}
+
+func (s *Store) pruneLocked(now time.Time) {
+	for k, e := range s.m {
+		if now.Sub(e.last) > s.ttl {
+			delete(s.m, k)
+		}
+	}
 }

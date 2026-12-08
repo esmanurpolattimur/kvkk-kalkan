@@ -147,12 +147,26 @@ Kaçırılanlar: sözlükte olmayan ve bağlam taşımayan adlar ("Raporu Lavin 
 go run ./cmd/kalkan olc -hatalar 20
 ```
 
+## Şifreli kasa
+
+`[TCKN_1]` → gerçek değer eşleşmesi Kalkan'ın tuttuğu en hassas veridir. Varsayılan olarak **yalnız bellekte** durur. İsterseniz yeniden başlatmalarda korunması için diske yazılır:
+
+- **AES-256-GCM**: her yazımda rastgele nonce, kimlik doğrulamalı şifreleme. Değiştirilmiş ya da yanlış anahtarlı dosya açılmaz.
+- Atomik yazım, `0600` izinler; süresi dolan oturumlar diske hiç yazılmaz.
+- **Kripto-imha**: anahtarı silmek, yedekler dahil tüm kopyaları okunamaz yapar.
+
+```bash
+kalkan kasa durum                  # oturum ve değer sayısı (değerleri göstermez)
+kalkan kasa sil <oturum>           # bir oturumun eşleşmelerini sil
+kalkan kasa imha -evet             # anahtarı ve dosyayı yok et
+```
+
 ## Mimari
 
 ```
-cmd/kalkan          CLI: baslat, tara, mcp-sar, denetim, olc
+cmd/kalkan          CLI: baslat, tara, mcp-sar, kasa, denetim, olc
 internal/detect     tespit motoru (checksum doğrulamalı) + Türkçe ad/soyad/il sözlükleri
-internal/vault      geri alınabilir maskeleme, streaming, oturumlar
+internal/vault      geri alınabilir maskeleme, streaming, oturumlar, şifreli kasa
 internal/policy     YAML politika ve karar
 internal/audit      hash zincirli denetim kaydı
 internal/bench      TR-PII-Bench ölçüm motoru
@@ -172,7 +186,7 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 - [ ] Model tabanlı Türkçe NER (ONNX, isteğe bağlı)
 - [x] Anthropic Messages API (Claude Code), streaming ve araç çağrıları
 - [x] MCP sarmalayıcı: sonuçları maskeler, argümanları geri çevirir, dolaylı enjeksiyonu işaretler
-- [ ] Maskeleme kasasının diskte şifreli tutulması
+- [x] Maskeleme kasasının diskte şifreli tutulması (AES-256-GCM, kripto-imha)
 - [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
 - [ ] Bağımsız, elle etiketlenmiş gerçekçi test seti; Presidio ile karşılaştırma
 - [ ] Denetim raporu (PDF/CSV)

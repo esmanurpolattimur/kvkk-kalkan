@@ -34,3 +34,11 @@ denetim:
   anahtar_env: KALKAN_DENETIM_ANAHTARI
 
 oturum_dakika: 60
+
+# Token↔değer eşleşmelerini yeniden başlatmalarda korumak için şifreli kasa.
+# Varsayılan: kapalı (eşleşmeler yalnız bellekte). Anahtar ortam değişkeninden
+# (64 hex karakter) ya da otomatik oluşturulan kalkan-kasa.bin.anahtar dosyasından gelir.
+# kasa:
+#   dosya: kalkan-kasa.bin
+#   anahtar_env: KALKAN_KASA_ANAHTARI
+#   kayit_saniye: 30
