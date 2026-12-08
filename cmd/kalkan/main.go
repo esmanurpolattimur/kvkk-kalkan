@@ -1,0 +1,233 @@
+// Command kalkan is the KVKK Kalkanı gateway and toolbox.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"strings"
+	"text/tabwriter"
+	"time"
+
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
+)
+
+var version = "0.1.0-dev"
+
+const usage = `KVKK Kalkanı — Türkçe öncelikli LLM güvenlik ağ geçidi
+
+Kullanım:
+  kalkan baslat  [-yapilandirma kalkan.yaml] [-adres 127.0.0.1:8787]
+  kalkan tara    [-yapilandirma kalkan.yaml] [-json] [dosya | -]
+  kalkan denetim dogrula [-dosya kalkan-denetim.jsonl]
+  kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
+  kalkan surum
+`
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Fprint(os.Stderr, usage)
+		os.Exit(2)
+	}
+	var err error
+	switch os.Args[1] {
+	case "baslat":
+		err = runServe(os.Args[2:])
+	case "tara":
+		err = runScan(os.Args[2:])
+	case "denetim":
+		err = runAudit(os.Args[2:])
+	case "surum", "version", "-v", "--version":
+		fmt.Println("kalkan", version)
+	case "-h", "--help", "yardim":
+		fmt.Print(usage)
+	default:
+		fmt.Fprintf(os.Stderr, "bilinmeyen komut %q\n\n%s", os.Args[1], usage)
+		os.Exit(2)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "hata:", err)
+		os.Exit(1)
+	}
+}
+
+func runServe(args []string) error {
+	fs := flag.NewFlagSet("baslat", flag.ExitOnError)
+	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML); boşsa güvenli varsayılanlar")
+	addr := fs.String("adres", "127.0.0.1:8787", "dinlenecek adres")
+	fs.Parse(args)
+
+	p, err := policy.Load(*cfg)
+	if err != nil {
+		return err
+	}
+	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	srv := &proxy.Server{
+		Policy: p,
+		Store:  vault.NewStore(time.Duration(p.OturumDakika) * time.Minute),
+		Client: &http.Client{Timeout: 10 * time.Minute},
+		Log:    logger,
+	}
+	if p.Denetim.Dosya != "" {
+		key, err := audit.LoadKey(p.Denetim.Dosya, p.Denetim.AnahtarEnv)
+		if err != nil {
+			return err
+		}
+		l, err := audit.Open(p.Denetim.Dosya, key)
+		if err != nil {
+			return err
+		}
+		defer l.Close()
+		srv.Audit = l
+	}
+
+	hs := &http.Server{Addr: *addr, Handler: srv.Handler(), ReadHeaderTimeout: 10 * time.Second}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	go func() {
+		<-ctx.Done()
+		sh, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		hs.Shutdown(sh)
+	}()
+	logger.Info("KVKK Kalkanı çalışıyor", "adres", "http://"+*addr+"/v1",
+		"varsayilan_hedef", p.VarsayilanHedef, "yerel_hedef", p.YerelHedef, "denetim", p.Denetim.Dosya)
+	if err := hs.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}
+
+func runScan(args []string) error {
+	fs := flag.NewFlagSet("tara", flag.ExitOnError)
+	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML)")
+	asJSON := fs.Bool("json", false, "JSON çıktı")
+	fs.Parse(args)
+
+	var in io.Reader = os.Stdin
+	if name := fs.Arg(0); name != "" && name != "-" {
+		f, err := os.Open(name)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		in = f
+	}
+	data, err := io.ReadAll(in)
+	if err != nil {
+		return err
+	}
+	text := string(data)
+	p, err := policy.Load(*cfg)
+	if err != nil {
+		return err
+	}
+	findings := detect.Scan(text)
+	dec := p.Decide(findings)
+	masked := text
+	if !dec.Block {
+		masked, _ = vault.New().Mask(text, findings, dec.ShouldMask)
+	}
+
+	if *asJSON {
+		out := map[string]any{
+			"bulgular": findings, "engellendi": dec.Block, "gerekce": dec.Reason,
+			"hedef": dec.TargetName, "uyarilar": dec.Warnings, "maskeli_metin": masked,
+		}
+		if dec.Block {
+			delete(out, "maskeli_metin")
+		}
+		e := json.NewEncoder(os.Stdout)
+		e.SetIndent("", "  ")
+		e.SetEscapeHTML(false)
+		return e.Encode(out)
+	}
+
+	tw := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
+	fmt.Fprintln(tw, "TÜR\tKATEGORİ\tAYRINTI\tDEĞER")
+	for _, f := range findings {
+		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\n", f.Kind, f.Category, f.Detail, preview(f.Value))
+	}
+	tw.Flush()
+	fmt.Println()
+	switch {
+	case dec.Block:
+		fmt.Println("Karar: ENGELLE —", dec.Reason)
+	case dec.Reason != "":
+		fmt.Println("Karar: hedef", dec.TargetName, "—", dec.Reason)
+	default:
+		fmt.Println("Karar: hedef", dec.TargetName)
+	}
+	if len(dec.Warnings) > 0 {
+		fmt.Println("Uyarılar:", strings.Join(dec.Warnings, ", "))
+	}
+	if !dec.Block {
+		fmt.Println("\n--- Modele gidecek metin ---")
+		fmt.Println(masked)
+	}
+	return nil
+}
+
+// preview hides most of a value so the terminal never shows it whole.
+func preview(v string) string {
+	r := []rune(v)
+	if len(r) <= 4 {
+		return strings.Repeat("•", len(r))
+	}
+	keep := 2
+	if len(r) > 12 {
+		keep = 3
+	}
+	return string(r[:keep]) + strings.Repeat("•", len(r)-2*keep) + string(r[len(r)-keep:])
+}
+
+func runAudit(args []string) error {
+	if len(args) == 0 {
+		return errors.New("alt komut gerekli: dogrula | ara")
+	}
+	fs := flag.NewFlagSet("denetim", flag.ExitOnError)
+	file := fs.String("dosya", "kalkan-denetim.jsonl", "denetim kaydı")
+	keyEnv := fs.String("anahtar-env", "KALKAN_DENETIM_ANAHTARI", "HMAC anahtarının ortam değişkeni")
+	fs.Parse(args[1:])
+	switch args[0] {
+	case "dogrula":
+		n, err := audit.Verify(*file)
+		if err != nil {
+			return fmt.Errorf("%d kayıt doğrulandı, sonra: %w", n, err)
+		}
+		fmt.Printf("✔ %d kayıt doğrulandı, zincir sağlam.\n", n)
+		return nil
+	case "ara":
+		if fs.NArg() == 0 {
+			return errors.New("aranacak değer gerekli")
+		}
+		key, err := audit.LoadKey(*file, *keyEnv)
+		if err != nil {
+			return err
+		}
+		recs, err := audit.Search(*file, key, fs.Arg(0))
+		if err != nil {
+			return err
+		}
+		if len(recs) == 0 {
+			fmt.Println("Bu değer hiçbir istekte görülmedi.")
+			return nil
+		}
+		for _, r := range recs {
+			fmt.Printf("%s  istek=%s  hedef=%s  eylem=%s\n", r.Zaman.Format(time.RFC3339), r.IstekID, r.Hedef, r.Eylem)
+		}
+		return nil
+	}
+	return fmt.Errorf("bilinmeyen alt komut %q", args[0])
+}

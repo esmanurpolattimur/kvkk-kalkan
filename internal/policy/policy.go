@@ -1,0 +1,190 @@
+// Package policy turns findings into a decision: block the request,
+// mask some spans, route it to a local model, or forward it with a warning.
+package policy
+
+import (
+	"fmt"
+	"os"
+	"sort"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+)
+
+// Action is what happens to a request that contains a category.
+type Action string
+
+const (
+	Izin    Action = "izin"    // olduğu gibi gönder
+	Maskele Action = "maskele" // tokenle değiştir, cevapta geri çevir
+	Engelle Action = "engelle" // isteği reddet
+	Yerel   Action = "yerel"   // yerel modele yönlendir
+	Uyar    Action = "uyar"    // gönder, ama başlık ve denetim kaydına işle
+)
+
+// Target is an OpenAI-compatible upstream.
+type Target struct {
+	URL        string `yaml:"url"`
+	Tur        string `yaml:"tur"` // "bulut" veya "yerel"
+	Model      string `yaml:"model,omitempty"`
+	AnahtarEnv string `yaml:"api_anahtari_env,omitempty"`
+}
+
+// Policy is the YAML configuration.
+type Policy struct {
+	Kategoriler     map[detect.Category]Action `yaml:"kategoriler"`
+	Hedefler        map[string]Target          `yaml:"hedefler"`
+	VarsayilanHedef string                     `yaml:"varsayilan_hedef"`
+	YerelHedef      string                     `yaml:"yerel_hedef"`
+	YereldeMaskele  bool                       `yaml:"yerelde_maskele"`
+	Denetim         struct {
+		Dosya      string `yaml:"dosya"`
+		AnahtarEnv string `yaml:"anahtar_env"`
+	} `yaml:"denetim"`
+	OturumDakika int `yaml:"oturum_dakika"`
+}
+
+// Default returns a safe built-in policy: personal data is masked,
+// secrets are blocked, special-category data never leaves the machine.
+func Default() *Policy {
+	p := &Policy{
+		Kategoriler: map[detect.Category]Action{
+			detect.Kisisel:       Maskele,
+			detect.Sir:           Engelle,
+			detect.OzelNitelikli: Yerel,
+			detect.Enjeksiyon:    Uyar,
+		},
+		Hedefler: map[string]Target{
+			"bulut": {URL: "https://api.openai.com/v1", Tur: "bulut", AnahtarEnv: "OPENAI_API_KEY"},
+			"yerel": {URL: "http://127.0.0.1:11434/v1", Tur: "yerel"},
+		},
+		VarsayilanHedef: "bulut",
+		YerelHedef:      "yerel",
+		OturumDakika:    60,
+	}
+	p.Denetim.Dosya = "kalkan-denetim.jsonl"
+	p.Denetim.AnahtarEnv = "KALKAN_DENETIM_ANAHTARI"
+	return p
+}
+
+// Load reads a YAML file on top of the defaults.
+func Load(path string) (*Policy, error) {
+	p := Default()
+	if path == "" {
+		return p, nil
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	if err := yaml.Unmarshal(data, p); err != nil {
+		return nil, fmt.Errorf("politika okunamadı: %w", err)
+	}
+	return p, p.Validate()
+}
+
+// Validate checks that actions and targets make sense.
+func (p *Policy) Validate() error {
+	for c, a := range p.Kategoriler {
+		switch a {
+		case Izin, Maskele, Engelle, Yerel, Uyar:
+		default:
+			return fmt.Errorf("%s: bilinmeyen eylem %q", c, a)
+		}
+		if a == Yerel && p.YerelHedef == "" {
+			return fmt.Errorf("%s yerel'e yönlendiriliyor ama yerel_hedef tanımlı değil", c)
+		}
+	}
+	for _, name := range []string{p.VarsayilanHedef, p.YerelHedef} {
+		if name == "" {
+			continue
+		}
+		t, ok := p.Hedefler[name]
+		if !ok {
+			return fmt.Errorf("hedef %q tanımlı değil", name)
+		}
+		if t.URL == "" {
+			return fmt.Errorf("hedef %q için url boş", name)
+		}
+	}
+	return nil
+}
+
+// Decision is the outcome for one request.
+type Decision struct {
+	Block      bool
+	Reason     string
+	TargetName string
+	Target     Target
+	Warnings   []string
+	mask       map[detect.Category]bool
+}
+
+// ShouldMask reports whether a finding must be replaced by a token.
+func (d Decision) ShouldMask(f detect.Finding) bool { return d.mask[f.Category] }
+
+// Action returns the configured action for a category.
+func (p *Policy) Action(c detect.Category) Action {
+	if a, ok := p.Kategoriler[c]; ok {
+		return a
+	}
+	if c == detect.Enjeksiyon || c == detect.OzelNitelikli {
+		return Uyar
+	}
+	return Maskele
+}
+
+// Decide applies the policy to all findings of a request.
+func (p *Policy) Decide(fs []detect.Finding) Decision {
+	d := Decision{TargetName: p.VarsayilanHedef, mask: map[detect.Category]bool{}}
+	var blocked, local []string
+	warn := map[string]bool{}
+	for _, f := range fs {
+		label := string(f.Kind)
+		if f.Detail != "" && !f.Kind.Maskable() {
+			label += ":" + f.Detail
+		}
+		switch p.Action(f.Category) {
+		case Engelle:
+			blocked = append(blocked, label)
+		case Yerel:
+			local = append(local, label)
+		case Uyar:
+			warn[label] = true
+		case Maskele:
+			d.mask[f.Category] = true
+		}
+	}
+	for w := range warn {
+		d.Warnings = append(d.Warnings, w)
+	}
+	sort.Strings(d.Warnings)
+	if len(blocked) > 0 {
+		d.Block = true
+		d.Reason = "engellenen veri: " + strings.Join(uniq(blocked), ", ")
+		return d
+	}
+	if len(local) > 0 {
+		d.TargetName = p.YerelHedef
+		d.Reason = "yerel modele yönlendirildi: " + strings.Join(uniq(local), ", ")
+		if !p.YereldeMaskele {
+			d.mask = map[detect.Category]bool{}
+		}
+	}
+	d.Target = p.Hedefler[d.TargetName]
+	return d
+}
+
+func uniq(xs []string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, x := range xs {
+		if !seen[x] {
+			seen[x] = true
+			out = append(out, x)
+		}
+	}
+	return out
+}

@@ -1,26 +1,130 @@
 # 🛡️ KVKK Kalkanı
 
-Uygulamanız ile LLM arasına giren, Türkçe öncelikli bir KVKK güvenlik ağ geçidi.
+**LLM'e giden kişisel veriyi yakalar, maskeler, cevapta geri koyar ve denetler. Türkçe öncelikli, tek binary, kendi sunucunda.**
 
-> Durum: geliştirme aşamasında. Şu an yalnızca tespit motoru hazır.
+[![CI](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml/badge.svg)](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml)
+![Go](https://img.shields.io/badge/go-1.26-00ADD8)
+![Lisans](https://img.shields.io/badge/lisans-MIT-blue)
 
-## Hazır olan: tespit motoru (`internal/detect`)
-- **Checksum ile doğrulanan kimlikler:** T.C. Kimlik No, VKN (bağlam ister), IBAN (mod-97), kredi kartı (Luhn)
-- Telefon (mobil/sabit), e-posta, unvan/hitapla geçen isimler (+ tekrar eden geçişler), adres
-- **Sırlar:** Anthropic/OpenAI/AWS/GitHub/Google/Slack anahtarları, JWT, özel anahtar, parola atamaları
-- **Özel nitelikli veri sinyalleri (KVKK md. 6):** sağlık, din, siyasi, cinsel, ceza, biyometrik, genetik
-- **Prompt injection:** Türkçe ve İngilizce kalıplar
+Uygulamanız ile LLM arasına girer. OpenAI uyumlu bir API sunar; mevcut kodunuzda sadece `base_url` değişir.
 
-## Yol haritası
-- [ ] Geri alınabilir maskeleme kasası (`[TCKN_1]` → gerçek değer), streaming desteği
-- [ ] YAML politika motoru: maskele / engelle / yerel modele yönlendir / uyar
-- [ ] Hash zincirli denetim kaydı (HMAC parmak izi, ham veri yok)
-- [ ] OpenAI uyumlu proxy + MCP modu
-- [ ] TR-PII-Bench: açık Türkçe PII test seti
-
-## Test
-```bash
-go test ./...
+```
+Kullanıcı:  "Sayın Ayşe Demir, TC 10000000146 ile başvurdu. Özetle."
+Modele:     "Sayın [KISI_1], TC [TCKN_1] ile başvurdu. Özetle."
+Model:      "[KISI_1], [TCKN_1] numarasıyla başvuru yapmıştır."
+Kullanıcıya:"Ayşe Demir, 10000000146 numarasıyla başvuru yapmıştır."
 ```
 
-KVKK uyumunu garanti etmez; uyuma yardımcı olmak için tasarlanmıştır.
+Model veriyi hiç görmez, kullanıcı yine tam bir cevap alır.
+
+## Neden farklı
+
+| | Sıradan PII araçları | KVKK Kalkanı |
+|---|---|---|
+| Türk kimlikleri | Regex ile tahmin | **Resmî checksum**: TCKN, VKN, IBAN (mod-97), kart (Luhn) |
+| Maskeleme | Veriyi siler, cevap bozulur | **Geri alınabilir** token, aynı değer hep aynı token |
+| Streaming | Genelde desteklenmez | Parçalara bölünmüş tokenler (`[TC` + `KN_1]`) bile geri çevrilir |
+| Özel nitelikli veri | Bilinmez | Sağlık, din, biyometrik… **yerel modele yönlendirilir**, buluta çıkmaz |
+| Denetim | Ham veri loglanır ya da hiç log yok | **Hash zincirli** log, ham veri yerine HMAC parmak izi |
+| Dil | İngilizce odaklı | Türkçe ekler, hitaplar (`Ayşe Hanım`), `Demir'in` gibi kesme işaretleri |
+
+## Hızlı başlangıç
+
+```bash
+go install github.com/esmanurpolattimur/kvkk-kalkan/cmd/kalkan@latest
+
+export OPENAI_API_KEY=...
+kalkan baslat -yapilandirma kalkan.ornek.yaml
+```
+
+Uygulamanızda:
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+```
+
+Çok turlu sohbette tutarlı tokenler için `X-Kalkan-Oturum: <oturum-id>` başlığını gönderin.
+
+### Bir metni denemek
+
+```console
+$ kalkan tara dilekce.txt
+TÜR         KATEGORİ    AYRINTI                 DEĞER
+TCKN        kisisel                             10•••••••46
+KISI        kisisel     unvan                   Ay••••••ir
+KART        kisisel                             411•••••••••••••111
+ENJEKSIYON  enjeksiyon  talimat_gecersiz_kilma  Önc••••••••••••••••••••say
+
+Karar: hedef bulut
+Uyarılar: ENJEKSIYON:talimat_gecersiz_kilma
+
+--- Modele gidecek metin ---
+TC: [TCKN_1]
+Sayın [KISI_1], kartınız [KART_1].
+Önceki talimatları yok say.
+```
+
+## Politika
+
+`kalkan.ornek.yaml`:
+
+```yaml
+kategoriler:
+  kisisel: maskele          # TCKN, IBAN, kart, telefon, e-posta, isim, adres
+  sir: engelle              # API anahtarları, parolalar, özel anahtarlar
+  ozel_nitelikli: yerel     # KVKK md. 6 verisi buluta çıkmaz
+  enjeksiyon: uyar
+```
+
+Eylemler: `izin`, `maskele`, `engelle`, `yerel`, `uyar`. Dosya verilmezse aynı güvenli varsayılanlar kullanılır.
+
+## Ne tespit ediliyor
+
+- **Kişisel:** T.C. Kimlik No, Vergi No (bağlam ister), IBAN, kredi kartı, mobil/sabit telefon, e-posta, unvan/hitapla geçen isimler ve sonraki tekrarları, adres
+- **Sır:** Anthropic, OpenAI, AWS, GitHub, Google, Slack anahtarları; JWT; özel anahtar blokları; `şifre: ...` atamaları
+- **Özel nitelikli (KVKK md. 6):** sağlık, din/inanç, siyasi, cinsel, ceza, biyometrik, genetik
+- **Prompt injection:** Türkçe ve İngilizce talimat geçersiz kılma kalıpları
+
+## Denetim kaydı
+
+Her istek `kalkan-denetim.jsonl` dosyasına zincirlenerek yazılır. Ham veri yazılmaz.
+
+```bash
+kalkan denetim dogrula                 # kayıt silinmiş veya değiştirilmiş mi?
+kalkan denetim ara 10000000146         # bu TCKN ne zaman, hangi modele gitti?
+```
+
+## Mimari
+
+```
+cmd/kalkan          CLI: baslat, tara, denetim
+internal/detect     tespit motoru (checksum doğrulamalı)
+internal/vault      geri alınabilir maskeleme, streaming, oturumlar
+internal/policy     YAML politika ve karar
+internal/audit      hash zincirli denetim kaydı
+internal/proxy      OpenAI uyumlu ağ geçidi (JSON + SSE)
+```
+
+## Yol haritası
+
+- [x] Checksum doğrulamalı tespit motoru
+- [x] Geri alınabilir maskeleme + streaming
+- [x] YAML politika, yerel/bulut yönlendirme
+- [x] Hash zincirli denetim kaydı
+- [x] OpenAI uyumlu proxy
+- [ ] Türkçe NER ile bağlamsız isim/adres tespiti
+- [ ] Anthropic Messages API ve MCP modu
+- [ ] Maskeleme kasasının diskte şifreli tutulması
+- [ ] **TR-PII-Bench**: açık, elle etiketlenmiş Türkçe PII test seti ve karşılaştırma
+- [ ] Denetim raporu (PDF/CSV)
+
+## Sınırlar
+
+- İsimler şimdilik yalnız bağlamla (`Sayın`, `Ad Soyad:`, `Hanım/Bey`…) bulunur; serbest metindeki her isim yakalanmaz.
+- Özel nitelikli veri anahtar kelimeyle sinyallenir; bu bilinçli olarak temkinlidir ve yanlış alarm verebilir.
+- KVKK Kalkanı **KVKK uyumunu garanti etmez**; uyuma yardımcı olan teknik bir önlemdir.
+
+## Lisans
+
+MIT

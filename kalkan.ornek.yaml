@@ -1,0 +1,28 @@
+# KVKK Kalkanı örnek politika dosyası
+# Eylemler: izin | maskele | engelle | yerel | uyar
+
+kategoriler:
+  kisisel: maskele          # TCKN, IBAN, kart, telefon, e-posta, isim, adres
+  sir: engelle              # API anahtarları, parolalar, özel anahtarlar
+  ozel_nitelikli: yerel     # sağlık, din, biyometrik... (KVKK md. 6) buluta çıkmaz
+  enjeksiyon: uyar          # prompt injection girişimleri
+
+hedefler:
+  bulut:
+    url: https://api.openai.com/v1
+    tur: bulut
+    api_anahtari_env: OPENAI_API_KEY
+  yerel:
+    url: http://127.0.0.1:11434/v1   # Ollama
+    tur: yerel
+    model: gemma3:4b
+
+varsayilan_hedef: bulut
+yerel_hedef: yerel
+yerelde_maskele: false      # yerel modele giden veri de maskelensin mi?
+
+denetim:
+  dosya: kalkan-denetim.jsonl
+  anahtar_env: KALKAN_DENETIM_ANAHTARI
+
+oturum_dakika: 60
