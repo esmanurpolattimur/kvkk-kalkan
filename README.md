@@ -81,7 +81,8 @@ Eylemler: `izin`, `maskele`, `engelle`, `yerel`, `uyar`. Dosya verilmezse aynı 
 
 ## Ne tespit ediliyor
 
-- **Kişisel:** T.C. Kimlik No, Vergi No (bağlam ister), IBAN, kredi kartı, mobil/sabit telefon, e-posta, unvan/hitapla geçen isimler ve sonraki tekrarları, adres
+- **Kişisel:** T.C. Kimlik No, Vergi No (bağlam ister), IBAN, kredi kartı, mobil/sabit telefon, e-posta, adres (mahalle, cadde/sokak, posta kodu, `İlçe/İl`; parçalar tek tokende birleşir)
+- **İsim:** unvan/hitapla (`Sayın`, `Ayşe Hanım`) ya da **bağlamsız**, gömülü Türkçe ad/soyad sözlüğüyle (`Dosyayı Mehmet Karaca hazırladı`). `Deniz`, `Umut` gibi sözcük de olan adlar yalnız bilinen bir soyadıyla isim sayılır.
 - **Sır:** Anthropic, OpenAI, AWS, GitHub, Google, Slack anahtarları; JWT; özel anahtar blokları; `şifre: ...` atamaları
 - **Özel nitelikli (KVKK md. 6):** sağlık, din/inanç, siyasi, cinsel, ceza, biyometrik, genetik
 - **Prompt injection:** Türkçe ve İngilizce talimat geçersiz kılma kalıpları
@@ -99,7 +100,7 @@ kalkan denetim ara 10000000146         # bu TCKN ne zaman, hangi modele gitti?
 
 ```
 cmd/kalkan          CLI: baslat, tara, denetim
-internal/detect     tespit motoru (checksum doğrulamalı)
+internal/detect     tespit motoru (checksum doğrulamalı) + Türkçe ad/soyad/il sözlükleri
 internal/vault      geri alınabilir maskeleme, streaming, oturumlar
 internal/policy     YAML politika ve karar
 internal/audit      hash zincirli denetim kaydı
@@ -113,7 +114,8 @@ internal/proxy      OpenAI uyumlu ağ geçidi (JSON + SSE)
 - [x] YAML politika, yerel/bulut yönlendirme
 - [x] Hash zincirli denetim kaydı
 - [x] OpenAI uyumlu proxy
-- [ ] Türkçe NER ile bağlamsız isim/adres tespiti
+- [x] Sözlük tabanlı Türkçe NER: bağlamsız isim ve adres tespiti
+- [ ] Model tabanlı Türkçe NER (ONNX, isteğe bağlı)
 - [ ] Anthropic Messages API ve MCP modu
 - [ ] Maskeleme kasasının diskte şifreli tutulması
 - [ ] **TR-PII-Bench**: açık, elle etiketlenmiş Türkçe PII test seti ve karşılaştırma
@@ -121,7 +123,7 @@ internal/proxy      OpenAI uyumlu ağ geçidi (JSON + SSE)
 
 ## Sınırlar
 
-- İsimler şimdilik yalnız bağlamla (`Sayın`, `Ad Soyad:`, `Hanım/Bey`…) bulunur; serbest metindeki her isim yakalanmaz.
+- Bağlamsız isim tespiti sözlükteki ~370 yaygın ad ve ~200 soyadla sınırlıdır; nadir adlar ancak bağlamla (`Sayın`, `Ad Soyad:`, `Hanım/Bey`) bulunur. Sözlükler `internal/detect/sozluk/` altında, PR ile genişletilebilir.
 - Özel nitelikli veri anahtar kelimeyle sinyallenir; bu bilinçli olarak temkinlidir ve yanlış alarm verebilir.
 - KVKK Kalkanı **KVKK uyumunu garanti etmez**; uyuma yardımcı olan teknik bir önlemdir.
 

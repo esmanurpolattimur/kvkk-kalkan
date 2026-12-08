@@ -1,0 +1,7 @@
+# Bir ad zincirinin sonunda gelirse isim parçası sayılmayan sözcükler
+hanım bey hoca usta abi abla efendi hanımefendi beyefendi
+mahallesi caddesi sokak sokağı bulvarı apartmanı sitesi
+bankası üniversitesi hastanesi lisesi okulu fakültesi bakanlığı belediyesi müdürlüğü vakfı derneği şirketi holding
+ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık
+pazartesi salı çarşamba perşembe cuma cumartesi pazar
+ve ile için ama fakat ancak bugün dün yarın

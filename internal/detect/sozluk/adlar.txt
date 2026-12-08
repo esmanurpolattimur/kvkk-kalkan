@@ -1,0 +1,28 @@
+# Yaygın Türkçe adlar (küçük harf). Sözcük anlamı da olanlar belirsiz.txt içindedir.
+abdullah abdurrahman adem adil adnan ahmet akif alaattin ali alp alper alperen altan aras arda arif aslı asım aslıhan atakan atilla aybüke aydan aydın aygül ayhan aylin ayşe ayşegül ayten aziz
+bahadır baran barış basri batuhan battal bayram behiye bekir belgin belma berat beril berk berkay berna betül beyza bilal bilge birol burak burcu burhan büşra bülent
+cafer cahit can canan cansu celal cem cemal cemil cengiz cenk ceren cevdet ceyda ceylan cihan cuma cüneyt
+çağan çağatay çağla çağlar çetin
+damla deniz derya didem dilan dilek dilara doğan doğukan dursun duygu
+ebru ece ecem eda ediz egemen ekrem elçin elif elifnur emel emin emine emir emre engin enes erdal erdem erdoğan eren ergin erhan erkan erol ersin ertan ertuğrul esat esen esin esma esra eylül ezgi
+fadime fahri faruk fatih fatma fatmanur feride ferhat feyza figen filiz fikret fuat furkan funda
+gamze gizem gökay gökhan gökçe gönül gülay gülcan gülsüm gülşen güray gürkan güven
+hacer hakan hakkı halil halime halit hamdi hamza hande hanife harun hasan hatice havva hayati hayriye hikmet hilal hülya hüseyin hüsnü
+ilhan ilker ilknur ilyas irem ismail isa ishak
+ibrahim idris
+kaan kadir kamil kaya kazım kemal kenan kerem kerim kevser kübra kudret
+lale latif levent leyla
+mahmut mehmet melek melike melis meltem merve mert mesut metin mevlüt mihriban miray muhammed muhammet muharrem murat musa mustafa muzaffer mücahit müge mükerrem münevver
+nail necati necla nedim nesrin neslihan nevin nihat nil nilay nilüfer nimet nuri nurten nurcan nursel nuray
+oğuz oğuzhan okan oktay orhan osman ozan
+ömer önder özge özlem özcan
+pelin perihan
+rabia rahmi ramazan rana rasim recep remzi reşat rıdvan rıza rukiye
+sabri saadet sadık safiye salih sami samet sanem savaş seda sedat selahattin selim selin selma semih semra serap serdar serkan sevda sevgi sevim seyfi sezer sezgin sibel simge sinan sinem songül soner suat sultan suna süleyman sümeyye
+şahin şaban şenay şengül şerife şevket şeyma şükran şükrü
+tamer tarık taner tayfun tuba tuğba tuğçe tülay tuncay turan turgay turgut tülin
+uğur ufuk ulaş umut utku
+ümit ümmühan ünal
+vahit vedat veli veysel volkan
+yakup yasemin yasin yavuz yeliz yeşim yiğit yılmaz yunus yusuf yüksel
+zafer zehra zekeriya zeki zerrin zeynep zübeyde zülfiye

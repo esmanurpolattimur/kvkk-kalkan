@@ -214,6 +214,13 @@ var rules = []rule{
 	// --- Adres ve isim (bağlam gerektirir) ---
 	{kind: ADRES, cat: Kisisel, prio: 30, start: true,
 		re: regexp.MustCompile(`\p{L}[\p{L}\d]*(?:[ \t]+\p{L}[\p{L}\d]*)?[ \t]+(?:Mahallesi|Mah\.)[^\n]{0,80}?(?:No|NO|no)[ \t]*[:.]?[ \t]*\d+[A-Za-z]?(?:[ \t]*/[ \t]*\d+)?`)},
+	{kind: ADRES, cat: Kisisel, detail: "cadde_sokak", prio: 30, start: true,
+		re: regexp.MustCompile(`\p{Lu}[\p{L}\d.]*(?:[ 	]+[\p{L}\d.]+){0,3}[ 	]+(?:Caddesi|Cad\.|Cd\.|Sokağı|Sokak|Sok\.|Sk\.|Bulvarı|Blv\.)[^
+]{0,60}?(?:No|NO|no)[ 	]*[:.]?[ 	]*\d+[A-Za-z]?(?:[ 	]*/[ 	]*\d+)?`)},
+	{kind: ADRES, cat: Kisisel, detail: "ilce_il", prio: 30, start: true, valid: validProvince,
+		re: regexp.MustCompile(`\p{Lu}\p{Ll}+[ 	]*/[ 	]*\p{Lu}\p{L}+`)},
+	{kind: ADRES, cat: Kisisel, detail: "posta_kodu", prio: 30, start: true, valid: validProvince,
+		re: regexp.MustCompile(`[0-8]\d{4}[ 	]+(?:\p{Lu}\p{Ll}+[ 	]*/[ 	]*)?\p{Lu}\p{L}+`)},
 	{kind: KISI, cat: Kisisel, detail: "unvan", prio: 20, group: 1, trimLead: true,
 		re: regexp.MustCompile(`(?:Sayın|Ad[ıi]?[ \t]*Soyad[ıi]?|İsim|Hasta|Müşteri|Öğrenci|Personel|Bay|Bayan|Dr\.|Av\.|Prof\.)[ \t]*:?[ \t]+(` + namePart + `(?:` + nameNext + `){1,2})`)},
 	{kind: KISI, cat: Kisisel, detail: "hitap", prio: 20, group: 1, trimLead: true,

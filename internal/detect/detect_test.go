@@ -111,8 +111,9 @@ func TestVKNNeedsContext(t *testing.T) {
 
 func TestNames(t *testing.T) {
 	text := "Sayın Ayşe Demir, başvurunuz alındı. Ayşe Demir'in dosyası incelemede. Ayşe Demirci ayrı kişi."
+	// "Ayşe Demirci" tekrar olarak değil, ayrı bir kişi olarak bulunmalı.
 	got := kinds(Scan(text))[KISI]
-	if len(got) != 2 {
+	if strings.Join(got, "|") != "Ayşe Demir|Ayşe Demir|Ayşe Demirci" {
 		t.Fatalf("got %v", got)
 	}
 	got = kinds(Scan("Merhaba Ayşe Hanım, nasılsınız?"))[KISI]

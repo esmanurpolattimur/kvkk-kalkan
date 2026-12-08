@@ -72,8 +72,10 @@ func Scan(text string) []Finding {
 			}
 		}
 	}
+	spans = append(spans, scanDictNames(text)...)
 	spans = resolve(spans)
 	spans = propagateNames(text, spans)
+	spans = mergeAddresses(text, spans)
 	all := append(spans, signals...)
 	sort.SliceStable(all, func(i, j int) bool { return all[i].Start < all[j].Start })
 	return all
@@ -159,4 +161,22 @@ func edgeAfter(text string, e int) bool {
 	}
 	r, _ := utf8.DecodeRuneInString(text[e:])
 	return !isWordRune(r)
+}
+
+// mergeAddresses joins address pieces that follow each other
+// ("Atatürk Cad. No: 5, Kadıköy/İstanbul") into one span and one token.
+func mergeAddresses(text string, fs []Finding) []Finding {
+	sort.SliceStable(fs, func(i, j int) bool { return fs[i].Start < fs[j].Start })
+	var out []Finding
+	for _, f := range fs {
+		if n := len(out); n > 0 && f.Kind == ADRES && out[n-1].Kind == ADRES &&
+			strings.Trim(text[out[n-1].End:f.Start], " 	,") == "" {
+			out[n-1].End = f.End
+			out[n-1].Value = text[out[n-1].Start:f.End]
+			out[n-1].Detail = "birlesik"
+			continue
+		}
+		out = append(out, f)
+	}
+	return out
 }
