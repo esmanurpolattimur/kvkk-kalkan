@@ -46,9 +46,9 @@ func TestTCKN(t *testing.T) {
 		want []string
 	}{
 		{"TC: 10000000146 kayıtlı", []string{"10000000146"}},
-		{"TC: 10000000147 kayıtlı", nil},                       // checksum bozuk
+		{"TC: 10000000147 kayıtlı", nil},                                     // checksum bozuk
 		{"Kimlik 100 000 001 46 olarak yazıldı", []string{"100 000 001 46"}}, // boşluklu
-		{"Sipariş no 100000001461234", nil},                    // daha uzun bir sayının parçası
+		{"Sipariş no 100000001461234", nil},                                  // daha uzun bir sayının parçası
 	}
 	for _, c := range cases {
 		got := kinds(Scan(c.text))[TCKN]
