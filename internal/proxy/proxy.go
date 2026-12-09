@@ -15,6 +15,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
@@ -46,10 +47,37 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /v1/messages", s.messages)
 	mux.HandleFunc("POST /v1/messages/count_tokens", s.countTokens)
 	mux.HandleFunc("GET /v1/models", s.models)
+	// Claude Code açılışta HEAD /api/hello ile bağlantıyı yoklar.
+	mux.HandleFunc("HEAD /api/hello", func(http.ResponseWriter, *http.Request) {})
 	mux.HandleFunc("GET /saglik", func(w http.ResponseWriter, _ *http.Request) {
 		io.WriteString(w, "tamam\n")
 	})
-	return mux
+	return s.logRequests(mux)
+}
+
+type statusWriter struct {
+	http.ResponseWriter
+	code int
+}
+
+func (w *statusWriter) WriteHeader(c int) { w.code = c; w.ResponseWriter.WriteHeader(c) }
+func (w *statusWriter) Flush() {
+	if f, ok := w.ResponseWriter.(http.Flusher); ok {
+		f.Flush()
+	}
+}
+func (w *statusWriter) Unwrap() http.ResponseWriter { return w.ResponseWriter }
+
+// logRequests, bilinmeyen yolları ve hata kodlarını görünür kılar.
+func (s *Server) logRequests(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		sw := &statusWriter{ResponseWriter: w, code: 200}
+		t := time.Now()
+		h.ServeHTTP(sw, r)
+		if sw.code >= 400 {
+			s.Log.Warn("yanit", "yontem", r.Method, "yol", r.URL.Path, "durum", sw.code, "sure", time.Since(t).Round(time.Millisecond))
+		}
+	})
 }
 
 type textRef struct {
@@ -157,6 +185,7 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(ma
 		}
 	}
 	s.record(p.id, sid, p.dec, all, "iletildi")
+	s.Log.Info("istek", "istek", p.id, "yol", r.URL.Path, "hedef", p.dec.TargetName, "bulgu", len(all), "maskelenen", p.masked)
 
 	w.Header().Set("X-Kalkan-Hedef", p.dec.TargetName)
 	w.Header().Set("X-Kalkan-Maskelenen", strconv.Itoa(p.masked))

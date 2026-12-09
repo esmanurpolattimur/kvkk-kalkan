@@ -36,11 +36,16 @@ func loadWords(path string) map[string]bool {
 			continue
 		}
 		for _, w := range strings.Fields(line) {
-			set[lowerTR(w)] = true
+			w = lowerTR(w)
+			set[w] = true
+			// Türkçe karakter kullanılmadan yazılanlar da ("Ayse Yilmaz") eşleşsin.
+			set[asciiTR.Replace(w)] = true
 		}
 	}
 	return set
 }
+
+var asciiTR = strings.NewReplacer("ç", "c", "ğ", "g", "ı", "i", "ö", "o", "ş", "s", "ü", "u", "â", "a", "î", "i", "û", "u")
 
 func lowerTR(s string) string { return strings.ToLowerSpecial(unicode.TurkishCase, s) }
 

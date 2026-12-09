@@ -18,6 +18,7 @@ func TestDictNames(t *testing.T) {
 		{"Mehmet Bey aradı, Ankara'ya gidecek.", nil},               // hitap ayrı kuralla bulunur, burada değil
 		{"Ali Ankara'ya taşındı.", nil},                             // il soyad sayılmaz
 		{"mehmet karaca küçük harfle yazılmış.", nil},
+		{"Musteri Ayse Yilmaz ve Hasan Ozturk aradi.", []string{"Ayse Yilmaz", "Hasan Ozturk"}}, // Türkçe karaktersiz
 	}
 	for _, c := range cases {
 		var got []string

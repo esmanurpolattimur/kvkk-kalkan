@@ -98,6 +98,17 @@ func collectAnthropic(body map[string]any) []textRef {
 func anthropicSession(body map[string]any) string {
 	md, _ := body["metadata"].(map[string]any)
 	id, _ := md["user_id"].(string)
+	// Yeni Claude Code sürümleri user_id içine JSON koyar (hesap ve cihaz
+	// kimliğiyle). Denetim kaydına yalnız konuşma kimliği yazılsın.
+	var u struct {
+		SessionID string `json:"session_id"`
+	}
+	if strings.HasPrefix(id, "{") && json.Unmarshal([]byte(id), &u) == nil && u.SessionID != "" {
+		return u.SessionID
+	}
+	if i := strings.LastIndex(id, "_session_"); i >= 0 { // eski biçim: user_<hash>_account_<uuid>_session_<uuid>
+		return id[i+len("_session_"):]
+	}
 	return id
 }
 

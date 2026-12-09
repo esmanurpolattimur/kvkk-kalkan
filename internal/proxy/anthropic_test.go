@@ -168,3 +168,16 @@ func TestAnthropicSpecialCategoryBlockedWithoutLocal(t *testing.T) {
 		t.Errorf("%d %s", resp.StatusCode, body)
 	}
 }
+
+func TestAnthropicSessionHidesAccount(t *testing.T) {
+	for in, want := range map[string]string{
+		`{"device_id":"d1","account_uuid":"acc","session_id":"s-1"}`: "s-1",
+		"user_abc_account_acc_session_s-2":                           "s-2",
+		"duz-oturum":                                                 "duz-oturum",
+	} {
+		body := map[string]any{"metadata": map[string]any{"user_id": in}}
+		if got := anthropicSession(body); got != want {
+			t.Errorf("%s: got %q want %q", in, got, want)
+		}
+	}
+}
