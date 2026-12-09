@@ -166,7 +166,7 @@ func runScan(args []string) error {
 	if err != nil {
 		return err
 	}
-	text := string(data)
+	text := strings.TrimPrefix(string(data), "\xef\xbb\xbf") // PowerShell 5.1 boruları BOM ekler
 	p, err := policy.Load(*cfg)
 	if err != nil {
 		return err
