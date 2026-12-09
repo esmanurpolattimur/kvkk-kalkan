@@ -24,3 +24,19 @@ jobs:
       - name: TR-PII-Bench
         if: runner.os == 'Linux'
         run: go run ./cmd/kalkan olc -hatalar 50 >> "$GITHUB_STEP_SUMMARY"
+  surum-denemesi:
+    # Etiket göndermeden önce GoReleaser yapılandırmasını doğrular; hiçbir şey yayınlamaz.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          distribution: goreleaser
+          version: '~> v2'
+          args: release --snapshot --clean
+      - run: ls -la dist && ./dist/kalkan_linux_amd64_v1/kalkan surum

@@ -1,0 +1,43 @@
+# GoReleaser yapılandırması: v* etiketi gönderildiğinde .github/workflows/release.yml çalıştırır.
+version: 2
+project_name: kalkan
+
+builds:
+  - id: kalkan
+    main: ./cmd/kalkan
+    binary: kalkan
+    env: [CGO_ENABLED=0]
+    goos: [linux, windows, darwin]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "kalkan_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files: [README.md, LICENSE, kalkan.ornek.yaml]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github
+  sort: asc
+
+release:
+  name_template: "KVKK Kalkanı {{ .Tag }}"
+  header: |
+    Türkçe öncelikli LLM güvenlik ağ geçidi. Aşağıdan işletim sisteminize uygun dosyayı indirin; Go kurmanız gerekmez.
+
+    | Sistem | Dosya |
+    |---|---|
+    | Windows (64 bit) | `kalkan_{{ .Version }}_windows_amd64.zip` |
+    | macOS (Apple Silicon) | `kalkan_{{ .Version }}_darwin_arm64.tar.gz` |
+    | macOS (Intel) | `kalkan_{{ .Version }}_darwin_amd64.tar.gz` |
+    | Linux (64 bit) | `kalkan_{{ .Version }}_linux_amd64.tar.gz` |
+
+    Dosyaların bütünlüğünü `checksums.txt` ile doğrulayabilirsiniz. Kurulum ve kullanım: [README](https://github.com/esmanurpolattimur/kvkk-kalkan#hızlı-başlangıç).

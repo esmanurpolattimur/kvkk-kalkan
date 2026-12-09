@@ -5,6 +5,7 @@
 [![CI](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml/badge.svg)](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.26-00ADD8)
 ![Lisans](https://img.shields.io/badge/lisans-MIT-blue)
+[![Sürüm](https://img.shields.io/github/v/release/esmanurpolattimur/kvkk-kalkan?label=s%C3%BCr%C3%BCm)](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest)
 
 Uygulamanız ile LLM arasına girer. **OpenAI** ve **Anthropic (Claude)** API'lerini konuşur, **MCP sunucularını** sarmalar; mevcut kodunuzda sadece adres değişir.
 
@@ -30,9 +31,32 @@ Model veriyi hiç görmez, kullanıcı yine tam bir cevap alır.
 
 ## Hızlı başlangıç
 
-```bash
-go install github.com/esmanurpolattimur/kvkk-kalkan/cmd/kalkan@latest
+### 1. Kurulum
 
+**Hazır program (Go gerekmez):** [Sürümler](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest) sayfasından sisteminize uygun dosyayı indirip açın. Windows için `kalkan_..._windows_amd64.zip`, Apple Silicon Mac için `kalkan_..._darwin_arm64.tar.gz`.
+
+Windows (PowerShell):
+
+```powershell
+$v = (Invoke-RestMethod https://api.github.com/repos/esmanurpolattimur/kvkk-kalkan/releases/latest).tag_name.TrimStart('v')
+Invoke-WebRequest "https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest/download/kalkan_${v}_windows_amd64.zip" -OutFile kalkan.zip
+Expand-Archive kalkan.zip -DestinationPath kalkan; .\kalkan\kalkan.exe surum
+```
+
+macOS / Linux:
+
+```bash
+v=$(curl -s https://api.github.com/repos/esmanurpolattimur/kvkk-kalkan/releases/latest | grep -o '"tag_name": *"v[^"]*' | grep -o '[0-9][^"]*$')
+os=$(uname -s | tr A-Z a-z); arch=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+curl -sL "https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest/download/kalkan_${v}_${os}_${arch}.tar.gz" | tar xz kalkan
+./kalkan surum
+```
+
+**Go ile:** `go install github.com/esmanurpolattimur/kvkk-kalkan/cmd/kalkan@latest`
+
+### 2. Çalıştırma
+
+```bash
 export OPENAI_API_KEY=...
 kalkan baslat -yapilandirma kalkan.ornek.yaml
 ```
@@ -189,6 +213,7 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 - [x] Maskeleme kasasının diskte şifreli tutulması (AES-256-GCM, kripto-imha)
 - [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
 - [ ] Bağımsız, elle etiketlenmiş gerçekçi test seti; Presidio ile karşılaştırma
+- [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [ ] Denetim raporu (PDF/CSV)
 
 ## Sınırlar

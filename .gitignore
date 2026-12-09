@@ -2,3 +2,4 @@ kalkan-denetim.jsonl*
 *.anahtar
 /kalkan
 /kalkan.exe
+/dist/
