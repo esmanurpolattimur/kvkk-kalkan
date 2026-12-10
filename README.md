@@ -159,7 +159,7 @@ kalkan denetim rapor -bicim csv -cikti kasim.csv \
   -bas 2026-11-01 -son 2026-11-30 -yapilandirma kalkan.yaml  # bulgu başına satır, Excel (Türkçe) doğrudan açar
 ```
 
-İçinde: hash zincirinin durumu, dönemdeki istek ve oturum sayısı, veri türü başına maskelenen / engellenen / **yerel modele açık** / **buluta açık** sayıları, aynı değerin kaç farklı kişiye ait olduğu (parmak izi ile), hedefler, engelleme gerekçeleri, enjeksiyon uyarıları ve günlük döküm. Bulut hedefine maskelenmeden giden özel nitelikli veri (KVKK md. 6), bozuk zincir ya da politikada tanımsız hedef "Öne çıkanlar" bölümünde ayrıca işaretlenir. Hedeflerin bulut/yerel türü `-yapilandirma` ile verilen politikadan okunur.
+İçinde: hash zincirinin durumu, dönemdeki istek ve oturum sayısı, veri türü başına maskelenen / engellenen / **yerel modele açık** / **buluta açık** sayıları, kaç farklı değer görüldüğü (parmak izi ile), hedefler, engelleme gerekçeleri, enjeksiyon uyarıları ve günlük döküm. Bulut hedefine maskelenmeden giden özel nitelikli veri (KVKK md. 6), bozuk zincir ya da politikada tanımsız hedef "Öne çıkanlar" bölümünde ayrıca işaretlenir. Hedeflerin bulut/yerel türü `-yapilandirma` ile verilen politikadan okunur.
 
 ## Ölçüm: TR-PII-Bench v1
 
