@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
 )
 
 // makeIBAN builds a valid Turkish IBAN from a 22-character BBAN.
@@ -158,5 +159,19 @@ func TestNormalize(t *testing.T) {
 	}
 	if Normalize("Ayşe Demir") != "AYŞEDEMİR" {
 		t.Errorf("got %s", Normalize("Ayşe Demir"))
+	}
+}
+
+// Binlerce kez tekrarlanan ad, eskiden kübik zamana yol açıyordu (MCP ile
+// okunan büyük CSV'lerde sarmalayıcı kilitleniyordu).
+func TestScanLargeRepeatedNamesIsFast(t *testing.T) {
+	text := strings.Repeat("Sayın Ayşe Yılmaz, TC 10000000146.\n", 5000)
+	start := time.Now()
+	fs := kinds(Scan(text))
+	if d := time.Since(start); d > 15*time.Second {
+		t.Fatalf("tarama çok yavaş: %v", d)
+	}
+	if len(fs[KISI]) != 5000 || len(fs[TCKN]) != 5000 {
+		t.Errorf("KISI=%d TCKN=%d, 5000 bekleniyordu", len(fs[KISI]), len(fs[TCKN]))
 	}
 }

@@ -145,29 +145,57 @@ func resolve(fs []Finding) []Finding {
 		return fs[i].End-fs[i].Start > fs[j].End-fs[j].Start
 	})
 	var out []Finding
+	occ := newOccupancy(fs)
 	for _, f := range fs {
-		if !overlapsAny(f.Start, f.End, out) {
+		if !occ.overlaps(f.Start, f.End) {
+			occ.mark(f.Start, f.End)
 			out = append(out, f)
 		}
 	}
 	return out
 }
 
-func overlapsAny(s, e int, fs []Finding) bool {
-	for _, g := range fs {
-		if s < g.End && g.Start < e {
+// occupancy, metnin hangi baytlarının bir bulguya ait olduğunu tutar.
+// Bulgular kısa olduğundan çakışma denetimi bulgu sayısından bağımsızdır;
+// büyük araç çıktılarında (binlerce satırlık CSV) tarama doğrusal kalır.
+type occupancy []bool
+
+func newOccupancy(fs []Finding) occupancy {
+	n := 0
+	for _, f := range fs {
+		n = max(n, f.End)
+	}
+	return make(occupancy, n)
+}
+
+func (o *occupancy) overlaps(s, e int) bool {
+	for i := s; i < e && i < len(*o); i++ {
+		if (*o)[i] {
 			return true
 		}
 	}
 	return false
 }
 
+func (o *occupancy) mark(s, e int) {
+	if e > len(*o) {
+		*o = append(*o, make(occupancy, e-len(*o))...)
+	}
+	for i := s; i < e; i++ {
+		(*o)[i] = true
+	}
+}
+
 // propagateNames masks every later mention of a name that was found once
 // with strong context ("Sayın Ayşe Demir ... Ayşe Demir'in dosyası").
 func propagateNames(text string, fs []Finding) []Finding {
 	var names []Finding
+	seen := map[string]bool{}
+	occ := make(occupancy, len(text))
 	for _, f := range fs {
-		if f.Kind == KISI {
+		occ.mark(f.Start, f.End)
+		if f.Kind == KISI && !seen[f.Value] {
+			seen[f.Value] = true
 			names = append(names, f)
 		}
 	}
@@ -181,9 +209,10 @@ func propagateNames(text string, fs []Finding) []Finding {
 			s := from + i
 			e := s + len(n.Value)
 			from = e
-			if !edgeBefore(text, s) || !nameEdgeAfter(text, e) || overlapsAny(s, e, fs) {
+			if !edgeBefore(text, s) || !nameEdgeAfter(text, e) || occ.overlaps(s, e) {
 				continue
 			}
+			occ.mark(s, e)
 			fs = append(fs, Finding{Kind: KISI, Category: Kisisel, Start: s, End: e,
 				Detail: "tekrar", Value: n.Value, prio: n.prio})
 		}
