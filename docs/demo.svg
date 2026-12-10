@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="354" viewBox="0 0 920 354" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+<title>KVKK Kalkanı: kişisel veri modele gitmeden maskelenir, cevapta geri konur</title>
+<rect width="920" height="354" rx="14" fill="#0f172a"/>
+<circle cx="24" cy="22" r="6" fill="#f87171"/><circle cx="44" cy="22" r="6" fill="#fbbf24"/><circle cx="64" cy="22" r="6" fill="#4ade80"/>
+<text x="460.0" y="27" fill="#64748b" text-anchor="middle" font-size="13">uygulamanız  →  kalkan  →  LLM (OpenAI · Claude · MCP)</text>
+<text x="28" y="66" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="1.5">SEN YAZARSIN</text>
+<text x="28.0" y="90" fill="#e2e8f0" textLength="47.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Sayın </text>
+<rect x="72.4" y="75" width="85.0" height="21" rx="4" fill="#7f1d1d" opacity=".65"/>
+<text x="75.4" y="90" fill="#fecaca" textLength="79.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Ayşe Demir</text>
+<text x="154.4" y="90" fill="#e2e8f0" textLength="39.5" lengthAdjust="spacingAndGlyphs" xml:space="preserve">, TC </text>
+<rect x="190.9" y="75" width="92.9" height="21" rx="4" fill="#7f1d1d" opacity=".65"/>
+<text x="193.9" y="90" fill="#fecaca" textLength="86.9" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10000000146</text>
+<text x="280.8" y="90" fill="#e2e8f0" textLength="55.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">, IBAN </text>
+<rect x="333.1" y="75" width="258.8" height="21" rx="4" fill="#7f1d1d" opacity=".65"/>
+<text x="336.1" y="90" fill="#fecaca" textLength="252.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">TR33 0006 1005 1978 6457 8413 26</text>
+<text x="588.9" y="90" fill="#e2e8f0" textLength="126.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">. İadeyi onayla.</text>
+<text x="892" y="114" fill="#64748b" text-anchor="end" font-size="12">↓ maskelendi: TCKN checksum ✓  IBAN mod-97 ✓</text>
+<text x="28" y="132" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.5">MODEL GÖRÜR</text>
+<text x="28.0" y="156" fill="#e2e8f0" textLength="47.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Sayın </text>
+<rect x="72.4" y="141" width="69.2" height="21" rx="4" fill="#075985" opacity=".65"/>
+<text x="75.4" y="156" fill="#e0f2fe" textLength="63.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[KISI_1]</text>
+<text x="138.6" y="156" fill="#e2e8f0" textLength="39.5" lengthAdjust="spacingAndGlyphs" xml:space="preserve">, TC </text>
+<rect x="175.1" y="141" width="69.2" height="21" rx="4" fill="#075985" opacity=".65"/>
+<text x="178.1" y="156" fill="#e0f2fe" textLength="63.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[TCKN_1]</text>
+<text x="241.3" y="156" fill="#e2e8f0" textLength="55.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve">, IBAN </text>
+<rect x="293.6" y="141" width="69.2" height="21" rx="4" fill="#075985" opacity=".65"/>
+<text x="296.6" y="156" fill="#e0f2fe" textLength="63.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[IBAN_1]</text>
+<text x="359.8" y="156" fill="#e2e8f0" textLength="126.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">. İadeyi onayla.</text>
+<text x="28" y="184" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.5">MODEL YAZAR</text>
+<rect x="25.0" y="193" width="69.2" height="21" rx="4" fill="#075985" opacity=".65"/>
+<text x="28.0" y="208" fill="#e0f2fe" textLength="63.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[KISI_1]</text>
+<text x="91.2" y="208" fill="#e2e8f0" textLength="55.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> adına </text>
+<rect x="143.5" y="193" width="69.2" height="21" rx="4" fill="#075985" opacity=".65"/>
+<text x="146.5" y="208" fill="#e0f2fe" textLength="63.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[IBAN_1]</text>
+<text x="209.7" y="208" fill="#e2e8f0" textLength="197.5" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> hesabına iade onaylandı.</text>
+<text x="892" y="232" fill="#64748b" text-anchor="end" font-size="12">↓ geri kondu (streaming dahil)</text>
+<text x="28" y="250" fill="#4ade80" font-size="11" font-weight="700" letter-spacing="1.5">SANA DÖNER</text>
+<rect x="25.0" y="259" width="85.0" height="21" rx="4" fill="#7f1d1d" opacity=".65"/>
+<text x="28.0" y="274" fill="#fecaca" textLength="79.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Ayşe Demir</text>
+<text x="107.0" y="274" fill="#e2e8f0" textLength="55.3" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> adına </text>
+<rect x="159.3" y="259" width="258.8" height="21" rx="4" fill="#7f1d1d" opacity=".65"/>
+<text x="162.3" y="274" fill="#fecaca" textLength="252.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">TR33 0006 1005 1978 6457 8413 26</text>
+<text x="415.1" y="274" fill="#e2e8f0" textLength="197.5" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> hesabına iade onaylandı.</text>
+<line x1="28" y1="294" x2="892" y2="294" stroke="#1e293b"/>
+<rect x="28" y="308" width="211" height="26" rx="13" fill="none" stroke="#a78bfa" opacity=".85"/><text x="39" y="326" fill="#a78bfa" font-size="12" textLength="189" lengthAdjust="spacingAndGlyphs">Sağlık verisi → yerel model</text>
+<rect x="249" y="308" width="190" height="26" rx="13" fill="none" stroke="#fbbf24" opacity=".85"/><text x="260" y="326" fill="#fbbf24" font-size="12" textLength="168" lengthAdjust="spacingAndGlyphs">Prompt injection → uyarı</text>
+<rect x="449" y="308" width="162" height="26" rx="13" fill="none" stroke="#f87171" opacity=".85"/><text x="460" y="326" fill="#f87171" font-size="12" textLength="140" lengthAdjust="spacingAndGlyphs">API anahtarı → engel</text>
+<rect x="621" y="308" width="169" height="26" rx="13" fill="none" stroke="#4ade80" opacity=".85"/><text x="632" y="326" fill="#4ade80" font-size="12" textLength="147" lengthAdjust="spacingAndGlyphs">Hash zincirli denetim</text>
+</svg>

@@ -9,14 +9,11 @@
 
 Uygulamanız ile LLM arasına girer. **OpenAI** ve **Anthropic (Claude)** API'lerini konuşur, **MCP sunucularını** sarmalar; mevcut kodunuzda sadece adres değişir.
 
-```
-Kullanıcı:  "Sayın Ayşe Demir, TC 10000000146 ile başvurdu. Özetle."
-Modele:     "Sayın [KISI_1], TC [TCKN_1] ile başvurdu. Özetle."
-Model:      "[KISI_1], [TCKN_1] numarasıyla başvuru yapmıştır."
-Kullanıcıya:"Ayşe Demir, 10000000146 numarasıyla başvuru yapmıştır."
-```
+<p align="center">
+  <img src="docs/demo.svg" alt="Kullanıcı: Sayın Ayşe Demir, TC 10000000146, IBAN TR33… İadeyi onayla. Model görür: Sayın [KISI_1], TC [TCKN_1], IBAN [IBAN_1]. Model yazar: [KISI_1] adına [IBAN_1] hesabına iade onaylandı. Kullanıcıya döner: Ayşe Demir adına TR33… hesabına iade onaylandı." width="860">
+</p>
 
-Model veriyi hiç görmez, kullanıcı yine tam bir cevap alır.
+Model veriyi hiç görmez, kullanıcı yine tam bir cevap alır. **Gerçek Claude Code ve MCP sunucularıyla denendi**, Windows/macOS/Linux için [hazır program](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest) olarak indirilebilir.
 
 ## Neden farklı
 
@@ -163,7 +160,7 @@ kalkan denetim ara 10000000146         # bu TCKN ne zaman, hangi modele gitti?
 | Kişi adı (tümü / sözlük dışı adlar) | duyarlılık **0,93 / 0,72** |
 | Atlatma denemeleri | 8 denemenin 7'si yakalandı |
 
-Kaçırılanlar: sözlükte olmayan ve bağlam taşımayan adlar ("Raporu Lavin Akalın hazırladı"), `ayse [at] ornek [dot] com`, "yüksek tansiyon", bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
+Kaçırılanlar: sözlükte olmayan ve bağlam taşımayan adlar ("Raporu Lavin Akalın hazırladı"), `ayse [at] ornek [dot] com`, bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
 
 > **Bu sayılar iyimserdir.** Veri seti detektörle birlikte hazırlandı ve ölçümle bulunan genellenebilir hatalar düzeltildi. Metinler şablon tabanlı. Bağımsız, elle etiketlenmiş bir set için katkıya açığız; ayrıntılar [`bench/README.md`](bench/README.md).
 

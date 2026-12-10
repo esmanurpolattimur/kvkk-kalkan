@@ -16,7 +16,7 @@ Belge düzeyi sinyaller:
 | Sinyal | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|
 | ENJEKSIYON | 1.000 | 0.800 | 0.889 | 4 | 0 | 1 |
-| OZEL | 1.000 | 0.947 | 0.973 | 18 | 0 | 1 |
+| OZEL | 1.000 | 1.000 | 1.000 | 19 | 0 | 0 |
 
 Gruplara göre (tüm türler birlikte):
 
