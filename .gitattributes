@@ -1,3 +1,4 @@
 *.tsv text eol=lf
 *.go text eol=lf
 *.txt text eol=lf
+*.ner binary

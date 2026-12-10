@@ -58,3 +58,27 @@ func TestAddresses(t *testing.T) {
 		t.Errorf("yanlış adres: %v", got)
 	}
 }
+
+func TestModelFindsUnknownNames(t *testing.T) {
+	for _, c := range []struct{ text, name string }{
+		{"Toplantıyı Doruk Tezcan erteledi.", "Doruk Tezcan"},
+		{"Tutanak Yağmur Akbaba tarafından tutulmuştur.", "Yağmur Akbaba"},
+	} {
+		found := false
+		for _, f := range Scan(c.text) {
+			if f.Kind == KISI && f.Value == c.name {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("%q: %q bulunamadı: %+v", c.text, c.name, Scan(c.text))
+		}
+	}
+	for _, text := range []string{"Sayın Yetkili, başvurunuz alınmıştır.", "Güneş Paneli Montaj Kılavuzu ekte.", "Ocak Şubat dönemi satışları."} {
+		for _, f := range Scan(text) {
+			if f.Kind == KISI {
+				t.Errorf("%q: yanlış ad %q", text, f.Value)
+			}
+		}
+	}
+}

@@ -167,19 +167,35 @@ kalkan denetim rapor -bicim csv -cikti kasim.csv \
 
 | | Sonuç |
 |---|---|
-| Sızıntı (hiç maskelenmeyen değer) | **%3,2** (11 / 348) |
+| Sızıntı (hiç maskelenmeyen değer) | **%2,6** (9 / 348) |
 | Zor negatiflerde yanlış maskeleme | **%0** (0 / 54 belge) |
 | TCKN · IBAN · kart · VKN · telefon | F1 **1,00** |
-| Kişi adı (tümü / sözlük dışı adlar) | duyarlılık **0,93 / 0,72** |
+| Kişi adı (tümü / sözlük dışı adlar) | duyarlılık **0,95 / 0,75** |
 | Atlatma denemeleri | 8 denemenin 7'si yakalandı |
 
-Kaçırılanlar: sözlükte olmayan ve bağlam taşımayan adlar ("Raporu Lavin Akalın hazırladı"), `ayse [at] ornek [dot] com`, bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
+Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dışı adlar, `ayse [at] ornek [dot] com`, bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
 
 > **Bu sayılar iyimserdir.** Veri seti detektörle birlikte hazırlandı ve ölçümle bulunan genellenebilir hatalar düzeltildi. Metinler şablon tabanlı. Bağımsız, elle etiketlenmiş bir set için katkıya açığız; ayrıntılar [`bench/README.md`](bench/README.md).
 
 ```bash
 go run ./cmd/kalkan olc -hatalar 20
 ```
+
+### Kişi adları: gömülü model
+
+Sözlüğe ek olarak, saf Go ile yazılmış küçük bir istatistiksel ad tanıyıcı ([`internal/ner`](internal/ner/)) çalışır: ortalamalı algılayıcı, karakter üçlüleri, ek ve bağlam özellikleri. Model ikili dosyaya gömülüdür (52 KB). CGo, ek çalışma zamanı ya da indirme gerekmez. Yalnız en az iki kelimelik büyük harfli adları işaretler. Sözlük ve bağlam kuralları çakışmada önceliklidir.
+
+Bağımsız, elle yazılmış [TR-NER-Elle v1](bench/veri/tr-ner-elle-v1.tsv) setinde (50 cümlede 58 ad, 40 zor negatif):
+
+| | Model yok | Model var |
+|---|---:|---:|
+| Kişi adı duyarlılığı | 0,67 | **0,83** |
+| Kişi adı kesinliği | 0,95 | **0,96** |
+| Zor negatiflerde yanlış maskeleme | 2 / 40 | 2 / 40 |
+
+Kalan iki yanlış alarm sözlük yolundan gelir ("Fatih Sultan Mehmet Köprüsü"); modelin eklediği yanlış alarm yok. Eğitim verisi: [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0, sentetik). Ayrıntılar ve yeniden eğitim: [`internal/detect/model/README.md`](internal/detect/model/README.md).
+
+> TR-NER-Elle eğitim verisine bakılmadan yazıldı ve eğitimde kullanılmadı. Ancak geliştirme sırasında hataları birkaç kez incelendi, dolayısıyla tamamen kör değil. 58 adlık küçük bir set; sayılar yön gösterir, kesin değildir.
 
 ### Hız
 
@@ -228,12 +244,13 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 - [x] Hash zincirli denetim kaydı
 - [x] OpenAI uyumlu proxy
 - [x] Sözlük tabanlı Türkçe NER: bağlamsız isim ve adres tespiti
-- [ ] Model tabanlı Türkçe NER (ONNX, isteğe bağlı)
+- [x] Gömülü, saf Go istatistiksel ad tanıyıcı
 - [x] Anthropic Messages API (Claude Code), streaming ve araç çağrıları
 - [x] MCP sarmalayıcı: sonuçları maskeler, argümanları geri çevirir, dolaylı enjeksiyonu işaretler
 - [x] Maskeleme kasasının diskte şifreli tutulması (AES-256-GCM, kripto-imha)
 - [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
-- [ ] Bağımsız, elle etiketlenmiş gerçekçi test seti; Presidio ile karşılaştırma
+- [x] Elle yazılmış bağımsız ad seti (TR-NER-Elle v1, küçük)
+- [ ] Daha büyük, gerçek metinlerden etiketlenmiş test seti; Presidio ile karşılaştırma
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
 
@@ -246,3 +263,5 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 ## Lisans
 
 MIT
+
+Gömülü ad modeli (`internal/detect/model/kisi.ner`), [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) verisinden (CC-BY-4.0) türetilmiştir.

@@ -1,0 +1,91 @@
+# TR-NER-Elle v1 — elle yazılmış, şablonsuz kişi adı test seti. Eğitim verisi görülmeden yazıldı; hiçbir modelin eğitiminde kullanılmaz.
+pozitif	sohbet	e001	Toplantıyı [[KISI|Doruk Tezcan]] erteledi, yeni saat perşembe 14.00.
+pozitif	sohbet	e002	dün akşam [[KISI|Nehir Karabulut]] aradı, sunumu sen mi hazırlıyorsun diye sordu
+pozitif	sohbet	e003	[[KISI|Ilgaz Sarıgül]] bugün izinli, acil işler için bana yazın.
+pozitif	sohbet	e004	Bence bu dosyayı [[KISI|Çağan Ekinci]] görsün, muhasebe tarafını o biliyor.
+pozitif	sohbet	e005	Selam, [[KISI|Defne]] ile konuştum; [[KISI|Bora Gündoğdu]] da gelecekmiş.
+pozitif	eposta	e006	Merhaba [[KISI|Pelin]] Hanım, ekteki sözleşmeyi imzalayıp geri gönderebilir misiniz?
+pozitif	eposta	e007	İyi çalışmalar, faturanın aslı [[KISI|Tolga Uysal]] adına kesilmiştir.
+pozitif	eposta	e008	Kimden: [[KISI|Sinem Çetinkaya]] Konu: Haziran bordrosu
+pozitif	eposta	e009	Saygılarımla, [[KISI|Oğuzhan Vardar]] Satın Alma Uzmanı
+pozitif	eposta	e010	[[KISI|Gökay Baysal]] Bey'in talebi üzerine raporu yeniden düzenledik.
+pozitif	toplanti	e011	Katılımcılar: [[KISI|Eylül Erginsoy]], [[KISI|Kaan Durukan]], [[KISI|Ece Tunçel]]
+pozitif	toplanti	e012	Aksiyon: bütçe tablosu güncellenecek (sorumlu: [[KISI|Mete Ergüven]], teslim: cuma)
+pozitif	toplanti	e013	[[KISI|Alp Ilıcak]] sunumunda üçüncü çeyrek hedeflerini anlattı.
+pozitif	toplanti	e014	Not: [[KISI|Seda Bilgehan]] haftaya Ankara ofisine geçiyor.
+pozitif	toplanti	e015	Tutanak [[KISI|Yağmur Akbaba]] tarafından tutulmuştur.
+pozitif	destek	e016	Müşterimiz [[KISI|Toprak Erdinç]] kargonun hasarlı geldiğini bildirdi.
+pozitif	destek	e017	Talep sahibi: [[KISI|İlkay Sönmezer]], öncelik yüksek, kanal telefon
+pozitif	destek	e018	[[KISI|Burcu Gezer]] adlı kullanıcı şifresini sıfırlayamadığını yazdı.
+pozitif	destek	e019	Kaydı açan temsilci [[KISI|Ozan Kırbaş]], son güncelleme 12 Mart.
+pozitif	destek	e020	İade işlemi [[KISI|Ebru Talay]] onayıyla tamamlandı.
+pozitif	saglik	e021	Hasta [[KISI|Lale Ateşoğlu]] kontrol muayenesine gelmedi.
+pozitif	saglik	e022	Dr. [[KISI|Cem Yalınkılıç]] nöbet listesinde pazar gününe alındı.
+pozitif	saglik	e023	Refakatçi olarak kızı [[KISI|Melis Kocabaş]] kaldı.
+pozitif	hukuk	e024	Davacı [[KISI|Rüya Altınbaş]] vekili Av. [[KISI|Tarık Ensari]] duruşmaya katıldı.
+pozitif	hukuk	e025	Tanık [[KISI|Volkan Yetkin]] olay gecesi dükkânda olduğunu beyan etti.
+pozitif	hukuk	e026	Sözleşmenin tarafları kiraya veren [[KISI|Nesrin Ulaş]] ve kiracı [[KISI|Batuhan Sarp]]tır.
+pozitif	ik	e027	Yeni başlayan arkadaşımız [[KISI|Duru Ekşioğlu]] pazartesi oryantasyona katılacak.
+pozitif	ik	e028	[[KISI|Arda Karayel]] adayının mülakat notu: teknik bilgisi güçlü.
+pozitif	ik	e029	Performans görüşmesi: [[KISI|Gülşah Demirtaş]] hedeflerinin yüzde doksanını tutturdu.
+pozitif	ik	e030	İzin onayı bekleyenler: [[KISI|Yiğit Oral]] (3 gün), [[KISI|Merve Sayan]] (1 gün)
+pozitif	haber	e031	Belediye Başkanı [[KISI|Haluk Erdemoğlu]] yeni parkın açılışını yaptı.
+pozitif	haber	e032	Ödülü alan [[KISI|Su Karaca]] konuşmasında ailesine teşekkür etti.
+pozitif	haber	e033	Kulüp, teknik direktör [[KISI|Rıza Tuncer]] ile yollarını ayırdığını açıkladı.
+pozitif	haber	e034	Romanın yazarı [[KISI|Feride Aksel]] kitabını üç yılda tamamladığını söyledi.
+pozitif	kod	e035	// TODO([[KISI|Kerem Aydınlı]]): zaman aşımı değerini yapılandırmaya taşı
+pozitif	kod	e036	{"ad_soyad": "[[KISI|Nazlı Ertürk]]", "sehir": "İzmir", "durum": "aktif"}
+pozitif	kod	e037	git commit yazarı: [[KISI|Emir Taşdelen]], mesaj: giriş sayfası düzeltildi
+pozitif	kod	e038	logger.info("kullanıcı oturum açtı", user="[[KISI|Damla Özkök]]")
+pozitif	kod	e039	| [[KISI|Hakan Seyrek]] | Satış | Ankara | 2019 |
+pozitif	kod	e040	musteri_adi=[[KISI|Okan Yeşilkaya]];sehir=Bursa;segment=KOBI
+pozitif	karma	e041	[[KISI|Aras]] ile [[KISI|Doğa]] yarın İstanbul'dan dönüyor.
+pozitif	karma	e042	Bu konuda [[KISI|Serkan Atay]]'ın görüşünü almak lazım.
+pozitif	karma	e043	[[KISI|Ceren Sevim]]'e ulaşamadım, telefonu kapalı.
+pozitif	karma	e044	Paketi [[KISI|İpek Ünlü]] teslim aldı, imza atıldı.
+pozitif	karma	e045	[[KISI|Furkan]] bey ödemeyi yarın yapacağını söyledi.
+pozitif	karma	e046	Rezervasyon [[KISI|Gamze Toprakçı]] adına iki kişilik yapıldı.
+pozitif	karma	e047	Öğrenci [[KISI|Berk Ilgın]] devamsızlıktan kaldı.
+pozitif	karma	e048	[[KISI|Hilal Bozkurt]] ve [[KISI|Sarp Yücel]] aynı projede çalışıyor.
+pozitif	karma	e049	Teslimatı yapan kurye [[KISI|Engin Saraç]] adresi bulamadı.
+pozitif	karma	e050	[[KISI|Esin Cömert]] hanımefendi randevusunu iptal etti.
+zor_negatif	kurum	n001	Türk Hava Yolları yeni İstanbul–Tokyo seferlerini duyurdu.
+zor_negatif	kurum	n002	Garanti Bankası ve Yapı Kredi kredi faizlerini güncelledi.
+zor_negatif	kurum	n003	Teklifi Doğan Holding değil, Koç Topluluğu verdi.
+zor_negatif	kurum	n004	Ankara Üniversitesi Tıp Fakültesi Hastanesi poliklinikleri taşındı.
+zor_negatif	kurum	n005	Merkez Bankası Para Politikası Kurulu toplantısı perşembe.
+zor_negatif	yer	n006	Kadıköy Moda Caddesi yayalaştırma çalışması başladı.
+zor_negatif	yer	n007	Kapadokya, Pamukkale ve Efes en çok ziyaret edilen yerler.
+zor_negatif	yer	n008	Yeni şube Bağcılar Güneşli Basın Ekspres Yolu üzerinde.
+zor_negatif	yer	n009	Fethiye Ölüdeniz'de deniz suyu sıcaklığı yükseldi.
+zor_negatif	urun	n010	Yeni Pro Max modeli Kara Cuma indiriminde satışa çıktı.
+zor_negatif	urun	n011	Güneş Paneli Montaj Kılavuzu ekte yer almaktadır.
+zor_negatif	urun	n012	Mavi Yaka Eğitim Programı başvuruları açıldı.
+zor_negatif	baslik	n013	Proje Takvimi Ve Bütçe Özeti
+zor_negatif	baslik	n014	Gizlilik Politikası Son Güncelleme Tarihi
+zor_negatif	baslik	n015	Kullanıcı Kılavuzu Hızlı Başlangıç Bölümü
+zor_negatif	baslik	n016	Yönetim Kurulu Faaliyet Raporu
+zor_negatif	gun	n017	Pazartesi Salı toplantı yok, Çarşamba Perşembe tam gün eğitim.
+zor_negatif	gun	n018	Ocak Şubat dönemi satışları Mart'ta açıklanacak.
+zor_negatif	kod	n019	func NewServer(cfg Config) *Server { return &Server{Log: slog.Default()} }
+zor_negatif	kod	n020	SELECT Musteri.Ad, Siparis.Tutar FROM Musteri JOIN Siparis
+zor_negatif	kod	n021	Hata: Dosya Bulunamadı. Lütfen Tekrar Deneyin.
+zor_negatif	kod	n022	Kurulum Tamamlandı Sunucu Yeniden Başlatılıyor
+zor_negatif	dil	n023	Barış Gücü bölgeye ek birlik gönderdi.
+zor_negatif	dil	n024	Güven Endeksi bu ay iki puan düştü.
+zor_negatif	dil	n025	Umut Vadeden Gençler Ödülü bu yıl verilmedi.
+zor_negatif	dil	n026	Sevgi Evleri projesi tamamlandı.
+zor_negatif	dil	n027	Deniz Kuvvetleri Komutanlığı tatbikat düzenledi.
+zor_negatif	dil	n028	Yıldız Teknik Üniversitesi kayıtları başladı.
+zor_negatif	dil	n029	Gül Bahçesi ve Lale Parkı bakıma alındı.
+zor_negatif	dil	n030	Altın Portakal Film Festivali ekimde yapılacak.
+zor_negatif	tarihi	n031	Atatürk Kültür Merkezi yeniden açıldı.
+zor_negatif	tarihi	n032	Fatih Sultan Mehmet Köprüsü'nde bakım çalışması var.
+zor_negatif	tarihi	n033	Mimar Sinan Güzel Sanatlar Üniversitesi sergisi.
+zor_negatif	karma	n034	Bu Hafta Öne Çıkanlar: Yeni Özellikler Ve Düzeltmeler
+zor_negatif	karma	n035	Sipariş Durumu Kargoya Verildi Takip Numarası Gönderildi
+zor_negatif	karma	n036	Kalite Kontrol Birimi Sorumlusu
+zor_negatif	karma	n037	Kırmızı Alarm Durumunda Acil Çıkış Kapısını Kullanın
+zor_negatif	karma	n038	Sayın Yetkili, başvurunuz alınmıştır.
+zor_negatif	karma	n039	Değerli Müşterimiz, kampanyamızdan yararlanın.
+zor_negatif	karma	n040	Sevgili Öğrenciler, sınav takvimi açıklandı.

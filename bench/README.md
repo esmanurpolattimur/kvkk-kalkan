@@ -17,7 +17,8 @@ Türkçe kişisel veri tespiti için etiketli, yeniden üretilebilir bir test se
 | `kaynak/sablonlar.tsv` | Elle yazılmış şablonlar; okunabilir, PR ile genişletilebilir |
 | `uret/` | Şablonları geçerli checksum'lı sentetik değerlerle dolduran üretici |
 | `veri/tr-pii-bench-v1.tsv` | Üretilmiş veri (tohum 42) |
-| `SONUCLAR.md` | KVKK Kalkanı'nın güncel sonuçları |
+| `veri/tr-ner-elle-v1.tsv` | TR-NER-Elle v1: elle yazılmış, şablonsuz 50 cümle (58 kişi adı) ve 40 zor negatif. Hiçbir modelin eğitiminde kullanılmaz |
+| `SONUCLAR.md` | KVKK Kalkanı'nın güncel sonuçları (iki set) |
 
 Format: `grup <TAB> alan <TAB> id <TAB> metin`, değerler satır içinde `[[TUR|değer]]` olarak etiketli.
 
@@ -26,6 +27,7 @@ Format: `grup <TAB> alan <TAB> id <TAB> metin`, değerler satır içinde `[[TUR|
 ```bash
 go run ./bench/uret -tohum 42 > bench/veri/tr-pii-bench-v1.tsv   # yeniden üret (CI aynı çıktıyı doğrular)
 go run ./cmd/kalkan olc -hatalar 20                               # ölç ve hataları listele
+go run ./cmd/kalkan olc -hatalar 20 bench/veri/tr-ner-elle-v1.tsv  # bağımsız ad seti
 ```
 
 ## Puanlama
@@ -40,6 +42,6 @@ Bu sürümün sınırları:
 
 1. **Veri seti ve detektör aynı ekipten çıktı.** Şablonlar detektör yazılırken hazırlandı. Ölçümle bulunan hatalardan genellenebilir olanlar düzeltildi: il adı olan soyadlar ("Aydın"), noktalı telefon, görünmez karakter, rol bağlamları, "kanserojen". Yani sayılar **iyimserdir**.
 2. **Metinler şablon tabanlı ve kısadır.** Gerçek e-posta, dilekçe ve sohbet metinlerinin çeşitliliğini temsil etmez.
-3. **Bağımsız bir test seti henüz yok.** Elle etiketlenmiş, detektörü görmemiş kişilerce hazırlanmış gerçekçi bir setin katkılarına açığız.
+3. **Bağımsız set küçük.** TR-NER-Elle v1 yalnız kişi adlarını ölçer ve aynı ekipten çıktı (eğitim verisine bakılmadan yazıldı). Detektörü görmemiş kişilerce, gerçek metinlerden hazırlanmış bir setin katkılarına açığız.
 
 Sayılar şunu gösterir: checksum'lı kimliklerde yanlış alarm pratikte yok. Zayıf noktalar sözlük dışı adlar, yazıyla yazılmış rakamlar ve gizlenmiş e-postalar.
