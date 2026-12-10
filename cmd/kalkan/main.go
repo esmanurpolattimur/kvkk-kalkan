@@ -37,6 +37,7 @@ Kullanım:
   kalkan denetim dogrula [-dosya kalkan-denetim.jsonl]
   kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
   kalkan mcp-sar [-yapilandirma kalkan.yaml] -- <mcp sunucu komutu> [argümanlar]
+  kalkan denetim rapor [-bicim md|csv|html] [-cikti dosya] [-bas YYYY-AA-GG] [-son YYYY-AA-GG] [-yapilandirma kalkan.yaml]
   kalkan kasa durum|sil <oturum>|imha [-yapilandirma kalkan.yaml]
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan surum
@@ -232,11 +233,16 @@ func preview(v string) string {
 
 func runAudit(args []string) error {
 	if len(args) == 0 {
-		return errors.New("alt komut gerekli: dogrula | ara")
+		return errors.New("alt komut gerekli: dogrula | ara | rapor")
 	}
 	fs := flag.NewFlagSet("denetim", flag.ExitOnError)
 	file := fs.String("dosya", "kalkan-denetim.jsonl", "denetim kaydı")
 	keyEnv := fs.String("anahtar-env", "KALKAN_DENETIM_ANAHTARI", "HMAC anahtarının ortam değişkeni")
+	format := fs.String("bicim", "md", "rapor biçimi: md | csv | html")
+	outPath := fs.String("cikti", "", "rapor dosyası (boşsa ekrana)")
+	from := fs.String("bas", "", "rapor başlangıç günü, YYYY-AA-GG (dahil)")
+	to := fs.String("son", "", "rapor bitiş günü, YYYY-AA-GG (dahil)")
+	cfg := fs.String("yapilandirma", "", "hedeflerin bulut/yerel türü için politika dosyası")
 	parseInterleaved(fs, args[1:])
 	switch args[0] {
 	case "dogrula":
@@ -266,8 +272,61 @@ func runAudit(args []string) error {
 			fmt.Printf("%s  istek=%s  hedef=%s  eylem=%s\n", r.Zaman.Format(time.RFC3339), r.IstekID, r.Hedef, r.Eylem)
 		}
 		return nil
+	case "rapor":
+		return runReport(*file, *format, *outPath, *from, *to, *cfg)
 	}
 	return fmt.Errorf("bilinmeyen alt komut %q", args[0])
+}
+
+func runReport(file, format, outPath, from, to, cfg string) error {
+	p, err := policy.Load(cfg)
+	if err != nil {
+		return err
+	}
+	o := audit.ReportOptions{Targets: map[string]string{}}
+	for name, t := range p.Hedefler {
+		o.Targets[name] = t.Tur
+	}
+	day := func(s string) (time.Time, error) { return time.ParseInLocation("2006-01-02", s, time.Local) }
+	if from != "" {
+		if o.From, err = day(from); err != nil {
+			return fmt.Errorf("-bas: %w", err)
+		}
+	}
+	if to != "" {
+		t, err := day(to)
+		if err != nil {
+			return fmt.Errorf("-son: %w", err)
+		}
+		o.To = t.AddDate(0, 0, 1)
+	}
+	r, err := audit.BuildReport(file, o)
+	if err != nil {
+		return err
+	}
+	var w io.Writer = os.Stdout
+	if outPath != "" {
+		f, err := os.Create(outPath)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		w = f
+	}
+	switch format {
+	case "md":
+		err = r.Markdown(w)
+	case "csv":
+		err = r.CSV(w)
+	case "html":
+		err = r.HTML(w)
+	default:
+		return fmt.Errorf("bilinmeyen biçim %q (md | csv | html)", format)
+	}
+	if err == nil && outPath != "" {
+		fmt.Fprintf(os.Stderr, "rapor yazıldı: %s (%d kayıt)\n", outPath, r.Kayit)
+	}
+	return err
 }
 
 func runBench(args []string) error {

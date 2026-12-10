@@ -148,6 +148,19 @@ kalkan denetim dogrula                 # kayıt silinmiş veya değiştirilmiş 
 kalkan denetim ara 10000000146         # bu TCKN ne zaman, hangi modele gitti?
 ```
 
+### Denetim raporu
+
+KVKK denetimi, VERBİS hazırlığı veya iç kontrol için kayıttan rapor üretir. Rapor da ham kişisel veri içermez.
+
+```bash
+kalkan denetim rapor                                         # Markdown, ekrana
+kalkan denetim rapor -bicim html -cikti rapor.html           # yazdırılabilir sayfa (tarayıcıda Yazdır → PDF)
+kalkan denetim rapor -bicim csv -cikti kasim.csv \
+  -bas 2026-11-01 -son 2026-11-30 -yapilandirma kalkan.yaml  # bulgu başına satır, Excel (Türkçe) doğrudan açar
+```
+
+İçinde: hash zincirinin durumu, dönemdeki istek ve oturum sayısı, veri türü başına maskelenen / engellenen / **yerel modele açık** / **buluta açık** sayıları, aynı değerin kaç farklı kişiye ait olduğu (parmak izi ile), hedefler, engelleme gerekçeleri, enjeksiyon uyarıları ve günlük döküm. Bulut hedefine maskelenmeden giden özel nitelikli veri (KVKK md. 6), bozuk zincir ya da politikada tanımsız hedef "Öne çıkanlar" bölümünde ayrıca işaretlenir. Hedeflerin bulut/yerel türü `-yapilandirma` ile verilen politikadan okunur.
+
 ## Ölçüm: TR-PII-Bench v1
 
 [`bench/`](bench/) altındaki açık, yeniden üretilebilir Türkçe test setiyle (229 belge, 348 etiketli değer):
@@ -211,7 +224,7 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 - [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
 - [ ] Bağımsız, elle etiketlenmiş gerçekçi test seti; Presidio ile karşılaştırma
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
-- [ ] Denetim raporu (PDF/CSV)
+- [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
 
 ## Sınırlar
 
