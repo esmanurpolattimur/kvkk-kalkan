@@ -181,6 +181,17 @@ Kaçırılanlar: sözlükte olmayan ve bağlam taşımayan adlar ("Raporu Lavin 
 go run ./cmd/kalkan olc -hatalar 20
 ```
 
+### Hız
+
+Tespit, 36 kuralın her birini metnin her baytında denemez. Her kuralın hangi harflerle başlayabileceği ve hangi sabit parçayı içermek zorunda olduğu (`Mah`, `@`) regex'in sözdizimi ağacından çıkarılır; regex yalnızca bu koşulu sağlayan konumlarda, başa sabitlenmiş olarak çalıştırılır. Sonuçlar düz regex aramasıyla birebir aynıdır (`TestFastMatchEqualsRegexp`).
+
+| 1 MB içerik | Önce | Şimdi |
+|---|---:|---:|
+| Kaynak kod / JSON (kişisel veri yok) | 4,7 sn | 0,48 sn |
+| Karışık: Türkçe metin + kod + kişisel veri içeren CSV | 4,8 sn | 0,74 sn |
+
+Ölçüm: `go test ./internal/detect -bench Scan1MB`. Tipik bir LLM isteği (birkaç KB) milisaniyenin altında taranır.
+
 ## Şifreli kasa
 
 `[TCKN_1]` → gerçek değer eşleşmesi Kalkan'ın tuttuğu en hassas veridir. Varsayılan olarak **yalnız bellekte** durur. İsterseniz yeniden başlatmalarda korunması için diske yazılır:

@@ -21,18 +21,33 @@ type rule struct {
 	context  func(text string, start int) bool
 	trimLead bool     // drop leading greeting/stop words from a name
 	notAfter []string // reject if the word continues with one of these ("kanser" + "ojen")
+	trigger  bool     // the match (its trigger word) must start a word: "alıcı" yes, "Kalıcı" no
+
+	// Hızlı yol (fast.go): olası ilk rune'lar ve başa sabitlenmiş kopya.
+	firstSet  *runeSet
+	anchored  *regexp.Regexp
+	wordStart bool
+	runSkip   bool
+	second    *runeSet
+	must      string
+}
+
+func init() {
+	for i := range rules {
+		rules[i].prepare()
+	}
 }
 
 func (r *rule) findAll(text string) []Finding {
 	var out []Finding
 	pos := 0
 	for pos < len(text) {
-		loc := r.re.FindStringSubmatchIndex(text[pos:])
+		loc := r.next(text, pos)
 		if loc == nil || loc[2*r.group] < 0 {
 			break
 		}
-		gs, ge := loc[2*r.group]+pos, loc[2*r.group+1]+pos
-		if s, e, ok := r.accept(text, gs, ge); ok {
+		gs, ge := loc[2*r.group], loc[2*r.group+1]
+		if s, e, ok := r.accept(text, gs, ge); ok && (!r.trigger || edgeBefore(text, loc[0])) {
 			out = append(out, Finding{Kind: r.kind, Category: r.cat, Start: s, End: e,
 				Detail: r.detail, Value: text[s:e], prio: r.prio})
 			pos = ge
@@ -235,7 +250,7 @@ var rules = []rule{
 		re: regexp.MustCompile(`\p{Lu}\p{Ll}+[ 	]*/[ 	]*\p{Lu}\p{L}+`)},
 	{kind: ADRES, cat: Kisisel, detail: "posta_kodu", prio: 30, start: true, valid: validProvince,
 		re: regexp.MustCompile(`[0-8]\d{4}[ 	]+(?:\p{Lu}\p{Ll}+[ 	]*/[ 	]*)?\p{Lu}\p{L}+`)},
-	{kind: KISI, cat: Kisisel, detail: "unvan", prio: 20, group: 1, trimLead: true,
+	{kind: KISI, cat: Kisisel, detail: "unvan", prio: 20, group: 1, trimLead: true, trigger: true,
 		re: regexp.MustCompile(`(?:Sayın|Ad[ıi]?[ \t]*Soyad[ıi]?|İsim|Hasta|Müşteri|Öğrenci|Personel|Bay|Bayan|Dr\.|Av\.|Prof\.|(?i:hesap[ \t]+sahibi|alıcı|gönderen|yetkili|davacı|davalı|sanık|tanık|aday|çalışan|sorumlu|veli|kiracı|ev[ \t]+sahibi|sigortalı|abone|sürücü|danışan|başvuran))[ \t]*:?[ \t]+(` + namePart + `(?:` + nameNext + `){1,2})`)},
 	{kind: KISI, cat: Kisisel, detail: "hitap", prio: 20, group: 1, trimLead: true,
 		re: regexp.MustCompile(`(` + namePart + `(?:` + nameNext + `){0,2})[ \t]+(?:Hanım|Bey)`)},
