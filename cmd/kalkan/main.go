@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/exec"
@@ -22,6 +23,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/bench"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/mcpwrap"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/panel"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
@@ -32,7 +34,7 @@ var version = "0.1.0-dev"
 const usage = `KVKK Kalkanı — Türkçe öncelikli LLM güvenlik ağ geçidi
 
 Kullanım:
-  kalkan baslat  [-yapilandirma kalkan.yaml] [-adres 127.0.0.1:8787]
+  kalkan baslat  [-yapilandirma kalkan.yaml] [-adres 127.0.0.1:8787] [-panel=false]
   kalkan tara    [-yapilandirma kalkan.yaml] [-json] [dosya | -]
   kalkan denetim dogrula [-dosya kalkan-denetim.jsonl]
   kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
@@ -80,6 +82,7 @@ func runServe(args []string) error {
 	fs := flag.NewFlagSet("baslat", flag.ExitOnError)
 	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML); boşsa güvenli varsayılanlar")
 	addr := fs.String("adres", "127.0.0.1:8787", "dinlenecek adres")
+	withPanel := fs.Bool("panel", true, "yerel web panelini /panel/ altında sun (yalnız bu bilgisayardan erişilir)")
 	fs.Parse(args)
 
 	p, err := policy.Load(*cfg)
@@ -132,7 +135,16 @@ func runServe(args []string) error {
 	}
 	defer func() { <-persisted }() // kapanışta son kayıt bitsin
 
-	hs := &http.Server{Addr: *addr, Handler: srv.Handler(), ReadHeaderTimeout: 10 * time.Second}
+	handler := srv.Handler()
+	if *withPanel {
+		mux := http.NewServeMux()
+		mux.Handle("/panel/", (&panel.Server{Policy: p, AuditPath: p.Denetim.Dosya, Version: version}).Handler())
+		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
+		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
+		mux.Handle("/", handler)
+		handler = mux
+	}
+	hs := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 	go func() {
 		<-ctx.Done()
 		sh, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -142,6 +154,9 @@ func runServe(args []string) error {
 	logger.Info("KVKK Kalkanı çalışıyor", "adres", "http://"+*addr+"/v1",
 		"varsayilan_hedef", p.VarsayilanHedef, "yerel_hedef", p.YerelHedef, "denetim", p.Denetim.Dosya,
 		"kasa", cmp.Or(p.Kasa.Dosya, "yalnız bellek"))
+	if *withPanel {
+		logger.Info("panel", "adres", "http://"+panelHost(*addr)+"/panel/")
+	}
 	if err := hs.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
@@ -501,4 +516,16 @@ func parseInterleaved(fs *flag.FlagSet, args []string) {
 		args = fs.Args()[1:]
 	}
 	fs.Parse(append([]string{"--"}, pos...))
+}
+
+// panelHost turns a listen address into one a local browser can open.
+func panelHost(addr string) string {
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return addr
+	}
+	if host == "" || host == "0.0.0.0" || host == "::" {
+		host = "127.0.0.1"
+	}
+	return net.JoinHostPort(host, port)
 }

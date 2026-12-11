@@ -228,3 +228,7 @@ func Search(path string, key []byte, value string) ([]Record, error) {
 	}
 	return out, nil
 }
+
+// Records reads every record of the log at path, oldest first. It does
+// not verify the chain; use Verify for that.
+func Records(path string) ([]Record, error) { return readAll(path) }

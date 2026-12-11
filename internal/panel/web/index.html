@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVKK Kalkanı</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z' fill='%233149C4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#genel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/></svg>
+      Kalkan
+    </a>
+    <nav aria-label="Ana menü" class="tabs">
+      <a href="#genel" data-tab="genel">Genel bakış</a>
+      <a href="#dene" data-tab="dene">Metin dene</a>
+      <a href="#politika" data-tab="politika">Politika</a>
+      <a href="#rapor" data-tab="rapor">Denetim raporu</a>
+    </nav>
+    <div class="status" id="durum"><span class="dot"></span><span id="durum-yazi">Bağlanıyor…</span> <span class="mono muted" id="surum"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- GENEL BAKIŞ -->
+<section id="v-genel" class="view" hidden>
+  <div class="hero">
+    <div class="hero-text">
+      <div class="eyebrow" id="g-eyebrow"></div>
+      <h1 id="g-baslik">Yükleniyor…</h1>
+      <p class="lead" id="g-alt"></p>
+    </div>
+    <div class="seg" role="group" aria-label="Dönem">
+      <button data-gun="1">Bugün</button>
+      <button data-gun="7">7 gün</button>
+      <button data-gun="30">30 gün</button>
+      <button data-gun="0">Tümü</button>
+    </div>
+  </div>
+
+  <div id="g-bos" class="card empty" hidden>
+    <h2>Henüz kayıt yok</h2>
+    <p>Kalkan çalışıyor ama bu dönemde ondan geçen istek olmadı. Uygulamanızı <span class="mono">http://<span id="g-adres"></span>/v1</span> adresine yönlendirin; ilk istekle birlikte sayılar burada görünür.</p>
+    <p>Beklerken bir metnin nasıl maskeleneceğini <a href="#dene">Metin dene</a> sekmesinde görebilirsiniz.</p>
+  </div>
+
+  <div id="g-dolu">
+    <section class="card" aria-labelledby="g-dagilim-b">
+      <h2 id="g-dagilim-b">Bulunan veri nereye gitti?</h2>
+      <div class="stack" id="g-bar" role="img"></div>
+      <div class="legend" id="g-legend"></div>
+    </section>
+
+    <div class="cols">
+      <section class="card c7">
+        <h2>Veri türleri</h2>
+        <div class="bars" id="g-turler"></div>
+      </section>
+      <section class="card c5">
+        <h2>Hedefler</h2>
+        <div class="rows" id="g-hedefler"></div>
+        <div class="chain" id="g-zincir"></div>
+      </section>
+    </div>
+
+    <section class="card flush" aria-labelledby="g-son-b">
+      <div class="card-head"><h2 id="g-son-b">Son istekler</h2><span class="muted small">5 saniyede bir yenilenir</span></div>
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col" class="w14">Zaman</th><th scope="col" class="w22">Hedef</th><th scope="col">Bulgular</th><th scope="col" class="w20">Sonuç</th></tr></thead>
+          <tbody id="g-son"></tbody>
+        </table>
+      </div>
+      <p class="foot muted small">Gerçek değerler denetim kaydına yazılmaz; burada yalnız türler ve sayılar görünür.</p>
+    </section>
+  </div>
+</section>
+
+<!-- METİN DENE -->
+<section id="v-dene" class="view" hidden>
+  <div class="page-head">
+    <h1>Metin dene</h1>
+    <p class="lead">Bir metnin modele nasıl gideceğini görün. Metin bu bilgisayardan çıkmaz ve kayda yazılmaz.</p>
+  </div>
+  <form id="d-form" class="card form">
+    <label for="d-metin" class="lbl">Metin</label>
+    <textarea id="d-metin" rows="5" maxlength="65536" spellcheck="false"></textarea>
+    <div class="form-row">
+      <label class="lbl-inline">Hedef API
+        <select id="d-rota"><option value="openai">OpenAI uyumlu</option><option value="anthropic">Anthropic</option></select>
+      </label>
+      <div class="grow"></div>
+      <button type="button" class="btn" id="d-ornek">Örnek metin</button>
+      <button type="submit" class="btn primary">Tara</button>
+    </div>
+  </form>
+
+  <div id="d-sonuc" hidden>
+    <div class="verdict-row">
+      <div class="pill" id="d-karar"></div>
+      <div class="muted small" id="d-meta"></div>
+    </div>
+    <div class="cols">
+      <section class="card c7 flush">
+        <div class="pane"><h2 class="sub">Yazılan</h2><p class="txt" id="d-orijinal"></p></div>
+        <div class="pane alt"><h2 class="sub">Modelin gördüğü</h2><p class="txt" id="d-maskeli"></p></div>
+      </section>
+      <aside class="card c5">
+        <h2>Bulgular</h2>
+        <div id="d-bulgular" class="finds"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- POLİTİKA -->
+<section id="v-politika" class="view" hidden>
+  <div class="page-head">
+    <h1>Politika</h1>
+    <p class="lead">Şu an yürürlükte olan kurallar. Değiştirmek için yapılandırma dosyasını (<span class="mono">kalkan.yaml</span>) düzenleyip Kalkan'ı yeniden başlatın.</p>
+  </div>
+  <div class="cols">
+    <section class="card c7 flush">
+      <div class="card-head"><h2>Veri türüne göre</h2></div>
+      <div class="scroll">
+        <table class="t fit">
+          <thead><tr><th scope="col" class="w46">Veri türü</th><th scope="col">Buluta giderken</th></tr></thead>
+          <tbody id="p-kurallar"></tbody>
+        </table>
+      </div>
+    </section>
+    <aside class="c5 stack-col">
+      <section class="card">
+        <h2>Yönlendirme</h2>
+        <div class="rows" id="p-rotalar"></div>
+      </section>
+      <section class="card">
+        <h2>Hedefler</h2>
+        <div class="rows" id="p-hedefler"></div>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<!-- RAPOR -->
+<section id="v-rapor" class="view" hidden>
+  <div class="cols top">
+    <section class="c4 stack-col">
+      <div class="page-head">
+        <h1>Denetim raporu</h1>
+        <p class="lead">Değiştirilemez kayıttan üretilir. Denetçiye ya da veri sorumlusuna olduğu gibi verilebilir.</p>
+      </div>
+      <form id="r-form" class="stack-col">
+        <label class="lbl">Dönem
+          <select id="r-gun"><option value="1">Bugün</option><option value="7">Son 7 gün</option><option value="30" selected>Son 30 gün</option><option value="0">Tüm kayıt</option></select>
+        </label>
+        <fieldset>
+          <legend class="lbl">Biçim</legend>
+          <label class="check"><input type="radio" name="bicim" value="html" checked> HTML (tarayıcıdan PDF yazdırılabilir)</label>
+          <label class="check"><input type="radio" name="bicim" value="csv"> CSV (Excel)</label>
+          <label class="check"><input type="radio" name="bicim" value="md"> Markdown</label>
+        </fieldset>
+        <a class="btn primary big" id="r-indir" href="api/rapor?gun=30&amp;bicim=html">Raporu indir</a>
+      </form>
+    </section>
+    <article class="paper c8" aria-label="Rapor özeti">
+      <div class="paper-head">
+        <div><div class="eyebrow caps">KVKK denetim raporu</div><div class="paper-title">Özet</div></div>
+        <div class="muted small right" id="r-donem"></div>
+      </div>
+      <p id="r-ozet"></p>
+      <div class="scroll">
+        <table class="t num">
+          <thead><tr><th scope="col" class="l">Tür</th><th scope="col">Bulunan</th><th scope="col">Maskelenen</th><th scope="col">Engellenen</th><th scope="col">Yerelde</th><th scope="col">Buluta açık</th></tr></thead>
+          <tbody id="r-tablo"></tbody>
+          <tfoot id="r-toplam"></tfoot>
+        </table>
+      </div>
+      <h3>Kayıt bütünlüğü</h3>
+      <p id="r-zincir"></p>
+    </article>
+  </div>
+</section>
+
+<div class="toast" id="hata" role="alert" hidden></div>
+</main>
+</body>
+</html>

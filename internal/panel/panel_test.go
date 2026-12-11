@@ -1,0 +1,189 @@
+package panel
+
+import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
+)
+
+func testServer(t *testing.T) (*Server, string) {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "denetim.jsonl")
+	l, err := audit.Open(path, []byte("anahtar"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	text := "Sayın Ayşe Demir, TC 10000000146"
+	fs := detect.Scan(text)
+	all := func(detect.Finding) bool { return true }
+	for _, r := range []audit.Record{
+		{IstekID: "1", Oturum: "a", Hedef: "anthropic", Eylem: "iletildi", Bulgular: l.Findings(fs, all)},
+		{IstekID: "2", Oturum: "a", Hedef: "bulut", Eylem: "iletildi", Bulgular: l.Findings(fs, nil)},
+		{IstekID: "3", Oturum: "b", Hedef: "bulut", Eylem: "engellendi", Gerekce: "sır", Bulgular: l.Findings(fs, nil)},
+	} {
+		if err := l.Append(r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return &Server{Policy: policy.Default(), AuditPath: path, Version: "test"}, path
+}
+
+func do(h http.Handler, method, target, body string, hdr map[string]string) *httptest.ResponseRecorder {
+	r := httptest.NewRequest(method, target, strings.NewReader(body))
+	r.Host = "127.0.0.1:8787"
+	r.RemoteAddr = "127.0.0.1:50000"
+	for k, v := range hdr {
+		r.Header.Set(k, v)
+	}
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	return w
+}
+
+func TestGuardRejectsRemoteAndRebinding(t *testing.T) {
+	s, _ := testServer(t)
+	h := s.Handler()
+
+	r := httptest.NewRequest("GET", "/panel/api/ozet", nil)
+	r.Host = "127.0.0.1:8787"
+	r.RemoteAddr = "192.168.1.20:5000"
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	if w.Code != http.StatusForbidden {
+		t.Errorf("uzak istemci: %d, 403 bekleniyordu", w.Code)
+	}
+
+	r = httptest.NewRequest("GET", "/panel/api/ozet", nil)
+	r.Host = "kotu.example:8787" // DNS rebinding
+	r.RemoteAddr = "127.0.0.1:5000"
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	if w.Code != http.StatusForbidden {
+		t.Errorf("yabancı Host: %d, 403 bekleniyordu", w.Code)
+	}
+
+	for _, host := range []string{"localhost:8787", "[::1]:8787", "127.0.0.1"} {
+		r = httptest.NewRequest("GET", "/panel/api/ozet", nil)
+		r.Host = host
+		r.RemoteAddr = "[::1]:5000"
+		w = httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != http.StatusOK {
+			t.Errorf("Host %s: %d, 200 bekleniyordu", host, w.Code)
+		}
+	}
+}
+
+func TestTryNeedsPanelHeader(t *testing.T) {
+	s, _ := testServer(t)
+	h := s.Handler()
+	body := `{"metin":"Sayın Ayşe Demir"}`
+	if w := do(h, "POST", "/panel/api/dene", body, map[string]string{"Content-Type": "application/json"}); w.Code != http.StatusForbidden {
+		t.Errorf("başlıksız POST: %d, 403 bekleniyordu", w.Code)
+	}
+	cross := map[string]string{"Content-Type": "application/json", "X-Kalkan-Panel": "1", "Sec-Fetch-Site": "cross-site"}
+	if w := do(h, "POST", "/panel/api/dene", body, cross); w.Code != http.StatusForbidden {
+		t.Errorf("siteler arası POST: %d, 403 bekleniyordu", w.Code)
+	}
+	plain := map[string]string{"Content-Type": "text/plain", "X-Kalkan-Panel": "1"}
+	if w := do(h, "POST", "/panel/api/dene", body, plain); w.Code != http.StatusUnsupportedMediaType {
+		t.Errorf("text/plain POST: %d, 415 bekleniyordu", w.Code)
+	}
+}
+
+func TestTryMasks(t *testing.T) {
+	s, _ := testServer(t)
+	w := do(s.Handler(), "POST", "/panel/api/dene", `{"metin":"Sayın Ayşe Demir, TC 10000000146 onaylandı."}`,
+		map[string]string{"Content-Type": "application/json", "X-Kalkan-Panel": "1"})
+	if w.Code != http.StatusOK {
+		t.Fatalf("durum %d: %s", w.Code, w.Body)
+	}
+	var out struct {
+		Engellendi bool
+		Orijinal   []Segment
+		Maskeli    []Segment
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &out); err != nil {
+		t.Fatal(err)
+	}
+	var orig, masked strings.Builder
+	for _, s := range out.Orijinal {
+		orig.WriteString(s.Metin)
+	}
+	for _, s := range out.Maskeli {
+		masked.WriteString(s.Metin)
+	}
+	if orig.String() != "Sayın Ayşe Demir, TC 10000000146 onaylandı." {
+		t.Errorf("orijinal parçalar metni vermiyor: %q", orig.String())
+	}
+	if got := masked.String(); got != "Sayın [KISI_1], TC [TCKN_1] onaylandı." {
+		t.Errorf("maskeli = %q", got)
+	}
+}
+
+func TestSummaryCounts(t *testing.T) {
+	s, _ := testServer(t)
+	w := do(s.Handler(), "GET", "/panel/api/ozet?gun=1", "", nil)
+	if w.Code != http.StatusOK {
+		t.Fatalf("durum %d: %s", w.Code, w.Body)
+	}
+	if strings.Contains(w.Body.String(), "Ayşe") || strings.Contains(w.Body.String(), "10000000146") {
+		t.Fatal("özet ham değer içeriyor")
+	}
+	var o struct {
+		Kayit      int
+		Maskelenen int
+		BulutaAcik int `json:"buluta_acik"`
+		Engellenen int
+		Son        []recent
+		Zincir     audit.ChainStatus
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &o); err != nil {
+		t.Fatal(err)
+	}
+	if o.Kayit != 3 || o.Maskelenen != 2 || o.BulutaAcik != 2 || o.Engellenen != 2 || !o.Zincir.Saglam {
+		t.Errorf("özet = %+v", o)
+	}
+	if len(o.Son) != 3 || o.Son[0].Eylem != "engellendi" || o.Son[1].Acik != 2 || o.Son[2].Acik != 0 {
+		t.Errorf("son istekler = %+v", o.Son)
+	}
+}
+
+func TestSummaryWithoutLog(t *testing.T) {
+	s := &Server{Policy: policy.Default(), AuditPath: filepath.Join(t.TempDir(), "yok.jsonl")}
+	w := do(s.Handler(), "GET", "/panel/api/ozet", "", nil)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"bos":true`) {
+		t.Errorf("kayıt yokken: %d %s", w.Code, w.Body)
+	}
+}
+
+func TestStaticAndReport(t *testing.T) {
+	s, _ := testServer(t)
+	s.Now = func() time.Time { return time.Date(2026, 12, 11, 12, 0, 0, 0, time.UTC) }
+	h := s.Handler()
+	w := do(h, "GET", "/panel/", "", nil)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "KVKK Kalkanı") {
+		t.Fatalf("index: %d", w.Code)
+	}
+	if !strings.Contains(w.Header().Get("Content-Security-Policy"), "default-src 'self'") {
+		t.Error("CSP başlığı yok")
+	}
+	for _, f := range []string{"app.js", "app.css"} {
+		if w := do(h, "GET", "/panel/"+f, "", nil); w.Code != http.StatusOK {
+			t.Errorf("%s: %d", f, w.Code)
+		}
+	}
+	w = do(h, "GET", "/panel/api/rapor?bicim=csv", "", nil)
+	if w.Code != http.StatusOK || !strings.Contains(w.Header().Get("Content-Disposition"), "kalkan-rapor-2026-12-11.csv") {
+		t.Errorf("rapor: %d %v", w.Code, w.Header())
+	}
+}

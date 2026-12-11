@@ -67,6 +67,17 @@ client = OpenAI(base_url="http://127.0.0.1:8787/v1")
 
 Çok turlu sohbette tutarlı tokenler için `X-Kalkan-Oturum: <oturum-id>` başlığını gönderin.
 
+### Web paneli
+
+`kalkan baslat` çalışırken tarayıcıda **http://127.0.0.1:8787/panel/** adresini açın. Ayrı kurulum yoktur; panel programın içine gömülüdür.
+
+- **Genel bakış:** denetim kaydından canlı sayılar (5 saniyede bir yenilenir): kaç değer maskelendi, yerel modelde işlendi, engellendi ya da maskelenmeden buluta gitti; veri türleri, hedefler, kayıt zincirinin durumu ve son istekler.
+- **Metin dene:** bir metnin modele nasıl gideceğini yan yana gösterir. Metin kayda yazılmaz ve bilgisayardan çıkmaz.
+- **Politika:** yürürlükteki kurallar ve hedefler (salt okunur).
+- **Denetim raporu:** seçilen dönem için HTML, CSV ya da Markdown rapor indirir.
+
+Panel yalnız bu bilgisayardan açılır: istemci adresi ve `Host` başlığı loopback değilse 403 döner (DNS rebinding'e karşı). Yazma isteği özel bir başlık ister (CSRF'e karşı), sayfalar sıkı bir CSP ile sunulur ve dışarıdan hiçbir dosya yüklenmez. Denetim kaydında gerçek değer olmadığı için panel de geçmiş isteklerin içeriğini değil, yalnız türleri ve sayıları gösterir. Paneli kapatmak için: `kalkan baslat -panel=false`.
+
 ### Claude Code ile
 
 ```bash
@@ -247,6 +258,7 @@ internal/bench      TR-PII-Bench ölçüm motoru
 bench/              test seti, şablonlar, üretici ve sonuçlar
 internal/proxy      OpenAI ve Anthropic uyumlu ağ geçidi (JSON + SSE)
 internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
+internal/panel      gömülü yerel web paneli (/panel/)
 ```
 
 ## Yol haritası
@@ -267,6 +279,8 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 - [ ] Dışarıdan katkıyla, gerçek metinlerden etiketlenmiş test seti
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
+- [x] Gömülü yerel web paneli: canlı özet, metin deneme, politika, rapor indirme
+- [ ] Panelden politika düzenleme
 
 ## Sınırlar
 
