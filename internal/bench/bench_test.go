@@ -29,11 +29,11 @@ func TestEvaluate(t *testing.T) {
 	}
 	r := Evaluate([]Example{
 		ex("pozitif", "TC [[TCKN|10000000146]], kart [[KART|4111 1111 1111 1111]]."),
-		ex("pozitif", "Bana [[EPOSTA|ayse [at] ornek [dot] com]] yazın."), // kaçırılacak
+		ex("pozitif", "dün [[KISI|ayşe kaya]] aradı."), // kaçırılacak (küçük harfli ad)
 		ex("zor_negatif", "Sipariş 10000000147 kargoda."),
 		ex("pozitif", "[[OZEL|kanser]] tedavisi."),
 	})
-	if r.Gold != 3 || r.Leaked != 1 || r.Spans[detect.TCKN].TP != 1 || r.Spans[detect.EPOSTA].FN != 1 {
+	if r.Gold != 3 || r.Leaked != 1 || r.Spans[detect.TCKN].TP != 1 || r.Spans[detect.KISI].FN != 1 {
 		t.Errorf("%+v", r)
 	}
 	if r.NegDocs != 1 || r.NegDocsHit != 0 || r.Signals[detect.OZEL].TP != 1 {

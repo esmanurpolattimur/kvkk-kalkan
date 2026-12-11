@@ -167,13 +167,13 @@ kalkan denetim rapor -bicim csv -cikti kasim.csv \
 
 | | Sonuç |
 |---|---|
-| Sızıntı (hiç maskelenmeyen değer) | **%2,6** (9 / 348) |
+| Sızıntı (hiç maskelenmeyen değer) | **%2,3** (8 / 348) |
 | Zor negatiflerde yanlış maskeleme | **%0** (0 / 54 belge) |
 | TCKN · IBAN · kart · VKN · telefon | F1 **1,00** |
 | Kişi adı (tümü / sözlük dışı adlar) | duyarlılık **0,95 / 0,75** |
 | Atlatma denemeleri | 8 denemenin 7'si yakalandı |
 
-Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dışı adlar, `ayse [at] ornek [dot] com`, bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
+Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dışı adlar ve bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
 
 > **Bu sayılar iyimserdir.** Veri seti detektörle birlikte hazırlandı ve ölçümle bulunan genellenebilir hatalar düzeltildi. Metinler şablon tabanlı. Bağımsız, elle etiketlenmiş bir set için katkıya açığız; ayrıntılar [`bench/README.md`](bench/README.md).
 
@@ -183,7 +183,7 @@ go run ./cmd/kalkan olc -hatalar 20
 
 ### Presidio ile karşılaştırma
 
-Aynı setlerde, aynı puanlamayla, Microsoft Presidio'nun Türkçe için açılmış hazır kurulumuna karşı:
+Aynı setlerde, aynı puanlamayla, Microsoft Presidio'nun Türkçe için açılmış hazır kurulumuna karşı. KVKK Kalkanı sayıları v0.3.0'a aittir: setler o sürüm henüz onları görmeden ölçüldü.
 
 | Set | | Sızıntı | Zor negatiflerde yanlış maskeleme |
 |---|---|---:|---:|
@@ -192,7 +192,7 @@ Aynı setlerde, aynı puanlamayla, Microsoft Presidio'nun Türkçe için açılm
 | TR-PII-Bench v1 | **KVKK Kalkanı** | **%2,6** | **0 / 54** |
 | | Presidio | %21,8 | 25 / 54 |
 
-Presidio'da TCKN/VKN tanıyıcısı ve Türkçe model yoktur; büyük harfli kelimeleri kolayca kişi sayar. Ayrıntı, ad setindeki sonuç (orada Presidio daha az ad kaçırıyor) ve yeniden üretme: [`bench/KARSILASTIRMA.md`](bench/KARSILASTIRMA.md).
+Presidio'da TCKN/VKN tanıyıcısı ve Türkçe model yoktur; büyük harfli kelimeleri kolayca kişi sayar. Bu ölçümden sonra eklenen kurallarla TR-Gerçekçi'de sızıntı %2,1'e, yanlış maskeleme 0/42'ye indi. Bu sayı iyimserdir, çünkü kurallar o setin hataları görülerek yazıldı. Ayrıntı, ad setindeki sonuç (orada Presidio daha az ad kaçırıyor) ve yeniden üretme: [`bench/KARSILASTIRMA.md`](bench/KARSILASTIRMA.md).
 
 ### Kişi adları: gömülü model
 
@@ -206,7 +206,7 @@ Bağımsız, elle yazılmış [TR-NER-Elle v1](bench/veri/tr-ner-elle-v1.tsv) se
 | Kişi adı kesinliği | 0,95 | **0,96** |
 | Zor negatiflerde yanlış maskeleme | 2 / 40 | 2 / 40 |
 
-Kalan iki yanlış alarm sözlük yolundan gelir ("Fatih Sultan Mehmet Köprüsü"); modelin eklediği yanlış alarm yok. Eğitim verisi: [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0, sentetik). Ayrıntılar ve yeniden eğitim: [`internal/detect/model/README.md`](internal/detect/model/README.md).
+Bu tablo v0.3.0 içindir. Kalan iki yanlış alarm sözlük yolundan geliyordu ("Fatih Sultan Mehmet Köprüsü"); modelin eklediği yanlış alarm yoktu. Sonradan kurum adlarını eleyen kuralla ikisi de kalktı. Eğitim verisi: [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0, sentetik). Ayrıntılar ve yeniden eğitim: [`internal/detect/model/README.md`](internal/detect/model/README.md).
 
 > TR-NER-Elle eğitim verisine bakılmadan yazıldı ve eğitimde kullanılmadı. Ancak geliştirme sırasında hataları birkaç kez incelendi, dolayısıyla tamamen kör değil. 58 adlık küçük bir set; sayılar yön gösterir, kesin değildir.
 

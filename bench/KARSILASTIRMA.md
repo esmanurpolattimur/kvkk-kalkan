@@ -2,14 +2,26 @@
 
 Aynı üç Türkçe test seti, aynı puanlama (`kalkan olc`). Presidio 2.2.366, çok dilli spaCy modeli `xx_ent_wiki_sm` 3.8.0 ile ve hazır tanıyıcıları (e-posta, telefon/TR, IBAN, kart, kişi, yer) Türkçe için açılarak çalıştırıldı. Presidio'nun resmi Türkçe modeli ve TCKN/VKN tanıyıcısı yoktur; bu karşılaştırma "kutudan çıktığı gibi" durumu ölçer, özel ayarlanmış bir Presidio kurulumunu değil.
 
+İlk karşılaştırma, setler yazıldıktan hemen sonra, KVKK Kalkanı v0.3.0 ile yapıldı (setler o sürümden önce hiç görülmemişti):
+
 | Set | Araç | Sızıntı | Zor negatiflerde yanlış maskeleme | Kişi adı F1 | TCKN F1 |
 |---|---|---:|---:|---:|---:|
-| TR-Gerçekçi v1 (116 belge, 141 değer) | **KVKK Kalkanı** | **%12,8** | **3 / 42** | **0,84** | **1,00** |
+| TR-Gerçekçi v1 (116 belge, 141 değer) | **KVKK Kalkanı v0.3.0** | **%12,8** | **3 / 42** | **0,84** | **1,00** |
 | | Presidio | %24,1 | 27 / 42 | 0,53 | 0,00 |
-| TR-NER-Elle v1 (90 belge, 58 ad) | **KVKK Kalkanı** | %17,2 | **2 / 40** | **0,89** | — |
+| TR-NER-Elle v1 (90 belge, 58 ad) | **KVKK Kalkanı v0.3.0** | %17,2 | **2 / 40** | **0,89** | — |
 | | Presidio | **%12,1** | 35 / 40 | 0,60 | — |
-| TR-PII-Bench v1 (229 belge, 348 değer) | **KVKK Kalkanı** | **%2,6** | **0 / 54** | **0,97** | **1,00** |
+| TR-PII-Bench v1 (229 belge, 348 değer) | **KVKK Kalkanı v0.3.0** | **%2,6** | **0 / 54** | **0,97** | **1,00** |
 | | Presidio | %21,8 | 25 / 54 | 0,65 | 0,00 |
+
+Ardından bu setlerin hatalarına bakılarak genel kurallar eklendi (tek ad + "bey/hanım", "Cansu'nun", JSON/CSV ad alanları, "… Köprüsü/Bulvarı" gibi kurum adlarını eleme, gizlenmiş e-posta, kart numara aralığı, rol kelimeleri). Güncel sürümle:
+
+| Set | Sızıntı | Zor negatiflerde yanlış maskeleme |
+|---|---:|---:|
+| TR-Gerçekçi v1 | %2,1 (3 / 141) | 0 / 42 |
+| TR-NER-Elle v1 | %10,3 (6 / 58) | 0 / 40 |
+| TR-PII-Bench v1 | %2,3 (8 / 348) | 0 / 54 |
+
+**Bu ikinci tablo iyimserdir:** kurallar bu setlerin hatalarını görerek yazıldı, setler artık "görülmüş"tür. Tarafsız karşılaştırma ilk tablodur.
 
 - **Presidio'nun güçlü yanı:** ad sızıntısı. Büyük harfle başlayan hemen her şeyi kişi ya da yer sayar; bu yüzden TR-NER-Elle'de daha az ad kaçırır. Bedeli, zor negatif belgelerin %64-88'inde yanlış maskeleme: "Saygılarımla", "Talep", "Ekim", sokak adları kişi olarak işaretlenir.
 - **TCKN ve VKN:** Presidio'da Türkiye'ye özgü tanıyıcı yok; sızıntı farkının büyük kısmı buradan gelir.

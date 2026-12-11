@@ -12,11 +12,13 @@ type rule struct {
 	cat      Category
 	detail   string
 	re       *regexp.Regexp
-	group    int  // capture group that holds the value (0 = whole match)
-	prio     int  // higher wins on overlap
-	edges    bool // neighbours must not be letters or digits
-	start    bool // previous rune must not be a letter or digit
-	shrink   int  // >0: on failure, retry shorter candidates down to this many bytes
+	group    int               // capture group that holds the value (0 = whole match)
+	prio     int               // higher wins on overlap
+	edges    bool              // neighbours must not be letters or digits
+	tailEdge bool              // the whole match must end at a word edge ("Ali bey" yes, "Ali beyaz" no)
+	pre      func(string) bool // cheap whole-text check; false skips the rule
+	start    bool              // previous rune must not be a letter or digit
+	shrink   int               // >0: on failure, retry shorter candidates down to this many bytes
 	valid    func(string) bool
 	context  func(text string, start int) bool
 	trimLead bool     // drop leading greeting/stop words from a name
@@ -41,13 +43,16 @@ func init() {
 func (r *rule) findAll(text string) []Finding {
 	var out []Finding
 	pos := 0
+	if r.pre != nil && !r.pre(text) {
+		return nil
+	}
 	for pos < len(text) {
 		loc := r.next(text, pos)
 		if loc == nil || loc[2*r.group] < 0 {
 			break
 		}
 		gs, ge := loc[2*r.group], loc[2*r.group+1]
-		if s, e, ok := r.accept(text, gs, ge); ok && (!r.trigger || edgeBefore(text, loc[0])) {
+		if s, e, ok := r.accept(text, gs, ge); ok && (!r.trigger || edgeBefore(text, loc[0])) && (!r.tailEdge || edgeAfter(text, loc[1])) {
 			out = append(out, Finding{Kind: r.kind, Category: r.cat, Start: s, End: e,
 				Detail: r.detail, Value: text[s:e], prio: r.prio})
 			pos = ge
@@ -251,16 +256,17 @@ var rules = []rule{
 	{kind: ADRES, cat: Kisisel, detail: "posta_kodu", prio: 30, start: true, valid: validProvince,
 		re: regexp.MustCompile(`[0-8]\d{4}[ 	]+(?:\p{Lu}\p{Ll}+[ 	]*/[ 	]*)?\p{Lu}\p{L}+`)},
 	{kind: KISI, cat: Kisisel, detail: "unvan", prio: 20, group: 1, trimLead: true, trigger: true,
-		re: regexp.MustCompile(`(?:Sayın|Ad[ıi]?[ \t]*Soyad[ıi]?|İsim|Hasta|Müşteri|Öğrenci|Personel|Bay|Bayan|Dr\.|Av\.|Prof\.|(?i:hesap[ \t]+sahibi|alıcı|gönderen|yetkili|davacı|davalı|sanık|tanık|aday|çalışan|sorumlu|veli|kiracı|ev[ \t]+sahibi|sigortalı|abone|sürücü|danışan|başvuran))[ \t]*:?[ \t]+(` + namePart + `(?:` + nameNext + `){1,2})`)},
-	{kind: KISI, cat: Kisisel, detail: "hitap", prio: 20, group: 1, trimLead: true,
-		re: regexp.MustCompile(`(` + namePart + `(?:` + nameNext + `){0,2})[ \t]+(?:Hanım|Bey)`)},
+		re: regexp.MustCompile(`(?:Sayın|Ad[ıi]?[ \t]*Soyad[ıi]?|İsim|Hasta|Müşteri|Öğrenci|öğrenci|Personel|Bay|Bayan|Dr\.|Av\.|Prof\.|Kimden|From|Saygılarımla,?|Teşekkürler,?|(?i:hesap[ \t]+sahibi|müşterimiz|arkadaşımız|avukatım|avukat|başkanı|müdürü|müdürümüz|yöneticisi|yöneticimiz|temsilci|temsilcisi|öğretmeni|doktoru|eşi|kızı|oğlu|annesi|babası|alıcı|gönderen|yetkili|davacı|davalı|sanık|tanık|aday|çalışan|sorumlu|veli|kiracı|ev[ \t]+sahibi|sigortalı|abone|sürücü|danışan|başvuran))[ \t]*:?[ \t]+(` + namePart + `(?:` + nameNext + `){1,2})`)},
+	{kind: KISI, cat: Kisisel, detail: "hitap", prio: 20, group: 1, trimLead: true, tailEdge: true,
+		re: regexp.MustCompile(`(` + namePart + `(?:` + nameNext + `){0,2})[ \t]+(?:[Hh]anım(?:efendi)?|[Bb]ey(?:efendi)?)`)},
 
 	// --- Özel nitelikli veri sinyalleri (KVKK md. 6) ---
 	withNotAfter(keywords("saglik", "kanser", "tümör", "hiv", "aids", "diyabet", "şeker hastası", "şeker hastalığı",
 		"depresyon", "şizofreni", "bipolar", "epilepsi", "hamile", "gebelik", "kürtaj", "teşhis",
 		"tanısı", "tanı kondu", "reçete", "ameliyat", "kemoterapi", "psikiyatri", "engelli",
 		"kan grubu", "hepatit", "rapor aldı", "ilaç kullan", "hastalık raporu", "sağlık raporu",
-		"heyet raporu", "istirahat raporu", "yüksek tansiyon", "kalp hastası"), "ojen"),
+		"heyet raporu", "istirahat raporu", "yüksek tansiyon", "kalp hastası",
+		"astım", "fıtık", "fıtığı", "alzheimer", "parkinson", "otizm", "böbrek yetmezliği", "kalp krizi"), "ojen"),
 	keywords("din_inanc", "dini inanç", "mezhep", "din değiştir", "ibadet"),
 	keywords("siyasi", "siyasi görüş", "parti üyesi", "parti üyeliği", "sendika"),
 	keywords("cinsel", "cinsel yönelim", "cinsel hayat", "cinsel yaşam"),

@@ -130,6 +130,10 @@ func scan(text string) []Finding {
 	}
 	spans = append(spans, scanDictNames(text)...)
 	spans = append(spans, scanModelNames(text)...)
+	spans = append(spans, scanSingleNames(text)...)
+	spans = append(spans, scanFieldNames(text)...)
+	spans = append(spans, scanObfuscatedEmails(text)...)
+	spans = dropInstitutionNames(text, spans)
 	spans = resolve(spans)
 	spans = propagateNames(text, spans)
 	spans = mergeAddresses(text, spans)

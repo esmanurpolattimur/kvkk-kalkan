@@ -91,6 +91,14 @@ func ValidCard(s string) bool {
 	if len(n) < 13 || len(n) > 19 {
 		return false
 	}
+	// Kart ağlarının numara aralıkları (IIN): 2-6 ve Troy (9792). Barkodlar
+	// (869… EAN-13) ve sipariş numaraları böylece elenir. 13 hane yalnız Visa'dır.
+	if (n[0] < 2 || n[0] > 6) && !(len(n) >= 4 && n[0] == 9 && n[1] == 7 && n[2] == 9 && n[3] == 2) {
+		return false
+	}
+	if len(n) == 13 && n[0] != 4 {
+		return false
+	}
 	allSame := true
 	for _, d := range n {
 		if d != n[0] {

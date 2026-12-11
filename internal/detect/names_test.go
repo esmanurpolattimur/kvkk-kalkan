@@ -82,3 +82,60 @@ func TestModelFindsUnknownNames(t *testing.T) {
 		}
 	}
 }
+
+func TestContextNameRules(t *testing.T) {
+	kisi := func(text string) []string {
+		var out []string
+		for _, f := range Scan(text) {
+			if f.Kind == KISI {
+				out = append(out, f.Value)
+			}
+		}
+		return out
+	}
+	for _, c := range []struct {
+		text string
+		want []string
+	}{
+		{"Cansu'nun numarası bende.", []string{"Cansu"}},
+		{"Selam Tarkan, dosya hazır.", nil}, // Tarkan sözlükte yok: tek ad tahmin edilmez
+		{"Selam Cemil, dosya hazır.", []string{"Cemil"}},
+		{"akşam Melike ile Baran gelecek", []string{"Melike", "Baran"}},
+		{"Yorum yapan: Neslihan K. — güzel ürün", []string{"Neslihan K."}},
+		{"Mustafa bey ve Aynur hanım geldi.", []string{"Mustafa", "Aynur"}},
+		{`{"ad": "Eda", "soyad": "Karakaş"}`, []string{"Eda", "Karakaş"}},
+		{"musteri_adi=Okan Yeşilkaya;sehir=Bursa", []string{"Okan Yeşilkaya"}},
+		{"Fatih Sultan Mehmet Köprüsü'nde bakım var.", nil},
+		{"Mustafa Kemal Atatürk Bulvarı'nda trafik var.", nil},
+		{"Mimar Sinan'ın eserleri.", nil},
+		{"Fatih'te bir ev aldı.", nil},
+		{"Ali beyaz gömlek giydi.", nil},
+	} {
+		got := kisi(c.text)
+		if strings.Join(got, "|") != strings.Join(c.want, "|") {
+			t.Errorf("%q: got %q want %q", c.text, got, c.want)
+		}
+	}
+}
+
+func TestObfuscatedEmailAndBarcode(t *testing.T) {
+	has := func(text string, k Kind) bool {
+		for _, f := range Scan(text) {
+			if f.Kind == k {
+				return true
+			}
+		}
+		return false
+	}
+	for _, s := range []string{"ayse [at] ornek [dot] com", "ayse(at)ornek.com", "ali {AT} firma {nokta} com {nokta} tr"} {
+		if !has("Bana "+s+" adresinden yaz.", EPOSTA) {
+			t.Errorf("gizlenmiş e-posta bulunamadı: %q", s)
+		}
+	}
+	if has("barkod 8690504012345, stok 12", KART) {
+		t.Error("EAN-13 barkodu kart sanıldı")
+	}
+	if !has("kart 4111 1111 1111 1111", KART) || !has("Troy 9792 0300 0000 0000", KART) {
+		t.Error("geçerli kart bulunamadı")
+	}
+}
