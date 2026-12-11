@@ -18,6 +18,8 @@ Türkçe kişisel veri tespiti için etiketli, yeniden üretilebilir bir test se
 | `uret/` | Şablonları geçerli checksum'lı sentetik değerlerle dolduran üretici |
 | `veri/tr-pii-bench-v1.tsv` | Üretilmiş veri (tohum 42) |
 | `veri/tr-ner-elle-v1.tsv` | TR-NER-Elle v1: elle yazılmış, şablonsuz 50 cümle (58 kişi adı) ve 40 zor negatif. Hiçbir modelin eğitiminde kullanılmaz |
+| `kaynak/gercekci.txt`, `veri/tr-gercekci-v1.tsv` | TR-Gerçekçi v1: elle yazılmış 74 karma metin (e-posta, sohbet, destek kaydı, CRM, JSON, CSV, log, kod; Türkçe ve İngilizce karışık) ve 42 zor negatif. Değerler `kaynak/gercekci_uret.py` ile dolduruldu |
+| `presidio/` | Presidio çalıştırıcısı ve çıktıları; karşılaştırma: `KARSILASTIRMA.md` |
 | `SONUCLAR.md` | KVKK Kalkanı'nın güncel sonuçları (iki set) |
 
 Format: `grup <TAB> alan <TAB> id <TAB> metin`, değerler satır içinde `[[TUR|değer]]` olarak etiketli.
@@ -28,6 +30,8 @@ Format: `grup <TAB> alan <TAB> id <TAB> metin`, değerler satır içinde `[[TUR|
 go run ./bench/uret -tohum 42 > bench/veri/tr-pii-bench-v1.tsv   # yeniden üret (CI aynı çıktıyı doğrular)
 go run ./cmd/kalkan olc -hatalar 20                               # ölç ve hataları listele
 go run ./cmd/kalkan olc -hatalar 20 bench/veri/tr-ner-elle-v1.tsv  # bağımsız ad seti
+go run ./cmd/kalkan olc -hatalar 20 bench/veri/tr-gercekci-v1.tsv  # karma gerçekçi set
+go run ./cmd/kalkan olc -tahmin presidio/sonuc/tr-gercekci-v1.jsonl bench/veri/tr-gercekci-v1.tsv  # başka aracın tahminleri
 ```
 
 ## Puanlama

@@ -2,3 +2,4 @@
 *.go text eol=lf
 *.txt text eol=lf
 *.ner binary
+*.jsonl text eol=lf

@@ -181,6 +181,19 @@ Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dış�
 go run ./cmd/kalkan olc -hatalar 20
 ```
 
+### Presidio ile karşılaştırma
+
+Aynı setlerde, aynı puanlamayla, Microsoft Presidio'nun Türkçe için açılmış hazır kurulumuna karşı:
+
+| Set | | Sızıntı | Zor negatiflerde yanlış maskeleme |
+|---|---|---:|---:|
+| TR-Gerçekçi v1 (e-posta, sohbet, kayıt, JSON, log) | **KVKK Kalkanı** | **%12,8** | **3 / 42** |
+| | Presidio | %24,1 | 27 / 42 |
+| TR-PII-Bench v1 | **KVKK Kalkanı** | **%2,6** | **0 / 54** |
+| | Presidio | %21,8 | 25 / 54 |
+
+Presidio'da TCKN/VKN tanıyıcısı ve Türkçe model yoktur; büyük harfli kelimeleri kolayca kişi sayar. Ayrıntı, ad setindeki sonuç (orada Presidio daha az ad kaçırıyor) ve yeniden üretme: [`bench/KARSILASTIRMA.md`](bench/KARSILASTIRMA.md).
+
 ### Kişi adları: gömülü model
 
 Sözlüğe ek olarak, saf Go ile yazılmış küçük bir istatistiksel ad tanıyıcı ([`internal/ner`](internal/ner/)) çalışır: ortalamalı algılayıcı, karakter üçlüleri, ek ve bağlam özellikleri. Model ikili dosyaya gömülüdür (52 KB). CGo, ek çalışma zamanı ya da indirme gerekmez. Yalnız en az iki kelimelik büyük harfli adları işaretler. Sözlük ve bağlam kuralları çakışmada önceliklidir.
@@ -250,7 +263,8 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 - [x] Maskeleme kasasının diskte şifreli tutulması (AES-256-GCM, kripto-imha)
 - [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
 - [x] Elle yazılmış bağımsız ad seti (TR-NER-Elle v1, küçük)
-- [ ] Daha büyük, gerçek metinlerden etiketlenmiş test seti; Presidio ile karşılaştırma
+- [x] Karma gerçekçi test seti (TR-Gerçekçi v1) ve Presidio karşılaştırması
+- [ ] Dışarıdan katkıyla, gerçek metinlerden etiketlenmiş test seti
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
 

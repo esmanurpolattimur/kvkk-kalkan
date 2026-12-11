@@ -1,0 +1,120 @@
+# TR-Gerçekçi v1 kaynak metni. Biçim: grup | alan | metin
+# {TCKN} {VKN} {IBAN} {IBANG} {KART} {KARTG} {KARTT}: geçerli sentetik değer; {X...}: checksum'ı bozuk değer.
+# Üretmek için: python bench/kaynak/gercekci_uret.py bench/kaynak/gercekci.txt bench/veri/tr-gercekci-v1.tsv
+
+pozitif | eposta | Merhaba, iade için hesap bilgilerimi iletiyorum: [[IBAN|{IBANG}]] — hesap sahibi [[KISI|Gonca Yaşar]]. Kolay gelsin.
+pozitif | eposta | Sayın ilgili, kimlik numaram [[TCKN|{TCKN}]], poliçe yenilemesi hakkında bilgi almak istiyorum. Bana [[TELEFON|0532 418 27 90]] numarasından ulaşabilirsiniz.
+pozitif | eposta | Kimden: [[KISI|Ufuk Bayraktar]] <[[EPOSTA|ufuk.bayraktar@karyapi.com.tr]]>  Kime: [[EPOSTA|muhasebe@karyapi.com.tr]]  Konu: Ekim hakedişi
+pozitif | eposta | Hocam selamlar, tezin son halini [[EPOSTA|n.ozkara@ogr.deu.edu.tr]] adresime atar mısınız? [[KISI|Nil Özkara]]
+pozitif | eposta | Fatura bilgileri: [[KISI|Zafer Kılınç]], VKN [[VKN|{VKN}]], adres [[ADRES|Kazım Dirik Mah. 372. Sok. No:8 D:3 Bornova/İzmir]].
+pozitif | eposta | Ekte maaş hesabımın bilgileri var. IBAN: [[IBAN|{IBAN}]] Banka: Ziraat, Şube: Kızılay
+pozitif | eposta | İyi günler, kargomu [[ADRES|Bahçelievler Mahallesi 7. Cadde No: 14/2 Çankaya/Ankara]] yerine iş adresime gönderebilir misiniz?
+pozitif | eposta | Saygılarımla, [[KISI|Derya Kalkavan]] — İnsan Kaynakları Uzmanı — T: [[TELEFON|+90 216 555 34 12]]
+pozitif | eposta | Velisi olduğum öğrenci [[KISI|Atlas Demirkol]] için yazıyorum, bugün [[OZEL|astım]] krizi nedeniyle okula gelemeyecek.
+pozitif | eposta | Avukatım [[KISI|Selçuk Öztan]] ile görüştüm, dava dosyasının bir örneğini [[EPOSTA|selcuk@oztanhukuk.av.tr]] adresine gönderebilirsiniz.
+pozitif | sohbet | abi iban atıyorum [[IBAN|{IBAN}]] yarın akşama kadar gönderirsen süper
+pozitif | sohbet | [[KISI|Cansu]]'nun numarası [[TELEFON|0555 207 11 48]] bu arada, sen ara istersen
+pozitif | sohbet | tamamdır, kart no [[KART|{KARTG}]] son kullanma 08/28, sen öde ben sana atarım
+pozitif | sohbet | [[KISI|Yusuf Kaplan]] hocanın maili neydi ya, [[EPOSTA|ykaplan@itu.edu.tr]] mi
+pozitif | sohbet | annemin tc si [[TCKN|{TCKN}]] randevu alırken lazım oluyor, kaydet bunu
+pozitif | sohbet | ev adresim [[ADRES|Fenerbahçe Mah. Bağdat Cad. No:221 D:7 Kadıköy/İstanbul]], kargoyu oraya yolla
+pozitif | sohbet | [[KISI|Onur Sezgin]] dün hastaneye yatmış, [[OZEL|kemoterapi]] başlamış, haberin olsun
+pozitif | sohbet | akşam [[KISI|Melike]] ile [[KISI|Baran]] da gelecek, masayı 6 kişilik ayırttım
+pozitif | sohbet | şu numarayı ara bi: [[TELEFON|05442319870]] adı [[KISI|Taylan Gürsoy]], tesisatçı
+pozitif | sohbet | ya [[KISI|Gizem Aktaş]] yine toplantıya geç kaldı, [[KISI|Okan]] bey çok kızdı
+pozitif | destek | Talep #48213 — Müşteri: [[KISI|Remzi Coşkun]], Tel: [[TELEFON|(0312) 447 82 19]], Sorun: modem ışığı kırmızı yanıyor.
+pozitif | destek | Müşteri kart numarasını yazdı: [[KART|{KARTT}]]. Lütfen bu kaydı maskeleyerek iletin.
+pozitif | destek | Abone [[KISI|Hatice Erol]] ([[TCKN|{TCKN}]]) taşınma nedeniyle aboneliğin [[ADRES|Yenişehir Mah. Atatürk Bulvarı No:45 Merkez/Kayseri]] adresine aktarılmasını istiyor.
+pozitif | destek | Arayan kişi kendini [[KISI|Sami Uçar]] olarak tanıttı, doğum tarihi ve TCKN ile doğrulandı.
+pozitif | destek | Geri arama: [[TELEFON|+905367781204]] — [[KISI|Esra Yüce]], fatura itirazı
+pozitif | destek | Kullanıcı e-postası [[EPOSTA|kaan_2001@hotmail.com]], şifre sıfırlama bağlantısı ulaşmamış.
+pozitif | destek | Son 3 siparişin teslimat adresi: [[ADRES|Cumhuriyet Mah. Gazi Cad. No:31 Tepebaşı/Eskişehir]]
+pozitif | destek | Para iadesi [[KISI|Nurcan Bilgin]] adına [[IBAN|{IBANG}]] hesabına yapılacak, onay bekleniyor.
+pozitif | crm | Ad Soyad: [[KISI|Bülent Arıkan]] | Telefon: [[TELEFON|0 532 690 14 27]] | Şehir: Antalya | Segment: Altın
+pozitif | crm | Yetkili: [[KISI|Pınar Sezer]], Firma VKN: [[VKN|{VKN}]], e-posta: [[EPOSTA|pinar.sezer@sezerlojistik.com]]
+pozitif | crm | Not: [[KISI|İlhan Ateş]] fiyat teklifini beğenmedi, haftaya [[KISI|Serap]] hanım tekrar arayacak.
+pozitif | crm | Müşteri temsilcisi [[KISI|Kübra Tan]], müşteri [[KISI|Recep Yalçın]], görüşme süresi 12 dk.
+pozitif | json | {"musteri": {"ad": "[[KISI|Eda]]", "soyad": "[[KISI|Karakaş]]", "tckn": "[[TCKN|{TCKN}]]", "tel": "[[TELEFON|5321234470]]"}}
+pozitif | json | {"name": "[[KISI|Barış Tekin]]", "email": "[[EPOSTA|baris.tekin@gmail.com]]", "iban": "[[IBAN|{IBAN}]]"}
+pozitif | json | [{"id": 18, "full_name": "[[KISI|Elçin Sarı]]", "phone": "[[TELEFON|+90 533 820 4417]]"}, {"id": 19, "full_name": "[[KISI|Mert Kahraman]]", "phone": "[[TELEFON|+90 542 119 0035]]"}]
+pozitif | json | {"odeme": {"kart": "[[KART|{KART}]]", "skt": "11/27", "tutar": 1249.90}}
+pozitif | csv | [[KISI|Tuğba Er]];[[TCKN|{TCKN}]];[[TELEFON|05061234588]];Adana
+pozitif | csv | 2024-03-11,[[KISI|Volkan Aksoy]],[[EPOSTA|volkan.aksoy@firma.com]],Satış,Ankara
+pozitif | csv | "[[KISI|Serdar Polat]]","[[IBAN|{IBAN}]]","4.250,00 TL","Kasım primi"
+pozitif | log | 2025-11-02T09:14:55Z INFO login ok user=[[EPOSTA|ahmet.kurtulus@sirket.com.tr]] ip=10.0.4.17
+pozitif | log | WARN odeme reddedildi kart=[[KART|{KART}]] neden=yetersiz_bakiye
+pozitif | log | DEBUG kayit olusturuldu tckn=[[TCKN|{TCKN}]] ad="[[KISI|Furkan Demirel]]"
+pozitif | kod | const testKullanici = { ad: "[[KISI|Sinan Ateşli]]", tel: "[[TELEFON|0 (543) 771 20 09]]" };
+pozitif | kod | INSERT INTO musteri (ad, tckn) VALUES ('[[KISI|Gülay Erten]]', '[[TCKN|{TCKN}]]');
+pozitif | kod | # iletişim: [[EPOSTA|dev.ops@kalkanyazilim.com]] / sorumlu [[KISI|Batuhan Er]]
+pozitif | ik | Aday: [[KISI|Merve Nur Çakır]], Telefon: [[TELEFON|0545 330 72 18]], Pozisyon: Muhasebe Uzmanı, Beklenti: 45.000 TL
+pozitif | ik | [[KISI|Levent Oktay]] için işten ayrılış bildirimi hazırlandı, son çalışma günü 30 Kasım.
+pozitif | ik | Bordro hatası: [[KISI|Şule Karaman]] ([[TCKN|{TCKN}]]) Kasım maaşı [[IBAN|{IBAN}]] yerine eski hesaba yatmış.
+pozitif | ik | [[KISI|Cengiz Uysal]] doktor raporu getirdi, [[OZEL|bel fıtığı]] nedeniyle 10 gün istirahat.
+pozitif | ik | Referans: [[KISI|Ayten Doğru]], eski yöneticisi, [[TELEFON|0212 444 18 92]]
+pozitif | saglik | Hasta [[KISI|Kemal Sağlam]], 64 yaş, [[OZEL|tip 2 diyabet]] ve [[OZEL|hipertansiyon]] öyküsü mevcut.
+pozitif | saglik | Randevu: [[KISI|Aysel Turan]], TC [[TCKN|{TCKN}]], Kardiyoloji, 14.30
+pozitif | saglik | [[KISI|Doğan Yurtsever]] [[OZEL|HIV]] testi sonucu için tekrar aranacak.
+pozitif | saglik | Eşi [[KISI|Feyza Yurtsever]] refakatçi, iletişim [[TELEFON|0541 778 02 66]]
+pozitif | hukuk | Müvekkil [[KISI|Arif Çelebi]] ([[TCKN|{TCKN}]]) adına icra takibi başlatılmıştır.
+pozitif | hukuk | Borçlu [[KISI|Nevin Akgül]], adres: [[ADRES|Mimar Sinan Mah. Uğur Sok. No:3 Üsküdar/İstanbul]], borç tutarı 18.400 TL.
+pozitif | hukuk | Kira bedeli her ayın 5'inde [[IBAN|{IBANG}]] numaralı hesaba yatırılacaktır. Kiraya veren: [[KISI|Hikmet Soylu]]
+pozitif | hukuk | Tanık [[KISI|Oya Gürel]] ifadesinde sanığı tanımadığını söyledi.
+pozitif | banka | Havale açıklaması: [[KISI|Ercan Duman]] kira Kasım. Alıcı IBAN [[IBAN|{IBAN}]]
+pozitif | banka | Kredi başvurusu: [[KISI|Seher Koca]], TCKN [[TCKN|{TCKN}]], aylık gelir 32.000 TL, cep [[TELEFON|05372221940]]
+pozitif | banka | Kartınız ([[KART|{KARTG}]]) ile 1.250 TL tutarında işlem yapılmıştır.
+pozitif | banka | Hesap sahibi: [[KISI|Gökhan Sevinç]] — Vergi no: [[VKN|{VKN}]]
+pozitif | eticaret | Teslimat: [[KISI|Ezgi Polater]], [[ADRES|Atakent Mah. 221. Sok. No:5 Daire 12 Küçükçekmece/İstanbul]], [[TELEFON|0532 901 44 17]]
+pozitif | eticaret | Siparişiniz kargoya verildi. Alıcı: [[KISI|Hüsnü Başaran]] Takip no: 7280019345521
+pozitif | eticaret | Yorum yapan: [[KISI|Neslihan K.]] — Ürün beklediğimden hızlı geldi.
+pozitif | eticaret | Fatura adresi: [[ADRES|Kocatepe Mah. Mithatpaşa Cad. No:12 Çankaya/Ankara]], VKN [[VKN|{VKN}]]
+pozitif | karma | Selam [[KISI|Tarkan]], dün konuştuğumuz gibi [[KISI|Zerrin Aydemir]]'in dosyasını sana bıraktım.
+pozitif | karma | [[KISI|Ömer Faruk Tekeli]] ve eşi [[KISI|Rabia Tekeli]] noter randevusuna gelmedi.
+pozitif | karma | Kimlik fotokopisinde TC no [[TCKN|{TCKN}]] okunuyor, ad [[KISI|Kadir Bozdağ]].
+pozitif | karma | Lütfen [[EPOSTA|bilgi@ozkanmimarlik.com]] yerine doğrudan [[KISI|Hande Özkan]]'a yazın: [[EPOSTA|hande@ozkanmimarlik.com]]
+pozitif | karma | Kayıt: [[KISI|Ayse Gul Yildirim]], tel [[TELEFON|0533 612 08 41]] (Türkçe karakter olmadan girilmiş)
+pozitif | karma | Customer [[KISI|Emre Şimşek]] asked for a refund to [[IBAN|{IBAN}]], please process today.
+pozitif | karma | Please summarize: "[[KISI|Deniz Akçay]] (TC [[TCKN|{TCKN}]]) şikayetini [[TELEFON|0 530 455 66 71]] üzerinden iletti."
+pozitif | karma | [[KISI|Mustafa]] bey, [[KISI|Aynur]] hanım ve [[KISI|Cemil]] bey toplantıya katıldı.
+zor_negatif | eticaret | Sipariş numaranız 40219873365, kargo takip kodu 1Z999AA10123456784.
+zor_negatif | eticaret | Ürün kodu TR-4471-0021, barkod 8690504012345, stok 120 adet.
+zor_negatif | eticaret | Kampanya kodu YAZ2025 ile 250 TL indirim! Müşteri hizmetleri 444 0 444.
+zor_negatif | banka | Geçersiz IBAN örneği: {XIBAN} (kontrol basamağı hatalı)
+zor_negatif | banka | Test kartı denemesi {XKART} reddedildi.
+zor_negatif | banka | Hatalı TC girişi: {XTCKN}, lütfen tekrar deneyin.
+zor_negatif | banka | Ziraat Bankası Kızılay Şubesi şube kodu 0798, swift TCZBTR2A.
+zor_negatif | kurum | Türk Telekom ve Turkcell ortak altyapı protokolü imzaladı.
+zor_negatif | kurum | Sağlık Bakanlığı İl Sağlık Müdürlüğü duyurusu: aşı takvimi güncellendi.
+zor_negatif | kurum | Ege Üniversitesi Hastanesi'nin yeni poliklinik binası açıldı.
+zor_negatif | kurum | Anadolu Ajansı'nın haberine göre Merkez Bankası faizi sabit tuttu.
+zor_negatif | yer | Kızılay Meydanı'ndan Sıhhiye'ye kadar yol çalışması var.
+zor_negatif | yer | Bodrum Yalıkavak Marina'da tekne festivali yapılacak.
+zor_negatif | yer | Karadeniz Sahil Yolu heyelan nedeniyle kapandı.
+zor_negatif | kod | func (s *Server) HandleLogin(w http.ResponseWriter, r *http.Request) { s.Log.Info("giris") }
+zor_negatif | kod | version: 3.12.4, build: 20251102.1, commit: 9f3c2a1d4b5e
+zor_negatif | kod | SELECT Ad, Soyad, Sehir FROM Musteriler WHERE Sehir = 'Ankara' ORDER BY Ad;
+zor_negatif | kod | sha256: 3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b
+zor_negatif | log | 2025-11-02T09:14:55Z INFO istek tamamlandi sure=124ms durum=200 bayt=48211
+zor_negatif | log | ERROR baglanti zaman asimi host=db-01.internal port=5432 deneme=3
+zor_negatif | baslik | Kişisel Verilerin Korunması Kanunu Aydınlatma Metni
+zor_negatif | baslik | Satış Sonrası Destek Süreçleri ve Sorumluluklar
+zor_negatif | baslik | Yıllık Faaliyet Raporu 2024 — Yönetim Kurulu Başkanı'nın Mesajı
+zor_negatif | dil | Deniz kenarında yürüyüş yaptık, hava çok güzeldi.
+zor_negatif | dil | Umut her zaman vardır, yeter ki vazgeçme.
+zor_negatif | dil | Barış ve huzur dolu bir yıl diliyoruz.
+zor_negatif | dil | Güneş batarken Yıldız Tepesi'ne çıktık.
+zor_negatif | dil | Sevgi, saygı ve hoşgörü okulumuzun temel değerleridir.
+zor_negatif | tarih | Toplantı 12.03.2025 saat 14:30'da, Zoom bağlantısı takvimde.
+zor_negatif | tarih | Son ödeme tarihi 15/11/2025, tutar 1.847,35 TL.
+zor_negatif | sayi | Nüfus 85.372.377, yıllık büyüme %0,34.
+zor_negatif | sayi | Koordinatlar: 39.9334, 32.8597 — rakım 938 m.
+zor_negatif | sayi | Seri no: 5543 2210 9981 0034 (cihaz etiketi)
+zor_negatif | tarihi | Mustafa Kemal Atatürk Bulvarı'nda trafik yoğun.
+zor_negatif | tarihi | Yavuz Sultan Selim Köprüsü geçiş ücreti zamlandı.
+zor_negatif | tarihi | Mimar Sinan'ın eserleri arasında Selimiye Camii öne çıkar.
+zor_negatif | urun | Mavi Jeans yeni sezon koleksiyonunu tanıttı.
+zor_negatif | urun | Altın fiyatları gram başına 2.950 TL'ye yükseldi.
+zor_negatif | urun | Kartal Yuvası Kamp Alanı rezervasyonları açıldı.
+zor_negatif | karma | Sayın Müşterimiz, şifrenizi kimseyle paylaşmayın.
+zor_negatif | karma | Değerli Velilerimiz, veli toplantısı cuma günüdür.
+zor_negatif | karma | Bu e-posta otomatik olarak gönderilmiştir, lütfen yanıtlamayın.

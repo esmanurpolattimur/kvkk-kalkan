@@ -21,6 +21,9 @@ jobs:
       - name: TR-PII-Bench yeniden üretilebilir mi
         if: runner.os == 'Linux'
         run: go run ./bench/uret -tohum 42 | diff - bench/veri/tr-pii-bench-v1.tsv
+      - name: TR-Gerçekçi yeniden üretilebilir mi
+        if: runner.os == 'Linux'
+        run: python3 bench/kaynak/gercekci_uret.py bench/kaynak/gercekci.txt /tmp/g.tsv && diff /tmp/g.tsv bench/veri/tr-gercekci-v1.tsv
       - name: TR-PII-Bench
         if: runner.os == 'Linux'
         run: go run ./cmd/kalkan olc -hatalar 50 >> "$GITHUB_STEP_SUMMARY"

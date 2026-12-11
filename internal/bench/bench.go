@@ -143,6 +143,12 @@ func overlap(a0, a1, b0, b1 int) bool { return a0 < b1 && b0 < a1 }
 // gold spans whose bounds were hit exactly. Leaked measures privacy
 // directly: gold values left without any mask.
 func Evaluate(exs []Example) Result {
+	return EvaluateWith(exs, func(ex Example) []detect.Finding { return detect.Scan(ex.Text) })
+}
+
+// EvaluateWith scores the findings of any detector (e.g. another tool's
+// predictions loaded from a file) with the same rules as Evaluate.
+func EvaluateWith(exs []Example, scan func(Example) []detect.Finding) Result {
 	r := Result{Spans: map[detect.Kind]*Stats{}, Signals: map[detect.Kind]*Stats{}, Groups: map[string]*Stats{}}
 	get := func(m map[detect.Kind]*Stats, k detect.Kind) *Stats {
 		if m[k] == nil {
@@ -159,7 +165,13 @@ func Evaluate(exs []Example) Result {
 		}
 		var preds []detect.Finding
 		predSignal := map[detect.Kind]bool{}
-		for _, f := range detect.Scan(ex.Text) {
+		for _, f := range scan(ex) {
+			if f.End > len(ex.Text) {
+				f.End = len(ex.Text)
+			}
+			if f.Value == "" && f.Start < f.End {
+				f.Value = ex.Text[f.Start:f.End]
+			}
 			if f.Kind.Maskable() {
 				preds = append(preds, f)
 			} else {

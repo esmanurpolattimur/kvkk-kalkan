@@ -1,0 +1,116 @@
+{"id": "g001", "bulgular": [{"tur": "IBAN", "bas": 50, "son": 82}, {"tur": "KISI", "bas": 100, "son": 112}]}
+{"id": "g002", "bulgular": [{"tur": "TELEFON", "bas": 100, "son": 114}]}
+{"id": "g003", "bulgular": [{"tur": "EPOSTA", "bas": 24, "son": 53}, {"tur": "EPOSTA", "bas": 62, "son": 85}, {"tur": "ADRES", "bas": 56, "son": 60}, {"tur": "ADRES", "bas": 62, "son": 85}, {"tur": "KISI", "bas": 93, "son": 97}]}
+{"id": "g004", "bulgular": [{"tur": "EPOSTA", "bas": 33, "son": 56}, {"tur": "ADRES", "bas": 83, "son": 94}]}
+{"id": "g005", "bulgular": [{"tur": "KISI", "bas": 18, "son": 33}, {"tur": "KISI", "bas": 57, "son": 73}, {"tur": "ADRES", "bas": 94, "son": 101}, {"tur": "ADRES", "bas": 102, "son": 108}]}
+{"id": "g006", "bulgular": [{"tur": "IBAN", "bas": 44, "son": 70}, {"tur": "ADRES", "bas": 86, "son": 91}, {"tur": "ADRES", "bas": 93, "son": 102}]}
+{"id": "g007", "bulgular": [{"tur": "KISI", "bas": 22, "son": 45}, {"tur": "ADRES", "bas": 64, "son": 72}, {"tur": "ADRES", "bas": 73, "son": 79}]}
+{"id": "g008", "bulgular": [{"tur": "KISI", "bas": 0, "son": 14}, {"tur": "KISI", "bas": 16, "son": 30}, {"tur": "TELEFON", "bas": 69, "son": 86}]}
+{"id": "g009", "bulgular": []}
+{"id": "g010", "bulgular": [{"tur": "EPOSTA", "bas": 76, "son": 99}]}
+{"id": "g011", "bulgular": [{"tur": "IBAN", "bas": 19, "son": 45}]}
+{"id": "g012", "bulgular": [{"tur": "TELEFON", "bas": 20, "son": 34}]}
+{"id": "g013", "bulgular": [{"tur": "KISI", "bas": 0, "son": 9}, {"tur": "KISI", "bas": 59, "son": 76}]}
+{"id": "g014", "bulgular": [{"tur": "EPOSTA", "bas": 38, "son": 56}, {"tur": "KISI", "bas": 0, "son": 12}]}
+{"id": "g015", "bulgular": []}
+{"id": "g016", "bulgular": [{"tur": "KISI", "bas": 28, "son": 39}, {"tur": "ADRES", "bas": 52, "son": 61}, {"tur": "ADRES", "bas": 62, "son": 71}]}
+{"id": "g017", "bulgular": [{"tur": "KISI", "bas": 0, "son": 11}]}
+{"id": "g018", "bulgular": [{"tur": "KISI", "bas": 18, "son": 23}]}
+{"id": "g019", "bulgular": [{"tur": "ADRES", "bas": 0, "son": 17}, {"tur": "KISI", "bas": 39, "son": 53}, {"tur": "TELEFON", "bas": 22, "son": 33}]}
+{"id": "g020", "bulgular": [{"tur": "KISI", "bas": 3, "son": 15}, {"tur": "KISI", "bas": 46, "son": 50}]}
+{"id": "g021", "bulgular": [{"tur": "KISI", "bas": 0, "son": 5}, {"tur": "KISI", "bas": 28, "son": 41}, {"tur": "ADRES", "bas": 43, "son": 46}, {"tur": "TELEFON", "bas": 48, "son": 64}]}
+{"id": "g022", "bulgular": [{"tur": "KART", "bas": 36, "son": 55}]}
+{"id": "g023", "bulgular": [{"tur": "ADRES", "bas": 64, "son": 78}, {"tur": "ADRES", "bas": 80, "son": 110}, {"tur": "ADRES", "bas": 111, "son": 118}]}
+{"id": "g024", "bulgular": [{"tur": "KISI", "bas": 0, "son": 6}, {"tur": "KISI", "bas": 21, "son": 31}]}
+{"id": "g025", "bulgular": [{"tur": "KISI", "bas": 0, "son": 4}, {"tur": "KISI", "bas": 30, "son": 40}, {"tur": "TELEFON", "bas": 12, "son": 25}]}
+{"id": "g026", "bulgular": [{"tur": "EPOSTA", "bas": 23, "son": 44}, {"tur": "KISI", "bas": 0, "son": 11}]}
+{"id": "g027", "bulgular": [{"tur": "KISI", "bas": 34, "son": 48}, {"tur": "KISI", "bas": 50, "son": 58}, {"tur": "KISI", "bas": 66, "son": 76}, {"tur": "KISI", "bas": 77, "son": 87}]}
+{"id": "g028", "bulgular": [{"tur": "IBAN", "bas": 33, "son": 65}, {"tur": "KART", "bas": 43, "son": 62}, {"tur": "KISI", "bas": 12, "son": 25}]}
+{"id": "g029", "bulgular": [{"tur": "KISI", "bas": 10, "son": 25}, {"tur": "ADRES", "bas": 55, "son": 61}, {"tur": "ADRES", "bas": 63, "son": 70}, {"tur": "TELEFON", "bas": 37, "son": 52}]}
+{"id": "g030", "bulgular": [{"tur": "EPOSTA", "bas": 55, "son": 84}, {"tur": "KISI", "bas": 9, "son": 21}, {"tur": "TELEFON", "bas": 34, "son": 44}]}
+{"id": "g031", "bulgular": [{"tur": "KISI", "bas": 5, "son": 17}, {"tur": "KISI", "bas": 54, "son": 59}]}
+{"id": "g032", "bulgular": [{"tur": "KISI", "bas": 43, "son": 57}]}
+{"id": "g033", "bulgular": [{"tur": "TELEFON", "bas": 78, "son": 88}]}
+{"id": "g034", "bulgular": [{"tur": "EPOSTA", "bas": 36, "son": 57}, {"tur": "IBAN", "bas": 69, "son": 95}]}
+{"id": "g035", "bulgular": [{"tur": "TELEFON", "bas": 51, "son": 67}, {"tur": "TELEFON", "bas": 122, "son": 138}]}
+{"id": "g036", "bulgular": [{"tur": "KART", "bas": 20, "son": 36}]}
+{"id": "g037", "bulgular": [{"tur": "TELEFON", "bas": 22, "son": 33}]}
+{"id": "g038", "bulgular": [{"tur": "EPOSTA", "bas": 24, "son": 46}, {"tur": "ADRES", "bas": 47, "son": 54}, {"tur": "ADRES", "bas": 55, "son": 61}]}
+{"id": "g039", "bulgular": [{"tur": "IBAN", "bas": 16, "son": 42}]}
+{"id": "g040", "bulgular": [{"tur": "EPOSTA", "bas": 35, "son": 68}]}
+{"id": "g041", "bulgular": [{"tur": "KART", "bas": 27, "son": 43}]}
+{"id": "g042", "bulgular": [{"tur": "KISI", "bas": 52, "son": 59}]}
+{"id": "g043", "bulgular": [{"tur": "TELEFON", "bas": 51, "son": 68}]}
+{"id": "g044", "bulgular": [{"tur": "ADRES", "bas": 31, "son": 37}]}
+{"id": "g045", "bulgular": [{"tur": "EPOSTA", "bas": 13, "son": 38}, {"tur": "KISI", "bas": 49, "son": 56}]}
+{"id": "g046", "bulgular": [{"tur": "ADRES", "bas": 6, "son": 23}, {"tur": "ADRES", "bas": 25, "son": 32}, {"tur": "ADRES", "bas": 78, "son": 86}, {"tur": "TELEFON", "bas": 34, "son": 48}]}
+{"id": "g047", "bulgular": [{"tur": "KISI", "bas": 0, "son": 12}, {"tur": "KISI", "bas": 86, "son": 92}]}
+{"id": "g048", "bulgular": [{"tur": "IBAN", "bas": 59, "son": 85}, {"tur": "KISI", "bas": 0, "son": 6}, {"tur": "KISI", "bas": 16, "son": 29}]}
+{"id": "g049", "bulgular": [{"tur": "KISI", "bas": 0, "son": 12}]}
+{"id": "g050", "bulgular": [{"tur": "TELEFON", "bas": 42, "son": 56}]}
+{"id": "g051", "bulgular": [{"tur": "KISI", "bas": 6, "son": 19}, {"tur": "ADRES", "bas": 71, "son": 77}]}
+{"id": "g052", "bulgular": [{"tur": "ADRES", "bas": 0, "son": 7}, {"tur": "ADRES", "bas": 9, "son": 20}, {"tur": "ADRES", "bas": 22, "son": 36}, {"tur": "ADRES", "bas": 38, "son": 49}]}
+{"id": "g053", "bulgular": [{"tur": "KISI", "bas": 0, "son": 16}]}
+{"id": "g054", "bulgular": [{"tur": "KISI", "bas": 0, "son": 20}, {"tur": "TELEFON", "bas": 43, "son": 57}]}
+{"id": "g055", "bulgular": [{"tur": "KISI", "bas": 0, "son": 22}]}
+{"id": "g056", "bulgular": [{"tur": "ADRES", "bas": 0, "son": 20}, {"tur": "KISI", "bas": 29, "son": 44}, {"tur": "KISI", "bas": 46, "son": 55}, {"tur": "ADRES", "bas": 62, "son": 71}, {"tur": "ADRES", "bas": 72, "son": 81}]}
+{"id": "g057", "bulgular": [{"tur": "IBAN", "bas": 29, "son": 61}, {"tur": "KART", "bas": 34, "son": 53}, {"tur": "KISI", "bas": 0, "son": 4}, {"tur": "ADRES", "bas": 98, "son": 104}, {"tur": "KISI", "bas": 112, "son": 124}]}
+{"id": "g058", "bulgular": [{"tur": "KISI", "bas": 0, "son": 17}]}
+{"id": "g059", "bulgular": [{"tur": "IBAN", "bas": 60, "son": 86}, {"tur": "KISI", "bas": 22, "son": 33}, {"tur": "KISI", "bas": 39, "son": 45}]}
+{"id": "g060", "bulgular": [{"tur": "KISI", "bas": 0, "son": 5}, {"tur": "TELEFON", "bas": 76, "son": 87}]}
+{"id": "g061", "bulgular": [{"tur": "KART", "bas": 12, "son": 31}, {"tur": "KISI", "bas": 0, "son": 10}]}
+{"id": "g062", "bulgular": [{"tur": "KISI", "bas": 0, "son": 5}, {"tur": "KISI", "bas": 14, "son": 29}, {"tur": "TELEFON", "bas": 44, "son": 54}]}
+{"id": "g063", "bulgular": [{"tur": "KISI", "bas": 10, "son": 22}, {"tur": "KISI", "bas": 24, "son": 35}, {"tur": "ADRES", "bas": 52, "son": 57}, {"tur": "ADRES", "bas": 78, "son": 87}, {"tur": "TELEFON", "bas": 89, "son": 103}]}
+{"id": "g064", "bulgular": [{"tur": "KISI", "bas": 0, "son": 12}, {"tur": "KISI", "bas": 39, "son": 55}]}
+{"id": "g065", "bulgular": [{"tur": "KISI", "bas": 13, "son": 24}]}
+{"id": "g066", "bulgular": [{"tur": "ADRES", "bas": 15, "son": 27}, {"tur": "ADRES", "bas": 29, "son": 44}, {"tur": "ADRES", "bas": 52, "son": 60}, {"tur": "ADRES", "bas": 61, "son": 67}, {"tur": "ADRES", "bas": 69, "son": 72}]}
+{"id": "g067", "bulgular": [{"tur": "KISI", "bas": 0, "son": 12}, {"tur": "KISI", "bas": 39, "son": 56}]}
+{"id": "g068", "bulgular": [{"tur": "KISI", "bas": 0, "son": 18}, {"tur": "ADRES", "bas": 27, "son": 39}]}
+{"id": "g069", "bulgular": [{"tur": "KISI", "bas": 52, "son": 65}]}
+{"id": "g070", "bulgular": [{"tur": "EPOSTA", "bas": 8, "son": 31}, {"tur": "EPOSTA", "bas": 72, "son": 95}, {"tur": "KISI", "bas": 55, "son": 63}]}
+{"id": "g071", "bulgular": [{"tur": "ADRES", "bas": 0, "son": 6}, {"tur": "KISI", "bas": 8, "son": 25}, {"tur": "ADRES", "bas": 47, "son": 55}, {"tur": "TELEFON", "bas": 31, "son": 45}]}
+{"id": "g072", "bulgular": [{"tur": "IBAN", "bas": 45, "son": 71}, {"tur": "KISI", "bas": 0, "son": 22}]}
+{"id": "g073", "bulgular": [{"tur": "KISI", "bas": 19, "son": 31}, {"tur": "TELEFON", "bas": 61, "son": 76}]}
+{"id": "g074", "bulgular": [{"tur": "KISI", "bas": 0, "son": 7}, {"tur": "KISI", "bas": 13, "son": 18}, {"tur": "ADRES", "bas": 29, "son": 34}]}
+{"id": "n001", "bulgular": [{"tur": "KISI", "bas": 0, "son": 8}]}
+{"id": "n002", "bulgular": [{"tur": "ADRES", "bas": 48, "son": 52}]}
+{"id": "n003", "bulgular": [{"tur": "TELEFON", "bas": 63, "son": 72}]}
+{"id": "n004", "bulgular": []}
+{"id": "n005", "bulgular": []}
+{"id": "n006", "bulgular": []}
+{"id": "n007", "bulgular": [{"tur": "KISI", "bas": 7, "son": 33}]}
+{"id": "n008", "bulgular": [{"tur": "KISI", "bas": 0, "son": 13}]}
+{"id": "n009", "bulgular": [{"tur": "KISI", "bas": 0, "son": 21}, {"tur": "KISI", "bas": 22, "son": 49}]}
+{"id": "n010", "bulgular": [{"tur": "KISI", "bas": 4, "son": 31}]}
+{"id": "n011", "bulgular": [{"tur": "KISI", "bas": 8, "son": 20}, {"tur": "KISI", "bas": 36, "son": 51}]}
+{"id": "n012", "bulgular": [{"tur": "KISI", "bas": 0, "son": 35}]}
+{"id": "n013", "bulgular": [{"tur": "KISI", "bas": 7, "son": 27}]}
+{"id": "n014", "bulgular": [{"tur": "KISI", "bas": 0, "son": 20}]}
+{"id": "n015", "bulgular": [{"tur": "KISI", "bas": 0, "son": 4}]}
+{"id": "n016", "bulgular": []}
+{"id": "n017", "bulgular": [{"tur": "ADRES", "bas": 55, "son": 61}]}
+{"id": "n018", "bulgular": []}
+{"id": "n019", "bulgular": []}
+{"id": "n020", "bulgular": []}
+{"id": "n021", "bulgular": [{"tur": "ADRES", "bas": 9, "son": 18}, {"tur": "KISI", "bas": 19, "son": 36}, {"tur": "KISI", "bas": 37, "son": 54}]}
+{"id": "n022", "bulgular": []}
+{"id": "n023", "bulgular": [{"tur": "KISI", "bas": 0, "son": 24}, {"tur": "KISI", "bas": 34, "son": 72}]}
+{"id": "n024", "bulgular": []}
+{"id": "n025", "bulgular": [{"tur": "KISI", "bas": 24, "son": 32}]}
+{"id": "n026", "bulgular": [{"tur": "ADRES", "bas": 0, "son": 7}]}
+{"id": "n027", "bulgular": [{"tur": "KISI", "bas": 17, "son": 35}]}
+{"id": "n028", "bulgular": [{"tur": "ADRES", "bas": 0, "son": 5}]}
+{"id": "n029", "bulgular": []}
+{"id": "n030", "bulgular": []}
+{"id": "n031", "bulgular": []}
+{"id": "n032", "bulgular": []}
+{"id": "n033", "bulgular": [{"tur": "KISI", "bas": 0, "son": 4}]}
+{"id": "n034", "bulgular": [{"tur": "KISI", "bas": 0, "son": 35}]}
+{"id": "n035", "bulgular": [{"tur": "KISI", "bas": 0, "son": 5}, {"tur": "KISI", "bas": 13, "son": 29}]}
+{"id": "n036", "bulgular": [{"tur": "KISI", "bas": 0, "son": 15}]}
+{"id": "n037", "bulgular": [{"tur": "KISI", "bas": 0, "son": 10}]}
+{"id": "n038", "bulgular": []}
+{"id": "n039", "bulgular": [{"tur": "ADRES", "bas": 0, "son": 26}]}
+{"id": "n040", "bulgular": [{"tur": "KISI", "bas": 7, "son": 19}]}
+{"id": "n041", "bulgular": [{"tur": "KISI", "bas": 0, "son": 20}]}
+{"id": "n042", "bulgular": []}

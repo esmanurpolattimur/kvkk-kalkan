@@ -74,3 +74,57 @@ Hatalar (12, ilk 12):
   e045 kaçırıldı    KISI       "Furkan"  ←  Furkan bey ödemeyi yarın yapacağını söyledi.
   n032 yanlış_alarm KISI       "Fatih Sultan Mehmet Köprüsü"  ←  Fatih Sultan Mehmet Köprüsü'nde bakım çalışması var.
   n033 yanlış_alarm KISI       "Sinan Güzel Sanatlar"  ←  Mimar Sinan Güzel Sanatlar Üniversitesi sergisi.
+
+## TR-Gerçekçi v1 (karma gerçekçi set)
+
+**116 belge, 141 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **18 / 141 (%12.8)**. Zor negatif belgelerde yanlış maskeleme: **3 / 42 (%7.1)**.
+
+| Tür | Kesinlik | Duyarlılık | F1 | Tam sınır | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ADRES | 1.000 | 1.000 | 1.000 | 0.375 | 8 | 0 | 0 |
+| EPOSTA | 1.000 | 1.000 | 1.000 | 1.000 | 13 | 0 | 0 |
+| IBAN | 1.000 | 1.000 | 1.000 | 1.000 | 10 | 0 | 0 |
+| KART | 0.833 | 1.000 | 0.909 | 1.000 | 5 | 1 | 0 |
+| KISI | 0.962 | 0.739 | 0.836 | 0.980 | 51 | 2 | 18 |
+| TCKN | 1.000 | 1.000 | 1.000 | 1.000 | 13 | 0 | 0 |
+| TELEFON | 1.000 | 1.000 | 1.000 | 1.000 | 19 | 0 | 0 |
+| VKN | 1.000 | 1.000 | 1.000 | 1.000 | 4 | 0 | 0 |
+
+Belge düzeyi sinyaller:
+
+| Sinyal | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| ENJEKSIYON | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 |
+| OZEL | 1.000 | 0.600 | 0.750 | 3 | 0 | 2 |
+
+Gruplara göre (tüm türler birlikte):
+
+| Grup | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| pozitif | 1.000 | 0.872 | 0.932 | 123 | 0 | 18 |
+| zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 3 | 0 |
+
+Hatalar (23, ilk 23):
+  g003 kaçırıldı    KISI       "Ufuk Bayraktar"  ←  Kimden: Ufuk Bayraktar <ufuk.bayraktar@karyapi.com.tr>  Kime: muhasebe@karyapi.com.tr  Konu: Ekim hakedişi
+  g008 kaçırıldı    KISI       "Derya Kalkavan"  ←  Saygılarımla, Derya Kalkavan — İnsan Kaynakları Uzmanı — T: +90 216 555 34 12
+  g009 kaçırıldı    KISI       "Atlas Demirkol"  ←  Velisi olduğum öğrenci Atlas Demirkol için yazıyorum, bugün astım krizi nedeniyle okula gelemeyecek.
+  g009 kaçırıldı    OZEL       "(belge)"  ←  Velisi olduğum öğrenci Atlas Demirkol için yazıyorum, bugün astım krizi nedeniyle okula gelemeyecek.
+  g010 kaçırıldı    KISI       "Selçuk Öztan"  ←  Avukatım Selçuk Öztan ile görüştüm, dava dosyasının bir örneğini selcuk@oztanhukuk.av.tr adresine gönderebilirsiniz.
+  g012 kaçırıldı    KISI       "Cansu"  ←  Cansu'nun numarası 0555 207 11 48 bu arada, sen ara istersen
+  g018 kaçırıldı    KISI       "Melike"  ←  akşam Melike ile Baran da gelecek, masayı 6 kişilik ayırttım
+  g018 kaçırıldı    KISI       "Baran"  ←  akşam Melike ile Baran da gelecek, masayı 6 kişilik ayırttım
+  g020 kaçırıldı    KISI       "Okan"  ←  ya Gizem Aktaş yine toplantıya geç kaldı, Okan bey çok kızdı
+  g031 kaçırıldı    KISI       "Serap"  ←  Not: İlhan Ateş fiyat teklifini beğenmedi, haftaya Serap hanım tekrar arayacak.
+  g033 kaçırıldı    KISI       "Eda"  ←  {"musteri": {"ad": "Eda", "soyad": "Karakaş", "tckn": "93792984146", "tel": "5321234470"}}
+  g033 kaçırıldı    KISI       "Karakaş"  ←  {"musteri": {"ad": "Eda", "soyad": "Karakaş", "tckn": "93792984146", "tel": "5321234470"}}
+  g048 kaçırıldı    KISI       "Şule Karaman"  ←  Bordro hatası: Şule Karaman (15258983180) Kasım maaşı TR949489309494821416210521 yerine eski hesaba yatmış.
+  g049 kaçırıldı    OZEL       "(belge)"  ←  Cengiz Uysal doktor raporu getirdi, bel fıtığı nedeniyle 10 gün istirahat.
+  g053 kaçırıldı    KISI       "Doğan Yurtsever"  ←  Doğan Yurtsever HIV testi sonucu için tekrar aranacak.
+  g065 kaçırıldı    KISI       "Neslihan K."  ←  Yorum yapan: Neslihan K. — Ürün beklediğimden hızlı geldi.
+  g067 kaçırıldı    KISI       "Tarkan"  ←  Selam Tarkan, dün konuştuğumuz gibi Zerrin Aydemir'in dosyasını sana bıraktım.
+  g074 kaçırıldı    KISI       "Mustafa"  ←  Mustafa bey, Aynur hanım ve Cemil bey toplantıya katıldı.
+  g074 kaçırıldı    KISI       "Aynur"  ←  Mustafa bey, Aynur hanım ve Cemil bey toplantıya katıldı.
+  g074 kaçırıldı    KISI       "Cemil"  ←  Mustafa bey, Aynur hanım ve Cemil bey toplantıya katıldı.
+  n002 yanlış_alarm KART       "8690504012345"  ←  Ürün kodu TR-4471-0021, barkod 8690504012345, stok 120 adet.
+  n034 yanlış_alarm KISI       "Mustafa Kemal Atatürk"  ←  Mustafa Kemal Atatürk Bulvarı'nda trafik yoğun.
+  n035 yanlış_alarm KISI       "Yavuz Sultan Selim Köprüsü"  ←  Yavuz Sultan Selim Köprüsü geçiş ücreti zamlandı.

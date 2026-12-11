@@ -332,6 +332,7 @@ func runReport(file, format, outPath, from, to, cfg string) error {
 func runBench(args []string) error {
 	fs := flag.NewFlagSet("olc", flag.ExitOnError)
 	show := fs.Int("hatalar", 20, "gösterilecek hata sayısı (0 = hiç)")
+	predFile := fs.String("tahmin", "", "başka bir aracın tahminleri (JSONL: {\"id\",\"bulgular\":[{\"tur\",\"bas\",\"son\"}]}, bayt konumları); verilirse KVKK Kalkanı yerine bunlar puanlanır")
 	fs.Parse(args)
 	files := fs.Args()
 	if len(files) == 0 {
@@ -346,6 +347,13 @@ func runBench(args []string) error {
 		exs = append(exs, e...)
 	}
 	r := bench.Evaluate(exs)
+	if *predFile != "" {
+		preds, err := bench.LoadPredictions(*predFile)
+		if err != nil {
+			return err
+		}
+		r = bench.EvaluateWith(exs, func(ex bench.Example) []detect.Finding { return preds[ex.ID] })
+	}
 	fmt.Print(r.Markdown())
 	if *show > 0 && len(r.Misses) > 0 {
 		fmt.Printf("\nHatalar (%d, ilk %d):\n", len(r.Misses), min(*show, len(r.Misses)))
