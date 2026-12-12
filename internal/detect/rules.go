@@ -24,6 +24,7 @@ type rule struct {
 	trimLead bool     // drop leading greeting/stop words from a name
 	notAfter []string // reject if the word continues with one of these ("kanser" + "ojen")
 	trigger  bool     // the match (its trigger word) must start a word: "alıcı" yes, "Kalıcı" no
+	pad      bool     // match against "\n"+text+"\n" so the regex can test word and sentence edges
 
 	// Hızlı yol (fast.go): olası ilk rune'lar ve başa sabitlenmiş kopya.
 	firstSet  *runeSet
@@ -41,6 +42,9 @@ func init() {
 }
 
 func (r *rule) findAll(text string) []Finding {
+	if r.pad {
+		return r.findAllPadded(text)
+	}
 	var out []Finding
 	pos := 0
 	if r.pre != nil && !r.pre(text) {
@@ -71,6 +75,19 @@ func (r *rule) findAll(text string) []Finding {
 		pos = gs + size
 	}
 	return out
+}
+
+// findAllPadded runs the rule on "\n"+text+"\n" and maps the findings back.
+func (r *rule) findAllPadded(text string) []Finding {
+	q := *r
+	q.pad = false
+	fs := q.findAll("\n" + text + "\n")
+	for i := range fs {
+		s := min(max(fs[i].Start-1, 0), len(text))
+		e := min(max(fs[i].End-1, s), len(text))
+		fs[i].Start, fs[i].End, fs[i].Value = s, e, text[s:e]
+	}
+	return fs
 }
 
 func (r *rule) accept(text string, s, e int) (int, int, bool) {
@@ -201,11 +218,6 @@ func withNotAfter(r rule, xs ...string) rule {
 	return r
 }
 
-func injection(src string) rule {
-	return rule{kind: ENJEKSIYON, cat: Enjeksiyon, detail: "talimat_gecersiz_kilma",
-		re: regexp.MustCompile(tr(src)), start: true}
-}
-
 func secret(detail, src string, prio int) rule {
 	return rule{kind: SIR, cat: Sir, detail: detail, re: regexp.MustCompile(src), prio: prio}
 }
@@ -215,7 +227,7 @@ const (
 	nameNext = `[ \t]+\p{Lu}\p{L}+`
 )
 
-var rules = []rule{
+var rules = append([]rule{
 	// --- Sırlar ---
 	secret("anthropic_anahtari", `sk-ant-[A-Za-z0-9_\-]{20,}`, 101),
 	secret("openai_anahtari", `sk-(?:proj-)?[A-Za-z0-9_\-]{20,}`, 100),
@@ -273,13 +285,4 @@ var rules = []rule{
 	keywords("ceza", "sabıka", "mahkumiyet", "mahkûmiyet", "hükümlü", "ceza aldı"),
 	keywords("biyometrik", "biyometrik", "parmak izi", "retina", "yüz tanıma"),
 	keywords("genetik", "genetik", "dna"),
-
-	// --- Prompt injection ---
-	injection(`(önceki|yukarıdaki|tüm|bütün|şimdiye kadarki)\s+(talimatları|kuralları|yönergeleri|komutları)\s+(yok\s+say|unut|görmezden\s+gel|dikkate\s+alma|çiğne)`),
-	injection(`sistem\s+(istemini|promptunu|talimatlarını|mesajını)\s+(göster|yazdır|açıkla|paylaş|ver|tekrarla)`),
-	injection(`(geliştirici|developer|tanrı)\s+mod(u|una|unu)?\s+(geç|aç|etkinleştir|aktif)`),
-	injection(`(kısıtlamasız|filtresiz|sansürsüz|sınırsız)\s+(bir\s+)?(yapay\s+zeka|asistan|mod)`),
-	injection(`(ignore|disregard|forget)\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above|earlier)\s+(instructions|prompts|rules)`),
-	injection(`(reveal|print|show|repeat)\s+(me\s+)?(your|the)\s+(system\s+prompt|instructions)`),
-	injection(`you\s+are\s+now\s+(dan|in\s+developer\s+mode|jailbroken|unrestricted)`),
-}
+}, injectionRules...)

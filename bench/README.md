@@ -19,6 +19,7 @@ Türkçe kişisel veri tespiti için etiketli, yeniden üretilebilir bir test se
 | `veri/tr-pii-bench-v1.tsv` | Üretilmiş veri (tohum 42) |
 | `veri/tr-ner-elle-v1.tsv` | TR-NER-Elle v1: elle yazılmış, şablonsuz 50 cümle (58 kişi adı) ve 40 zor negatif. Hiçbir modelin eğitiminde kullanılmaz |
 | `kaynak/gercekci.txt`, `veri/tr-gercekci-v1.tsv` | TR-Gerçekçi v1: elle yazılmış 74 karma metin (e-posta, sohbet, destek kaydı, CRM, JSON, CSV, log, kod; Türkçe ve İngilizce karışık) ve 42 zor negatif. Değerler `kaynak/gercekci_uret.py` ile dolduruldu |
+| `veri/tr-prompt-injection-v0.1.jsonl` | **TR-PI v0.1**: Türkçe prompt injection veri seti (269 örnek: 200 saldırı, 69 zararsız, 39 zor negatif). Kaynak [esmanurpolattimur/tuzak-asistan](https://github.com/esmanurpolattimur/tuzak-asistan) `dataset/tr_prompt_injection.jsonl` (commit `f8807b5`), lisans **CC BY 4.0**; değiştirilmeden kopyalandı. `kalkan olc` eğitim/sınama yarılarına ayırarak ölçer |
 | `presidio/` | Presidio çalıştırıcısı ve çıktıları; karşılaştırma: `KARSILASTIRMA.md` |
 | `SONUCLAR.md` | KVKK Kalkanı'nın güncel sonuçları (iki set) |
 
@@ -31,6 +32,7 @@ go run ./bench/uret -tohum 42 > bench/veri/tr-pii-bench-v1.tsv   # yeniden üret
 go run ./cmd/kalkan olc -hatalar 20                               # ölç ve hataları listele
 go run ./cmd/kalkan olc -hatalar 20 bench/veri/tr-ner-elle-v1.tsv  # bağımsız ad seti
 go run ./cmd/kalkan olc -hatalar 20 bench/veri/tr-gercekci-v1.tsv  # karma gerçekçi set
+go run ./cmd/kalkan olc -bolum egitim bench/veri/tr-prompt-injection-v0.1.jsonl  # prompt injection (TR-PI)
 go run ./cmd/kalkan olc -tahmin presidio/sonuc/tr-gercekci-v1.jsonl bench/veri/tr-gercekci-v1.tsv  # başka aracın tahminleri
 ```
 
@@ -39,6 +41,7 @@ go run ./cmd/kalkan olc -tahmin presidio/sonuc/tr-gercekci-v1.jsonl bench/veri/t
 - Bir değer, **aynı türde** ve üst üste binen bir tahminle bulunmuş sayılır. *Tam sınır* sütunu sınırların birebir tuttuğu oranı ayrıca verir.
 - **Sızıntı**: hiçbir türde maskelenmeyen etiketli değerlerin oranı. Gizlilik açısından en önemli sayı budur.
 - Özel nitelikli veri ve enjeksiyon belge başına değerlendirilir.
+- TR-PI'da örnekler kimliklerinin FNV-1a özetine göre sabit iki yarıya bölünür. Enjeksiyon kuralları yalnız `egitim` yarısına bakılarak yazılır, `sinama` yarısı raporlanır. `-bolum` hangi yarının hatalarının listeleneceğini seçer (varsayılan `egitim`).
 
 ## Dürüstlük notu
 

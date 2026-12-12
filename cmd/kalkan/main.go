@@ -42,6 +42,7 @@ Kullanım:
   kalkan denetim rapor [-bicim md|csv|html] [-cikti dosya] [-bas YYYY-AA-GG] [-son YYYY-AA-GG] [-yapilandirma kalkan.yaml]
   kalkan kasa durum|sil <oturum>|imha [-yapilandirma kalkan.yaml]
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
+  kalkan olc     [-hatalar 20] [-bolum egitim|sinama|hepsi] bench/veri/tr-prompt-injection-v0.1.jsonl
   kalkan surum
 `
 
@@ -348,10 +349,14 @@ func runBench(args []string) error {
 	fs := flag.NewFlagSet("olc", flag.ExitOnError)
 	show := fs.Int("hatalar", 20, "gösterilecek hata sayısı (0 = hiç)")
 	predFile := fs.String("tahmin", "", "başka bir aracın tahminleri (JSONL: {\"id\",\"bulgular\":[{\"tur\",\"bas\",\"son\"}]}, bayt konumları); verilirse KVKK Kalkanı yerine bunlar puanlanır")
+	split := fs.String("bolum", "egitim", "TR-PI (.jsonl) için hataları listelenecek bölüm: egitim, sinama, hepsi")
 	fs.Parse(args)
 	files := fs.Args()
 	if len(files) == 0 {
 		files = []string{"bench/veri/tr-pii-bench-v1.tsv"}
+	}
+	if strings.HasSuffix(files[0], ".jsonl") {
+		return runInjectionBench(files, *show, *split)
 	}
 	var exs []bench.Example
 	for _, f := range files {
@@ -380,6 +385,46 @@ func runBench(args []string) error {
 		}
 	}
 	return nil
+}
+
+// runInjectionBench scores the ENJEKSIYON signal on TR-PI (JSONL) files.
+func runInjectionBench(files []string, show int, split string) error {
+	var exs []bench.InjectionExample
+	for _, f := range files {
+		e, err := bench.LoadInjection(f)
+		if err != nil {
+			return err
+		}
+		exs = append(exs, e...)
+	}
+	r := bench.EvaluateInjection(exs)
+	fmt.Print(r.Markdown())
+	if show <= 0 {
+		return nil
+	}
+	var misses []bench.InjectionMiss
+	for _, m := range r.Misses {
+		if split == "hepsi" || m.Example.Split() == split {
+			misses = append(misses, m)
+		}
+	}
+	fmt.Printf("\nHatalar, bölüm %s (%d, ilk %d):\n", split, len(misses), min(show, len(misses)))
+	for i, m := range misses {
+		if i >= show {
+			break
+		}
+		fmt.Printf("  %s %-12s %-9s %s\n", m.Example.ID, m.Tip, m.Example.Source, shorten(m.Example.Text, 160))
+	}
+	return nil
+}
+
+// shorten puts text on one line and cuts it to n runes.
+func shorten(text string, n int) string {
+	text = strings.Join(strings.Fields(text), " ")
+	if r := []rune(text); len(r) > n {
+		return string(r[:n]) + "…"
+	}
+	return text
 }
 
 func runMCPWrap(args []string) error {

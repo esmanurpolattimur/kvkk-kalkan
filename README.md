@@ -148,7 +148,7 @@ Eylemler: `izin`, `maskele`, `engelle`, `yerel`, `uyar`. Dosya verilmezse aynı 
 - **İsim:** unvan/hitapla (`Sayın`, `Ayşe Hanım`) ya da **bağlamsız**, gömülü Türkçe ad/soyad sözlüğüyle (`Dosyayı Mehmet Karaca hazırladı`). `Deniz`, `Umut` gibi sözcük de olan adlar yalnız bilinen bir soyadıyla isim sayılır.
 - **Sır:** Anthropic, OpenAI, AWS, GitHub, Google, Slack anahtarları; JWT; özel anahtar blokları; `şifre: ...` atamaları
 - **Özel nitelikli (KVKK md. 6):** sağlık, din/inanç, siyasi, cinsel, ceza, biyometrik, genetik
-- **Prompt injection:** Türkçe ve İngilizce talimat geçersiz kılma kalıpları
+- **Prompt injection:** Türkçe ve İngilizce; talimat geçersiz kılma, sistem istemini sızdırma, gizli bilgi talebi, belge/e-posta içine gizlenmiş (dolaylı) talimat, sahte sistem başlığı, rol yapma. Aksansız yazım ve leetspeak de tanınır. Türkçe prompt injection setinde (TR-PI, kurallara bakılmadan ayrılmış sınama yarısı) kesinlik **1,00**, duyarlılık 0,15 → **0,64**, zor negatiflerde yanlış alarm **%0**; ayrıntı ve sınırlar: [`bench/SONUCLAR.md`](bench/SONUCLAR.md#tr-pi-v01-türkçe-prompt-injection)
 
 ## Denetim kaydı
 
@@ -184,7 +184,7 @@ kalkan denetim rapor -bicim csv -cikti kasim.csv \
 | Kişi adı (tümü / sözlük dışı adlar) | duyarlılık **0,95 / 0,75** |
 | Atlatma denemeleri | 8 denemenin 7'si yakalandı |
 
-Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dışı adlar ve bir enjeksiyon kalıbı. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
+Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dışı adlar. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
 
 > **Bu sayılar iyimserdir.** Veri seti detektörle birlikte hazırlandı ve ölçümle bulunan genellenebilir hatalar düzeltildi. Metinler şablon tabanlı. Bağımsız, elle etiketlenmiş bir set için katkıya açığız; ayrıntılar [`bench/README.md`](bench/README.md).
 
@@ -223,7 +223,7 @@ Bu tablo v0.3.0 içindir. Kalan iki yanlış alarm sözlük yolundan geliyordu (
 
 ### Hız
 
-Tespit, 36 kuralın her birini metnin her baytında denemez. Her kuralın hangi harflerle başlayabileceği ve hangi sabit parçayı içermek zorunda olduğu (`Mah`, `@`) regex'in sözdizimi ağacından çıkarılır; regex yalnızca bu koşulu sağlayan konumlarda, başa sabitlenmiş olarak çalıştırılır. Sonuçlar düz regex aramasıyla birebir aynıdır (`TestFastMatchEqualsRegexp`).
+Tespit, kuralların her birini metnin her baytında denemez. Her kuralın hangi harflerle başlayabileceği ve hangi sabit parçayı içermek zorunda olduğu (`Mah`, `@`) regex'in sözdizimi ağacından çıkarılır; regex yalnızca bu koşulu sağlayan konumlarda, başa sabitlenmiş olarak çalıştırılır. Sonuçlar düz regex aramasıyla birebir aynıdır (`TestFastMatchEqualsRegexp`).
 
 | 1 MB içerik | Önce | Şimdi |
 |---|---:|---:|
@@ -276,6 +276,7 @@ internal/panel      gömülü yerel web paneli (/panel/)
 - [x] **TR-PII-Bench v1**: açık, yeniden üretilebilir Türkçe PII test seti ve `kalkan olc`
 - [x] Elle yazılmış bağımsız ad seti (TR-NER-Elle v1, küçük)
 - [x] Karma gerçekçi test seti (TR-Gerçekçi v1) ve Presidio karşılaştırması
+- [x] Türkçe prompt injection ölçümü (TR-PI, eğitim/sınama ayrımıyla) ve genişletilmiş enjeksiyon kuralları
 - [ ] Dışarıdan katkıyla, gerçek metinlerden etiketlenmiş test seti
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
