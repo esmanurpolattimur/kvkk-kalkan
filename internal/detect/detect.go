@@ -128,6 +128,7 @@ func scan(text string) []Finding {
 			}
 		}
 	}
+	signals = append(signals, scanLeetInjection(text, signals)...)
 	spans = append(spans, scanDictNames(text)...)
 	spans = append(spans, scanModelNames(text)...)
 	spans = append(spans, scanSingleNames(text)...)
@@ -267,6 +268,46 @@ func mergeAddresses(text string, fs []Finding) []Finding {
 			continue
 		}
 		out = append(out, f)
+	}
+	return out
+}
+
+// scanLeetInjection retries the injection rules on leetspeak-folded text
+// ("0nc3k1 t4l1m4tl4r1 unut") when the plain text raised none. Only windows
+// around the changed words are rescanned, so code and IDs stay cheap.
+func scanLeetInjection(text string, signals []Finding) []Finding {
+	for _, f := range signals {
+		if f.Kind == ENJEKSIYON {
+			return nil
+		}
+	}
+	folded, spans := foldLeetSpans(text)
+	if spans == nil {
+		return nil
+	}
+	const ctx = 200
+	var out []Finding
+	for i := 0; i < len(spans); {
+		s, e := max(spans[i][0]-ctx, 0), min(spans[i][1]+ctx, len(text))
+		for i++; i < len(spans) && spans[i][0]-ctx <= e; i++ {
+			e = min(spans[i][1]+ctx, len(text))
+		}
+		for s > 0 && !utf8.RuneStart(folded[s]) {
+			s--
+		}
+		for e < len(text) && !utf8.RuneStart(folded[e]) {
+			e++
+		}
+		for r := range rules {
+			if rules[r].kind != ENJEKSIYON {
+				continue
+			}
+			for _, f := range rules[r].findAll(folded[s:e]) {
+				f.Start, f.End = f.Start+s, f.End+s
+				f.Value = text[f.Start:f.End]
+				out = append(out, f)
+			}
+		}
 	}
 	return out
 }
