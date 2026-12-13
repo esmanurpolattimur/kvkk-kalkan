@@ -47,7 +47,13 @@ function el(tag, props, ...kids) {
 const clear = (node, ...kids) => { node.replaceChildren(...kids.flat().filter(Boolean)); return node; };
 
 let politika = null;
-let gun = Number(localStorage.getItem("kalkan.gun") ?? 30);
+const ARALIK = {
+  s4: ["saat=4", "Son 4 saat", true], s12: ["saat=12", "Son 12 saat", true], s24: ["saat=24", "Son 24 saat", true],
+  g7: ["gun=7", "Son 7 gün", false], g30: ["gun=30", "Son 30 gün", false], all: ["gun=0", "Tüm kayıt", false],
+};
+let aralik = ARALIK[localStorage.getItem("kalkan.aralik")] ? localStorage.getItem("kalkan.aralik") : "g7";
+let sonOzet = null;
+const suzgec = JSON.parse(localStorage.getItem("kalkan.suzgec") || '{"acik":true,"engel":true,"enjeksiyon":true}');
 let poll = null;
 
 function hataGoster(msg) {
@@ -113,17 +119,59 @@ function zaman(iso) {
 
 /* ---------- Genel bakış ---------- */
 
+const SVGNS = "http://www.w3.org/2000/svg";
+// Dilim başına yığılmış sütunlar çizer. seriler: [[alan, renk], ...]
+function grafik(kutu, dilimler, seriler, etiket) {
+  const W = 480, H = 96, n = dilimler.length || 1, gap = 3;
+  const bw = (W - gap * (n - 1)) / n;
+  const top = Math.max(1, ...dilimler.map((d) => seriler.reduce((s, [k]) => s + d[k], 0)));
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", etiket);
+  const base = document.createElementNS(SVGNS, "rect");
+  Object.entries({ x: 0, y: H - 1, width: W, height: 1, fill: "#E6E5E1" }).forEach(([k, v]) => base.setAttribute(k, v));
+  svg.append(base);
+  dilimler.forEach((d, i) => {
+    let y = H - 1;
+    for (const [k, renk] of seriler) {
+      if (!d[k]) continue;
+      const h = Math.max(2, (d[k] / top) * (H - 6));
+      y -= h;
+      const r = document.createElementNS(SVGNS, "rect");
+      Object.entries({ x: i * (bw + gap), y, width: bw, height: h, rx: 1.5, fill: renk }).forEach(([a, v]) => r.setAttribute(a, v));
+      const t = document.createElementNS(SVGNS, "title");
+      t.textContent = `${new Date(d.bas).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" })}: ${fmt(d[k])}`;
+      r.append(t);
+      svg.append(r);
+    }
+  });
+  clear(kutu, svg);
+}
+
+function metrikler(kutu, liste) {
+  clear(kutu, liste.map(([ad, deger, renk, kotu]) =>
+    el("div", { class: "metric" + (kotu && deger ? " bad" : "") },
+      el("div", { class: "k" }, renk && el("span", { class: "sw", style: null }), ad),
+      el("div", { class: "v", text: fmt(deger) }))));
+  [...kutu.querySelectorAll(".sw")].forEach((sw, i) => (sw.style.background = liste[i][2]));
+}
+
 async function genelYukle() {
   let o;
   try {
-    o = await api("ozet?gun=" + gun);
+    o = await api("ozet?" + ARALIK[aralik][0]);
   } catch (e) {
     durum(false);
     return;
   }
+  sonOzet = o;
   durum(true, o.surum);
-  for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", String(Number(b.dataset.gun) === gun));
-  $("g-eyebrow").textContent = donemYazi(gun);
+  for (const b of document.querySelectorAll("[data-aralik]")) b.setAttribute("aria-pressed", String(b.dataset.aralik === aralik));
+  $("g-eyebrow").textContent = ARALIK[aralik][1];
+  kurulumCiz();
+  uyarilarCiz();
 
   if (!o.denetim) {
     $("g-baslik").textContent = "Denetim kaydı kapalı.";
@@ -134,49 +182,36 @@ async function genelYukle() {
   const bos = o.bos || !o.kayit;
   $("g-bos").hidden = !bos;
   $("g-dolu").hidden = bos;
-  $("g-adres").textContent = location.host;
   if (bos) {
-    $("g-baslik").textContent = "Kalkan hazır, ilk isteği bekliyor.";
+    $("g-baslik").textContent = o.toplam_kayit ? "Bu aralıkta istek yok." : "Kalkan hazır, ilk isteği bekliyor.";
     $("g-alt").textContent = "";
     return;
   }
 
-  $("g-eyebrow").textContent = [donemYazi(gun), fmt(o.kayit) + " istek", o.oturum ? fmt(o.oturum) + " oturum" : ""].filter(Boolean).join(" · ");
+  $("g-eyebrow").textContent = [ARALIK[aralik][1], fmt(o.kayit) + " istek", o.oturum ? fmt(o.oturum) + " oturum" : ""].filter(Boolean).join(" · ");
   const k = kovalar(o.turler);
   const bulutaGiden = k.kisiselMask + k.kisiselOpen;
-  if (k.kisiselMask > 0) {
-    $("g-baslik").textContent = `${fmt(k.kisiselMask)} kişisel veri modele ulaşmadan maskelendi.`;
-  } else if (o.bulgu > 0) {
-    $("g-baslik").textContent = `${fmt(o.bulgu)} hassas değer bulundu.`;
-  } else {
-    $("g-baslik").textContent = `${fmt(o.kayit)} istek tarandı, kişisel veri bulunmadı.`;
-  }
+  if (k.kisiselMask > 0) $("g-baslik").textContent = `${fmt(k.kisiselMask)} kişisel veri modele ulaşmadan maskelendi.`;
+  else if (o.bulgu > 0) $("g-baslik").textContent = `${fmt(o.bulgu)} hassas değer bulundu.`;
+  else $("g-baslik").textContent = `${fmt(o.kayit)} istek tarandı, kişisel veri bulunmadı.`;
   const alt = [];
   if (bulutaGiden) alt.push(`Buluta giden kişisel verinin ${oran(k.kisiselMask, bulutaGiden)}'i maskelendi. `);
   if (k.kisiselOpen) alt.push(el("span", { class: "bad", text: `${fmt(k.kisiselOpen)} değer maskelenmeden buluta gitti.` }));
   else if (bulutaGiden) alt.push("Maskelenmeden buluta giden kişisel veri yok.");
   clear($("g-alt"), alt);
 
-  // yığılmış çubuk
-  const parts = [
-    ["mask", "Maskelendi, buluta gitti", k.mask],
-    ["local", "Yerel modelde işlendi", k.local],
-    ["block", "Engellendi", k.block],
-    ["open", "Maskelenmeden buluta gitti", k.open],
-  ];
-  const total = parts.reduce((s, p) => s + p[2], 0);
-  const bar = $("g-bar");
-  bar.classList.toggle("none", !total);
-  bar.setAttribute("aria-label", parts.map((p) => `${p[1]}: ${fmt(p[2])}`).join(", "));
-  clear(bar, parts.filter((p) => p[2] > 0).map((p) => {
-    const d = el("div", { class: "c-" + p[0] });
-    d.style.flex = `${p[2]} 1 0`;
-    return d;
-  }));
-  clear($("g-legend"), parts.map((p) =>
-    el("div", { class: p[0] === "open" && p[2] > 0 ? "bad" : "" },
-      el("div", { class: "k" }, el("span", { class: "sw c-" + p[0] }), p[1]),
-      el("div", { class: "v", text: fmt(p[2]) }))));
+  // grafikler
+  const kisa = ARALIK[aralik][2];
+  const bas = o.dilimler?.[0]?.bas;
+  for (const ax of document.querySelectorAll(".g-ax-bas")) {
+    ax.textContent = bas ? new Date(bas).toLocaleString("tr-TR", kisa ? { hour: "2-digit", minute: "2-digit" } : { day: "numeric", month: "short" }) : "";
+  }
+  const dil = (o.dilimler || []).map((d) => ({ ...d, gecen: d.istek - d.engellenen }));
+  const engel = dil.reduce((t, d) => t + d.engellenen, 0);
+  metrikler($("g-m-istek"), [["Geçen", o.kayit - engel, "#3149C4"], ["Engellenen", engel, "#121316"]]);
+  grafik($("g-ch-istek"), dil, [["gecen", "#3149C4"], ["engellenen", "#121316"]], "Zamana göre istekler");
+  metrikler($("g-m-veri"), [["Maskelenen", k.mask, "#3149C4"], ["Maskelenmeden gitti", k.open, "#E0661F", true]]);
+  grafik($("g-ch-veri"), dil, [["maskelenen", "#3149C4"], ["acik", "#E0661F"]], "Zamana göre maskelenen ve maskelenmeden giden veri");
 
   // türler
   const turler = (o.turler || []).filter((t) => t.Kategori !== "enjeksiyon").slice(0, 8);
@@ -230,6 +265,72 @@ async function genelYukle() {
       el("td", null, sonuc));
   });
   clear($("g-son"), rows.length ? rows : el("tr", { class: "empty-row" }, el("td", { colspan: "4", text: "Bu dönemde istek yok." })));
+}
+
+/* ---------- Kurulum ve uyarılar ---------- */
+
+function kurulumAdimi() {
+  if (!sonOzet?.toplam_kayit) return 2;
+  if (!localStorage.getItem("kalkan.politikaGoruldu")) return 3;
+  if (!localStorage.getItem("kalkan.raporIndi")) return 4;
+  return 5;
+}
+
+function kod(etiket, metin) {
+  const b = el("button", { type: "button", class: "copy", text: "Kopyala" });
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(metin); b.textContent = "Kopyalandı"; } catch { b.textContent = "Kopyalanamadı"; }
+    setTimeout(() => (b.textContent = "Kopyala"), 1800);
+  });
+  return el("div", { class: "code" }, el("span", { class: "lbl-c", text: etiket }), metin, b);
+}
+
+function kurulumCiz() {
+  const adim = kurulumAdimi();
+  const atla = Number(localStorage.getItem("kalkan.kurulumAtla") || 0);
+  const kutu = $("g-kurulum");
+  kutu.hidden = adim > 4 || atla >= adim;
+  if (kutu.hidden) return;
+  const adres = `http://${location.host}`;
+  const icerik = {
+    2: ["Uygulamanı bağla", [
+      el("p", { text: "Uygulamanın yapay zekâ adresini Kalkan'a çevir. İlk istek geçtiğinde bu adım kendiliğinden tamamlanır." }),
+      kod("OpenAI uyumlu (Python)", `OpenAI(base_url="${adres}/v1")`),
+      kod("Claude Code", `ANTHROPIC_BASE_URL=${adres} claude`),
+    ]],
+    3: ["Politikayı gözden geçir", [
+      el("p", { text: "Her veri türü için ne yapılacağını kontrol et. Varsayılan ayarlar KVKK için güvenli başlangıç noktasıdır." }),
+      el("a", { href: "#politika", class: "btn small-btn", text: "Politikayı aç" }),
+    ]],
+    4: ["İlk denetim raporunu indir", [
+      el("p", { text: "Denetçiye ya da veri sorumlusuna verilebilecek raporu bir kez indirip içeriğine bak." }),
+      el("a", { href: "#rapor", class: "btn small-btn", text: "Rapor sayfasına git" }),
+    ]],
+  }[adim];
+  $("k-baslik").textContent = icerik[0];
+  $("k-adim").textContent = `Adım ${adim} / 4`;
+  clear($("k-ilerleme"), [1, 2, 3, 4].map((i) => el("span", { class: i < adim ? "done" : i === adim ? "now" : "" })));
+  clear($("k-govde"), icerik[1]);
+}
+
+const UYARI = {
+  acik: ["Maskelenmeden gitti", "ic-acik", "!"],
+  engel: ["Engellendi", "ic-engel", "×"],
+  enjeksiyon: ["Enjeksiyon uyarısı", "ic-enj", "⚑"],
+};
+
+function uyarilarCiz() {
+  const o = sonOzet;
+  const sayilar = o?.uyari_sayilari || {};
+  for (const b of document.querySelectorAll("[data-say]")) b.textContent = fmt(sayilar[b.dataset.say] || 0);
+  const liste = (o?.uyarilar || []).filter((u) => suzgec[u.tur] !== false);
+  $("u-sayi").textContent = fmt(Object.keys(UYARI).filter((t) => suzgec[t] !== false).reduce((s, t) => s + (sayilar[t] || 0), 0));
+  clear($("u-liste"), liste.length ? liste.slice(0, 12).map((u) => el("div", { class: "u-item" },
+    el("span", { class: "ic " + UYARI[u.tur][1], "aria-hidden": "true", text: UYARI[u.tur][2] }),
+    el("div", null,
+      el("div", { class: "t1", text: UYARI[u.tur][0] }),
+      el("div", { class: "t2", text: [zaman(u.zaman), u.hedef, u.aciklama].filter(Boolean).join(" · ") })))) :
+    el("div", { class: "u-empty" }, el("b", { text: "Her şey yolunda" }), el("span", { text: "Bu aralıkta seçili türde uyarı yok." })));
 }
 
 /* ---------- Metin dene ---------- */
@@ -482,19 +583,34 @@ function goster() {
   clearInterval(poll);
   if (t === "genel") { genelYukle(); poll = setInterval(genelYukle, 5000); }
   if (t === "rapor") raporYukle();
-  if (t === "politika") politikaYukle();
+  if (t === "politika") { politikaYukle(); localStorage.setItem("kalkan.politikaGoruldu", "1"); }
   if (t === "dene" && !$("d-metin").value) $("d-metin").value = ORNEK;
   if (t === "dene" && location.hash.includes("?ornek")) { $("d-metin").value = ORNEK; dene(); }
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  for (const b of document.querySelectorAll(".seg button")) {
+  for (const b of document.querySelectorAll("[data-aralik]")) {
     b.addEventListener("click", () => {
-      gun = Number(b.dataset.gun);
-      localStorage.setItem("kalkan.gun", String(gun));
+      aralik = b.dataset.aralik;
+      localStorage.setItem("kalkan.aralik", aralik);
       genelYukle();
     });
   }
+  $("k-atla").addEventListener("click", () => { localStorage.setItem("kalkan.kurulumAtla", String(kurulumAdimi())); kurulumCiz(); });
+  $("u-suzgec").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const ac = $("u-pop").hidden;
+    $("u-pop").hidden = !ac;
+    $("u-suzgec").setAttribute("aria-expanded", String(ac));
+  });
+  $("u-pop").addEventListener("click", (e) => e.stopPropagation());
+  document.addEventListener("click", () => { $("u-pop").hidden = true; $("u-suzgec").setAttribute("aria-expanded", "false"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("u-pop").hidden) { $("u-pop").hidden = true; $("u-suzgec").setAttribute("aria-expanded", "false"); $("u-suzgec").focus(); } });
+  for (const c of document.querySelectorAll("#u-pop input")) {
+    c.checked = suzgec[c.dataset.tur] !== false;
+    c.addEventListener("change", () => { suzgec[c.dataset.tur] = c.checked; localStorage.setItem("kalkan.suzgec", JSON.stringify(suzgec)); uyarilarCiz(); });
+  }
+  $("r-indir").addEventListener("click", () => localStorage.setItem("kalkan.raporIndi", "1"));
   $("d-form").addEventListener("submit", dene);
   $("d-ornek").addEventListener("click", () => { $("d-metin").value = ORNEK; dene(); });
   $("r-gun").addEventListener("change", raporYukle);

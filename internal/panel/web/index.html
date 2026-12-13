@@ -29,56 +29,98 @@
 
 <!-- GENEL BAKIŞ -->
 <section id="v-genel" class="view" hidden>
-  <div class="hero">
-    <div class="hero-text">
-      <div class="eyebrow" id="g-eyebrow"></div>
-      <h1 id="g-baslik">Yükleniyor…</h1>
+<div class="ov">
+  <div class="ov-main">
+    <div class="ov-head">
+      <div>
+        <div class="eyebrow" id="g-eyebrow"></div>
+        <h1 class="h-page">Genel bakış</h1>
+      </div>
+      <div class="seg" role="group" aria-label="Zaman aralığı">
+        <button data-aralik="s4">4s</button>
+        <button data-aralik="s12">12s</button>
+        <button data-aralik="s24">24s</button>
+        <button data-aralik="g7">7g</button>
+        <button data-aralik="g30">30g</button>
+        <button data-aralik="all">Tümü</button>
+      </div>
+    </div>
+    <div class="statement">
+      <p class="st-big" id="g-baslik">Yükleniyor…</p>
       <p class="lead" id="g-alt"></p>
     </div>
-    <div class="seg" role="group" aria-label="Dönem">
-      <button data-gun="1">Bugün</button>
-      <button data-gun="7">7 gün</button>
-      <button data-gun="30">30 gün</button>
-      <button data-gun="0">Tümü</button>
-    </div>
-  </div>
 
-  <div id="g-bos" class="card empty" hidden>
-    <h2>Henüz kayıt yok</h2>
-    <p>Kalkan çalışıyor ama bu dönemde ondan geçen istek olmadı. Uygulamanızı <span class="mono">http://<span id="g-adres"></span>/v1</span> adresine yönlendirin; ilk istekle birlikte sayılar burada görünür.</p>
-    <p>Beklerken bir metnin nasıl maskeleneceğini <a href="#dene">Metin dene</a> sekmesinde görebilirsiniz.</p>
-  </div>
-
-  <div id="g-dolu">
-    <section class="card" aria-labelledby="g-dagilim-b">
-      <h2 id="g-dagilim-b">Bulunan veri nereye gitti?</h2>
-      <div class="stack" id="g-bar" role="img"></div>
-      <div class="legend" id="g-legend"></div>
-    </section>
-
-    <div class="cols">
-      <section class="card c7">
-        <h2>Veri türleri</h2>
-        <div class="bars" id="g-turler"></div>
-      </section>
-      <section class="card c5">
-        <h2>Hedefler</h2>
-        <div class="rows" id="g-hedefler"></div>
-        <div class="chain" id="g-zincir"></div>
-      </section>
+    <div id="g-bos" class="card empty" hidden>
+      <h2>Bu aralıkta istek yok</h2>
+      <p>Kalkan çalışıyor ama bu zaman aralığında ondan geçen istek olmadı. Daha geniş bir aralık seçin ya da sağdaki kurulum adımlarını izleyin.</p>
     </div>
 
-    <section class="card flush" aria-labelledby="g-son-b">
-      <div class="card-head"><h2 id="g-son-b">Son istekler</h2><span class="muted small">5 saniyede bir yenilenir</span></div>
-      <div class="scroll">
-        <table class="t">
-          <thead><tr><th scope="col" class="w14">Zaman</th><th scope="col" class="w22">Hedef</th><th scope="col">Bulgular</th><th scope="col" class="w20">Sonuç</th></tr></thead>
-          <tbody id="g-son"></tbody>
-        </table>
+    <div id="g-dolu">
+      <div class="grid2">
+        <section class="card chart-card" aria-labelledby="g-c1">
+          <h2 id="g-c1">İstekler</h2>
+          <div class="metrics" id="g-m-istek"></div>
+          <div class="chart" id="g-ch-istek"></div>
+          <div class="axis"><span class="g-ax-bas"></span><span>Şimdi</span></div>
+        </section>
+        <section class="card chart-card" aria-labelledby="g-c2">
+          <h2 id="g-c2">Bulunan veri</h2>
+          <div class="metrics" id="g-m-veri"></div>
+          <div class="chart" id="g-ch-veri"></div>
+          <div class="axis"><span class="g-ax-bas"></span><span>Şimdi</span></div>
+        </section>
+        <section class="card">
+          <h2>Veri türleri</h2>
+          <div class="bars" id="g-turler"></div>
+        </section>
+        <section class="card">
+          <h2>Hedefler</h2>
+          <div class="rows" id="g-hedefler"></div>
+          <div class="chain" id="g-zincir"></div>
+        </section>
       </div>
-      <p class="foot muted small">Gerçek değerler denetim kaydına yazılmaz; burada yalnız türler ve sayılar görünür.</p>
-    </section>
+
+      <section class="card flush" aria-labelledby="g-son-b">
+        <div class="card-head"><h2 id="g-son-b">Son istekler</h2><span class="muted small">5 saniyede bir yenilenir</span></div>
+        <div class="scroll">
+          <table class="t">
+            <thead><tr><th scope="col" class="w14">Zaman</th><th scope="col" class="w22">Hedef</th><th scope="col">Bulgular</th><th scope="col" class="w20">Sonuç</th></tr></thead>
+            <tbody id="g-son"></tbody>
+          </table>
+        </div>
+        <p class="foot muted small">Gerçek değerler denetim kaydına yazılmaz; burada yalnız türler ve sayılar görünür.</p>
+      </section>
+    </div>
   </div>
+
+  <aside class="ov-side">
+    <section class="side-block" id="g-kurulum" aria-labelledby="k-baslik" hidden>
+      <div class="k-top"><div><div class="muted small">Kurulum durumu</div><h2 class="k-title" id="k-baslik"></h2></div><span class="step-badge" id="k-adim"></span></div>
+      <div class="k-progress" id="k-ilerleme" aria-hidden="true"></div>
+      <div class="k-body" id="k-govde"></div>
+      <div class="k-actions"><button type="button" class="btn small-btn" id="k-atla">Atla <span aria-hidden="true">→</span></button><a href="https://github.com/esmanurpolattimur/kvkk-kalkan#readme" target="_blank" rel="noopener noreferrer" class="k-docs">Belgeler <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="side-block" aria-labelledby="u-baslik">
+      <div class="u-head">
+        <h2 class="u-title" id="u-baslik">Son uyarılar</h2>
+        <span class="count-badge" id="u-sayi">0</span>
+        <div class="u-filter">
+          <button type="button" class="icon-btn" id="u-suzgec" aria-expanded="false" aria-controls="u-pop" aria-label="Uyarıları süz">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5L3 5z"/></svg>
+          </button>
+          <div class="popover" id="u-pop" hidden>
+            <div class="pop-title">Uyarıları süz</div>
+            <label class="pop-row"><input type="checkbox" data-tur="acik" checked><span>Maskelenmeden gitti</span><b data-say="acik">0</b><span class="ic ic-acik" aria-hidden="true">!</span></label>
+            <label class="pop-row"><input type="checkbox" data-tur="engel" checked><span>Engellendi</span><b data-say="engel">0</b><span class="ic ic-engel" aria-hidden="true">×</span></label>
+            <label class="pop-row"><input type="checkbox" data-tur="enjeksiyon" checked><span>Enjeksiyon uyarısı</span><b data-say="enjeksiyon">0</b><span class="ic ic-enj" aria-hidden="true">⚑</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="u-list" id="u-liste"></div>
+    </section>
+  </aside>
+</div>
 </section>
 
 <!-- METİN DENE -->

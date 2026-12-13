@@ -255,3 +255,50 @@ func TestReadOnlyWithoutLive(t *testing.T) {
 		t.Errorf("Live yokken PUT: %d", w.Code)
 	}
 }
+
+func TestSummaryTimelineAndAlerts(t *testing.T) {
+	s, _ := testServer(t)
+	w := do(s.Handler(), "GET", "/panel/api/ozet?saat=4", "", nil)
+	if w.Code != http.StatusOK {
+		t.Fatalf("durum %d: %s", w.Code, w.Body)
+	}
+	var o struct {
+		Kayit         int
+		ToplamKayit   int            `json:"toplam_kayit"`
+		Dilimler      []Slice        `json:"dilimler"`
+		Uyarilar      []Alert        `json:"uyarilar"`
+		UyariSayilari map[string]int `json:"uyari_sayilari"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &o); err != nil {
+		t.Fatal(err)
+	}
+	if len(o.Dilimler) != sliceCount {
+		t.Fatalf("dilim sayısı %d", len(o.Dilimler))
+	}
+	istek, engel := 0, 0
+	for i, d := range o.Dilimler {
+		istek += d.Istek
+		engel += d.Engellenen
+		if i > 0 && !d.Bas.After(o.Dilimler[i-1].Bas) {
+			t.Fatal("dilimler sıralı değil")
+		}
+	}
+	if istek != o.Kayit || engel != 1 || o.ToplamKayit != 3 {
+		t.Errorf("dilim toplamı %d/%d, engel %d, toplam %d", istek, o.Kayit, engel, o.ToplamKayit)
+	}
+	if o.UyariSayilari["engel"] != 1 || o.UyariSayilari["acik"] != 1 || len(o.Uyarilar) != 2 {
+		t.Errorf("uyarılar = %v %+v", o.UyariSayilari, o.Uyarilar)
+	}
+	if strings.Contains(w.Body.String(), "Ayşe") {
+		t.Error("uyarılar ham değer içeriyor")
+	}
+}
+
+func TestHourRangeExcludesOld(t *testing.T) {
+	s, _ := testServer(t)
+	s.Now = func() time.Time { return time.Now().Add(10 * time.Hour) }
+	w := do(s.Handler(), "GET", "/panel/api/ozet?saat=4", "", nil)
+	if !strings.Contains(w.Body.String(), `"toplam_kayit":3`) || strings.Contains(w.Body.String(), `"kayit":3`) {
+		t.Errorf("4 saatlik aralık eski kayıtları saymamalı: %s", w.Body)
+	}
+}

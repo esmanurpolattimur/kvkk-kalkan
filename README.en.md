@@ -37,21 +37,21 @@ Most PII tools are built for English and fail on Turkish text in predictable way
 `kalkan baslat` also serves a local panel at **http://127.0.0.1:8787/panel/**. The panel's interface is in Turkish.
 
 <p align="center">
-  <img src="docs/img/genel.png" alt="Overview: 301 personal values masked before reaching the model; where the data went; data types; targets; recent requests" width="860">
+  <img src="docs/img/genel.png" alt="Overview: 677 personal values masked before reaching the model; request and data charts over time, data types, targets, setup steps and filterable alerts" width="860">
 </p>
 
 | Try a text | Edit the policy |
 |---|---|
 | <img src="docs/img/dene.png" alt="Side-by-side view of what the user wrote and what the model sees" width="420"> | <img src="docs/img/politika.png" alt="Policy editor with one action per data category" width="420"> |
 
-- **Overview:** live numbers from the audit log: masked, kept local, blocked, or sent to the cloud unmasked.
+- **Overview:** live numbers from the audit log for the last 4, 12, 24 hours, 7 or 30 days, with charts over time, a setup checklist and a filterable list of alerts (sent unmasked, blocked, prompt injection).
 - **Try a text:** see exactly what the model would receive. The text never leaves the machine and is not logged.
 - **Policy:** change actions per data category. Changes apply **without a restart**, are written to `kalkan.yaml` (comments kept), and are recorded in the audit log. Weakening changes ask for confirmation.
 - **Audit report:** download HTML, CSV or Markdown for any period.
 
 The panel only answers loopback clients reaching it by a loopback host name (DNS rebinding), requires a custom header for writes (CSRF), and is served with a strict CSP. Turn it off with `-panel=false`.
 
-*The screenshots show the gateway after 260 requests built from the test sets below; no real personal data.*
+*Screenshots use requests built from the test sets; no real personal data. To try the panel without traffic, generate a week of sample log with `go run ./bench/demo -cikti demo-denetim.jsonl` and point `denetim.dosya` at it.*
 
 ## Quick start
 

@@ -74,16 +74,16 @@ client = OpenAI(base_url="http://127.0.0.1:8787/v1")
 `kalkan baslat` çalışırken tarayıcıda **http://127.0.0.1:8787/panel/** adresini açın. Ayrı kurulum yoktur; panel programın içine gömülüdür.
 
 <p align="center">
-  <img src="docs/img/genel.png" alt="Genel bakış: 301 kişisel veri modele ulaşmadan maskelendi; verinin nereye gittiği, veri türleri, hedefler ve son istekler" width="860">
+  <img src="docs/img/genel.png" alt="Genel bakış: 677 kişisel veri modele ulaşmadan maskelendi; zamana göre istek ve veri grafikleri, veri türleri, hedefler, kurulum adımları ve süzülebilir son uyarılar" width="860">
 </p>
 
 | Metin dene | Politika |
 |---|---|
 | <img src="docs/img/dene.png" alt="Yazılan metin ile modelin gördüğü metin yan yana" width="420"> | <img src="docs/img/politika.png" alt="Veri türü başına eylem seçilen politika ekranı" width="420"> |
 
-*Görüntüler, aşağıdaki test setlerinden üretilmiş 260 istekten sonra alındı; gerçek kişisel veri içermez.*
+*Görüntüler test setlerinden üretilmiş istekle alındı; gerçek kişisel veri içermez. Paneli trafik göndermeden denemek için bir haftalık örnek kayıt üretin: `go run ./bench/demo -cikti demo-denetim.jsonl`, sonra `kalkan.yaml` içinde `denetim.dosya: demo-denetim.jsonl`.*
 
-- **Genel bakış:** denetim kaydından canlı sayılar (5 saniyede bir yenilenir): kaç değer maskelendi, yerel modelde işlendi, engellendi ya da maskelenmeden buluta gitti; veri türleri, hedefler, kayıt zincirinin durumu ve son istekler.
+- **Genel bakış:** denetim kaydından canlı sayılar (5 saniyede bir yenilenir). Son 4, 12, 24 saat, 7 ya da 30 gün seçilir; istekler ve bulunan veri zamana göre grafikle gösterilir. Yanda kurulum adımları (uygulamayı bağla, politikayı gözden geçir, ilk raporu indir) ve maskelenmeden giden, engellenen ya da enjeksiyon uyarısı alan isteklerin süzülebilir listesi durur.
 - **Metin dene:** bir metnin modele nasıl gideceğini yan yana gösterir. Metin kayda yazılmaz ve bilgisayardan çıkmaz.
 - **Politika:** her veri türü için eylemi seçin (maskele, engelle, yerel modele yönlendir, uyar, izin ver) ya da hazır ayarlardan birini uygulayın. Kaydettiğiniz anda **yeniden başlatmadan** yürürlüğe girer, politika dosyasına yazılır ve denetim kaydına "politika_degisti" olarak işlenir; denetim raporunda ayrı bir bölümde listelenir. Korumayı zayıflatan bir değişiklik (örneğin kişisel veriyi maskelemeden göndermek) kaydetmeden önce onay ister. Hedefler ve yönlendirme yalnız dosyadan değiştirilir.
 - **Denetim raporu:** seçilen dönem için HTML, CSV ya da Markdown rapor indirir.

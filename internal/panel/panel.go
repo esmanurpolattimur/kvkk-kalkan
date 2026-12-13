@@ -123,7 +123,11 @@ func (s *Server) targets() map[string]string {
 
 // period turns ?gun=N into [from, now); 0 or missing means all time.
 func (s *Server) period(r *http.Request) (from time.Time, days int) {
-	days, _ = strconv.Atoi(r.URL.Query().Get("gun"))
+	q := r.URL.Query()
+	if h, _ := strconv.Atoi(q.Get("saat")); h > 0 {
+		return s.Now().Add(-time.Duration(min(h, 24*3660)) * time.Hour), 0
+	}
+	days, _ = strconv.Atoi(q.Get("gun"))
 	if days <= 0 {
 		return time.Time{}, 0
 	}
@@ -131,6 +135,79 @@ func (s *Server) period(r *http.Request) (from time.Time, days int) {
 	y, m, d := s.Now().Date()
 	start := time.Date(y, m, d, 0, 0, 0, 0, s.Now().Location())
 	return start.AddDate(0, 0, -(days - 1)), days
+}
+
+// Slice is one bar of the overview charts.
+type Slice struct {
+	Bas        time.Time `json:"bas"`
+	Istek      int       `json:"istek"`
+	Engellenen int       `json:"engellenen"`
+	Maskelenen int       `json:"maskelenen"`
+	Acik       int       `json:"acik"`
+}
+
+// Alert is a request that needs a look: something went to the cloud
+// unmasked, was blocked, or carried a prompt injection warning.
+type Alert struct {
+	Zaman    time.Time `json:"zaman"`
+	Tur      string    `json:"tur"` // acik | engel | enjeksiyon
+	Hedef    string    `json:"hedef"`
+	Aciklama string    `json:"aciklama"`
+}
+
+const sliceCount = 24
+
+func timeline(recs []recent, from, now time.Time) []Slice {
+	if from.IsZero() {
+		from = now.Add(-24 * time.Hour)
+		for _, r := range recs {
+			if r.Zaman.Before(from) {
+				from = r.Zaman
+			}
+		}
+	}
+	span := now.Sub(from)
+	if span <= 0 {
+		span = time.Hour
+	}
+	step := span / sliceCount
+	out := make([]Slice, sliceCount)
+	for i := range out {
+		out[i].Bas = from.Add(time.Duration(i) * step)
+	}
+	for _, r := range recs {
+		i := int(r.Zaman.Sub(from) / step)
+		if i < 0 {
+			continue
+		}
+		i = min(i, sliceCount-1)
+		out[i].Istek++
+		if r.Eylem == "engellendi" {
+			out[i].Engellenen++
+		}
+		out[i].Acik += r.Acik
+		for _, b := range r.Bulgular {
+			out[i].Maskelenen += b.Maskelenen
+		}
+	}
+	return out
+}
+
+func alertsOf(r recent) []Alert {
+	var out []Alert
+	if r.Eylem == "engellendi" {
+		out = append(out, Alert{r.Zaman, "engel", r.Hedef, r.Gerekce})
+	}
+	if r.Acik > 0 {
+		out = append(out, Alert{r.Zaman, "acik", r.Hedef, strconv.Itoa(r.Acik) + " kişisel veri maskelenmeden gitti"})
+	}
+	for _, w := range r.Uyarilar {
+		if strings.HasPrefix(w, "ENJEKSIYON") {
+			out = append(out, Alert{r.Zaman, "enjeksiyon", r.Hedef, strings.TrimPrefix(strings.TrimPrefix(w, "ENJEKSIYON"), ":")})
+			break
+		}
+	}
+	return out
 }
 
 type recentFinding struct {
@@ -170,14 +247,38 @@ func (s *Server) summary(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	recs, _ := audit.Records(s.AuditPath)
-	var last []recent
-	for i := len(recs) - 1; i >= 0 && len(last) < 30; i-- {
+	var last, inRange []recent
+	var alerts []Alert
+	counts := map[string]int{"acik": 0, "engel": 0, "enjeksiyon": 0}
+	total := 0
+	for i := len(recs) - 1; i >= 0; i-- {
 		rec := recs[i]
-		if !from.IsZero() && rec.Zaman.Before(from) {
-			break
+		if rec.Eylem == audit.PolicyChange {
+			if (from.IsZero() || !rec.Zaman.Before(from)) && len(last) < 30 {
+				last = append(last, toRecent(rec, opts))
+			}
+			continue
 		}
-		last = append(last, toRecent(rec, opts))
+		total++
+		if !from.IsZero() && rec.Zaman.Before(from) {
+			continue
+		}
+		r := toRecent(rec, opts)
+		inRange = append(inRange, r)
+		if len(last) < 30 {
+			last = append(last, r)
+		}
+		for _, a := range alertsOf(r) {
+			counts[a.Tur]++
+			if len(alerts) < 50 {
+				alerts = append(alerts, a)
+			}
+		}
 	}
+	out["toplam_kayit"] = total
+	out["dilimler"] = timeline(inRange, from, s.Now())
+	out["uyari_sayilari"] = counts
+	out["uyarilar"] = nonNil(alerts)
 	blocked, local := 0, 0
 	for _, k := range rep.Turler {
 		blocked += k.Engellenen
