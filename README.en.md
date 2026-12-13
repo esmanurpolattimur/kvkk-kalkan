@@ -1,0 +1,173 @@
+# 🛡️ KVKK Kalkanı (Kalkan)
+
+[Türkçe](README.md) · **English**
+
+**A self-hosted gateway that catches personal data on its way to an LLM, masks it, puts it back in the answer, and keeps an audit trail. Built for Turkish first. One binary, no dependencies.**
+
+[![CI](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml/badge.svg)](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml)
+![Go](https://img.shields.io/badge/go-1.26-00ADD8)
+![License](https://img.shields.io/badge/license-MIT-blue)
+[![Release](https://img.shields.io/github/v/release/esmanurpolattimur/kvkk-kalkan)](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest)
+
+*KVKK* is Türkiye's personal data protection law (similar to GDPR). *Kalkan* means "shield".
+
+Kalkan sits between your application and the model. It speaks the **OpenAI** and **Anthropic (Claude)** APIs and wraps **MCP servers**, so the only change in your code is the base URL.
+
+<p align="center">
+  <img src="docs/demo.svg" alt="User writes: Sayın Ayşe Demir, TC 10000000146, IBAN TR33… The model sees: Sayın [KISI_1], TC [TCKN_1], IBAN [IBAN_1]. The model answers with tokens; the user gets the real values back." width="860">
+</p>
+
+The model never sees the data, and the user still gets a complete answer. Tested with **real Claude Code and MCP servers**. Ready-made binaries for Windows, macOS and Linux are on the [releases page](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest).
+
+## Why another PII tool?
+
+Most PII tools are built for English and fail on Turkish text in predictable ways: no recognizer for national IDs, no Turkish name model, capitalized words taken for names. Kalkan was built the other way around.
+
+| | Typical PII tools | Kalkan |
+|---|---|---|
+| Turkish identifiers | Regex guesses | **Official checksums**: TCKN (national ID), VKN (tax no), IBAN (mod-97), cards (Luhn) |
+| Masking | Deletes data, the answer breaks | **Reversible** tokens; the same value always gets the same token |
+| Streaming | Usually unsupported | Tokens split across chunks (`[TC` + `KN_1]`) are still restored |
+| Special-category data | Ignored | Health, religion, biometrics… **routed to a local model**, never to the cloud |
+| Audit | Raw data in logs, or no logs | **Hash-chained** log with HMAC fingerprints instead of values |
+| Language | English-centric | Turkish suffixes, honorifics (`Ayşe Hanım`), apostrophes (`Demir'in`) |
+
+## Web panel
+
+`kalkan baslat` also serves a local panel at **http://127.0.0.1:8787/panel/**. The panel's interface is in Turkish.
+
+<p align="center">
+  <img src="docs/img/genel.png" alt="Overview: 301 personal values masked before reaching the model; where the data went; data types; targets; recent requests" width="860">
+</p>
+
+| Try a text | Edit the policy |
+|---|---|
+| <img src="docs/img/dene.png" alt="Side-by-side view of what the user wrote and what the model sees" width="420"> | <img src="docs/img/politika.png" alt="Policy editor with one action per data category" width="420"> |
+
+- **Overview:** live numbers from the audit log: masked, kept local, blocked, or sent to the cloud unmasked.
+- **Try a text:** see exactly what the model would receive. The text never leaves the machine and is not logged.
+- **Policy:** change actions per data category. Changes apply **without a restart**, are written to `kalkan.yaml` (comments kept), and are recorded in the audit log. Weakening changes ask for confirmation.
+- **Audit report:** download HTML, CSV or Markdown for any period.
+
+The panel only answers loopback clients reaching it by a loopback host name (DNS rebinding), requires a custom header for writes (CSRF), and is served with a strict CSP. Turn it off with `-panel=false`.
+
+*The screenshots show the gateway after 260 requests built from the test sets below; no real personal data.*
+
+## Quick start
+
+**Binary (no Go needed):** download the archive for your system from [releases](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest). **With Go:** `go install github.com/esmanurpolattimur/kvkk-kalkan/cmd/kalkan@latest`
+
+```bash
+export OPENAI_API_KEY=...
+kalkan baslat -yapilandirma kalkan.ornek.yaml     # baslat = start
+```
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+```
+
+Send `X-Kalkan-Oturum: <session-id>` to keep tokens consistent across a multi-turn conversation.
+
+### With Claude Code
+
+```bash
+kalkan baslat
+ANTHROPIC_BASE_URL=http://127.0.0.1:8787 claude
+```
+
+Every prompt, every file Claude Code reads and every tool result is scanned. The model sees `[KISI_1]`, `[TCKN_1]`; your screen shows the real values. Streaming and tool-call arguments are restored too.
+
+### Wrapping MCP servers
+
+```json
+{
+  "mcpServers": {
+    "crm": { "command": "kalkan", "args": ["mcp-sar", "--", "npx", "-y", "example-crm-mcp"] }
+  }
+}
+```
+
+Tool results are masked before the model sees them. When the model calls a tool with a token (`send_email(to="[KISI_1]")`), the tool receives the real value: the agent can do its job without ever learning who the customer is. Tool results with secrets are blocked, and hidden instructions in documents or web pages (**indirect prompt injection**) are flagged.
+
+### Check a text from the command line
+
+```console
+$ kalkan tara petition.txt          # tara = scan
+TÜR   KATEGORİ  AYRINTI  DEĞER
+TCKN  kisisel            10•••••••46
+KISI  kisisel   unvan    Ay••••••ir
+...
+--- Modele gidecek metin ---          # text that goes to the model
+TC: [TCKN_1]
+Sayın [KISI_1], ...
+```
+
+## Policy
+
+```yaml
+kategoriler:                 # categories
+  kisisel: maskele           # personal data: mask
+  sir: engelle               # secrets (API keys, passwords): block
+  ozel_nitelikli: yerel      # special-category data (KVKK art. 6): local model only
+  enjeksiyon: uyar           # prompt injection: forward with a warning
+```
+
+Actions: `izin` (allow), `maskele` (mask), `engelle` (block), `yerel` (route to local model), `uyar` (warn). Without a file, the same safe defaults apply.
+
+## What it detects
+
+- **Personal:** Turkish national ID (TCKN), tax number (VKN, needs context), IBAN, credit cards, mobile/landline phones, e-mail (also obfuscated: `name [at] example.com`), addresses
+- **Names:** with honorifics (`Sayın`, `Ayşe Hanım`), with context (`Ad Soyad:`, greetings, `X ile Y`), or without context through a Turkish name/surname dictionary and an **embedded statistical name model** (pure Go, 52 KB, no CGo or downloads)
+- **Secrets:** Anthropic, OpenAI, AWS, GitHub, Google and Slack keys; JWTs; private key blocks; `password: ...` assignments
+- **Special categories (KVKK art. 6):** health, religion, politics, sexual life, criminal records, biometrics, genetics
+- **Prompt injection** in Turkish and English, including indirect injection hidden in documents and e-mails
+
+## Measurements
+
+All test sets are open and reproducible under [`bench/`](bench/). "Leak" = a labeled value that no finding covered.
+
+| Set | Leak | False masking on hard negatives |
+|---|---:|---:|
+| TR-PII-Bench v1 (229 docs, 348 values) | **2.3%** | **0 / 54** |
+| TR-Gerçekçi v1 (116 hand-written e-mails, chats, logs, JSON) | **2.1%** | **0 / 42** |
+| TR-NER-Elle v1 (names only, 58 names) | 10.3% | 0 / 40 |
+
+**Against Microsoft Presidio** (its multilingual spaCy setup, same scoring, Kalkan v0.3.0 measured before seeing the sets):
+
+| Set | | Leak | False masking |
+|---|---|---:|---:|
+| TR-Gerçekçi v1 | **Kalkan** | **12.8%** | **3 / 42** |
+| | Presidio | 24.1% | 27 / 42 |
+| TR-PII-Bench v1 | **Kalkan** | **2.6%** | **0 / 54** |
+| | Presidio | 21.8% | 25 / 54 |
+
+> **These numbers are optimistic.** The sets were written alongside the detector, and errors found by measuring were fixed. On the small name-only set Presidio misses fewer names. Details and how to reproduce: [`bench/KARSILASTIRMA.md`](bench/KARSILASTIRMA.md). An independently labeled set from real text is the most useful contribution you could make.
+
+A typical LLM request (a few KB) is scanned in well under a millisecond; 1 MB of mixed content takes about 0.7 s.
+
+## Audit log and reports
+
+Every request is appended to a hash-chained JSONL log. Raw values are never written, only HMAC fingerprints.
+
+```bash
+kalkan denetim dogrula                   # verify: was anything deleted or changed?
+kalkan denetim ara 10000000146           # search: when did this ID go to which model?
+kalkan denetim rapor -bicim html -cikti report.html
+```
+
+The report covers chain status, requests and sessions, per-type counts (masked, blocked, kept local, **sent to the cloud unmasked**), targets, block reasons, injection warnings, policy changes and a daily breakdown.
+
+## Encrypted vault
+
+The token → value mapping is the most sensitive thing Kalkan holds. By default it lives **only in memory**. Optionally it is persisted with **AES-256-GCM**, atomic `0600` writes, and **crypto-shredding** (delete the key and every copy, backups included, becomes unreadable).
+
+## Limits
+
+- Context-free name detection relies on a dictionary of common names plus a small model; rare names are found mainly through context.
+- Special-category data is signalled by keywords. This is deliberately cautious and can raise false alarms.
+- Kalkan **does not guarantee KVKK or GDPR compliance**. It is a technical measure that helps with it.
+
+## License
+
+MIT. The embedded name model (`internal/detect/model/kisi.ner`) is derived from [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0).

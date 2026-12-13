@@ -484,6 +484,7 @@ function goster() {
   if (t === "rapor") raporYukle();
   if (t === "politika") politikaYukle();
   if (t === "dene" && !$("d-metin").value) $("d-metin").value = ORNEK;
+  if (t === "dene" && location.hash.includes("?ornek")) { $("d-metin").value = ORNEK; dene(); }
 }
 
 document.addEventListener("DOMContentLoaded", async () => {

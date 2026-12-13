@@ -144,7 +144,8 @@ legend{margin-bottom:10px}
 .check input{width:18px;height:18px;accent-color:var(--mask);margin:0}
 
 /* dene sonucu */
-.verdict-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:-8px}
+.verdict-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+#d-sonuc{display:flex;flex-direction:column;gap:16px} #d-sonuc .cols{align-items:flex-start}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .pill.ok{background:var(--ok-tint);color:var(--ok)} .pill.mask{background:var(--mask-tint);color:var(--mask-ink)}
 .pill.bad{background:var(--warn-tint);color:var(--warn)} .pill.block{background:var(--ink);color:#fff}

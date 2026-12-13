@@ -1,5 +1,7 @@
 # 🛡️ KVKK Kalkanı
 
+**Türkçe** · [English](README.en.md)
+
 **LLM'e giden kişisel veriyi yakalar, maskeler, cevapta geri koyar ve denetler. Türkçe öncelikli, tek binary, kendi sunucunda.**
 
 [![CI](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml/badge.svg)](https://github.com/esmanurpolattimur/kvkk-kalkan/actions/workflows/ci.yml)
@@ -70,6 +72,16 @@ client = OpenAI(base_url="http://127.0.0.1:8787/v1")
 ### Web paneli
 
 `kalkan baslat` çalışırken tarayıcıda **http://127.0.0.1:8787/panel/** adresini açın. Ayrı kurulum yoktur; panel programın içine gömülüdür.
+
+<p align="center">
+  <img src="docs/img/genel.png" alt="Genel bakış: 301 kişisel veri modele ulaşmadan maskelendi; verinin nereye gittiği, veri türleri, hedefler ve son istekler" width="860">
+</p>
+
+| Metin dene | Politika |
+|---|---|
+| <img src="docs/img/dene.png" alt="Yazılan metin ile modelin gördüğü metin yan yana" width="420"> | <img src="docs/img/politika.png" alt="Veri türü başına eylem seçilen politika ekranı" width="420"> |
+
+*Görüntüler, aşağıdaki test setlerinden üretilmiş 260 istekten sonra alındı; gerçek kişisel veri içermez.*
 
 - **Genel bakış:** denetim kaydından canlı sayılar (5 saniyede bir yenilenir): kaç değer maskelendi, yerel modelde işlendi, engellendi ya da maskelenmeden buluta gitti; veri türleri, hedefler, kayıt zincirinin durumu ve son istekler.
 - **Metin dene:** bir metnin modele nasıl gideceğini yan yana gösterir. Metin kayda yazılmaz ve bilgisayardan çıkmaz.
