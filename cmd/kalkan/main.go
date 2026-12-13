@@ -86,13 +86,25 @@ func runServe(args []string) error {
 	withPanel := fs.Bool("panel", true, "yerel web panelini /panel/ altında sun (yalnız bu bilgisayardan erişilir)")
 	fs.Parse(args)
 
+	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	// Panelden yapılan değişiklikler bu dosyaya yazılır. Dosya verilmemişse
+	// çalışma klasöründeki kalkan.yaml kullanılır (varsa okunur, yoksa ilk
+	// değişiklikte oluşturulur).
+	configPath := *cfg
+	if configPath == "" {
+		configPath = "kalkan.yaml"
+		if _, err := os.Stat(configPath); err == nil {
+			*cfg = configPath
+			logger.Info("çalışma klasöründeki politika dosyası kullanılıyor", "dosya", configPath)
+		}
+	}
 	p, err := policy.Load(*cfg)
 	if err != nil {
 		return err
 	}
-	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	live := policy.NewLive(p)
 	srv := &proxy.Server{
-		Policy: p,
+		Live:   live,
 		Store:  vault.NewStore(time.Duration(p.OturumDakika) * time.Minute),
 		Client: &http.Client{Timeout: 10 * time.Minute},
 		Log:    logger,
@@ -139,7 +151,8 @@ func runServe(args []string) error {
 	handler := srv.Handler()
 	if *withPanel {
 		mux := http.NewServeMux()
-		mux.Handle("/panel/", (&panel.Server{Policy: p, AuditPath: p.Denetim.Dosya, Version: version}).Handler())
+		mux.Handle("/panel/", (&panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
+			AuditPath: p.Denetim.Dosya, Version: version}).Handler())
 		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("/", handler)

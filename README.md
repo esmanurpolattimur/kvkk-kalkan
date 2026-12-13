@@ -73,10 +73,12 @@ client = OpenAI(base_url="http://127.0.0.1:8787/v1")
 
 - **Genel bakış:** denetim kaydından canlı sayılar (5 saniyede bir yenilenir): kaç değer maskelendi, yerel modelde işlendi, engellendi ya da maskelenmeden buluta gitti; veri türleri, hedefler, kayıt zincirinin durumu ve son istekler.
 - **Metin dene:** bir metnin modele nasıl gideceğini yan yana gösterir. Metin kayda yazılmaz ve bilgisayardan çıkmaz.
-- **Politika:** yürürlükteki kurallar ve hedefler (salt okunur).
+- **Politika:** her veri türü için eylemi seçin (maskele, engelle, yerel modele yönlendir, uyar, izin ver) ya da hazır ayarlardan birini uygulayın. Kaydettiğiniz anda **yeniden başlatmadan** yürürlüğe girer, politika dosyasına yazılır ve denetim kaydına "politika_degisti" olarak işlenir; denetim raporunda ayrı bir bölümde listelenir. Korumayı zayıflatan bir değişiklik (örneğin kişisel veriyi maskelemeden göndermek) kaydetmeden önce onay ister. Hedefler ve yönlendirme yalnız dosyadan değiştirilir.
 - **Denetim raporu:** seçilen dönem için HTML, CSV ya da Markdown rapor indirir.
 
 Panel yalnız bu bilgisayardan açılır: istemci adresi ve `Host` başlığı loopback değilse 403 döner (DNS rebinding'e karşı). Yazma isteği özel bir başlık ister (CSRF'e karşı), sayfalar sıkı bir CSP ile sunulur ve dışarıdan hiçbir dosya yüklenmez. Denetim kaydında gerçek değer olmadığı için panel de geçmiş isteklerin içeriğini değil, yalnız türleri ve sayıları gösterir. Paneli kapatmak için: `kalkan baslat -panel=false`.
+
+`-yapilandirma` verilmezse çalışma klasöründeki `kalkan.yaml` okunur; dosya yoksa panelden yapılan ilk değişiklikte oluşturulur. Panel dosyayı yazarken diğer ayarları ve yorumları korur, ancak boş satırlar ve yorum hizası kaybolabilir.
 
 ### Claude Code ile
 
@@ -281,7 +283,7 @@ internal/panel      gömülü yerel web paneli (/panel/)
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
 - [x] Gömülü yerel web paneli: canlı özet, metin deneme, politika, rapor indirme
-- [ ] Panelden politika düzenleme
+- [x] Panelden politika düzenleme (yeniden başlatmadan, denetim kayıtlı)
 
 ## Sınırlar
 

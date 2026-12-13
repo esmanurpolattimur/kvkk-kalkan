@@ -113,7 +113,7 @@ func anthropicSession(body map[string]any) string {
 }
 
 func (s *Server) messages(w http.ResponseWriter, r *http.Request) {
-	p, ok := s.prepare(w, r, collectAnthropic, s.Policy.AnthropicRoute(), anthropicSession)
+	p, ok := s.prepare(w, r, collectAnthropic, s.pol().AnthropicRoute(), anthropicSession)
 	if !ok {
 		return
 	}
@@ -153,7 +153,7 @@ func (s *Server) messages(w http.ResponseWriter, r *http.Request) {
 // countTokens masks exactly like messages, so the count matches what the
 // model will really receive.
 func (s *Server) countTokens(w http.ResponseWriter, r *http.Request) {
-	p, ok := s.prepare(w, r, collectAnthropic, s.Policy.AnthropicRoute(), anthropicSession)
+	p, ok := s.prepare(w, r, collectAnthropic, s.pol().AnthropicRoute(), anthropicSession)
 	if !ok {
 		return
 	}

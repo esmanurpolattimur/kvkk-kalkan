@@ -187,3 +187,71 @@ func TestStaticAndReport(t *testing.T) {
 		t.Errorf("rapor: %d %v", w.Code, w.Header())
 	}
 }
+
+func TestUpdatePolicy(t *testing.T) {
+	dir := t.TempDir()
+	auditPath := filepath.Join(dir, "denetim.jsonl")
+	l, err := audit.Open(auditPath, []byte("anahtar"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	cfg := filepath.Join(dir, "kalkan.yaml")
+	live := policy.NewLive(policy.Default())
+	s := &Server{Live: live, ConfigPath: cfg, Audit: l, AuditPath: auditPath}
+	h := s.Handler()
+	hdr := map[string]string{"Content-Type": "application/json", "X-Kalkan-Panel": "1"}
+
+	if w := do(h, "PUT", "/panel/api/politika", `{"kategoriler":{"kisisel":"uyar"}}`, map[string]string{"Content-Type": "application/json"}); w.Code != http.StatusForbidden {
+		t.Errorf("başlıksız PUT: %d", w.Code)
+	}
+	if w := do(h, "PUT", "/panel/api/politika", `{"kategoriler":{"ozel_nitelikli":"maskele"}}`, hdr); w.Code != http.StatusBadRequest {
+		t.Errorf("özel nitelikli için maskele kabul edildi: %d", w.Code)
+	}
+	if w := do(h, "PUT", "/panel/api/politika", `{"kategoriler":{"yok":"izin"}}`, hdr); w.Code != http.StatusBadRequest {
+		t.Errorf("bilinmeyen kategori kabul edildi: %d", w.Code)
+	}
+	if live.Get().Action(detect.Kisisel) != policy.Maskele {
+		t.Fatal("reddedilen istek politikayı değiştirdi")
+	}
+
+	w := do(h, "PUT", "/panel/api/politika", `{"kategoriler":{"kisisel":"uyar","sir":"engelle"},"yerelde_maskele":true}`, hdr)
+	if w.Code != http.StatusOK {
+		t.Fatalf("PUT: %d %s", w.Code, w.Body)
+	}
+	if !strings.Contains(w.Body.String(), "kisisel: maskele → uyar; yerelde_maskele: false → true") {
+		t.Errorf("değişiklik açıklaması: %s", w.Body)
+	}
+	if p := live.Get(); p.Action(detect.Kisisel) != policy.Uyar || !p.YereldeMaskele {
+		t.Error("politika yürürlüğe girmedi")
+	}
+	if p, err := policy.Load(cfg); err != nil || p.Action(detect.Kisisel) != policy.Uyar {
+		t.Errorf("dosyaya yazılmadı: %v", err)
+	}
+	recs, _ := audit.Records(auditPath)
+	if len(recs) != 1 || recs[0].Eylem != audit.PolicyChange || recs[0].Hedef != "panel" {
+		t.Fatalf("denetim kaydı = %+v", recs)
+	}
+	if _, err := audit.Verify(auditPath); err != nil {
+		t.Fatal(err)
+	}
+	rep, err := audit.BuildReport(auditPath, audit.ReportOptions{})
+	if err != nil || rep.Kayit != 0 || len(rep.Politika) != 1 {
+		t.Errorf("rapor politika değişikliğini istek saydı: kayıt=%d politika=%d", rep.Kayit, len(rep.Politika))
+	}
+
+	// Değişiklik yoksa kayıt eklenmez.
+	do(h, "PUT", "/panel/api/politika", `{"kategoriler":{"kisisel":"uyar"}}`, hdr)
+	if recs, _ := audit.Records(auditPath); len(recs) != 1 {
+		t.Errorf("değişiklik yokken kayıt eklendi: %d", len(recs))
+	}
+}
+
+func TestReadOnlyWithoutLive(t *testing.T) {
+	s, _ := testServer(t)
+	w := do(s.Handler(), "PUT", "/panel/api/politika", `{"kategoriler":{"kisisel":"izin"}}`,
+		map[string]string{"Content-Type": "application/json", "X-Kalkan-Panel": "1"})
+	if w.Code != http.StatusConflict {
+		t.Errorf("Live yokken PUT: %d", w.Code)
+	}
+}

@@ -6,9 +6,12 @@
 package panel
 
 import (
+	"crypto/rand"
 	"embed"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"net"
@@ -32,10 +35,13 @@ const maxTry = 64 << 10 // "dene" kutusuna en çok 64 KB
 
 // Server holds what the panel reads.
 type Server struct {
-	Policy    *policy.Policy
-	AuditPath string // boşsa denetim kapalı
-	Version   string
-	Now       func() time.Time
+	Policy     *policy.Policy // Live boşsa kullanılır (salt okunur)
+	Live       *policy.Live   // doluysa panel politikayı değiştirebilir
+	ConfigPath string         // değişikliklerin yazılacağı YAML dosyası
+	Audit      *audit.Log     // politika değişiklikleri buraya kaydedilir
+	AuditPath  string         // boşsa denetim kapalı
+	Version    string
+	Now        func() time.Time
 }
 
 // Handler returns the panel routes, all under /panel/.
@@ -48,6 +54,7 @@ func (s *Server) Handler() http.Handler {
 	mux.Handle("GET /panel/", http.StripPrefix("/panel/", http.FileServerFS(static)))
 	mux.HandleFunc("GET /panel/api/ozet", s.summary)
 	mux.HandleFunc("GET /panel/api/politika", s.policy)
+	mux.HandleFunc("PUT /panel/api/politika", s.updatePolicy)
 	mux.HandleFunc("POST /panel/api/dene", s.try)
 	mux.HandleFunc("GET /panel/api/rapor", s.report)
 	return guard(mux)
@@ -108,7 +115,7 @@ func writeJSON(w http.ResponseWriter, v any) {
 
 func (s *Server) targets() map[string]string {
 	m := map[string]string{}
-	for n, t := range s.Policy.Hedefler {
+	for n, t := range s.pol().Hedefler {
 		m[n] = t.Tur
 	}
 	return m
@@ -222,8 +229,28 @@ func toRecent(rec audit.Record, o audit.ReportOptions) recent {
 	return out
 }
 
+func (s *Server) pol() *policy.Policy {
+	if s.Live != nil {
+		return s.Live.Get()
+	}
+	return s.Policy
+}
+
 func (s *Server) policy(w http.ResponseWriter, _ *http.Request) {
-	p := s.Policy
+	writeJSON(w, s.policyView(s.pol()))
+}
+
+// allowed lists the actions the panel offers for each category.
+// Özel nitelikli veri ve enjeksiyon belge düzeyinde sinyallerdir:
+// maskelenecek bir değerleri yoktur.
+var allowed = map[detect.Category][]policy.Action{
+	detect.Kisisel:       {policy.Maskele, policy.Engelle, policy.Yerel, policy.Uyar, policy.Izin},
+	detect.OzelNitelikli: {policy.Yerel, policy.Engelle, policy.Uyar, policy.Izin},
+	detect.Sir:           {policy.Engelle, policy.Maskele, policy.Yerel, policy.Uyar, policy.Izin},
+	detect.Enjeksiyon:    {policy.Uyar, policy.Engelle, policy.Yerel, policy.Izin},
+}
+
+func (s *Server) policyView(p *policy.Policy) map[string]any {
 	type target struct {
 		Ad, URL, Tur, API, Model string
 	}
@@ -233,16 +260,99 @@ func (s *Server) policy(w http.ResponseWriter, _ *http.Request) {
 	}
 	slices.SortFunc(ts, func(a, b target) int { return strings.Compare(a.Ad, b.Ad) })
 	cats := map[string]string{}
-	for _, c := range []detect.Category{detect.Kisisel, detect.OzelNitelikli, detect.Sir, detect.Enjeksiyon} {
+	izinli := map[string][]policy.Action{}
+	for _, c := range policy.Categories {
 		cats[string(c)] = string(p.Action(c))
+		izinli[string(c)] = allowed[c]
 	}
-	writeJSON(w, map[string]any{
+	return map[string]any{
+		"duzenlenebilir": s.Live != nil, "dosya": s.ConfigPath, "izinli": izinli,
 		"surum": s.Version, "kategoriler": cats, "hedefler": ts,
 		"openai":          map[string]string{"varsayilan": p.VarsayilanHedef, "yerel": p.YerelHedef},
 		"anthropic":       map[string]string{"varsayilan": p.AnthropicHedef, "yerel": p.AnthropicYerelHedef},
 		"yerelde_maskele": p.YereldeMaskele, "denetim": p.Denetim.Dosya,
 		"kasa": p.Kasa.Dosya, "oturum_dakika": p.OturumDakika,
+	}
+}
+
+func (s *Server) updatePolicy(w http.ResponseWriter, r *http.Request) {
+	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+		http.Error(w, "JSON bekleniyor", http.StatusUnsupportedMediaType)
+		return
+	}
+	if s.Live == nil {
+		http.Error(w, "bu modda politika panelden değiştirilemez", http.StatusConflict)
+		return
+	}
+	var in struct {
+		Kategoriler    map[string]string `json:"kategoriler"`
+		YereldeMaskele *bool             `json:"yerelde_maskele"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 16<<10)).Decode(&in); err != nil {
+		http.Error(w, "geçersiz istek", http.StatusBadRequest)
+		return
+	}
+	old, updated, err := s.Live.Update(func(p *policy.Policy) error {
+		for k, v := range in.Kategoriler {
+			c, a := detect.Category(k), policy.Action(v)
+			opts, ok := allowed[c]
+			if !ok {
+				return fmt.Errorf("bilinmeyen kategori %q", k)
+			}
+			if !slices.Contains(opts, a) {
+				return fmt.Errorf("%s için %q seçilemez", k, v)
+			}
+			p.Kategoriler[c] = a
+		}
+		if in.YereldeMaskele != nil {
+			p.YereldeMaskele = *in.YereldeMaskele
+		}
+		return nil
+	}, func(_, next *policy.Policy) error {
+		if s.ConfigPath == "" {
+			return nil
+		}
+		if err := policy.SaveSettings(s.ConfigPath, next); err != nil {
+			return fmt.Errorf("%s yazılamadı: %w", s.ConfigPath, err)
+		}
+		return nil
 	})
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	change := Describe(old, updated)
+	if change != "" && s.Audit != nil {
+		if err := s.Audit.Append(audit.Record{IstekID: "panel-" + randomID(), Hedef: "panel",
+			Eylem: audit.PolicyChange, Gerekce: change}); err != nil {
+			http.Error(w, "politika değişti ama denetim kaydına yazılamadı: "+err.Error(), http.StatusInternalServerError)
+			return
+		}
+	}
+	out := s.policyView(updated)
+	out["degisiklik"] = change
+	writeJSON(w, out)
+}
+
+// Describe lists what changed between two policies, e.g.
+// "kisisel: maskele → uyar; yerelde_maskele: false → true".
+func Describe(old, updated *policy.Policy) string {
+	var parts []string
+	for _, c := range policy.Categories {
+		if a, b := old.Action(c), updated.Action(c); a != b {
+			parts = append(parts, fmt.Sprintf("%s: %s → %s", c, a, b))
+		}
+	}
+	if old.YereldeMaskele != updated.YereldeMaskele {
+		parts = append(parts, fmt.Sprintf("yerelde_maskele: %t → %t", old.YereldeMaskele, updated.YereldeMaskele))
+	}
+	return strings.Join(parts, "; ")
+}
+
+func randomID() string {
+	b := make([]byte, 8)
+	rand.Read(b)
+	return hex.EncodeToString(b)
 }
 
 // Segment is a piece of text; Tur is set when the piece is a finding.
@@ -272,13 +382,14 @@ func (s *Server) try(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "metin çok uzun (en çok 64 KB)", http.StatusRequestEntityTooLarge)
 		return
 	}
-	route := s.Policy.OpenAIRoute()
+	pol := s.pol()
+	route := pol.OpenAIRoute()
 	if in.Rota == "anthropic" {
-		route = s.Policy.AnthropicRoute()
+		route = pol.AnthropicRoute()
 	}
 	start := time.Now()
 	fs := detect.Scan(in.Metin)
-	dec := s.Policy.DecideRoute(fs, route)
+	dec := pol.DecideRoute(fs, route)
 	orig, masked := Segments(in.Metin, fs, dec)
 	writeJSON(w, map[string]any{
 		"sure_ms":    float64(time.Since(start).Microseconds()) / 1000,

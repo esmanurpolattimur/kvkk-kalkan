@@ -190,3 +190,17 @@ legend{margin-bottom:10px}
   .status{margin-left:0;padding-bottom:10px}
 }
 @media (prefers-reduced-motion:no-preference){.seg button,.btn,.find{transition:background .12s,border-color .12s,color .12s}}
+
+/* politika düzenleme */
+.savebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 10px 10px 20px;font-size:14px;position:sticky;top:76px;z-index:4}
+.savebar-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.savebar-text span{color:#C9CACE;font-size:13px;overflow-wrap:anywhere}
+.savebar-btns{display:flex;gap:8px}
+.btn.dark{background:transparent;border-color:#4A4C52;color:#fff} .btn.dark:hover{background:#2B2D33;color:#fff}
+.btn.light{background:#fff;border-color:#fff;color:var(--ink);font-weight:600} .btn.light:hover{background:#ECEBE7}
+.t select{width:100%;min-width:200px}
+.t tr.changed th,.t tr.changed td{background:#F4F6FE}
+.risk{margin-top:6px;font-size:13px;color:var(--warn);font-weight:500}
+.hint{margin-top:6px;font-size:13px;color:var(--faint)}
+label.check.foot{padding:16px 28px 20px;margin:0}
+.toast.ok{background:var(--ok)}

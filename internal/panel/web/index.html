@@ -120,19 +120,36 @@
 
 <!-- POLİTİKA -->
 <section id="v-politika" class="view" hidden>
-  <div class="page-head">
-    <h1>Politika</h1>
-    <p class="lead">Şu an yürürlükte olan kurallar. Değiştirmek için yapılandırma dosyasını (<span class="mono">kalkan.yaml</span>) düzenleyip Kalkan'ı yeniden başlatın.</p>
+  <div class="hero">
+    <div class="page-head">
+      <h1>Politika</h1>
+      <p class="lead" id="p-aciklama">Her veri türü için, buluta gidecek bir istekte ne yapılacağını seçin.</p>
+    </div>
+    <label class="lbl" id="p-hazir-kutu">Hazır ayar
+      <select id="p-hazir">
+        <option value="">Seçin…</option>
+        <option value="kvkk">KVKK önerilen</option>
+        <option value="siki">Sıkı: şüphede engelle</option>
+        <option value="izle">Yalnız izle (hiçbir şeyi değiştirme)</option>
+      </select>
+    </label>
   </div>
+
+  <div class="savebar" id="p-bar" role="status" hidden>
+    <div class="savebar-text"><b id="p-bar-baslik"></b><span id="p-bar-ayrinti"></span></div>
+    <div class="savebar-btns"><button type="button" class="btn dark" id="p-geri">Geri al</button><button type="button" class="btn light" id="p-kaydet">Kaydet ve uygula</button></div>
+  </div>
+
   <div class="cols">
     <section class="card c7 flush">
       <div class="card-head"><h2>Veri türüne göre</h2></div>
       <div class="scroll">
         <table class="t fit">
-          <thead><tr><th scope="col" class="w46">Veri türü</th><th scope="col">Buluta giderken</th></tr></thead>
+          <thead><tr><th scope="col" class="w46">Veri türü</th><th scope="col">Buluta giden istekte</th></tr></thead>
           <tbody id="p-kurallar"></tbody>
         </table>
       </div>
+      <label class="check foot" id="p-yerel-kutu"><input type="checkbox" id="p-yerelde"> Yerel modele giden istekte de kişisel veriyi maskele</label>
     </section>
     <aside class="c5 stack-col">
       <section class="card">
@@ -142,6 +159,7 @@
       <section class="card">
         <h2>Hedefler</h2>
         <div class="rows" id="p-hedefler"></div>
+        <p class="muted small" id="p-hedef-not">Hedefler ve yönlendirme yapılandırma dosyasından değiştirilir.</p>
       </section>
     </aside>
   </div>

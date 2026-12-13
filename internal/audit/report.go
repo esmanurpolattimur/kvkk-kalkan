@@ -20,6 +20,16 @@ type ReportOptions struct {
 	Now      time.Time
 }
 
+// PolicyChange is the action recorded when the policy is changed at
+// run time (from the panel); such records are not requests.
+const PolicyChange = "politika_degisti"
+
+// PolicyEvent is one policy change in the period.
+type PolicyEvent struct {
+	Zaman    time.Time
+	Aciklama string
+}
+
 // Count is one labelled number in a report table.
 type Count struct {
 	Ad   string
@@ -58,6 +68,7 @@ type Report struct {
 	Bulgu, Maskelenen    int
 	// Kişisel ve özel nitelikli veri: engellenmeyen bulgular ve bunlardan maskelenenler.
 	KisiselIletilen, KisiselMaskelenen int
+	Politika                           []PolicyEvent // dönemdeki politika değişiklikleri
 	records                            []Record
 	opts                               ReportOptions
 }
@@ -107,6 +118,10 @@ func BuildReport(path string, o ReportOptions) (*Report, error) {
 			continue
 		}
 		r.records = append(r.records, rec)
+		if rec.Eylem == PolicyChange {
+			r.Politika = append(r.Politika, PolicyEvent{rec.Zaman, rec.Gerekce})
+			continue
+		}
 		r.Kayit++
 		if r.Bas.IsZero() || rec.Zaman.Before(r.Bas) {
 			r.Bas = rec.Zaman
@@ -244,6 +259,9 @@ func (r *Report) Findings() []string {
 	if len(out) == 0 {
 		out = append(out, "Bulut hedeflerine maskelenmemiş kişisel veri gitmedi ve zincir sağlam.")
 	}
+	if n := len(r.Politika); n > 0 {
+		out = append(out, fmt.Sprintf("Dönemde politika %d kez değiştirildi; ayrıntılar \"Politika değişiklikleri\" bölümünde.", n))
+	}
 	return out
 }
 
@@ -291,6 +309,12 @@ func (r *Report) Markdown(w io.Writer) error {
 	for _, d := range r.Gunler {
 		p("| %s | %d | %d | %d | %d |\n", d.Gun, d.Istek, d.Bulgu, d.Maskelenen, d.Engellenen)
 	}
+	if len(r.Politika) > 0 {
+		p("\n## Politika değişiklikleri\n\n| Zaman | Değişiklik |\n|---|---|\n")
+		for _, e := range r.Politika {
+			p("| %s | %s |\n", e.Zaman.In(r.Uretildi.Location()).Format("2006-01-02 15:04:05"), e.Aciklama)
+		}
+	}
 	p("\n---\nRapor ham kişisel veri içermez: kayıtta değerler yalnızca HMAC parmak izi olarak tutulur. ")
 	p("Belirli bir değeri aramak için: `kalkan denetim ara <değer>`.\n")
 	_, err := io.WriteString(w, b.String())
@@ -335,13 +359,18 @@ func (r *Report) HTML(w io.Writer) error {
 		Ad, Tur string
 		Sayi    int
 	}
+	type olay struct{ Zaman, Aciklama string }
+	var pol []olay
+	for _, e := range r.Politika {
+		pol = append(pol, olay{e.Zaman.In(r.Uretildi.Location()).Format("2006-01-02 15:04:05"), e.Aciklama})
+	}
 	var hs []hedef
 	for _, h := range r.Hedefler {
 		hs = append(hs, hedef{h.Ad, r.opts.TargetKind(h.Ad), h.Sayi})
 	}
 	return htmlTmpl.Execute(w, map[string]any{
 		"R": r, "Donem": r.period(), "Oran": r.Oran(), "Bulgular": r.Findings(), "Hedefler": hs,
-		"Temiz": r.Zincir.Saglam && r.BulutaAcikToplam == 0,
+		"Temiz": r.Zincir.Saglam && r.BulutaAcikToplam == 0, "Politika": pol,
 	})
 }
 
@@ -380,6 +409,8 @@ footer{margin-top:32px;color:#64748b;font-size:12px}
 <table><tr><th>Gerekçe</th><th class="n">Sayı</th></tr>{{range .R.Engeller}}<tr><td>{{.Ad}}</td><td class="n">{{.Sayi}}</td></tr>{{end}}</table>{{end}}
 {{if .R.Uyarilar}}<h2>Uyarılar</h2>
 <table><tr><th>Uyarı</th><th class="n">Sayı</th></tr>{{range .R.Uyarilar}}<tr><td>{{.Ad}}</td><td class="n">{{.Sayi}}</td></tr>{{end}}</table>{{end}}
+{{if .R.Politika}}<h2>Politika değişiklikleri</h2>
+<table><tr><th>Zaman</th><th>Değişiklik</th></tr>{{range .Politika}}<tr><td>{{.Zaman}}</td><td>{{.Aciklama}}</td></tr>{{end}}</table>{{end}}
 <h2>Günlük</h2>
 <table><tr><th>Gün</th><th class="n">İstek</th><th class="n">Bulgu</th><th class="n">Maskelenen</th><th class="n">Engellenen</th></tr>
 {{range .R.Gunler}}<tr><td>{{.Gun}}</td><td class="n">{{.Istek}}</td><td class="n">{{.Bulgu}}</td><td class="n">{{.Maskelenen}}</td><td class="n">{{.Engellenen}}</td></tr>{{end}}</table>

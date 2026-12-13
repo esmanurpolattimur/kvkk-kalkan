@@ -27,11 +27,20 @@ const maxBody = 10 << 20
 
 // Server holds the gateway's dependencies.
 type Server struct {
-	Policy *policy.Policy
+	Policy *policy.Policy // Live boşsa kullanılır
+	Live   *policy.Live   // çalışırken değiştirilebilen politika
 	Store  *vault.Store
 	Audit  *audit.Log // nil disables auditing
 	Client *http.Client
 	Log    *slog.Logger
+}
+
+// pol returns the policy for one request.
+func (s *Server) pol() *policy.Policy {
+	if s.Live != nil {
+		return s.Live.Get()
+	}
+	return s.Policy
 }
 
 // Handler returns the HTTP routes.
@@ -164,7 +173,7 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(ma
 		per[i] = detect.Scan(ref.val)
 		all = append(all, per[i]...)
 	}
-	p.dec = s.Policy.DecideRoute(all, route)
+	p.dec = s.pol().DecideRoute(all, route)
 	sid := r.Header.Get("X-Kalkan-Oturum")
 	if sid == "" && session != nil {
 		sid = session(p.body)
@@ -226,7 +235,7 @@ func (s *Server) forward(w http.ResponseWriter, r *http.Request, p *prepared, pa
 }
 
 func (s *Server) chat(w http.ResponseWriter, r *http.Request) {
-	p, ok := s.prepare(w, r, collectTexts, s.Policy.OpenAIRoute(), nil)
+	p, ok := s.prepare(w, r, collectTexts, s.pol().OpenAIRoute(), nil)
 	if !ok {
 		return
 	}
@@ -426,7 +435,8 @@ func rewriteChunk(payload string, get, getTool func(string) *vault.StreamUnmaske
 }
 
 func (s *Server) models(w http.ResponseWriter, r *http.Request) {
-	t := s.Policy.Hedefler[s.Policy.VarsayilanHedef]
+	pol := s.pol()
+	t := pol.Hedefler[pol.VarsayilanHedef]
 	up, err := http.NewRequestWithContext(r.Context(), http.MethodGet, strings.TrimRight(t.URL, "/")+"/models", nil)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, "hedef_hatasi", err.Error())

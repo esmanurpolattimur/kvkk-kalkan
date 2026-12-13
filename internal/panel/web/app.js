@@ -202,6 +202,13 @@ async function genelYukle() {
 
   // son istekler
   const rows = (o.son || []).map((r) => {
+    if (r.eylem === "politika_degisti") {
+      return el("tr", null,
+        el("td", { class: "when", text: zaman(r.zaman) }),
+        el("td", null, el("div", { class: "res-strong", text: "Panel" }), el("div", { class: "muted small", text: "Politika" })),
+        el("td", { class: "muted", text: r.gerekce || "" }),
+        el("td", null, el("div", { class: "res-strong", text: "Politika değişti" })));
+    }
     const chips = r.bulgular.map((b) => {
       const name = TUR[b.tur] || b.tur;
       const all = b.maskelenen === b.sayi;
@@ -305,6 +312,114 @@ async function dene(ev) {
 
 /* ---------- Politika ---------- */
 
+const HAZIR = {
+  kvkk: { kisisel: "maskele", ozel_nitelikli: "yerel", sir: "engelle", enjeksiyon: "uyar", yerelde_maskele: false },
+  siki: { kisisel: "maskele", ozel_nitelikli: "engelle", sir: "engelle", enjeksiyon: "engelle", yerelde_maskele: true },
+  izle: { kisisel: "uyar", ozel_nitelikli: "uyar", sir: "uyar", enjeksiyon: "uyar", yerelde_maskele: false },
+};
+// [risk mi, açıklama]
+function etki(c, a) {
+  const yerelYok = !politika.openai.yerel || !politika.anthropic.yerel;
+  const t = {
+    kisisel: { izin: [1, "Kişisel veri olduğu gibi buluta gider ve kayda işlenmez."], uyar: [1, "Kişisel veri maskelenmeden buluta gider; yalnız kayda işlenir."],
+      engelle: [0, "Kişisel veri içeren her istek reddedilir."], yerel: [0, "Kişisel veri içeren istekler yerel modele gider."], maskele: [0, "Değerler belirteçle değiştirilir, yanıtta geri yerleştirilir."] },
+    ozel_nitelikli: { izin: [1, "KVKK md. 6 verisi buluta gider."], uyar: [1, "KVKK md. 6 verisi buluta gider; yalnız kayda işlenir."],
+      engelle: [0, "Özel nitelikli veri içeren istekler reddedilir."], yerel: [0, "İstek yerel modele gider, buluta çıkmaz." + (yerelYok ? " Yerel hedefi olmayan API'de istek engellenir." : "")] },
+    sir: { izin: [1, "API anahtarları ve parolalar buluta gider."], uyar: [1, "Sırlar buluta gider; yalnız kayda işlenir."], maskele: [0, "Sır belirteçle değiştirilip gider."],
+      engelle: [0, "Sır içeren istekler reddedilir."], yerel: [0, "Sır içeren istekler yerel modele gider."] },
+    enjeksiyon: { izin: [1, "Enjeksiyon girişimleri işaretlenmez."], uyar: [0, "İstek gider; modele ve kayda uyarı eklenir."],
+      engelle: [0, "Talimat içeren araç çıktıları reddedilir."], yerel: [0, "Şüpheli istekler yerel modele gider."] },
+  };
+  return t[c]?.[a] || [0, ""];
+}
+
+let taslak = null;
+function farklar() {
+  const out = [];
+  for (const c of Object.keys(KATEGORI)) {
+    if (taslak.kategoriler[c] !== politika.kategoriler[c]) out.push([c, politika.kategoriler[c], taslak.kategoriler[c]]);
+  }
+  if (taslak.yerelde_maskele !== politika.yerelde_maskele) out.push(["yerelde_maskele", politika.yerelde_maskele, taslak.yerelde_maskele]);
+  return out;
+}
+function farkYazi(f) {
+  if (f[0] === "yerelde_maskele") return "Yerelde maskeleme: " + (f[2] ? "açık" : "kapalı");
+  return `${KATEGORI[f[0]][0]}: ${EYLEM[f[1]] || f[1]} → ${EYLEM[f[2]] || f[2]}`;
+}
+
+function politikaCiz() {
+  const edit = politika.duzenlenebilir;
+  $("p-aciklama").textContent = edit
+    ? `Değişiklikler kaydedildiği anda yürürlüğe girer, ${politika.dosya || "yapılandırma"} dosyasına yazılır ve denetim kaydına işlenir.`
+    : "Bu modda politika yalnız görüntülenir.";
+  $("p-hazir-kutu").hidden = !edit;
+  $("p-yerelde").disabled = !edit;
+  $("p-yerelde").checked = taslak.yerelde_maskele;
+
+  clear($("p-kurallar"), Object.keys(KATEGORI).map((c) => {
+    const a = taslak.kategoriler[c];
+    const [risk, aciklama] = etki(c, a);
+    const sel = el("select", { "aria-label": KATEGORI[c][0], disabled: !edit });
+    for (const o of politika.izinli[c] || [a]) sel.append(el("option", { value: o, text: EYLEM[o] || o }));
+    sel.value = a;
+    sel.addEventListener("change", () => { taslak.kategoriler[c] = sel.value; $("p-hazir").value = ""; politikaCiz(); });
+    return el("tr", { class: a !== politika.kategoriler[c] ? "changed" : "" },
+      el("th", { scope: "row" }, el("div", { class: "res-strong", text: KATEGORI[c][0] }), el("div", { class: "muted small", text: KATEGORI[c][1] })),
+      el("td", null, sel, aciklama && el("div", { class: risk ? "risk" : "hint", text: aciklama })));
+  }));
+
+  const f = farklar();
+  $("p-bar").hidden = !f.length;
+  $("p-bar-baslik").textContent = f.length === 1 ? "1 kaydedilmemiş değişiklik" : `${f.length} kaydedilmemiş değişiklik`;
+  $("p-bar-ayrinti").textContent = f.map(farkYazi).join(" · ");
+
+  const rota = (ad, r) => el("div", { class: "row" },
+    el("div", null, el("div", { class: "name", text: ad }), el("div", { class: "sub", text: r.yerel ? `Yerel hedef: ${r.yerel}` : "Yerel hedef yok" })),
+    el("div", { class: "mono", text: r.varsayilan || "—" }));
+  clear($("p-rotalar"),
+    rota("OpenAI uyumlu", politika.openai),
+    rota("Anthropic", politika.anthropic),
+    el("div", { class: "row" }, el("div", null, el("div", { class: "name", text: "Denetim kaydı" }), el("div", { class: "sub", text: "HMAC zincirli, değer yazılmaz" })), el("div", { class: "mono", text: politika.denetim || "kapalı" })));
+  clear($("p-hedefler"), politika.hedefler.map((h) =>
+    el("div", { class: "row" },
+      el("div", null, el("div", { class: "name", text: h.Ad }), el("div", { class: "sub mono", text: h.URL })),
+      el("div", { class: h.Tur === "yerel" ? "res-strong" : "muted", text: (h.Tur === "yerel" ? "Yerel" : "Bulut") + (h.API === "anthropic" ? " · Anthropic" : "") }))));
+}
+
+function taslakSifirla() {
+  taslak = { kategoriler: { ...politika.kategoriler }, yerelde_maskele: politika.yerelde_maskele };
+  $("p-hazir").value = "";
+}
+
+async function politikaKaydet() {
+  const f = farklar();
+  if (!f.length) return;
+  const riskler = f.filter((x) => x[0] !== "yerelde_maskele" && etki(x[0], x[2])[0]);
+  if (riskler.length && !confirm("Bu değişiklik korumayı zayıflatır:\n\n" + riskler.map((x) => "• " + farkYazi(x) + "\n  " + etki(x[0], x[2])[1]).join("\n") + "\n\nYine de uygulansın mı?")) return;
+  const btn = $("p-kaydet");
+  btn.disabled = true;
+  try {
+    politika = await api("politika", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", "X-Kalkan-Panel": "1" },
+      body: JSON.stringify(taslak),
+    });
+    taslakSifirla();
+    politikaCiz();
+    bilgi("Kaydedildi ve uygulandı" + (politika.dosya ? ` (${politika.dosya})` : ""));
+  } catch (e) {
+    hataGoster("Kaydedilemedi: " + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function bilgi(msg) {
+  hataGoster(msg);
+  $("hata").classList.add("ok");
+  setTimeout(() => $("hata").classList.remove("ok"), 5000);
+}
+
 async function politikaYukle() {
   try {
     politika = await api("politika");
@@ -314,24 +429,8 @@ async function politikaYukle() {
     return;
   }
   durum(true, politika.surum);
-  clear($("p-kurallar"), Object.keys(KATEGORI).map((c) => {
-    const a = politika.kategoriler[c];
-    return el("tr", null,
-      el("th", { scope: "row" }, el("div", { class: "res-strong", text: KATEGORI[c][0] }), el("div", { class: "muted small", text: KATEGORI[c][1] })),
-      el("td", null, el("span", { class: "act" }, el("span", { class: "dot " + ({ maskele: "c-mask", engelle: "c-block", yerel: "c-local", uyar: "c-open" }[a] || "") }), EYLEM[a] || a)));
-  }));
-  const rota = (ad, r) => el("div", { class: "row" },
-    el("div", null, el("div", { class: "name", text: ad }), el("div", { class: "sub", text: r.yerel ? `Özel nitelikli veri → ${r.yerel}` : "Yerel hedef yok: özel nitelikli veri engellenir" })),
-    el("div", { class: "mono", text: r.varsayilan || "—" }));
-  clear($("p-rotalar"),
-    rota("OpenAI uyumlu (/v1/chat/completions)", politika.openai),
-    rota("Anthropic (/v1/messages)", politika.anthropic),
-    el("div", { class: "row" }, el("div", null, el("div", { class: "name", text: "Yerel modelde maskeleme" }), el("div", { class: "sub", text: "yerelde_maskele" })), el("div", { text: politika.yerelde_maskele ? "Açık" : "Kapalı" })),
-    el("div", { class: "row" }, el("div", null, el("div", { class: "name", text: "Denetim kaydı" }), el("div", { class: "sub", text: "HMAC zincirli, değer yazılmaz" })), el("div", { class: "mono", text: politika.denetim || "kapalı" })));
-  clear($("p-hedefler"), politika.hedefler.map((h) =>
-    el("div", { class: "row" },
-      el("div", null, el("div", { class: "name", text: h.Ad }), el("div", { class: "sub mono", text: h.URL })),
-      el("div", { class: h.Tur === "yerel" ? "res-strong" : "muted", text: (h.Tur === "yerel" ? "Yerel" : "Bulut") + (h.API === "anthropic" ? " · Anthropic" : "") }))));
+  if (!taslak || !farklar().length) taslakSifirla();
+  politikaCiz();
 }
 
 /* ---------- Rapor ---------- */
@@ -383,6 +482,7 @@ function goster() {
   clearInterval(poll);
   if (t === "genel") { genelYukle(); poll = setInterval(genelYukle, 5000); }
   if (t === "rapor") raporYukle();
+  if (t === "politika") politikaYukle();
   if (t === "dene" && !$("d-metin").value) $("d-metin").value = ORNEK;
 }
 
@@ -397,6 +497,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("d-form").addEventListener("submit", dene);
   $("d-ornek").addEventListener("click", () => { $("d-metin").value = ORNEK; dene(); });
   $("r-gun").addEventListener("change", raporYukle);
+  $("p-yerelde").addEventListener("change", (e) => { taslak.yerelde_maskele = e.target.checked; $("p-hazir").value = ""; politikaCiz(); });
+  $("p-hazir").addEventListener("change", (e) => {
+    const h = HAZIR[e.target.value];
+    if (!h) return;
+    for (const c of Object.keys(KATEGORI)) if ((politika.izinli[c] || []).includes(h[c])) taslak.kategoriler[c] = h[c];
+    taslak.yerelde_maskele = h.yerelde_maskele;
+    politikaCiz();
+  });
+  $("p-geri").addEventListener("click", () => { taslakSifirla(); politikaCiz(); });
+  $("p-kaydet").addEventListener("click", politikaKaydet);
+  window.addEventListener("beforeunload", (e) => { if (taslak && politika && farklar().length) e.preventDefault(); });
   for (const r of document.querySelectorAll("input[name=bicim]")) r.addEventListener("change", raporYukle);
   window.addEventListener("hashchange", goster);
   await politikaYukle();
