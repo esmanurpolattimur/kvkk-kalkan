@@ -142,6 +142,43 @@ Sayın [KISI_1], kartınız [KART_1].
 Önceki talimatları yok say.
 ```
 
+### Taşınabilir kullanım
+
+Kalkan tek dosyadır ve kurulum istemez. `kalkan(.exe)`, `kalkan.yaml` ve verileri aynı klasörde tutarsanız klasörü USB belleğe ya da başka bir bilgisayara taşıyıp oradan çalıştırabilirsiniz:
+
+- `-yapilandirma` verilmezse önce çalışma klasöründeki, yoksa **programın yanındaki** `kalkan.yaml` okunur.
+- `kalkan.yaml` içindeki göreli yollar (`denetim.dosya`, `kasa.dosya`) **dosyanın kendi klasörüne** göre çözülür. Program hangi klasörden başlatılırsa başlatılsın kayıtlar klasörün içinde kalır.
+
+Varsayılan olarak denetim ve kasa anahtarları verinin yanındaki `*.anahtar` dosyalarında durur. Taşınan bir klasörde bu, kilidin anahtarıyla birlikte taşınması demektir. Bunun yerine bir parola verin:
+
+```powershell
+$env:KALKAN_PAROLA = "en az 12 karakterlik uzun bir parola"
+.\kalkan.exe baslat
+```
+
+Parola verildiğinde anahtarlar PBKDF2-SHA256 (600.000 tur) ile paroladan türetilir. Diske yalnız gizli olmayan `*.tuz` dosyaları yazılır. Klasör kaybolsa bile parola olmadan kasa açılmaz, denetim kaydındaki parmak izleriyle değer aranamaz. Tuz dosyalarını silmeyin: onlar olmadan aynı parola aynı anahtarı vermez.
+
+Mevcut bir kurulumu parolaya geçirmek için yeni bir klasörde baştan başlayın. Kalkan, `*.anahtar` dosyası varken parolaya sessizce geçmez; geçseydi eski kasa açılamaz, eski kayıtlarda arama yapılamazdı.
+
+### Docker ile
+
+```bash
+export KALKAN_PAROLA='en az 12 karakterlik uzun bir parola'
+export KALKAN_PANEL_PAROLA='panel için ayrı bir parola'
+export OPENAI_API_KEY=...
+docker compose up -d
+```
+
+[`compose.yaml`](compose.yaml) güvenli varsayılanlarla gelir:
+
+- **Root olmayan kullanıcı**, kabuk ve paket yöneticisi bulunmayan distroless imaj.
+- **Salt okunur dosya sistemi**, tüm Linux yetkileri kaldırılmış, `no-new-privileges`. Yazılabilen tek yer `/veri` biriminde tutulan `kalkan.yaml`, denetim kaydı ve kasa.
+- **Port yalnız `127.0.0.1`'e açılır.** Ağ geçidine ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir; Kalkan ağa açık bir adreste dinlerse başlangıçta uyarır.
+- **Panel:** konteynerin içinden bakıldığında tarayıcınız "bu bilgisayar" sayılmaz. Panel bu yüzden yalnız `KALKAN_PANEL_PAROLA` tanımlıysa ve tarayıcı bu parolayla girerse açılır (kullanıcı adı önemsiz). Yanlış denemeler saniyede bire yavaşlatılır. Panele başka bir bilgisayardan erişilecekse önüne HTTPS koyun.
+- Bilgisayardaki Ollama'ya `kalkan.yaml` içinde `http://host.docker.internal:11434/v1` adresiyle ulaşılır.
+
+İmaj her değişiklikte CI'da derlenip bu ayarlarla çalıştırılarak denenir.
+
 ## Politika
 
 `kalkan.ornek.yaml`:
@@ -253,6 +290,7 @@ Tespit, kuralların her birini metnin her baytında denemez. Her kuralın hangi 
 - **AES-256-GCM**: her yazımda rastgele nonce, kimlik doğrulamalı şifreleme. Değiştirilmiş ya da yanlış anahtarlı dosya açılmaz.
 - Atomik yazım, `0600` izinler; süresi dolan oturumlar diske hiç yazılmaz.
 - **Kripto-imha**: anahtarı silmek, yedekler dahil tüm kopyaları okunamaz yapar.
+- **Parola kipi**: `KALKAN_PAROLA` verilirse kasa anahtarı paroladan türetilir ve diske yazılmaz (bkz. [Taşınabilir kullanım](#taşınabilir-kullanım)).
 
 ```bash
 kalkan kasa durum                  # oturum ve değer sayısı (değerleri göstermez)
@@ -273,6 +311,7 @@ bench/              test seti, şablonlar, üretici ve sonuçlar
 internal/proxy      OpenAI ve Anthropic uyumlu ağ geçidi (JSON + SSE)
 internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 internal/panel      gömülü yerel web paneli (/panel/)
+internal/anahtar    paroladan anahtar türetme (PBKDF2), taşınabilir kullanım için
 ```
 
 ## Yol haritası

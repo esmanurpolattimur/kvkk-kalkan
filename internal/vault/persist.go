@@ -30,6 +30,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/anahtar"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
 )
 
@@ -86,12 +87,16 @@ func restore(ss sessionSnap) *Vault {
 }
 
 // LoadKey returns a 32-byte key from the environment variable env (64 hex
-// characters) or from "<path>.anahtar", creating a random one there.
+// characters), from the passphrase in KALKAN_PAROLA, or from
+// "<path>.anahtar", creating a random one there.
 func LoadKey(path, env string) ([]byte, error) {
 	if env != "" {
 		if k := strings.TrimSpace(os.Getenv(env)); k != "" {
 			return parseKey(k)
 		}
+	}
+	if pass := anahtar.Passphrase(); pass != "" {
+		return anahtar.Derive(path, "kasa", pass)
 	}
 	kf := path + ".anahtar"
 	if b, err := os.ReadFile(kf); err == nil {

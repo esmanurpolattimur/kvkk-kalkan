@@ -1,0 +1,27 @@
+# Güvenli varsayılanlarla Docker Compose kurulumu:
+#   KALKAN_PAROLA='en az 12 karakterlik parola' OPENAI_API_KEY=... docker compose up -d
+# Panel: http://127.0.0.1:8787/panel/ (KALKAN_PANEL_PAROLA ile; kullanıcı adı önemsiz)
+services:
+  kalkan:
+    build: .
+    image: kvkk-kalkan
+    # Yalnız bu bilgisayardan erişilsin. 0.0.0.0'a açmayın: ağ geçidine
+    # ulaşan herkes tanımlı API anahtarlarınızı kullanabilir.
+    ports: ["127.0.0.1:8787:8787"]
+    volumes: ["kalkan-veri:/veri"]   # kalkan.yaml, denetim kaydı, kasa
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Denetim ve kasa anahtarları bu paroladan türetilir; diske anahtar yazılmaz.
+      KALKAN_PAROLA: ${KALKAN_PAROLA:?KALKAN_PAROLA tanımlayın (en az 12 karakter)}
+      # Konteyner dışından panele girmek için gerekli.
+      KALKAN_PANEL_PAROLA: ${KALKAN_PANEL_PAROLA:-}
+    # Bilgisayardaki Ollama'ya kalkan.yaml içinde http://host.docker.internal:11434/v1 ile ulaşılır.
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  kalkan-veri: {}

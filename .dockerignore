@@ -1,0 +1,12 @@
+.git
+.github
+bench
+docs
+dist
+*.exe
+/kalkan
+*.anahtar
+*.tuz
+kalkan-denetim.jsonl*
+kalkan-kasa.bin*
+kalkan.yaml

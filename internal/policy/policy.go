@@ -5,6 +5,7 @@ package policy
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -110,7 +111,20 @@ func Load(path string) (*Policy, error) {
 	if err := yaml.Unmarshal(data, p); err != nil {
 		return nil, fmt.Errorf("politika okunamadı: %w", err)
 	}
+	p.Resolve(filepath.Dir(path))
 	return p, p.Validate()
+}
+
+// Resolve makes the relative file paths of the policy (audit log, vault)
+// relative to dir. Load calls it with the policy file's folder, so a
+// folder holding kalkan.yaml and its data can be moved or run from
+// anywhere (a USB stick, another machine) and still finds its files.
+func (p *Policy) Resolve(dir string) {
+	for _, f := range []*string{&p.Denetim.Dosya, &p.Kasa.Dosya} {
+		if *f != "" && !filepath.IsAbs(*f) {
+			*f = filepath.Join(dir, *f)
+		}
+	}
 }
 
 // Validate checks that actions and targets make sense.

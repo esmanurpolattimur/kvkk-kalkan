@@ -7,6 +7,8 @@ package panel
 
 import (
 	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
 	"embed"
 	"encoding/hex"
 	"encoding/json"
@@ -20,6 +22,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
@@ -42,6 +45,10 @@ type Server struct {
 	AuditPath  string         // boşsa denetim kapalı
 	Version    string
 	Now        func() time.Time
+	// Password, if set, also lets clients that are not on this computer in
+	// (Docker, a server): they must send it with HTTP Basic auth. Without
+	// it the panel only answers loopback clients.
+	Password string
 }
 
 // Handler returns the panel routes, all under /panel/.
@@ -57,16 +64,24 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("PUT /panel/api/politika", s.updatePolicy)
 	mux.HandleFunc("POST /panel/api/dene", s.try)
 	mux.HandleFunc("GET /panel/api/rapor", s.report)
-	return guard(mux)
+	return s.guard(mux)
 }
 
-// guard rejects anything that is not a loopback client using a loopback
-// host name (DNS rebinding), and cross-site writes (CSRF).
-func guard(h http.Handler) http.Handler {
+// guard lets in loopback clients using a loopback host name (DNS
+// rebinding), or, when a password is set, clients that send it. It also
+// rejects cross-site writes (CSRF).
+func (s *Server) guard(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !loopbackAddr(r.RemoteAddr) || !loopbackHost(r.Host) {
-			http.Error(w, "panel yalnız bu bilgisayardan açılabilir", http.StatusForbidden)
-			return
+			if s.Password == "" {
+				http.Error(w, "panel yalnız bu bilgisayardan açılabilir; uzaktan erişim için KALKAN_PANEL_PAROLA tanımlayın", http.StatusForbidden)
+				return
+			}
+			if !s.checkPassword(r) {
+				w.Header().Set("WWW-Authenticate", `Basic realm="KVKK Kalkani", charset="UTF-8"`)
+				http.Error(w, "parola gerekli", http.StatusUnauthorized)
+				return
+			}
 		}
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			site := r.Header.Get("Sec-Fetch-Site")
@@ -83,6 +98,27 @@ func guard(h http.Handler) http.Handler {
 		h.ServeHTTP(w, r)
 	})
 }
+
+// failMu serialises failed logins with a pause: at most one guess a
+// second, whatever the number of connections.
+var failMu sync.Mutex
+
+func (s *Server) checkPassword(r *http.Request) bool {
+	_, pw, ok := r.BasicAuth()
+	want := sha256.Sum256([]byte(s.Password))
+	got := sha256.Sum256([]byte(pw))
+	if ok && subtle.ConstantTimeCompare(want[:], got[:]) == 1 {
+		return true
+	}
+	if ok { // tarayıcının ilk (parolasız) isteği beklemeden yanıtlansın
+		failMu.Lock()
+		time.Sleep(failDelay)
+		failMu.Unlock()
+	}
+	return false
+}
+
+var failDelay = time.Second
 
 func loopbackAddr(addr string) bool {
 	host, _, err := net.SplitHostPort(addr)

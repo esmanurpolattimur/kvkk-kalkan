@@ -103,6 +103,13 @@ TC: [TCKN_1]
 Sayın [KISI_1], ...
 ```
 
+
+### Portable and Docker
+
+- **Portable folder:** without `-yapilandirma`, Kalkan reads `kalkan.yaml` from the working folder, else from **next to the program**; relative paths in it resolve against the file's own folder. Keep `kalkan(.exe)`, `kalkan.yaml` and the data together and run the folder from a USB stick or another machine.
+- **Passphrase keys:** with `KALKAN_PAROLA` (12+ characters) the audit and vault keys are derived with PBKDF2-SHA256 (600,000 rounds); only non-secret `*.tuz` salt files are written, never a key file next to the data.
+- **Docker:** `docker compose up -d` with the bundled [`compose.yaml`](compose.yaml): distroless non-root image, read-only filesystem, all capabilities dropped, port published on `127.0.0.1` only. From inside a container the browser is not "this computer", so the panel opens only with `KALKAN_PANEL_PAROLA` (HTTP Basic, failed attempts throttled to one per second).
+
 ## Policy
 
 ```yaml

@@ -14,6 +14,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/anahtar"
 	"os"
 	"strings"
 	"sync"
@@ -55,13 +56,17 @@ type Log struct {
 	last string
 }
 
-// LoadKey returns the HMAC key from the environment variable env, or
-// from "<path>.anahtar", creating a random one there if neither exists.
+// LoadKey returns the HMAC key from the environment variable env, from
+// the passphrase in KALKAN_PAROLA (no key file is written then), or from
+// "<path>.anahtar", creating a random one there if none of them exists.
 func LoadKey(path, env string) ([]byte, error) {
 	if env != "" {
 		if k := os.Getenv(env); k != "" {
 			return []byte(k), nil
 		}
+	}
+	if pass := anahtar.Passphrase(); pass != "" {
+		return anahtar.Derive(path, "denetim", pass)
 	}
 	kf := path + ".anahtar"
 	if b, err := os.ReadFile(kf); err == nil {

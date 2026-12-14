@@ -15,10 +15,12 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	"path/filepath"
 	"strings"
 	"text/tabwriter"
 	"time"
 
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/anahtar"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/bench"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
@@ -44,6 +46,15 @@ Kullanım:
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan olc     [-hatalar 20] [-bolum egitim|sinama|hepsi] bench/veri/tr-prompt-injection-v0.1.jsonl
   kalkan surum
+
+Politika dosyası: -yapilandirma verilmezse çalışma klasöründeki, yoksa programın
+yanındaki kalkan.yaml okunur. Dosyadaki yollar dosyanın klasörüne göredir.
+
+Ortam değişkenleri:
+  KALKAN_PAROLA        denetim ve kasa anahtarlarını bu paroladan türetir;
+                       diske anahtar dosyası yazılmaz (en az 12 karakter)
+  KALKAN_PANEL_PAROLA  panele bu bilgisayar dışından (Docker, sunucu) parolayla
+                       girilmesine izin verir (en az 12 karakter)
 `
 
 func main() {
@@ -79,6 +90,57 @@ func main() {
 	}
 }
 
+// findConfig picks the policy file. With -yapilandirma it is that file.
+// Otherwise kalkan.yaml in the working folder, and failing that kalkan.yaml
+// next to the program: a folder holding kalkan(.exe), kalkan.yaml and the
+// data files then works from anywhere (taşınabilir kullanım). load is ""
+// when no file exists (safe defaults); save is where the panel writes.
+func findConfig(given string) (load, save string) {
+	if given != "" {
+		return given, given
+	}
+	const name = "kalkan.yaml"
+	if _, err := os.Stat(name); err == nil {
+		return name, name
+	}
+	if exe, err := os.Executable(); err == nil {
+		if real, err := filepath.EvalSymlinks(exe); err == nil {
+			exe = real
+		}
+		if c := filepath.Join(filepath.Dir(exe), name); fileExists(c) {
+			return c, c
+		}
+	}
+	return "", name
+}
+
+// loopbackListen reports whether addr only accepts connections from this
+// computer.
+func loopbackListen(addr string) bool {
+	host, _, err := net.SplitHostPort(addr)
+	if err != nil {
+		return false
+	}
+	if host == "localhost" {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+func fileExists(path string) bool {
+	st, err := os.Stat(path)
+	return err == nil && st.Mode().IsRegular()
+}
+
+// loadPolicy loads the policy findConfig picks and returns the path the
+// panel saves changes to.
+func loadPolicy(given string) (*policy.Policy, string, error) {
+	load, save := findConfig(given)
+	p, err := policy.Load(load)
+	return p, save, err
+}
+
 func runServe(args []string) error {
 	fs := flag.NewFlagSet("baslat", flag.ExitOnError)
 	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML); boşsa güvenli varsayılanlar")
@@ -87,20 +149,13 @@ func runServe(args []string) error {
 	fs.Parse(args)
 
 	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
-	// Panelden yapılan değişiklikler bu dosyaya yazılır. Dosya verilmemişse
-	// çalışma klasöründeki kalkan.yaml kullanılır (varsa okunur, yoksa ilk
-	// değişiklikte oluşturulur).
-	configPath := *cfg
-	if configPath == "" {
-		configPath = "kalkan.yaml"
-		if _, err := os.Stat(configPath); err == nil {
-			*cfg = configPath
-			logger.Info("çalışma klasöründeki politika dosyası kullanılıyor", "dosya", configPath)
-		}
-	}
-	p, err := policy.Load(*cfg)
+	// Panelden yapılan değişiklikler configPath'e yazılır (bkz. findConfig).
+	p, configPath, err := loadPolicy(*cfg)
 	if err != nil {
 		return err
+	}
+	if *cfg == "" && configPath != "kalkan.yaml" {
+		logger.Info("programın yanındaki politika dosyası kullanılıyor (taşınabilir kullanım)", "dosya", configPath)
 	}
 	live := policy.NewLive(p)
 	srv := &proxy.Server{
@@ -148,11 +203,19 @@ func runServe(args []string) error {
 	}
 	defer func() { <-persisted }() // kapanışta son kayıt bitsin
 
+	panelPass := os.Getenv("KALKAN_PANEL_PAROLA")
+	if panelPass != "" && len([]rune(panelPass)) < 12 {
+		return errors.New("KALKAN_PANEL_PAROLA en az 12 karakter olmalı")
+	}
+	if !loopbackListen(*addr) {
+		logger.Warn("ağ geçidi ağa açık dinliyor: ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
+			"Docker'da portu yalnız 127.0.0.1'e yayınlayın (-p 127.0.0.1:8787:8787) ya da önüne erişim denetimi koyun", "adres", *addr)
+	}
 	handler := srv.Handler()
 	if *withPanel {
 		mux := http.NewServeMux()
 		mux.Handle("/panel/", (&panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
-			AuditPath: p.Denetim.Dosya, Version: version}).Handler())
+			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass}).Handler())
 		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("/", handler)
@@ -197,7 +260,7 @@ func runScan(args []string) error {
 		return err
 	}
 	text := strings.TrimPrefix(string(data), "\xef\xbb\xbf") // PowerShell 5.1 boruları BOM ekler
-	p, err := policy.Load(*cfg)
+	p, _, err := loadPolicy(*cfg)
 	if err != nil {
 		return err
 	}
@@ -273,6 +336,15 @@ func runAudit(args []string) error {
 	to := fs.String("son", "", "rapor bitiş günü, YYYY-AA-GG (dahil)")
 	cfg := fs.String("yapilandirma", "", "hedeflerin bulut/yerel türü için politika dosyası")
 	parseInterleaved(fs, args[1:])
+	// -dosya verilmediyse politika dosyasındaki kayıt kullanılır; taşınabilir
+	// klasörde komut başka bir klasörden çalıştırılsa da doğru kaydı bulur.
+	given := false
+	fs.Visit(func(f *flag.Flag) { given = given || f.Name == "dosya" })
+	if !given {
+		if p, _, err := loadPolicy(*cfg); err == nil && p.Denetim.Dosya != "" {
+			*file = p.Denetim.Dosya
+		}
+	}
 	switch args[0] {
 	case "dogrula":
 		n, err := audit.Verify(*file)
@@ -308,7 +380,7 @@ func runAudit(args []string) error {
 }
 
 func runReport(file, format, outPath, from, to, cfg string) error {
-	p, err := policy.Load(cfg)
+	p, _, err := loadPolicy(cfg)
 	if err != nil {
 		return err
 	}
@@ -451,7 +523,7 @@ func runMCPWrap(args []string) error {
 	if len(cmdArgs) == 0 {
 		return errors.New("sarılacak MCP sunucu komutu gerekli: kalkan mcp-sar -- npx -y <sunucu>")
 	}
-	p, err := policy.Load(*cfg)
+	p, _, err := loadPolicy(*cfg)
 	if err != nil {
 		return err
 	}
@@ -501,7 +573,7 @@ func runVault(args []string) error {
 	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML)")
 	yes := fs.Bool("evet", false, "imha için onay")
 	parseInterleaved(fs, args[1:])
-	p, err := policy.Load(*cfg)
+	p, _, err := loadPolicy(*cfg)
 	if err != nil {
 		return err
 	}
@@ -516,7 +588,7 @@ func runVault(args []string) error {
 		if !*yes {
 			return errors.New("bu işlem geri alınamaz; tüm eşleşmeler okunamaz hale gelir. Onaylamak için: kalkan kasa imha -evet")
 		}
-		for _, f := range []string{keyFile, path} {
+		for _, f := range []string{keyFile, path + ".tuz", path} {
 			if err := os.Remove(f); err != nil && !errors.Is(err, os.ErrNotExist) {
 				return err
 			}
@@ -524,6 +596,9 @@ func runVault(args []string) error {
 		fmt.Println("✔ Kasa anahtarı ve dosyası silindi. Kalan yedek kopyalar da artık çözülemez.")
 		if os.Getenv(p.Kasa.AnahtarEnv) != "" {
 			fmt.Printf("! Anahtar %s ortam değişkeninden geliyor; onu da silin.\n", p.Kasa.AnahtarEnv)
+		}
+		if anahtar.Passphrase() != "" {
+			fmt.Printf("! Anahtar %s parolasından türetiliyordu. Tuz dosyası silindi; başka bir yerde kopyası\n  varsa (yedek, USB) o kopya ve parola birlikte eski kasa yedeklerini açabilir, onları da silin.\n", anahtar.Env)
 		}
 		return nil
 	case "durum", "sil":

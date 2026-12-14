@@ -302,3 +302,42 @@ func TestHourRangeExcludesOld(t *testing.T) {
 		t.Errorf("4 saatlik aralık eski kayıtları saymamalı: %s", w.Body)
 	}
 }
+
+func TestRemoteNeedsPassword(t *testing.T) {
+	failDelay = 0
+	s, _ := testServer(t)
+	remote := func(h http.Handler, user, pass string, auth bool) int {
+		r := httptest.NewRequest("GET", "/panel/api/ozet", nil)
+		r.Host = "kalkan.sirket.local:8787"
+		r.RemoteAddr = "172.17.0.1:40000"
+		if auth {
+			r.SetBasicAuth(user, pass)
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	if c := remote(s.Handler(), "", "", false); c != http.StatusForbidden {
+		t.Errorf("parola tanımlı değilken uzak istemci %d almalı 403", c)
+	}
+	s.Password = "uzun bir panel parolasi"
+	h := s.Handler()
+	if c := remote(h, "", "", false); c != http.StatusUnauthorized {
+		t.Errorf("parolasız: %d", c)
+	}
+	if c := remote(h, "x", "yanlis parola", true); c != http.StatusUnauthorized {
+		t.Errorf("yanlış parola: %d", c)
+	}
+	if c := remote(h, "herhangi", "uzun bir panel parolasi", true); c != http.StatusOK {
+		t.Errorf("doğru parola: %d", c)
+	}
+	// Parola, yazma isteklerindeki CSRF korumasını kaldırmaz.
+	r := httptest.NewRequest("PUT", "/panel/api/politika", strings.NewReader(`{}`))
+	r.Host, r.RemoteAddr = "kalkan.sirket.local:8787", "172.17.0.1:40000"
+	r.SetBasicAuth("", "uzun bir panel parolasi")
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	if w.Code != http.StatusForbidden {
+		t.Errorf("başlıksız yazma: %d", w.Code)
+	}
+}
