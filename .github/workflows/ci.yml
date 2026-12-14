@@ -56,12 +56,12 @@ jobs:
       - run: test "$(docker run --rm kvkk-kalkan surum)" = "kalkan ci"
       - name: Güvenli kipte çalıştır
         run: |
-          docker run -d --name k -p 127.0.0.1:8787:8787 -v kv:/veri \
+          docker run -d --name kalkan-ci -p 127.0.0.1:8787:8787 -v kv:/veri \
             -e KALKAN_PAROLA='ci deneme parolasi' -e KALKAN_PANEL_PAROLA='ci panel parolasi' \
             --read-only --cap-drop ALL --security-opt no-new-privileges kvkk-kalkan
           for i in $(seq 1 30); do curl -fs http://127.0.0.1:8787/saglik && break; sleep 1; done
-          echo; docker logs k
-          test "$(docker inspect -f '{{.Config.User}}' k)" = "65532:65532"
+          echo; docker logs kalkan-ci
+          test "$(docker inspect -f '{{.Config.User}}' kalkan-ci)" = "65532:65532"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/panel/api/ozet)" = 401
           curl -fs -u x:'ci panel parolasi' http://127.0.0.1:8787/panel/api/ozet | head -c 300; echo
           docker run --rm -v kv:/veri alpine ls -la /veri
