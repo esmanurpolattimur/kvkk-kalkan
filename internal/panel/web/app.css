@@ -1,12 +1,12 @@
 :root{
-  --bg:#F7F7F5; --surface:#FFFFFF; --sunk:#FBFBFA; --line:#E6E5E1; --line-2:#EFEEEA; --ctl:#D9D8D3;
-  --ink:#121316; --ink-2:#2B2D33; --muted:#575A61; --faint:#6C6F76;
-  --mask:#3149C4; --mask-ink:#2A3DA8; --mask-tint:#E8ECFB; --mask-soft:#8EA0E6;
-  --warn:#B4400B; --warn-mark:#E0661F; --warn-tint:#FFF2EA; --hl:#FFE3CF;
+  --bg:#F6F6F4; --surface:#FFFFFF; --sunk:#FAFAF8; --line:#D8D8D4; --line-2:#E6E6E2; --ctl:#C9C9C4; --dash:#C9C9C4;
+  --ink:#111113; --ink-2:#2A2B30; --muted:#5E6068; --faint:#6E7078;
+  --mask:#FF5A1F; --mask-ink:#A8360B; --mask-tint:#FFEDE4; --mask-soft:#FFB08F; --acc-d:#D9430E;
+  --warn:#B3261E; --warn-mark:#B3261E; --warn-tint:#FCECEA; --hl:#FFD9C7;
   --ok:#1C6B3C; --ok-dot:#1C7C45; --ok-tint:#E9F5EE;
-  --r-card:14px; --r-ctl:8px;
-  --sans:Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --mono:"IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --r-card:0px; --r-ctl:0px;
+  --sans:"Inter Tight", Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono:"JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -263,3 +263,44 @@ label.check.foot{padding:16px 28px 20px;margin:0}
 @media (max-width:1060px){.ov-side{position:static;flex:1 1 100%}}
 .small-btn{gap:6px}
 .grid2 .bar{grid-template-columns:104px minmax(0,1fr) 44px;gap:12px}
+
+/* ---- blueprint görünümü: tanıtım sitesiyle aynı dil ---- */
+body{background-color:var(--bg);background-image:radial-gradient(rgba(17,17,19,.08) 1px,transparent 1.2px);background-size:14px 14px}
+a{color:var(--acc-d)} a:hover{color:var(--ink)}
+:focus-visible{outline-color:var(--mask);border-radius:0}
+.top{border-bottom:1px dashed var(--dash)}
+.brand{font-size:19px;letter-spacing:-.03em}
+.brand svg{color:var(--mask)}
+.tabs a[aria-current=page]{color:var(--acc-d);border-bottom-color:var(--mask)}
+.eyebrow,.sub,.step-badge,.count-badge,.axis,.t .when{font-family:var(--mono)}
+.eyebrow::before{content:"// ";color:var(--mask)}
+.h-page,.page-head h1,.paper-title{text-transform:uppercase;letter-spacing:-.03em}
+.st-big{letter-spacing:-.025em}
+.card,.paper,.popover,.find,.savebar,.toast,.code,.copy,.seg,.seg button,.btn,.pill,.chip,.step-badge,.count-badge,.icon-btn,textarea,select,input[type=text]{border-radius:0}
+.card,.paper{border:1px dashed var(--dash);position:relative;box-shadow:none}
+.card::before,.card::after,.paper::before,.paper::after{content:"";position:absolute;width:10px;height:10px;border:1.5px solid var(--mask);pointer-events:none}
+.card::before,.paper::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.card::after,.paper::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.card h2{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.ov-head,.u-head{border-bottom:1.5px solid var(--ink)}
+.row,.u-item,.foot,.chain,.pane,.t td,.t th[scope=row]{border-color:var(--line-2)}
+.row,.u-item{border-bottom-style:dashed}
+.seg{background:transparent;border:1px dashed var(--dash);padding:3px}
+.seg button{font-family:var(--mono);font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.btn{font-family:var(--mono);font-size:13px;font-weight:600;border-style:dashed}
+.btn.primary{background:var(--mask);border:1px solid var(--acc-d);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn.primary:hover{background:#FF6A33;color:#fff}
+.btn.light{border-style:solid}
+.chip{border-radius:2px}
+.pill.mask{background:var(--mask-tint);color:var(--mask-ink)}
+.k-title{color:var(--acc-d)}
+.k-progress span{border-radius:0}
+.k-progress span.done{background:var(--ink)} .k-progress span.now{background:var(--mask)}
+.bar .track,.bar .fill{border-radius:0}
+.stack > div,.stack > div:first-child,.stack > div:last-child{border-radius:0}
+.legend .sw,.metric .sw{border-radius:0}
+.find[aria-pressed=true],.t tr.changed th,.t tr.changed td{background:#FFF5F0}
+.ic-enj{background:#5E6068}
+.dot{border-radius:0}
+.status{font-family:var(--mono);font-size:12px}

@@ -139,7 +139,7 @@ function grafik(kutu, dilimler, seriler, etiket) {
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", etiket);
   const base = document.createElementNS(SVGNS, "rect");
-  Object.entries({ x: 0, y: H - 1, width: W, height: 1, fill: "#E6E5E1" }).forEach(([k, v]) => base.setAttribute(k, v));
+  Object.entries({ x: 0, y: H - 1, width: W, height: 1, fill: "#D8D8D4" }).forEach(([k, v]) => base.setAttribute(k, v));
   svg.append(base);
   dilimler.forEach((d, i) => {
     let y = H - 1;
@@ -216,10 +216,10 @@ async function genelYukle() {
   }
   const dil = (o.dilimler || []).map((d) => ({ ...d, gecen: d.istek - d.engellenen }));
   const engel = dil.reduce((t, d) => t + d.engellenen, 0);
-  metrikler($("g-m-istek"), [["Geçen", o.kayit - engel, "#3149C4"], ["Engellenen", engel, "#121316"]]);
-  grafik($("g-ch-istek"), dil, [["gecen", "#3149C4"], ["engellenen", "#121316"]], "Zamana göre istekler");
-  metrikler($("g-m-veri"), [["Maskelenen", k.mask, "#3149C4"], ["Maskelenmeden gitti", k.open, "#E0661F", true]]);
-  grafik($("g-ch-veri"), dil, [["maskelenen", "#3149C4"], ["acik", "#E0661F"]], "Zamana göre maskelenen ve maskelenmeden giden veri");
+  metrikler($("g-m-istek"), [["Geçen", o.kayit - engel, "#FF5A1F"], ["Engellenen", engel, "#121316"]]);
+  grafik($("g-ch-istek"), dil, [["gecen", "#FF5A1F"], ["engellenen", "#121316"]], "Zamana göre istekler");
+  metrikler($("g-m-veri"), [["Maskelenen", k.mask, "#FF5A1F"], ["Maskelenmeden gitti", k.open, "#B3261E", true]]);
+  grafik($("g-ch-veri"), dil, [["maskelenen", "#FF5A1F"], ["acik", "#B3261E"]], "Zamana göre maskelenen ve maskelenmeden giden veri");
 
   // türler
   const turler = (o.turler || []).filter((t) => t.Kategori !== "enjeksiyon").slice(0, 8);
