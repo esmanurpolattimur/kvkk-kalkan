@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVKK Kalkanı</title>
+<meta name="claude:search" content="KVKK Kalkanı açık kaynak yapay zekâ güvenlik ağ geçidinin tanıtım sitesi. Açık gri noktalı zeminde kesikli çerçeveler, turuncu vurgu ve izometrik kalkan çizimiyle blueprint tarzı bir açılış sayfası. Ölçümler, katman sekmeleri, fiyat paketleri, karşılaştırma tablosu ve sık sorulan sorular içerir.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDEDEB}
+.bp{--paper:#F6F6F4;--card:#FFFFFF;--ink:#111113;--muted:#5E6068;--grey:#A3A5AB;--line:#D8D8D4;--dash:#C9C9C4;--acc:#FF5A1F;--acc-d:#D9430E;--night:#111111;--night2:#1A1714;font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.up{text-transform:uppercase;letter-spacing:-.025em}
+.frame{position:relative;border:1px dashed var(--dash)}
+.frame::before,.frame::after{content:"";position:absolute;width:10px;height:10px;border:1.5px solid var(--acc);pointer-events:none}
+.frame::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.frame::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.tick{position:absolute;width:5px;height:5px;background:var(--acc)}
+.dots{background-image:radial-gradient(rgba(17,17,19,.09) 1px,transparent 1.2px);background-size:14px 14px}
+.dots-night{background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:14px 14px}
+.btn-acc{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;background:var(--acc);color:#fff;font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;border:1px solid var(--acc-d);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn-ink{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;outline:1px solid var(--ink);outline-offset:3px}
+.callout{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2A2B30}
+.callout::before{content:"";width:8px;height:8px;background:var(--acc);flex:none}
+.callout span{border-bottom:1px solid var(--line);padding-bottom:6px}
+.tabrow{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed #3A3631;padding:16px 20px;font:inherit;font-size:14.5px;color:#CFCAC3;cursor:pointer}
+.tabrow[aria-selected=true]{background:rgba(255,90,31,.08);color:#fff;box-shadow:inset 2px 0 0 var(--acc)}
+.vcard{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:15px;white-space:nowrap}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th[scope=col]{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:12px;text-transform:uppercase;color:var(--ink);padding:0 12px 12px;border-bottom:1.5px solid var(--ink);text-align:center}
+.cmp th[scope=col]:first-child{text-align:left}
+.cmp th[scope=row]{text-align:left;font-weight:500;padding:12px;border-bottom:1px dashed var(--dash)}
+.cmp td{text-align:center;padding:12px;border-bottom:1px dashed var(--dash);color:var(--muted)}
+.cmp tr.grp th{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;text-transform:uppercase;color:var(--acc);padding:24px 12px 8px;border-bottom:1px solid var(--line)}
+</style>
+
+<style>a{color:inherit;text-decoration:none}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.bp h1{font-size:44px!important}.bp h2{font-size:32px!important}}</style>
+</head>
+<body id="top">
+<template id="tpl">
+<div class="bp">
+
+<!-- Halftone isometrik çizimler için ortak tanımlar -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<defs>
+<pattern id="ht-top" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#FFFFFF"></rect><circle cx="2" cy="2" r=".75" fill="#9A9CA2"></circle></pattern>
+<pattern id="ht-left" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><rect width="3.4" height="3.4" fill="#E9E9E6"></rect><circle cx="1.7" cy="1.7" r="1.05" fill="#2B2C30"></circle></pattern>
+<pattern id="ht-right" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><rect width="3.4" height="3.4" fill="#F4F4F2"></rect><circle cx="1.7" cy="1.7" r=".85" fill="#55575D"></circle></pattern>
+<pattern id="ht-acc" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.7" fill="#FF6A2E"></circle></pattern>
+<pattern id="ht-acc2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.25" fill="#B8410F"></circle></pattern>
+<symbol id="slab" viewBox="0 0 120 80" overflow="visible">
+<polygon points="0,30 60,60 60,78 0,48" fill="url(#ht-left)"></polygon>
+<polygon points="120,30 60,60 60,78 120,48" fill="url(#ht-right)"></polygon>
+<polygon points="60,0 120,30 60,60 0,30" fill="url(#ht-top)" stroke="#2B2C30" stroke-width=".8"></polygon>
+<polygon points="60,6 108,30 60,54 12,30" fill="#FFFFFF" stroke="#C4C5C9" stroke-width=".8"></polygon>
+</symbol>
+</defs>
+</svg>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 0">
+<header class="frame" style="background: var(--card); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 40px; padding: 14px 18px 14px 22px">
+<div style="font-weight: 700; font-size: 22px; letter-spacing: -.03em">Kalkan<span style="color: var(--acc)">.</span></div>
+<nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 28px; margin: 0 auto; font-size: 14px; font-weight: 500; color: #3A3B40">
+<a href="#top" style="color: var(--acc)">Ana sayfa</a><a href="#nasil">Nasıl çalışır</a><a href="#olcum">Ölçümler</a><a href="#fiyat">Fiyatlar</a><a href="https://github.com/esmanurpolattimur/kvkk-kalkan#readme">Belgeler</a>
+</nav>
+<a class="btn-ink" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest">Ücretsiz indir</a>
+</header>
+</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 22px 32px 0">
+<div class="frame dots" style="padding: 88px 40px 40px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; overflow: hidden">
+<span class="tick" style="top: 50%; left: -3px"></span><span class="tick" style="top: 50%; right: -3px"></span><span class="tick" style="top: -3px; left: 50%"></span>
+<div class="mono" style="font-size: 12px; color: var(--muted); border: 1px dashed var(--dash); background: var(--card); padding: 6px 12px">// v0.9.0 · açık kaynak · Türkçe öncelikli</div>
+<h1 class="up" style="margin: 0; max-width: 1000px; font-size: 66px; line-height: 1.02; font-weight: 600">Kişisel veri <span style="color: var(--grey)">yapay zekâya ulaşmadan</span> maskelenir</h1>
+<p style="margin: 0; max-width: 600px; font-size: 17px; line-height: 1.6; color: var(--muted)">Kalkan, uygulamanız ile ChatGPT, Claude ya da yerel modeliniz arasına girer. TC kimlik, IBAN, ad soyad ve sağlık verisini yakalar; model veriyi görmez, çalışan cevabı eksiksiz alır.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest">Ücretsiz indir <span aria-hidden="true">→</span></a>
+<span class="mono" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px dashed var(--dash); background: var(--card); font-size: 13px; color: #2A2B30"><span style="color: var(--grey); margin-right: 8px">$</span>docker compose up -d</span>
+</div>
+
+<div style="position: relative; width: 100%; max-width: 1040px; height: 470px; margin-top: 18px">
+<svg viewBox="0 0 720 420" width="560" height="327" style="position: absolute; left: 50%; top: 40px; margin-left: -280px; overflow: visible" role="img" aria-label="Kalkan'ın parçaları: ortada kalkan, çevresinde tespit, politika, kasa, denetim kaydı, panel ve MCP">
+<g fill="none" stroke="#9A9CA2" stroke-width="1" stroke-dasharray="3 4">
+<path d="M360 210 L180 110"></path><path d="M360 210 L540 110"></path><path d="M360 210 L110 230"></path><path d="M360 210 L610 230"></path><path d="M360 210 L200 345"></path><path d="M360 210 L520 345"></path>
+</g>
+<g fill="#FFFFFF" stroke="#2B2C30" stroke-width="1"><circle cx="270" cy="160" r="3"></circle><circle cx="450" cy="160" r="3"></circle><circle cx="235" cy="220" r="3"></circle><circle cx="485" cy="220" r="3"></circle><circle cx="280" cy="278" r="3"></circle><circle cx="440" cy="278" r="3"></circle></g>
+<use href="#slab" x="260" y="200" width="200" height="133"></use>
+<use href="#slab" x="275" y="175" width="170" height="113"></use>
+<use href="#slab" x="290" y="150" width="140" height="93"></use>
+<g transform="translate(360 186)">
+<path d="M0 -26 L20 -18 V-2 C20 11 11 20 0 24 C-11 20 -20 11 -20 -2 V-18 Z" fill="url(#ht-acc)" stroke="#D9430E" stroke-width="1.6"></path>
+<rect x="-7" y="-6" width="14" height="11" rx="2" fill="#111113"></rect><path d="M-4.5 -6 V-10 A4.5 4.5 0 0 1 4.5 -10 V-6" fill="none" stroke="#111113" stroke-width="2.2"></path>
+</g>
+<use href="#slab" x="130" y="72" width="100" height="67"></use><g transform="translate(180 92)" fill="none" stroke="#111113" stroke-width="1.8"><circle cx="-2" cy="-2" r="7"></circle><path d="M3 3 L9 9"></path></g>
+<use href="#slab" x="490" y="72" width="100" height="67"></use><g transform="translate(540 92)" fill="none" stroke="#111113" stroke-width="1.8"><path d="M-9 -6 H9 M-9 0 H4 M-9 6 H9"></path><circle cx="7" cy="0" r="2.4" fill="#FF5A1F" stroke="none"></circle></g>
+<use href="#slab" x="60" y="192" width="100" height="67"></use><g transform="translate(110 212)" fill="none" stroke="#111113" stroke-width="1.8"><rect x="-8" y="-9" width="16" height="18" rx="2"></rect><path d="M-4 -3 H4 M-4 1 H4 M-4 5 H1"></path></g>
+<use href="#slab" x="560" y="192" width="100" height="67"></use><g transform="translate(610 212)" fill="none" stroke="#111113" stroke-width="1.8"><ellipse cx="0" cy="-6" rx="8" ry="3"></ellipse><path d="M-8 -6 V6 C-8 8 8 8 8 6 V-6"></path><path d="M-8 0 C-8 2 8 2 8 0"></path></g>
+<use href="#slab" x="150" y="306" width="100" height="67"></use><g transform="translate(200 326)" fill="none" stroke="#111113" stroke-width="1.8"><path d="M-9 6 L-3 -1 L2 3 L9 -6"></path><circle cx="9" cy="-6" r="2" fill="#FF5A1F" stroke="none"></circle></g>
+<use href="#slab" x="470" y="306" width="100" height="67"></use><g transform="translate(520 326)" fill="none" stroke="#111113" stroke-width="1.8"><rect x="-9" y="-7" width="18" height="13" rx="2"></rect><path d="M-4 -1 L-1 1.5 L-4 4 M1 4 H5"></path></g>
+</svg>
+<div class="callout" style="position: absolute; left: 40px; top: 70px"><span>Tespit · TCKN, IBAN, ad</span></div>
+<div class="callout" style="position: absolute; right: 40px; top: 70px"><span>Politika · ne yapılacak</span></div>
+<div class="callout" style="position: absolute; left: 0; top: 212px"><span>Denetim kaydı</span></div>
+<div class="callout" style="position: absolute; right: 0; top: 212px"><span>Şifreli kasa</span></div>
+<div class="callout" style="position: absolute; left: 60px; top: 362px"><span>Web paneli</span></div>
+<div class="callout" style="position: absolute; right: 60px; top: 362px"><span>MCP ve Claude Code</span></div>
+</div>
+</div>
+</section>
+
+<section id="olcum" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 40px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 class="up" style="margin: 0; font-size: 46px; line-height: 1.04; font-weight: 600">Türkçe metinde<br><span style="color: var(--grey)">ölçüldü, yayınlandı</span></h2>
+<p style="margin: 0; max-width: 440px; font-size: 15.5px; line-height: 1.6; color: var(--muted)">Aynı Türkçe test setinde, aynı puanlamayla Microsoft Presidio ile karşılaştırdık. Setler ve ölçüm kodu açık; sayılar iyimserdir çünkü setleri biz hazırladık.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="frame" style="background: var(--card); padding: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 250px; justify-content: center">
+<svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Tipik bir istek bir milisaniyenin altında taranır">
+<g stroke="#FF5A1F" stroke-width="4" stroke-linecap="round">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="40"><line x1="75" y1="10" x2="75" y2="26" transform="rotate({{t.a}} 75 75)" opacity="{{t.o}}"></line></sc-for>
+</g>
+<text x="75" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="22" font-weight="600" fill="#111113">&lt;1 ms</text>
+</svg>
+<div style="font-size: 14px; color: var(--muted); text-align: center">tipik bir isteğin taranma süresi</div>
+</div>
+<div class="frame" style="background: var(--card); padding: 26px; display: flex; flex-direction: column; gap: 18px; min-height: 250px">
+<div class="mono" style="font-size: 12px; color: var(--acc)">// gözden kaçan veri</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 48px; font-weight: 600; letter-spacing: -.04em">%12,8</span><span class="mono" style="font-size: 13px; color: var(--grey)">Presidio %24,1</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto">
+<div style="height: 10px; background: #EDEDEB"><div style="height: 10px; width: 53%; background: var(--acc)"></div></div>
+<div style="height: 10px; background: #EDEDEB"><div style="height: 10px; width: 100%; background: #C4C5C9"></div></div>
+</div>
+<div style="font-size: 12.5px; color: var(--muted)">TR-Gerçekçi v1 · az olan iyi</div>
+</div>
+<div class="frame dots-night" style="background: var(--night); color: #fff; padding: 26px; display: flex; flex-direction: column; gap: 14px; min-height: 250px">
+<svg width="56" height="48" viewBox="0 0 56 48" aria-hidden="true"><path d="M4 8 H22 L27 14 H52 V44 H4 Z" fill="url(#ht-acc)" stroke="#FF5A1F" stroke-width="1.4"></path><path d="M34 22 L44 26 V32 C44 37 40 40 34 42 C28 40 24 37 24 32 V26 Z" fill="#111111" stroke="#FFFFFF" stroke-width="1.4"></path></svg>
+<div style="font-size: 48px; font-weight: 600; letter-spacing: -.04em; margin-top: auto">1 dosya</div>
+<div style="font-size: 14px; color: #B5B0A9; line-height: 1.5">Kurulum yok. Windows, macOS, Linux ya da Docker; klasörü USB'ye alıp taşıyın.</div>
+</div>
+<div class="frame" style="background: var(--card); padding: 26px; display: flex; flex-direction: column; gap: 14px; min-height: 250px">
+<div class="mono" style="font-size: 12px; color: var(--acc)">// yanlış alarm</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 48px; font-weight: 600; letter-spacing: -.04em; white-space: nowrap">3/42</span><span class="mono" style="font-size: 13px; color: var(--grey)">Presidio 27 / 42</span></div>
+<p class="up" style="margin: auto 0 0; font-size: 17px; line-height: 1.25; font-weight: 600">"Rastgele 11 haneli sayılar maskelenmez; TCKN checksum'dan geçmelidir."</p>
+<div style="font-size: 12.5px; color: var(--muted)">Kişisel veri içermeyen zor örnekler</div>
+</div>
+</div>
+</section>
+
+<section id="nasil" class="dots-night" style="background: var(--night); color: #fff; margin-top: 72px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 44px">
+<h2 class="up" style="margin: 0; text-align: center; font-size: 44px; line-height: 1.06; font-weight: 600">Uçtan uca koruma<br><span style="color: #8A847C">tek bir ağ geçidinde</span></h2>
+<div class="frame" style="border-color: #3A3631; display: grid; grid-template-columns: 340px minmax(0, 1fr); background: var(--night2)">
+<div role="tablist" aria-label="Katmanlar" style="border-right: 1px dashed #3A3631">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="6">
+<button class="tabrow" role="tab" aria-selected="{{l.sel}}" onClick="{{l.pick}}">{{l.name}}<sc-if value="{{l.isSel}}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 8px; font-size: 13px; line-height: 1.55; color: #A9A39B">{{l.short}}</span></sc-if></button>
+</sc-for>
+</div>
+<div style="position: relative; padding: 36px 44px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 420px">
+<div class="mono" style="font-size: 13px; color: var(--acc)">// {{cur.no}}</div>
+<svg viewBox="0 0 260 170" width="300" height="196" style="align-self: center; margin: 4px 0 6px" role="img" aria-label="{{cur.name}}">
+<path d="M130 8 L210 38 V92 C210 128 176 152 130 164 C84 152 50 128 50 92 V38 Z" fill="url(#ht-acc)"></path>
+<path d="M130 8 L210 38 V92 C210 128 176 152 130 164 Z" fill="url(#ht-acc2)"></path>
+<path d="M130 40 L170 56 V88 C170 108 152 122 130 128 C108 122 90 108 90 88 V56 Z" fill="#1A1714" stroke="#FFFFFF" stroke-width="2"></path>
+<text x="130" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="17" font-weight="600" fill="#FFFFFF">{{cur.glyph}}</text>
+</svg>
+<div class="up" style="font-size: 26px; font-weight: 600">{{cur.title}}</div>
+<div style="font-size: 15px; line-height: 1.65; color: #B5B0A9; max-width: 620px">{{cur.text}}</div>
+<div class="mono" style="font-size: 13px; color: #EDE8E1; background: #0C0B0A; border: 1px dashed #3A3631; padding: 12px 14px; max-width: 620px">{{cur.code}}</div>
+<span class="btn-acc" style="align-self: flex-start">{{cur.cta}} <span aria-hidden="true">→</span></span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: stretch">
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<h2 class="up" style="margin: 0; font-size: 38px; line-height: 1.06; font-weight: 600">Türkçe için<br>tasarlandı,<br><span style="color: var(--grey)">işinize göre ayarlanır</span></h2>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted)">Yabancı araçlar Türk kimlik numaralarını tanımaz, büyük harfli her kelimeyi kişi sanar. Kalkan bunlar için yazıldı.</p>
+</div>
+<div style="display: flex; gap: 14px; min-height: 380px">
+<sc-for list="{{acc}}" as="a" hint-placeholder-count="4">
+<div class="frame" style="background: {{a.bg}}; flex: {{a.flex}}; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; overflow: hidden" onClick="{{a.pick}}">
+<div class="mono" style="font-size: 13px; color: var(--acc)">// {{a.no}}</div>
+<sc-if value="{{a.isOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px; height: 100%">
+<div style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; color: var(--ink); background: radial-gradient(rgba(17,17,19,.14) 1.2px, transparent 1.4px) 0 0/6px 6px; border: 1px dashed var(--dash); width: 168px; height: 128px; display: flex; align-items: center; justify-content: center">{{a.glyph}}</div>
+<div style="font-size: 20px; font-weight: 600; margin-top: auto">{{a.title}}</div>
+<div style="font-size: 14.5px; line-height: 1.6; color: var(--muted)">{{a.text}}</div>
+<span class="btn-acc" style="align-self: flex-start">{{a.cta}}</span>
+</div>
+</sc-if>
+<sc-if value="{{a.isClosed}}" hint-placeholder-val="{{ false }}"><div class="vcard" style="margin-top: auto">{{a.title}}</div></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="border-top: 1px dashed var(--dash); background: var(--card)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 class="up" style="margin: 0; text-align: center; font-size: 44px; line-height: 1.06; font-weight: 600">Daha güçlü bir yaklaşım<br><span style="color: var(--grey)">yapay zekâ güvenliğine</span></h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px dashed var(--dash)">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="3">
+<div style="padding: 28px; border-right: 1px dashed var(--dash); display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 17px; font-weight: 600">{{p.t}}</div>
+<div style="font-size: 14px; line-height: 1.6; color: var(--muted); min-height: 66px">{{p.d}}</div>
+<svg viewBox="0 0 160 130" width="180" height="146" style="align-self: center; margin: 10px 0" aria-hidden="true">
+<use href="#slab" x="20" y="62" width="120" height="80"></use>
+<use href="#slab" x="20" y="44" width="120" height="80"></use>
+<use href="#slab" x="20" y="26" width="120" height="80"></use>
+<text x="80" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="600" fill="#111113">{{p.glyph}}</text>
+</svg>
+<span class="mono" style="font-size: 12.5px; font-weight: 600; color: var(--acc)">Ayrıntı →</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; text-align: center; font-size: 14px; color: var(--muted)">Veri şirketinizden çıkmaz: Kalkan kendi bilgisayarınızda ya da sunucunuzda çalışır.</p>
+</div>
+</section>
+
+<section id="fiyat" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 48px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 class="up" style="margin: 0; font-size: 46px; line-height: 1.04; font-weight: 600">Koruma ücretsiz<br><span style="color: var(--grey)">yönetim ücretli</span></h2>
+<p style="margin: 0; max-width: 440px; font-size: 15.5px; line-height: 1.6; color: var(--muted)">Maskeleme, politika ve denetim kaydı açık kaynak ve MIT lisanslı. Ekipler ve kurumlar için kullanıcılar, merkezi yönetim ve destek.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<div class="frame {{p.cls}}" style="background: {{p.bg}}; color: {{p.fg}}; padding: 30px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="mono" style="font-size: 12.5px; color: var(--acc)">// {{p.no}}</span><sc-if value="{{p.badge}}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size: 11px; font-weight: 600; background: var(--acc); color: #fff; padding: 3px 8px">{{p.badge}}</span></sc-if></div>
+<div class="up" style="font-size: 24px; font-weight: 600">{{p.name}}</div>
+<div style="font-size: 14px; line-height: 1.5; color: {{p.muted}}; min-height: 42px">{{p.who}}</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -.04em">{{p.price}}</span><span class="mono" style="font-size: 12px; color: {{p.muted}}">{{p.per}}</span></div>
+<span class="{{p.btn}}" style="justify-content: center">{{p.cta}}</span>
+<ul style="margin: 0; padding: 18px 0 0; border-top: 1px dashed {{p.rule}}; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45">
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="6"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 7px; height: 7px; margin-top: 6px; background: var(--acc)"></span><span>{{it}}</span></li></sc-for>
+</ul>
+</div>
+</sc-for>
+</div>
+<div class="mono" style="text-align: center; font-size: 12px; color: var(--muted)">Fiyatlar KDV hariçtir · Ekip sürümü 14 gün ücretsiz denenebilir, kredi kartı gerekmez</div>
+</section>
+
+<section style="max-width: 1000px; margin: 0 auto; padding: 24px 32px 88px">
+<div class="frame" style="background: var(--card); padding: 30px 24px 14px; overflow-x: auto">
+<x-table class="cmp" style="min-width: 640px">
+<x-thead><x-tr><x-th scope="col" style="width: 46%">Özellik</x-th><x-th scope="col">Topluluk</x-th><x-th scope="col" style="color: var(--acc)">Ekip</x-th><x-th scope="col">Kurumsal</x-th></x-tr></x-thead>
+<x-tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="18">
+<sc-if value="{{r.group}}" hint-placeholder-val="{{ false }}"><x-tr class="grp"><x-th colspan="4" scope="colgroup">// {{r.name}}</x-th></x-tr></sc-if>
+<sc-if value="{{r.feature}}" hint-placeholder-val="{{ true }}"><x-tr><x-th scope="row">{{r.name}}</x-th><x-td style="color: {{r.c1}}">{{r.v1}}</x-td><x-td style="color: {{r.c2}}">{{r.v2}}</x-td><x-td style="color: {{r.c3}}">{{r.v3}}</x-td></x-tr></sc-if>
+</sc-for>
+</x-tbody>
+</x-table>
+</div>
+</section>
+
+<section style="border-top: 1px dashed var(--dash)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 48px">
+<h2 class="up" style="margin: 0; font-size: 40px; line-height: 1.06; font-weight: 600">Sık sorulan<br><span style="color: var(--grey)">sorular</span></h2>
+<div style="border-top: 1.5px solid var(--ink)">
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
+<div style="border-bottom: 1px dashed var(--dash)">
+<button onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: transparent; border: 0; padding: 20px 0; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer"><span><span class="mono" style="font-size: 12px; color: var(--acc); margin-right: 14px">{{q.no}}</span>{{q.q}}</span><span aria-hidden="true" class="mono" style="font-size: 18px; color: var(--acc); flex: none">{{q.sign}}</span></button>
+<sc-if value="{{q.isOpen}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 40px 22px 40px; font-size: 15px; line-height: 1.65; color: var(--muted)">{{q.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 32px">
+<div class="frame dots-night" style="background: var(--night); color: #fff; border-color: #3A3631; padding: 72px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
+<h2 class="up" style="margin: 0; font-size: 48px; line-height: 1.04; font-weight: 600">İlk maskelenen veriyi<br><span style="color: var(--acc)">beş dakikada</span> görün</h2>
+<p style="margin: 0; font-size: 16px; color: #B5B0A9">Tek dosya indirin, uygulamanızın adresini değiştirin. Panel kendiliğinden açılır.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px"><a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest">Ücretsiz indir →</a><span class="mono" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px dashed #5A544C; font-size: 13.5px; font-weight: 600">Satışla görüşün</span></div>
+</div>
+<div class="mono" style="flex: 0 1 420px; font-size: 13.5px; line-height: 2; background: #0C0B0A; border: 1px dashed #3A3631; padding: 20px 22px; color: #EDE8E1"><span style="color: #7C766E">$</span> kalkan baslat<br><span style="color: var(--acc)">■</span> KVKK Kalkanı çalışıyor <span style="color: #7C766E">:8787/v1</span><br><span style="color: var(--acc)">■</span> panel <span style="color: #7C766E">127.0.0.1:8787/panel/</span><br><span style="color: var(--acc)">■</span> kasa şifreli · zincir sağlam</div>
+</div>
+</section>
+
+<footer style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px">
+<div style="font-weight: 700; font-size: 20px; letter-spacing: -.03em">Kalkan<span style="color: var(--acc)">.</span></div>
+<div style="color: var(--muted); line-height: 1.55">KVKK uyumunu garanti etmez; uyuma yardımcı olan teknik bir önlemdir.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// ÜRÜN</div><span style="color: var(--muted)">Özellikler</span><span style="color: var(--muted)">Fiyatlar</span><span style="color: var(--muted)">Sürüm notları</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// BELGELER</div><span style="color: var(--muted)">Hızlı başlangıç</span><span style="color: var(--muted)">Docker ile</span><span style="color: var(--muted)">MCP sarmalama</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// YASAL</div><span style="color: var(--muted)">Gizlilik</span><span style="color: var(--muted)">KVKK aydınlatma metni</span><span style="color: var(--muted)">MIT lisansı</span></div>
+</div>
+</footer>
+</div>
+</template>
+<div id="app"></div>
+<script>
+{
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);draw()}}
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { layer: 1, card: 0, open: 0 };
+}
+renderVals() {
+const pad = (n) => String(n).padStart(2, '0');
+const ticks = Array.from({ length: 40 }, (_, i) => ({ a: i * 9, o: i < 34 ? 1 : 0.18 }));
+const L = [
+{ name: 'Kişisel veri tespiti', glyph: 'TC', title: 'Doğrulanmadan maskelenmez', short: 'TCKN, VKN, IBAN, kart, telefon, e-posta, adres, ad soyad.', text: 'Numaralar resmî kontrol basamağından geçmeden kabul edilmez. Sözlükte olmayan adlar programa gömülü küçük bir modelle bulunur; internet ya da GPU gerekmez.', code: '10000000146 → TCKN ✓   12345678901 → sipariş no', cta: 'Metin dene' },
+{ name: 'Geri alınabilir maskeleme', glyph: '[K]', title: 'Model görmez, cevap bozulmaz', short: 'Model [KISI_1] görür, çalışan gerçek adı okur.', text: 'Her değer sabit bir etiketle değiştirilir ve cevapta geri konur. Parça parça gelen akış cevaplarında bölünmüş etiketler de birleştirilip düzeltilir.', code: 'Ayşe Demir → [KISI_1] → Ayşe Demir', cta: 'Nasıl çalışır' },
+{ name: 'Yerel modele yönlendirme', glyph: '§6', title: 'Sağlık verisi buluta çıkmaz', short: 'KVKK md. 6 kapsamındaki istekler şirket içinde kalır.', text: 'Özel nitelikli veri içeren istekler buluta gönderilmez; Ollama gibi şirket içindeki modelinize yönlendirilir. Yerel model tanımlı değilse istek engellenir.', code: 'ozel_nitelikli: yerel  →  gemma3:4b @ 127.0.0.1', cta: 'Politikayı gör' },
+{ name: 'Değiştirilemez denetim kaydı', glyph: '#', title: 'Denetçiye hazır kanıt', short: 'Hash zinciri, yalnız parmak izi, tek tıkla rapor.', text: 'Her istek bir öncekinin hash\'ini taşıyan kayda yazılır; satır değişirse zincir kırılır. Gerçek değer yazılmaz, HMAC parmak izi saklanır.', code: 'kalkan denetim dogrula  →  ✓ zincir sağlam', cta: 'Örnek rapor' },
+{ name: 'Web paneli', glyph: '▦', title: 'Ne oldu, bir bakışta', short: 'Grafikler, uyarılar, canlı politika düzenleme.', text: 'Zaman aralığına göre istek ve veri grafikleri, süzülebilir uyarılar, kurulum adımları. Politika yeniden başlatmadan değişir ve kayda işlenir.', code: 'http://127.0.0.1:8787/panel/', cta: 'Paneli gör' },
+{ name: 'Taşınabilir ve Docker', glyph: '⌁', title: 'İstediğiniz yerde çalışır', short: 'USB klasörü ya da salt okunur konteyner.', text: 'Klasörü taşıyın; anahtarlar paroladan PBKDF2 ile türetilir, diske yazılmaz. Ya da root olmayan, salt okunur Docker imajıyla sunucuda çalıştırın.', code: 'KALKAN_PAROLA=… docker compose up -d', cta: 'Kurulum' }
+];
+const layers = L.map((l, i) => ({ ...l, sel: String(this.state.layer === i), isSel: this.state.layer === i, pick: () => this.setState({ layer: i }) }));
+const cur = { ...L[this.state.layer], no: pad(this.state.layer + 1) };
+const A = [
+{ glyph: 'TCKN', title: 'Türk kimlikleri', text: 'TCKN, VKN ve IBAN checksum ile doğrulanır. Presidio\'da bunların tanıyıcısı yoktur.', cta: 'Ölçümleri gör' },
+{ glyph: '-\'in', title: 'Türkçe ekler', text: '"Demir\'in", "Ali\'ye" gibi ekli adlar doğru sınırla maskelenir; kurum ve yer adları kişi sanılmaz.', cta: 'Örnekler' },
+{ glyph: 'MCP', title: 'Ajanlar ve araçlar', text: 'Claude Code ve MCP araçlarında model müşterinin kim olduğunu bilmeden e-postayı doğru kişiye gönderir.', cta: 'MCP sarmalama' },
+{ glyph: 'YAML', title: 'Size göre politika', text: 'Her veri türü için maskele, engelle, yerele yönlendir ya da uyar. Panelden canlı değişir.', cta: 'Politika' }
+];
+const acc = A.map((a, i) => { const o = this.state.card === i; return { ...a, no: pad(i + 1), isOpen: o, isClosed: !o, flex: o ? '1 1 0' : '0 0 64px', bg: o ? '#FFFFFF' : '#F6F6F4', pick: () => this.setState({ card: i }) }; });
+const pillars = [
+{ t: 'Önce maskele', d: 'Kişisel veri istek bilgisayardan çıkmadan etiketlenir; modele yalnız etiketler gider.', glyph: '[ ]' },
+{ t: 'Hızlı ve görünmez', d: 'Tipik istek milisaniyenin altında taranır. Uygulamanızda yalnız adres değişir.', glyph: '<1' },
+{ t: 'Açık kanıt', d: 'Hash zincirli kayıt ve HTML, CSV, Markdown raporlar. Ölçüm setleri ve kod açık.', glyph: '#' }
+];
+const light = { bg: '#FFFFFF', fg: '#111113', muted: '#5E6068', rule: '#C9C9C4', cls: '' };
+const plans = [
+{ ...light, no: '01', badge: '', name: 'Topluluk', who: 'Tek ağ geçidi çalıştıran geliştiriciler ve küçük ekipler', price: '₺0', per: 'her zaman', cta: 'Ücretsiz indir', btn: 'btn-ink',
+items: ['Checksum doğrulamalı TCKN, VKN, IBAN, kart', 'Geri alınabilir maskeleme, streaming dahil', 'OpenAI, Claude, Claude Code ve MCP', 'Özel nitelikli veriyi yerel modele yönlendirme', 'Hash zincirli denetim kaydı ve rapor', 'Web paneli, taşınabilir klasör, Docker'] },
+{ ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺[fiyat]', per: 'ağ geçidi / ay', cta: '14 gün ücretsiz dene', btn: 'btn-acc',
+items: ['Topluluk sürümündeki her şey', 'Panelde kullanıcı girişi ve roller', 'Birden çok ağ geçidi, tek panel', 'Haftalık ve aylık rapor e-postası', 'Sızıntı uyarıları: e-posta, Slack, Teams', '1 yıllık rapor arşivi, e-posta desteği'] },
+{ bg: '#111111', fg: '#FFFFFF', muted: '#B5B0A9', rule: '#3A3631', cls: 'dots-night', no: '03', badge: '', name: 'Kurumsal', who: 'Bankalar, sağlık kuruluşları ve kamu', price: 'Görüşelim', per: '', cta: 'Satışla görüşün', btn: 'btn-acc',
+items: ['Ekip sürümündeki her şey', 'Tek oturum açma (SAML, OIDC)', 'VERBİS ve KVKK denetimi dışa aktarımı', 'Kuruma özel kurallar ve sözlükler', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
+];
+const Y = '■', N = '—', ok = '#FF5A1F', no = '#B8BAC0';
+const f = (name, a, b, c) => ({ feature: true, group: false, name, v1: a, v2: b, v3: c, c1: a === N ? no : (a === Y ? ok : '#111113'), c2: b === N ? no : (b === Y ? ok : '#111113'), c3: c === N ? no : (c === Y ? ok : '#111113') });
+const g = (name) => ({ feature: false, group: true, name });
+const rows = [
+g('Koruma'),
+f('Kişisel veri tespiti ve maskeleme', Y, Y, Y), f('Özel nitelikli veriyi yerel modele yönlendirme', Y, Y, Y), f('Sır ve API anahtarı engelleme', Y, Y, Y), f('Prompt injection uyarısı', Y, Y, Y), f('Kuruma özel kurallar ve sözlükler', N, N, Y),
+g('Kurulum'),
+f('OpenAI, Claude, Claude Code, MCP', Y, Y, Y), f('Taşınabilir klasör ve Docker', Y, Y, Y), f('Birden çok ağ geçidi, tek panel', N, Y, Y),
+g('Denetim'),
+f('Hash zincirli denetim kaydı ve rapor', Y, Y, Y), f('Zamanlanmış rapor e-postası', N, Y, Y), f('Rapor arşivi', N, '1 yıl', 'Sınırsız'), f('VERBİS dışa aktarım paketi', N, N, Y),
+g('Ekip ve destek'),
+f('Panel kullanıcıları', '1', '10', 'Sınırsız'), f('Tek oturum açma (SSO)', N, N, Y), f('Destek', 'Topluluk', 'E-posta', 'Öncelikli'), f('SLA', N, N, Y)
+];
+const qa = [
+['Topluluk sürümü gerçekten ücretsiz mi?', 'Evet. Maskeleme, politika, denetim kaydı, rapor, panel ve Docker imajı MIT lisansıyla açık kaynak ve ücretsizdir; ticari kullanım dahil.'],
+['Verilerimiz size gelir mi?', 'Hayır. Kalkan sizin bilgisayarınızda ya da sunucunuzda çalışır; istekler doğrudan seçtiğiniz modele gider.'],
+['Kalkan KVKK uyumunu sağlar mı?', 'Tek başına sağlamaz. Kişisel verinin yurt dışına aktarılmasını önleyen ve bunu kanıtlayan teknik bir önlemdir; hukuki değerlendirme yine gerekir.'],
+['Hangi modellerle çalışır?', 'OpenAI uyumlu her API (ChatGPT, Azure OpenAI, Ollama, vLLM), Anthropic Claude ve Claude Code. MCP sunucularının önüne de geçebilir.'],
+['Anahtarlar nerede saklanır?', 'KALKAN_PAROLA verirseniz anahtarlar paroladan PBKDF2 ile türetilir ve diske yazılmaz. Kasa AES-256-GCM ile şifrelenir.'],
+['Gecikme ne kadar?', 'Tipik bir istek milisaniyenin altında taranır; model cevabının süresi yanında fark edilmez.']
+];
+return {
+ticks, layers, cur, acc, pillars, plans, rows,
+faq: qa.map(([q, a], i) => ({ q, a, no: pad(i + 1), isOpen: this.state.open === i, open: String(this.state.open === i), sign: this.state.open === i ? '−' : '+', toggle: () => this.setState({ open: this.state.open === i ? -1 : i }) }))
+};
+}
+}
+
+const tpl=document.getElementById('tpl').content,app=document.getElementById('app'),comp=new Component({});
+const get=(ctx,e)=>{e=e.trim();if(e==='true')return true;if(e==='false')return false;return e.split('.').reduce((o,k)=>o==null?o:o[k],ctx)};
+const one=/^\{\{([^}]+)\}\}$/;
+const str=(t,ctx)=>t.replace(/\{\{([^}]+)\}\}/g,(_,e)=>{const v=get(ctx,e);return v==null?'':String(v)});
+function kids(src,dst,ctx){for(const n of src.childNodes)node(n,dst,ctx)}
+function node(n,dst,ctx){
+ if(n.nodeType===3){dst.appendChild(document.createTextNode(str(n.nodeValue,ctx)));return}
+ if(n.nodeType!==1)return;
+ const name=n.localName;
+ if(name==='sc-for'){const m=n.getAttribute('list').match(one);const list=get(ctx,m[1])||[];const as=n.getAttribute('as');for(const it of list)kids(n,dst,{...ctx,[as]:it});return}
+ if(name==='sc-if'){const m=n.getAttribute('value').match(one);if(get(ctx,m[1]))kids(n,dst,ctx);return}
+ const real=name.startsWith('x-')?name.slice(2):name;
+ const el=n.namespaceURI==='http://www.w3.org/2000/svg'?document.createElementNS(n.namespaceURI,real):document.createElement(real);
+ for(const a of n.attributes){
+  if(a.name.startsWith('hint-'))continue;
+  const m=a.value.match(one);
+  if(a.name==='onclick'&&m){const f=get(ctx,m[1]);if(typeof f==='function')el.addEventListener('click',f);continue}
+  el.setAttribute(a.name,str(a.value,ctx));
+ }
+ if(n.localName==='template')return;
+ kids(n.content||n,el,ctx);dst.appendChild(el);
+}
+function draw(){const ctx=comp.renderVals(),f=document.createDocumentFragment();kids(tpl,f,ctx);const y=scrollY;app.replaceChildren(f);scrollTo(0,y)}
+draw();
+}
+</script>
+</body>
+</html>
