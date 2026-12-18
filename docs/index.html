@@ -20,14 +20,18 @@ body{margin:0;background:#EDEDEB}
 .tick{position:absolute;width:5px;height:5px;background:var(--acc)}
 .dots{background-image:radial-gradient(rgba(17,17,19,.09) 1px,transparent 1.2px);background-size:14px 14px}
 .dots-night{background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:14px 14px}
-.btn-acc{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;background:var(--acc);color:#fff;font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;border:1px solid var(--acc-d);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-.btn-ink{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;outline:1px solid var(--ink);outline-offset:3px}
+.btn-acc{display:inline-flex;align-items:center;white-space:nowrap;text-align:center;gap:10px;min-height:44px;padding:0 20px;background:var(--acc);color:#fff;font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;border:1px solid var(--acc-d);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn-ink{display:inline-flex;align-items:center;white-space:nowrap;text-align:center;gap:10px;min-height:40px;padding:0 16px;background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;outline:1px solid var(--ink);outline-offset:3px}
 .callout{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2A2B30}
 .callout::before{content:"";width:8px;height:8px;background:var(--acc);flex:none}
 .callout span{border-bottom:1px solid var(--line);padding-bottom:6px}
 .tabrow{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed #3A3631;padding:16px 20px;font:inherit;font-size:14.5px;color:#CFCAC3;cursor:pointer}
 .tabrow[aria-selected=true]{background:rgba(255,90,31,.08);color:#fff;box-shadow:inset 2px 0 0 var(--acc)}
 .vcard{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:15px;white-space:nowrap}
+a{color:inherit;text-decoration:none}
+.btn-acc,.btn-ink{cursor:pointer;transition:filter .15s}.btn-acc:hover,.btn-ink:hover{filter:brightness(1.12)}
+.lnk:hover{color:var(--acc)!important}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .cmp{width:100%;border-collapse:collapse;font-size:14px}
 .cmp th[scope=col]{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:12px;text-transform:uppercase;color:var(--ink);padding:0 12px 12px;border-bottom:1.5px solid var(--ink);text-align:center}
 .cmp th[scope=col]:first-child{text-align:left}
@@ -41,7 +45,7 @@ body{margin:0;background:#EDEDEB}
 </head>
 <body id="top">
 <template id="tpl">
-<div class="bp">
+<div class="bp" id="top">
 
 <!-- Halftone isometrik çizimler için ortak tanımlar -->
 <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -62,11 +66,11 @@ body{margin:0;background:#EDEDEB}
 
 <div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 0">
 <header class="frame" style="background: var(--card); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 40px; padding: 14px 18px 14px 22px">
-<div style="font-weight: 700; font-size: 22px; letter-spacing: -.03em">Kalkan<span style="color: var(--acc)">.</span></div>
+<a href="#top" style="font-weight: 700; font-size: 22px; letter-spacing: -.03em">Kalkan<span style="color: var(--acc)">.</span></a>
 <nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 28px; margin: 0 auto; font-size: 14px; font-weight: 500; color: #3A3B40">
-<a href="#top" style="color: var(--acc)">Ana sayfa</a><a href="#nasil">Nasıl çalışır</a><a href="#olcum">Ölçümler</a><a href="#fiyat">Fiyatlar</a><a href="https://github.com/esmanurpolattimur/kvkk-kalkan#readme">Belgeler</a>
+<a class="lnk" href="#top" style="color: var(--acc)">Ana sayfa</a><a class="lnk" href="#nasil">Nasıl çalışır</a><a class="lnk" href="#olcum">Ölçümler</a><a class="lnk" href="#fiyat">Fiyatlar</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#readme" target="_blank" rel="noopener">Belgeler</a>
 </nav>
-<a class="btn-ink" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest">Ücretsiz indir</a>
+<a class="btn-ink" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest" target="_blank" rel="noopener">Ücretsiz indir</a>
 </header>
 </div>
 
@@ -77,8 +81,8 @@ body{margin:0;background:#EDEDEB}
 <h1 class="up" style="margin: 0; max-width: 1000px; font-size: 66px; line-height: 1.02; font-weight: 600">Kişisel veri <span style="color: var(--grey)">yapay zekâya ulaşmadan</span> maskelenir</h1>
 <p style="margin: 0; max-width: 600px; font-size: 17px; line-height: 1.6; color: var(--muted)">Kalkan, uygulamanız ile ChatGPT, Claude ya da yerel modeliniz arasına girer. TC kimlik, IBAN, ad soyad ve sağlık verisini yakalar; model veriyi görmez, çalışan cevabı eksiksiz alır.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
-<a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest">Ücretsiz indir <span aria-hidden="true">→</span></a>
-<span class="mono" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px dashed var(--dash); background: var(--card); font-size: 13px; color: #2A2B30"><span style="color: var(--grey); margin-right: 8px">$</span>docker compose up -d</span>
+<a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest" target="_blank" rel="noopener">Ücretsiz indir <span aria-hidden="true">→</span></a>
+<a class="mono lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#docker-ile" target="_blank" rel="noopener" title="Docker ile kurulum" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px dashed var(--dash); background: var(--card); font-size: 13px; color: #2A2B30"><span style="color: var(--grey); margin-right: 8px">$</span>docker compose up -d</a>
 </div>
 
 <div style="position: relative; width: 100%; max-width: 1040px; height: 470px; margin-top: 18px">
@@ -169,7 +173,7 @@ body{margin:0;background:#EDEDEB}
 <div class="up" style="font-size: 26px; font-weight: 600">{{cur.title}}</div>
 <div style="font-size: 15px; line-height: 1.65; color: #B5B0A9; max-width: 620px">{{cur.text}}</div>
 <div class="mono" style="font-size: 13px; color: #EDE8E1; background: #0C0B0A; border: 1px dashed #3A3631; padding: 12px 14px; max-width: 620px">{{cur.code}}</div>
-<span class="btn-acc" style="align-self: flex-start">{{cur.cta}} <span aria-hidden="true">→</span></span>
+<a class="btn-acc" href="{{cur.href}}" target="_blank" rel="noopener" style="align-self: flex-start">{{cur.cta}} <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </div>
@@ -189,7 +193,7 @@ body{margin:0;background:#EDEDEB}
 <div style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; color: var(--ink); background: radial-gradient(rgba(17,17,19,.14) 1.2px, transparent 1.4px) 0 0/6px 6px; border: 1px dashed var(--dash); width: 168px; height: 128px; display: flex; align-items: center; justify-content: center">{{a.glyph}}</div>
 <div style="font-size: 20px; font-weight: 600; margin-top: auto">{{a.title}}</div>
 <div style="font-size: 14.5px; line-height: 1.6; color: var(--muted)">{{a.text}}</div>
-<span class="btn-acc" style="align-self: flex-start">{{a.cta}}</span>
+<a class="btn-acc" href="{{a.href}}" target="_blank" rel="noopener" style="align-self: flex-start">{{a.cta}}</a>
 </div>
 </sc-if>
 <sc-if value="{{a.isClosed}}" hint-placeholder-val="{{ false }}"><div class="vcard" style="margin-top: auto">{{a.title}}</div></sc-if>
@@ -212,7 +216,7 @@ body{margin:0;background:#EDEDEB}
 <use href="#slab" x="20" y="26" width="120" height="80"></use>
 <text x="80" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="600" fill="#111113">{{p.glyph}}</text>
 </svg>
-<span class="mono" style="font-size: 12.5px; font-weight: 600; color: var(--acc)">Ayrıntı →</span>
+<a class="mono" href="{{p.href}}" target="{{p.target}}" rel="noopener" style="font-size: 12.5px; font-weight: 600; color: var(--acc); align-self: flex-start">Ayrıntı →</a>
 </div>
 </sc-for>
 </div>
@@ -231,15 +235,15 @@ body{margin:0;background:#EDEDEB}
 <div style="display: flex; justify-content: space-between; align-items: center"><span class="mono" style="font-size: 12.5px; color: var(--acc)">// {{p.no}}</span><sc-if value="{{p.badge}}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size: 11px; font-weight: 600; background: var(--acc); color: #fff; padding: 3px 8px">{{p.badge}}</span></sc-if></div>
 <div class="up" style="font-size: 24px; font-weight: 600">{{p.name}}</div>
 <div style="font-size: 14px; line-height: 1.5; color: {{p.muted}}; min-height: 42px">{{p.who}}</div>
-<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -.04em">{{p.price}}</span><span class="mono" style="font-size: 12px; color: {{p.muted}}">{{p.per}}</span></div>
-<span class="{{p.btn}}" style="justify-content: center">{{p.cta}}</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -.04em; white-space: nowrap">{{p.price}}</span><span class="mono" style="font-size: 12px; color: {{p.muted}}; white-space: nowrap">{{p.per}}</span></div><div class="mono" style="font-size: 12px; color: var(--acc); min-height: 16px">{{p.sub}}</div></div>
+<a class="{{p.btn}}" href="{{p.href}}" target="_blank" rel="noopener" style="justify-content: center">{{p.cta}}</a>
 <ul style="margin: 0; padding: 18px 0 0; border-top: 1px dashed {{p.rule}}; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45">
 <sc-for list="{{p.items}}" as="it" hint-placeholder-count="6"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 7px; height: 7px; margin-top: 6px; background: var(--acc)"></span><span>{{it}}</span></li></sc-for>
 </ul>
 </div>
 </sc-for>
 </div>
-<div class="mono" style="text-align: center; font-size: 12px; color: var(--muted)">Fiyatlar KDV hariçtir · Ekip sürümü 14 gün ücretsiz denenebilir, kredi kartı gerekmez</div>
+<div class="mono" style="text-align: center; font-size: 12px; color: var(--muted)">Fiyatlar KDV hariçtir ve TL'dir · Ekip sürümü 14 gün ücretsiz denenebilir, kredi kartı gerekmez · Kullanıcı başı değil, ağ geçidi başı fiyat</div>
 </section>
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 24px 32px 88px">
@@ -275,7 +279,7 @@ body{margin:0;background:#EDEDEB}
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
 <h2 class="up" style="margin: 0; font-size: 48px; line-height: 1.04; font-weight: 600">İlk maskelenen veriyi<br><span style="color: var(--acc)">beş dakikada</span> görün</h2>
 <p style="margin: 0; font-size: 16px; color: #B5B0A9">Tek dosya indirin, uygulamanızın adresini değiştirin. Panel kendiliğinden açılır.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px"><a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest">Ücretsiz indir →</a><span class="mono" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px dashed #5A544C; font-size: 13.5px; font-weight: 600">Satışla görüşün</span></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px"><a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest" target="_blank" rel="noopener">Ücretsiz indir →</a><a class="mono" href="https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px dashed #5A544C; font-size: 13.5px; font-weight: 600">Satışla görüşün</a></div>
 </div>
 <div class="mono" style="flex: 0 1 420px; font-size: 13.5px; line-height: 2; background: #0C0B0A; border: 1px dashed #3A3631; padding: 20px 22px; color: #EDE8E1"><span style="color: #7C766E">$</span> kalkan baslat<br><span style="color: var(--acc)">■</span> KVKK Kalkanı çalışıyor <span style="color: #7C766E">:8787/v1</span><br><span style="color: var(--acc)">■</span> panel <span style="color: #7C766E">127.0.0.1:8787/panel/</span><br><span style="color: var(--acc)">■</span> kasa şifreli · zincir sağlam</div>
 </div>
@@ -283,13 +287,13 @@ body{margin:0;background:#EDEDEB}
 
 <footer style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px">
-<div style="font-weight: 700; font-size: 20px; letter-spacing: -.03em">Kalkan<span style="color: var(--acc)">.</span></div>
+<a href="#top" style="font-weight: 700; font-size: 20px; letter-spacing: -.03em">Kalkan<span style="color: var(--acc)">.</span></a>
 <div style="color: var(--muted); line-height: 1.55">KVKK uyumunu garanti etmez; uyuma yardımcı olan teknik bir önlemdir.</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 56px">
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// ÜRÜN</div><span style="color: var(--muted)">Özellikler</span><span style="color: var(--muted)">Fiyatlar</span><span style="color: var(--muted)">Sürüm notları</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// BELGELER</div><span style="color: var(--muted)">Hızlı başlangıç</span><span style="color: var(--muted)">Docker ile</span><span style="color: var(--muted)">MCP sarmalama</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// YASAL</div><span style="color: var(--muted)">Gizlilik</span><span style="color: var(--muted)">KVKK aydınlatma metni</span><span style="color: var(--muted)">MIT lisansı</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// ÜRÜN</div><a class="lnk" href="#nasil" style="color: var(--muted)">Özellikler</a><a class="lnk" href="#fiyat" style="color: var(--muted)">Fiyatlar</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases" target="_blank" rel="noopener" style="color: var(--muted)">Sürüm notları</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// BELGELER</div><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7" target="_blank" rel="noopener" style="color: var(--muted)">Hızlı başlangıç</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#docker-ile" target="_blank" rel="noopener" style="color: var(--muted)">Docker ile</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#mcp-sunucular%C4%B1n%C4%B1-sarmalamak" target="_blank" rel="noopener" style="color: var(--muted)">MCP sarmalama</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// YASAL</div><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#s%C4%B1n%C4%B1rlar" target="_blank" rel="noopener" style="color: var(--muted)">Sınırlar</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#%C5%9Fifreli-kasa" target="_blank" rel="noopener" style="color: var(--muted)">Şifreleme</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan/blob/main/LICENSE" target="_blank" rel="noopener" style="color: var(--muted)">MIT lisansı</a></div>
 </div>
 </footer>
 </div>
@@ -307,34 +311,34 @@ renderVals() {
 const pad = (n) => String(n).padStart(2, '0');
 const ticks = Array.from({ length: 40 }, (_, i) => ({ a: i * 9, o: i < 34 ? 1 : 0.18 }));
 const L = [
-{ name: 'Kişisel veri tespiti', glyph: 'TC', title: 'Doğrulanmadan maskelenmez', short: 'TCKN, VKN, IBAN, kart, telefon, e-posta, adres, ad soyad.', text: 'Numaralar resmî kontrol basamağından geçmeden kabul edilmez. Sözlükte olmayan adlar programa gömülü küçük bir modelle bulunur; internet ya da GPU gerekmez.', code: '10000000146 → TCKN ✓   12345678901 → sipariş no', cta: 'Metin dene' },
-{ name: 'Geri alınabilir maskeleme', glyph: '[K]', title: 'Model görmez, cevap bozulmaz', short: 'Model [KISI_1] görür, çalışan gerçek adı okur.', text: 'Her değer sabit bir etiketle değiştirilir ve cevapta geri konur. Parça parça gelen akış cevaplarında bölünmüş etiketler de birleştirilip düzeltilir.', code: 'Ayşe Demir → [KISI_1] → Ayşe Demir', cta: 'Nasıl çalışır' },
-{ name: 'Yerel modele yönlendirme', glyph: '§6', title: 'Sağlık verisi buluta çıkmaz', short: 'KVKK md. 6 kapsamındaki istekler şirket içinde kalır.', text: 'Özel nitelikli veri içeren istekler buluta gönderilmez; Ollama gibi şirket içindeki modelinize yönlendirilir. Yerel model tanımlı değilse istek engellenir.', code: 'ozel_nitelikli: yerel  →  gemma3:4b @ 127.0.0.1', cta: 'Politikayı gör' },
-{ name: 'Değiştirilemez denetim kaydı', glyph: '#', title: 'Denetçiye hazır kanıt', short: 'Hash zinciri, yalnız parmak izi, tek tıkla rapor.', text: 'Her istek bir öncekinin hash\'ini taşıyan kayda yazılır; satır değişirse zincir kırılır. Gerçek değer yazılmaz, HMAC parmak izi saklanır.', code: 'kalkan denetim dogrula  →  ✓ zincir sağlam', cta: 'Örnek rapor' },
-{ name: 'Web paneli', glyph: '▦', title: 'Ne oldu, bir bakışta', short: 'Grafikler, uyarılar, canlı politika düzenleme.', text: 'Zaman aralığına göre istek ve veri grafikleri, süzülebilir uyarılar, kurulum adımları. Politika yeniden başlatmadan değişir ve kayda işlenir.', code: 'http://127.0.0.1:8787/panel/', cta: 'Paneli gör' },
-{ name: 'Taşınabilir ve Docker', glyph: '⌁', title: 'İstediğiniz yerde çalışır', short: 'USB klasörü ya da salt okunur konteyner.', text: 'Klasörü taşıyın; anahtarlar paroladan PBKDF2 ile türetilir, diske yazılmaz. Ya da root olmayan, salt okunur Docker imajıyla sunucuda çalıştırın.', code: 'KALKAN_PAROLA=… docker compose up -d', cta: 'Kurulum' }
+{ name: 'Kişisel veri tespiti', glyph: 'TC', title: 'Doğrulanmadan maskelenmez', short: 'TCKN, VKN, IBAN, kart, telefon, e-posta, adres, ad soyad.', text: 'Numaralar resmî kontrol basamağından geçmeden kabul edilmez. Sözlükte olmayan adlar programa gömülü küçük bir modelle bulunur; internet ya da GPU gerekmez.', code: '10000000146 → TCKN ✓   12345678901 → sipariş no', cta: 'Metin dene', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#bir-metni-denemek' },
+{ name: 'Geri alınabilir maskeleme', glyph: '[K]', title: 'Model görmez, cevap bozulmaz', short: 'Model [KISI_1] görür, çalışan gerçek adı okur.', text: 'Her değer sabit bir etiketle değiştirilir ve cevapta geri konur. Parça parça gelen akış cevaplarında bölünmüş etiketler de birleştirilip düzeltilir.', code: 'Ayşe Demir → [KISI_1] → Ayşe Demir', cta: 'Nasıl çalışır', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7' },
+{ name: 'Yerel modele yönlendirme', glyph: '§6', title: 'Sağlık verisi buluta çıkmaz', short: 'KVKK md. 6 kapsamındaki istekler şirket içinde kalır.', text: 'Özel nitelikli veri içeren istekler buluta gönderilmez; Ollama gibi şirket içindeki modelinize yönlendirilir. Yerel model tanımlı değilse istek engellenir.', code: 'ozel_nitelikli: yerel  →  gemma3:4b @ 127.0.0.1', cta: 'Politikayı gör', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#politika' },
+{ name: 'Değiştirilemez denetim kaydı', glyph: '#', title: 'Denetçiye hazır kanıt', short: 'Hash zinciri, yalnız parmak izi, tek tıkla rapor.', text: 'Her istek bir öncekinin hash\'ini taşıyan kayda yazılır; satır değişirse zincir kırılır. Gerçek değer yazılmaz, HMAC parmak izi saklanır.', code: 'kalkan denetim dogrula  →  ✓ zincir sağlam', cta: 'Örnek rapor', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#denetim-raporu' },
+{ name: 'Web paneli', glyph: '▦', title: 'Ne oldu, bir bakışta', short: 'Grafikler, uyarılar, canlı politika düzenleme.', text: 'Zaman aralığına göre istek ve veri grafikleri, süzülebilir uyarılar, kurulum adımları. Politika yeniden başlatmadan değişir ve kayda işlenir.', code: 'http://127.0.0.1:8787/panel/', cta: 'Paneli gör', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#web-paneli' },
+{ name: 'Taşınabilir ve Docker', glyph: '⌁', title: 'İstediğiniz yerde çalışır', short: 'USB klasörü ya da salt okunur konteyner.', text: 'Klasörü taşıyın; anahtarlar paroladan PBKDF2 ile türetilir, diske yazılmaz. Ya da root olmayan, salt okunur Docker imajıyla sunucuda çalıştırın.', code: 'KALKAN_PAROLA=… docker compose up -d', cta: 'Kurulum', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#ta%C5%9F%C4%B1nabilir-kullan%C4%B1m' }
 ];
 const layers = L.map((l, i) => ({ ...l, sel: String(this.state.layer === i), isSel: this.state.layer === i, pick: () => this.setState({ layer: i }) }));
 const cur = { ...L[this.state.layer], no: pad(this.state.layer + 1) };
 const A = [
-{ glyph: 'TCKN', title: 'Türk kimlikleri', text: 'TCKN, VKN ve IBAN checksum ile doğrulanır. Presidio\'da bunların tanıyıcısı yoktur.', cta: 'Ölçümleri gör' },
-{ glyph: '-\'in', title: 'Türkçe ekler', text: '"Demir\'in", "Ali\'ye" gibi ekli adlar doğru sınırla maskelenir; kurum ve yer adları kişi sanılmaz.', cta: 'Örnekler' },
-{ glyph: 'MCP', title: 'Ajanlar ve araçlar', text: 'Claude Code ve MCP araçlarında model müşterinin kim olduğunu bilmeden e-postayı doğru kişiye gönderir.', cta: 'MCP sarmalama' },
-{ glyph: 'YAML', title: 'Size göre politika', text: 'Her veri türü için maskele, engelle, yerele yönlendir ya da uyar. Panelden canlı değişir.', cta: 'Politika' }
+{ glyph: 'TCKN', title: 'Türk kimlikleri', text: 'TCKN, VKN ve IBAN checksum ile doğrulanır. Presidio\'da bunların tanıyıcısı yoktur.', cta: 'Ölçümleri gör', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#presidio-ile-kar%C5%9F%C4%B1la%C5%9Ft%C4%B1rma' },
+{ glyph: '-\'in', title: 'Türkçe ekler', text: '"Demir\'in", "Ali\'ye" gibi ekli adlar doğru sınırla maskelenir; kurum ve yer adları kişi sanılmaz.', cta: 'Örnekler', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#ne-tespit-ediliyor' },
+{ glyph: 'MCP', title: 'Ajanlar ve araçlar', text: 'Claude Code ve MCP araçlarında model müşterinin kim olduğunu bilmeden e-postayı doğru kişiye gönderir.', cta: 'MCP sarmalama', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#mcp-sunucular%C4%B1n%C4%B1-sarmalamak' },
+{ glyph: 'YAML', title: 'Size göre politika', text: 'Her veri türü için maskele, engelle, yerele yönlendir ya da uyar. Panelden canlı değişir.', cta: 'Politika', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#politika' }
 ];
 const acc = A.map((a, i) => { const o = this.state.card === i; return { ...a, no: pad(i + 1), isOpen: o, isClosed: !o, flex: o ? '1 1 0' : '0 0 64px', bg: o ? '#FFFFFF' : '#F6F6F4', pick: () => this.setState({ card: i }) }; });
 const pillars = [
-{ t: 'Önce maskele', d: 'Kişisel veri istek bilgisayardan çıkmadan etiketlenir; modele yalnız etiketler gider.', glyph: '[ ]' },
-{ t: 'Hızlı ve görünmez', d: 'Tipik istek milisaniyenin altında taranır. Uygulamanızda yalnız adres değişir.', glyph: '<1' },
-{ t: 'Açık kanıt', d: 'Hash zincirli kayıt ve HTML, CSV, Markdown raporlar. Ölçüm setleri ve kod açık.', glyph: '#' }
+{ t: 'Önce maskele', d: 'Kişisel veri istek bilgisayardan çıkmadan etiketlenir; modele yalnız etiketler gider.', glyph: '[ ]', href: '#nasil', target: '_self' },
+{ t: 'Hızlı ve görünmez', d: 'Tipik istek milisaniyenin altında taranır. Uygulamanızda yalnız adres değişir.', glyph: '<1', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#h%C4%B1z', target: '_blank' },
+{ t: 'Açık kanıt', d: 'Hash zincirli kayıt ve HTML, CSV, Markdown raporlar. Ölçüm setleri ve kod açık.', glyph: '#', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#%C3%B6l%C3%A7%C3%BCm-tr-pii-bench-v1', target: '_blank' }
 ];
 const light = { bg: '#FFFFFF', fg: '#111113', muted: '#5E6068', rule: '#C9C9C4', cls: '' };
 const plans = [
-{ ...light, no: '01', badge: '', name: 'Topluluk', who: 'Tek ağ geçidi çalıştıran geliştiriciler ve küçük ekipler', price: '₺0', per: 'her zaman', cta: 'Ücretsiz indir', btn: 'btn-ink',
+{ ...light, no: '01', badge: '', name: 'Topluluk', who: 'Tek ağ geçidi çalıştıran geliştiriciler ve küçük ekipler', price: '₺0', per: 'her zaman', sub: 'MIT lisansı · ticari kullanım dahil', cta: 'Ücretsiz indir', btn: 'btn-ink', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest',
 items: ['Checksum doğrulamalı TCKN, VKN, IBAN, kart', 'Geri alınabilir maskeleme, streaming dahil', 'OpenAI, Claude, Claude Code ve MCP', 'Özel nitelikli veriyi yerel modele yönlendirme', 'Hash zincirli denetim kaydı ve rapor', 'Web paneli, taşınabilir klasör, Docker'] },
-{ ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺[fiyat]', per: 'ağ geçidi / ay', cta: '14 gün ücretsiz dene', btn: 'btn-acc',
+{ ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺4.900', per: 'ağ geçidi / ay', sub: 'yıllık ödemede ₺3.900 / ay', cta: '14 gün ücretsiz dene', btn: 'btn-acc', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Ekip%20s%C3%BCr%C3%BCm%C3%BC%20denemesi',
 items: ['Topluluk sürümündeki her şey', 'Panelde kullanıcı girişi ve roller', 'Birden çok ağ geçidi, tek panel', 'Haftalık ve aylık rapor e-postası', 'Sızıntı uyarıları: e-posta, Slack, Teams', '1 yıllık rapor arşivi, e-posta desteği'] },
-{ bg: '#111111', fg: '#FFFFFF', muted: '#B5B0A9', rule: '#3A3631', cls: 'dots-night', no: '03', badge: '', name: 'Kurumsal', who: 'Bankalar, sağlık kuruluşları ve kamu', price: 'Görüşelim', per: '', cta: 'Satışla görüşün', btn: 'btn-acc',
+{ bg: '#111111', fg: '#FFFFFF', muted: '#B5B0A9', rule: '#3A3631', cls: 'dots-night', no: '03', badge: '', name: 'Kurumsal', who: 'Bankalar, sağlık kuruluşları ve kamu', price: '₺390.000', per: "/ yıl'dan başlar", sub: 'kurum içi kurulum ve eğitim dahil', cta: 'Satışla görüşün', btn: 'btn-acc', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme',
 items: ['Ekip sürümündeki her şey', 'Tek oturum açma (SAML, OIDC)', 'VERBİS ve KVKK denetimi dışa aktarımı', 'Kuruma özel kurallar ve sözlükler', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
 ];
 const Y = '■', N = '—', ok = '#FF5A1F', no = '#B8BAC0';
