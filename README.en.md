@@ -169,6 +169,14 @@ The report covers chain status, requests and sessions, per-type counts (masked, 
 
 The token → value mapping is the most sensitive thing Kalkan holds. By default it lives **only in memory**. Optionally it is persisted with **AES-256-GCM**, atomic `0600` writes, and **crypto-shredding** (delete the key and every copy, backups included, becomes unreadable).
 
+## Team and Enterprise license file
+
+The free Community edition needs no license. A company that buys the Team or Enterprise edition receives a signed `kalkan.lisans` file; put it next to the program (or next to the policy file), or point `KALKAN_LISANS` at it. `kalkan lisans` shows its status.
+
+- The license is signed with **Ed25519** and checked against a public key built into the program, **offline**. Nothing is sent to the vendor.
+- It names the company, edition, number of gateways and expiry date. A file with one changed character is rejected.
+- If it expires or is broken, only paid extras switch off; **protection (detection, masking, audit) never stops**. Kalkan warns 30 days before expiry.
+
 ## Limits
 
 - Context-free name detection relies on a dictionary of common names plus a small model; rare names are found mainly through context.

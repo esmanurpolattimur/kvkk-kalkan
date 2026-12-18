@@ -164,6 +164,10 @@ func TestSummaryWithoutLog(t *testing.T) {
 	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"bos":true`) {
 		t.Errorf("kayıt yokken: %d %s", w.Code, w.Body)
 	}
+	// Lisans verilmemişse özet Topluluk der.
+	if !strings.Contains(w.Body.String(), `"lisans":{"paket":"topluluk","ad":"Topluluk"}`) {
+		t.Errorf("lisanssız özet Topluluk demeli: %s", w.Body)
+	}
 }
 
 func TestStaticAndReport(t *testing.T) {

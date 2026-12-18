@@ -298,10 +298,23 @@ kalkan kasa sil <oturum>           # bir oturumun eşleşmelerini sil
 kalkan kasa imha -evet             # anahtarı ve dosyayı yok et
 ```
 
+## Ekip ve Kurumsal lisans dosyası
+
+Ücretsiz Topluluk sürümü lisans istemez. Ekip ya da Kurumsal sürümü satın alan şirkete imzalı bir `kalkan.lisans` dosyası gönderilir; programın yanına (ya da politika dosyasının yanına) konur, ya da yolu `KALKAN_LISANS` ile verilir.
+
+```powershell
+kalkan lisans
+```
+
+- Lisans **Ed25519** ile imzalıdır; program imzayı içine gömülü açık anahtarla **internete bağlanmadan** doğrular. Hiçbir veri satıcıya gitmez.
+- Dosyada şirket adı, paket, ağ geçidi sayısı ve bitiş tarihi yazar. Tek harfi değişen dosya reddedilir.
+- Süre dolarsa ya da dosya bozuksa ücretli özellikler kapanır, **koruma (tespit, maskeleme, denetim) hiç durmaz**. Bitişe 30 gün kala program ve panel uyarır.
+
 ## Mimari
 
 ```
-cmd/kalkan          CLI: baslat, tara, mcp-sar, kasa, denetim, olc
+cmd/kalkan          CLI: baslat, tara, mcp-sar, kasa, denetim, olc, lisans
+cmd/kalkan-lisans   lisans üretme aracı (yalnız satıcı kullanır, dağıtılmaz)
 internal/detect     tespit motoru (checksum doğrulamalı) + Türkçe ad/soyad/il sözlükleri
 internal/vault      geri alınabilir maskeleme, streaming, oturumlar, şifreli kasa
 internal/policy     YAML politika ve karar
@@ -312,6 +325,7 @@ internal/proxy      OpenAI ve Anthropic uyumlu ağ geçidi (JSON + SSE)
 internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 internal/panel      gömülü yerel web paneli (/panel/)
 internal/anahtar    paroladan anahtar türetme (PBKDF2), taşınabilir kullanım için
+internal/lisans     Ed25519 imzalı lisans dosyası (Ekip, Kurumsal), çevrimdışı doğrulama
 ```
 
 ## Yol haritası

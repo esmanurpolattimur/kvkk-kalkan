@@ -24,6 +24,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/bench"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/mcpwrap"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/panel"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
@@ -45,6 +46,7 @@ Kullanım:
   kalkan kasa durum|sil <oturum>|imha [-yapilandirma kalkan.yaml]
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan olc     [-hatalar 20] [-bolum egitim|sinama|hepsi] bench/veri/tr-prompt-injection-v0.1.jsonl
+  kalkan lisans [-dosya kalkan.lisans]
   kalkan surum
 
 Politika dosyası: -yapilandirma verilmezse çalışma klasöründeki, yoksa programın
@@ -55,6 +57,9 @@ Ortam değişkenleri:
                        diske anahtar dosyası yazılmaz (en az 12 karakter)
   KALKAN_PANEL_PAROLA  panele bu bilgisayar dışından (Docker, sunucu) parolayla
                        girilmesine izin verir (en az 12 karakter)
+  KALKAN_LISANS        Ekip/Kurumsal lisans dosyası; verilmezse çalışma
+                       klasöründe, politika dosyasının ve programın yanında
+                       kalkan.lisans aranır. Lisanssız: ücretsiz Topluluk sürümü
 `
 
 func main() {
@@ -76,6 +81,8 @@ func main() {
 		err = runVault(os.Args[2:])
 	case "olc":
 		err = runBench(os.Args[2:])
+	case "lisans":
+		err = runLicense(os.Args[2:])
 	case "surum", "version", "-v", "--version":
 		fmt.Println("kalkan", version)
 	case "-h", "--help", "yardim":
@@ -128,6 +135,86 @@ func loopbackListen(addr string) bool {
 	return ip != nil && ip.IsLoopback()
 }
 
+// findLicense picks the license file: KALKAN_LISANS, else kalkan.lisans in
+// the working folder, next to the policy file, or next to the program.
+// "" means none (Topluluk).
+func findLicense(configPath string) string {
+	if p := os.Getenv("KALKAN_LISANS"); p != "" {
+		return p
+	}
+	const name = "kalkan.lisans"
+	dirs := []string{".", filepath.Dir(configPath)}
+	if exe, err := os.Executable(); err == nil {
+		if real, err := filepath.EvalSymlinks(exe); err == nil {
+			exe = real
+		}
+		dirs = append(dirs, filepath.Dir(exe))
+	}
+	for _, d := range dirs {
+		if c := filepath.Join(d, name); fileExists(c) {
+			return c
+		}
+	}
+	return ""
+}
+
+// loadLicense loads the license findLicense picks. A broken or missing
+// license never stops the gateway: it runs as Topluluk and says why.
+func loadLicense(configPath string, logger *slog.Logger) *lisans.Lisans {
+	path := findLicense(configPath)
+	if path == "" {
+		logger.Info("lisans yok: ücretsiz Topluluk sürümü çalışıyor")
+		return nil
+	}
+	l, err := lisans.Load(path)
+	if err != nil {
+		logger.Warn("lisans okunamadı, Topluluk sürümü çalışıyor", "hata", err)
+		return nil
+	}
+	o := l.Ozetle(time.Now())
+	switch {
+	case o.Doldu:
+		logger.Warn("lisansın süresi dolmuş, Topluluk sürümü çalışıyor; koruma devam ediyor", "musteri", l.Musteri, "bitis", l.Bitis)
+	case o.Yakinda:
+		logger.Warn("lisansın süresi yakında doluyor", "paket", o.Ad, "musteri", l.Musteri, "bitis", l.Bitis, "kalan_gun", o.KalanGun)
+	default:
+		logger.Info("lisans", "paket", o.Ad, "musteri", l.Musteri, "ag_gecidi", l.AgGecidi, "bitis", l.Bitis)
+	}
+	return l
+}
+
+func runLicense(args []string) error {
+	fs := flag.NewFlagSet("lisans", flag.ExitOnError)
+	file := fs.String("dosya", "", "lisans dosyası (boşsa aranır)")
+	cfg := fs.String("yapilandirma", "", "politika dosyası (lisans yanında aranır)")
+	fs.Parse(args)
+	path := *file
+	if path == "" {
+		load, _ := findConfig(*cfg)
+		path = findLicense(load)
+	}
+	if path == "" {
+		fmt.Println("Lisans yok: ücretsiz Topluluk sürümü.")
+		fmt.Println("Ekip ya da Kurumsal lisans dosyasını kalkan.lisans adıyla programın yanına koyun.")
+		return nil
+	}
+	l, err := lisans.Load(path)
+	if err != nil {
+		return err
+	}
+	o := l.Ozetle(time.Now())
+	fmt.Printf("Dosya:     %s\nPaket:     %s\nMüşteri:   %s\nNo:        %s\nAğ geçidi: %d\nBitiş:     %s\n", path, l.Paket.Ad(), l.Musteri, l.No, l.AgGecidi, l.Bitis)
+	switch {
+	case o.Doldu:
+		fmt.Println("Durum:     SÜRESİ DOLMUŞ — Topluluk sürümü çalışır, koruma devam eder")
+	case o.Yakinda:
+		fmt.Printf("Durum:     geçerli, %d gün kaldı — yenileme zamanı\n", o.KalanGun)
+	default:
+		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
+	}
+	return nil
+}
+
 func fileExists(path string) bool {
 	st, err := os.Stat(path)
 	return err == nil && st.Mode().IsRegular()
@@ -157,6 +244,7 @@ func runServe(args []string) error {
 	if *cfg == "" && configPath != "kalkan.yaml" {
 		logger.Info("programın yanındaki politika dosyası kullanılıyor (taşınabilir kullanım)", "dosya", configPath)
 	}
+	lic := loadLicense(configPath, logger)
 	live := policy.NewLive(p)
 	srv := &proxy.Server{
 		Live:   live,
@@ -215,7 +303,7 @@ func runServe(args []string) error {
 	if *withPanel {
 		mux := http.NewServeMux()
 		mux.Handle("/panel/", (&panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
-			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass}).Handler())
+			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic}).Handler())
 		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("/", handler)

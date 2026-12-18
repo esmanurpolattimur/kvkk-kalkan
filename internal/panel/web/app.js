@@ -70,6 +70,14 @@ async function api(path, opts) {
   return r.json();
 }
 
+// Lisans durumu sürüm yazısının yanında görünür.
+function lisansYazi(l) {
+  if (!l) return "";
+  if (l.doldu) return " · lisans süresi doldu (Topluluk)";
+  if (l.paket === "topluluk") return " · Topluluk";
+  return " · " + l.ad + (l.yakinda ? " · " + l.kalan_gun + " gün kaldı" : "");
+}
+
 function durum(ok, surum) {
   const d = $("durum");
   d.classList.toggle("ok", ok);
@@ -167,7 +175,7 @@ async function genelYukle() {
     return;
   }
   sonOzet = o;
-  durum(true, o.surum);
+  durum(true, (o.surum || "") + lisansYazi(o.lisans));
   for (const b of document.querySelectorAll("[data-aralik]")) b.setAttribute("aria-pressed", String(b.dataset.aralik === aralik));
   $("g-eyebrow").textContent = ARALIK[aralik][1];
   kurulumCiz();

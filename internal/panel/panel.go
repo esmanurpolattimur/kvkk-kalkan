@@ -27,6 +27,7 @@ import (
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
 )
@@ -49,6 +50,8 @@ type Server struct {
 	// (Docker, a server): they must send it with HTTP Basic auth. Without
 	// it the panel only answers loopback clients.
 	Password string
+	// License is the Ekip/Kurumsal license; nil means Topluluk.
+	License *lisans.Lisans
 }
 
 // Handler returns the panel routes, all under /panel/.
@@ -265,7 +268,7 @@ type recent struct {
 }
 
 func (s *Server) summary(w http.ResponseWriter, r *http.Request) {
-	out := map[string]any{"surum": s.Version, "denetim": s.AuditPath != ""}
+	out := map[string]any{"surum": s.Version, "denetim": s.AuditPath != "", "lisans": s.License.Ozetle(s.Now())}
 	if s.AuditPath == "" {
 		writeJSON(w, out)
 		return

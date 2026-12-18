@@ -3,3 +3,6 @@ kalkan-denetim.jsonl*
 /kalkan
 /kalkan.exe
 /dist/
+# müşteri lisansları ve satıcının özel anahtarı asla repoya girmez
+*.lisans
+*lisans-ozel*
