@@ -9,12 +9,6 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![Release](https://img.shields.io/github/v/release/esmanurpolattimur/kvkk-kalkan)](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest)
 
-<p align="center">
-  <a href="https://esmanurpolattimur.github.io/kvkk-kalkan/"><img src="docs/img/site.png" alt="KVKK Kalkanı website: personal data is masked before it reaches the AI" width="860"></a>
-</p>
-
-🌐 **Website (Turkish):** [esmanurpolattimur.github.io/kvkk-kalkan](https://esmanurpolattimur.github.io/kvkk-kalkan/)
-
 *KVKK* is Türkiye's personal data protection law (similar to GDPR). *Kalkan* means "shield".
 
 Kalkan sits between your application and the model. It speaks the **OpenAI** and **Anthropic (Claude)** APIs and wraps **MCP servers**, so the only change in your code is the base URL.

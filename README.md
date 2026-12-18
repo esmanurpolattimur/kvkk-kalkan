@@ -9,12 +9,6 @@
 ![Lisans](https://img.shields.io/badge/lisans-MIT-blue)
 [![Sürüm](https://img.shields.io/github/v/release/esmanurpolattimur/kvkk-kalkan?label=s%C3%BCr%C3%BCm)](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest)
 
-<p align="center">
-  <a href="https://esmanurpolattimur.github.io/kvkk-kalkan/"><img src="docs/img/site.png" alt="KVKK Kalkanı tanıtım sitesi: Kişisel veri yapay zekâya ulaşmadan maskelenir" width="860"></a>
-</p>
-
-🌐 **Web sitesi:** [esmanurpolattimur.github.io/kvkk-kalkan](https://esmanurpolattimur.github.io/kvkk-kalkan/)
-
 Uygulamanız ile LLM arasına girer. **OpenAI** ve **Anthropic (Claude)** API'lerini konuşur, **MCP sunucularını** sarmalar; mevcut kodunuzda sadece adres değişir.
 
 <p align="center">
