@@ -121,6 +121,7 @@ Herhangi bir MCP sunucusunun önüne geçer:
 - Araç sonuçlarındaki kişisel veri **modele ulaşmadan** maskelenir.
 - Model token ile araç çağırdığında (`eposta_gonder(alici="[KISI_1]")`) araç, politikada [izin verildiyse](#araçlara-gerçek-değer-vermek) **gerçek değeri** alır. Ajan müşteriyi bulup e-posta atabilir, model ise kim olduğunu görmez.
 - Sır içeren araç sonuçları engellenir.
+- Sunucunun her mesajı taranır: toplu (batch) cevaplar, hata mesajları, bildirimler, sunucunun istekleri (ör. sampling) ve `tools/list` açıklamaları. JSON-RPC olmayan ya da 32 MB'ı aşan satırlar modele iletilmez.
 - Araç sonucunda gizli talimat varsa (web sayfası, belge içinden **dolaylı prompt injection**) modele uyarı eklenir.
 
 #### Araçlara gerçek değer vermek
