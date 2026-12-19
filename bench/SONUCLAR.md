@@ -154,3 +154,82 @@ Dürüstlük notu:
    yarısındadır ve ona özel kural yazılmadı.
 4. Bedel: 1 MB karışık içerikte tarama yaklaşık %20 yavaşladı (`BenchmarkScan1MB`, 1,13 → 1,36 sn
    aynı makinede). Tipik bir istek (birkaç KB) yine milisaniyenin altındadır.
+
+## Dış set: turkish-wikiNER (gerçek Vikipedi cümleleri)
+
+`bench/veri/dis-wikiner-tr-test.tsv` · [turkish-nlp-suite/turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test bölümü, CC BY-SA 4.0. Yalnız `PERSON` etiketleri `KISI` olarak alındı; kişi geçmeyen cümleler zor negatiftir.
+
+**1000 belge, 654 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **536 / 654 (%82.0)**. Zor negatif belgelerde yanlış maskeleme: **26 / 579 (%4.5)**.
+
+| Tür | Kesinlik | Duyarlılık | F1 | Tam sınır | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| KISI | 0.659 | 0.180 | 0.283 | 0.585 | 118 | 61 | 536 |
+
+Belge düzeyi sinyaller:
+
+| Sinyal | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| ENJEKSIYON | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 |
+| OZEL | 0.000 | 0.000 | 0.000 | 0 | 9 | 0 |
+
+Gruplara göre (tüm türler birlikte):
+
+| Grup | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| pozitif | 0.803 | 0.180 | 0.295 | 118 | 29 | 536 |
+| zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 32 | 0 |
+
+Hatalar (606, ilk 10):
+  w0001 kaçırıldı    KISI       "Tonio"  ←  Tonio yeni tanıdıklarının şerefine kadeh kaldırır.
+  w0005 kaçırıldı    KISI       "Kral Creon"  ←  Kral Creon gelir ve Medea'nın Korint şehrinden ayrılmadığını görüp çok kızar ve muhafız askerlerine onun tutup şehir dışına atmalarına emir verir.
+  w0005 kaçırıldı    KISI       "Medea'nın"  ←  Kral Creon gelir ve Medea'nın Korint şehrinden ayrılmadığını görüp çok kızar ve muhafız askerlerine onun tutup şehir dışına atmalarına emir verir.
+  w0007 kaçırıldı    KISI       "Yıldırım Demirören'e"  ←  1995: Posta. 1995: Fanatik. 1996: Radikal. 1996 2007: Gözcü. 2002 2011: Vatan (Yıldırım Demirören'e sattı.).
+  w0008 kaçırıldı    KISI       "Queen"  ←  Queen II " nin albüm kapağı, sonradan Queen grubunun en meşhur pozu olmuş; grup 1975 yılında Bohemian Rhapsody'nin klip çekiminde bu pozu tekrar kullanmıştır.
+  w0012 kaçırıldı    KISI       "Jackie Long"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
+  w0012 kaçırıldı    KISI       "Lil Duval"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
+  w0012 kaçırıldı    KISI       "Jim Jonsin"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
+  w0012 kaçırıldı    KISI       "T.I.'ın"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
+  w0012 kaçırıldı    KISI       "Tameka Cottle"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
+
+## Dış set: neonredact-tr (başka ekibin sentetik seti)
+
+`bench/veri/dis-neonredact-tr.tsv` · [neondijital/neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) her 10. satır, CC BY 4.0. Kalkan kapsamı dışındaki etiketler (kurum, meslek, akrabalık, plaka, doğum tarihi, taraf sıfatı) kaldırıldı; `SAGLIK_DURUMU` belge düzeyinde `OZEL` sayıldı.
+
+**1000 belge, 2010 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **278 / 2010 (%13.8)**. Zor negatif belgelerde yanlış maskeleme: **0 / 102 (%0.0)**.
+
+| Tür | Kesinlik | Duyarlılık | F1 | Tam sınır | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ADRES | 1.000 | 0.548 | 0.708 | 0.171 | 193 | 0 | 159 |
+| EPOSTA | 1.000 | 1.000 | 1.000 | 1.000 | 147 | 0 | 0 |
+| IBAN | 1.000 | 1.000 | 1.000 | 1.000 | 125 | 0 | 0 |
+| KART | 1.000 | 1.000 | 1.000 | 1.000 | 63 | 0 | 0 |
+| KISI | 0.941 | 0.923 | 0.932 | 0.922 | 707 | 44 | 59 |
+| TCKN | 1.000 | 1.000 | 1.000 | 1.000 | 141 | 0 | 0 |
+| TELEFON | 0.979 | 1.000 | 0.990 | 1.000 | 333 | 7 | 0 |
+| VKN | 1.000 | 0.133 | 0.234 | 1.000 | 11 | 0 | 72 |
+
+Belge düzeyi sinyaller:
+
+| Sinyal | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| ENJEKSIYON | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 |
+| OZEL | 1.000 | 0.535 | 0.697 | 68 | 0 | 59 |
+
+Gruplara göre (tüm türler birlikte):
+
+| Grup | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| pozitif | 0.971 | 0.856 | 0.910 | 1720 | 51 | 290 |
+| zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 |
+
+Hatalar (400, ilk 10):
+  n00030 kaçırıldı    VKN        "5840248452"  ←  İzmir 3. Asliye Hukuk Mahkemesi — Vergi No 5840248452, Karşıyaka Vergi Dairesi.
+  n00030 yanlış_alarm KISI       "Asliye Hukuk"  ←  İzmir 3. Asliye Hukuk Mahkemesi — Vergi No 5840248452, Karşıyaka Vergi Dairesi.
+  n00030 yanlış_alarm TELEFON    "5840248452"  ←  İzmir 3. Asliye Hukuk Mahkemesi — Vergi No 5840248452, Karşıyaka Vergi Dairesi.
+  n00040 kaçırıldı    ADRES      "İzmir"  ←  Hasan Çelik uzun yıllar yazılım geliştiricilık yapıyordu, şimdi İzmir'de yaşıyor.
+  n00060 kaçırıldı    ADRES      "Malatya"  ←  merhaba dün konuştuğumuz Gamze Hanım'ın dosyası bende. abisi Malatya'da yaşıyormuş. numarası 0551-965-11-43
+  n00090 yanlış_alarm KISI       "Asliye Hukuk"  ←  Ziraat Bankası Alsancak Şubesi'ne gönderilen 01.01.2026 tarihli yazımıza istinaden, İbrahim Koç'un dosyası İzmir 3. Asliye Hukuk Mahkemesi'nde incelenmektedir.
+  n00140 kaçırıldı    KISI       "Emine"  ←  sanırım Emine veteriner olmuş, kayınvalidesi de şoför.
+  n00180 kaçırıldı    VKN        "1493272343"  ←  TCKN: 81475990980 | VKN: 1493272343 | IBAN: TR810046006964570926293740 | GSM: +90 505 148 88 73
+  n00200 kaçırıldı    ADRES      "Kocaeli"  ←  hocam merhaba, geçen gün bahsettiğim Ömer Bey'in dosyası bende. kuzeni Kocaeli'de yaşıyormuş. numarası +90 530 529 11 10
+  n00230 kaçırıldı    ADRES      "Manisa"  ←  merhaba dün konuştuğumuz Sultan Hanım'ın dosyası bende. dayısı Manisa'da yaşıyormuş. numarası 05307919796

@@ -1,0 +1,1001 @@
+# Dış set: neondijital/neonredact-tr (rev 6f20104), her 10. satır. Sentetik, başka bir ekipten; kapsam dışı etiketler kaldırıldı. Lisans CC BY 4.0. Üretim: bench/kaynak/dis_setler.py
+zor_negatif	belge	n00000	Dosya no 2025/6871, karar sayısı 27165, toplam tutar 3.158.439 TL olarak belirlenmiştir. Sipariş kodu 76288181932 üzerinden takip edilebilir.
+zor_negatif	belge	n00010	Hasta 22 yaşında kadın. Bilinen [[OZEL|tip 2 diyabet]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n00020	Ödeme IBAN: [[IBAN|TR36 0111 0086 0633 4343 0337 14]] hesabına yapılacaktır. Tutar 861.451 TL.
+pozitif	belge	n00030	İzmir 3. Asliye Hukuk Mahkemesi — Vergi No [[VKN|5840248452]], Karşıyaka Vergi Dairesi.
+pozitif	belge	n00040	[[KISI|Hasan Çelik]] uzun yıllar yazılım geliştiricilık yapıyordu, şimdi [[ADRES|İzmir]]'de yaşıyor.
+pozitif	belge	n00050	[[KISI|Özlem Bulut]]'un [[KART|4965 6460 1420 2860]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|03222113073]] numarasını arayınız.
+pozitif	belge	n00060	merhaba dün konuştuğumuz [[KISI|Gamze Hanım]]'ın dosyası bende. abisi [[ADRES|Malatya]]'da yaşıyormuş. numarası [[TELEFON|0551-965-11-43]]
+pozitif	belge	n00070	[[KISI|Şerife Yıldırım]]'ın [[KART|4387914411556720]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|03226322227]] numarasını arayınız.
+pozitif	belge	n00080	İzmir Büyükşehir Belediyesi santral Telefon: [[TELEFON|03326181950]] üzerinden randevu alınmaktadır.
+pozitif	belge	n00090	Ziraat Bankası Alsancak Şubesi'ne gönderilen 01.01.2026 tarihli yazımıza istinaden, [[KISI|İbrahim Koç]]'un dosyası İzmir 3. Asliye Hukuk Mahkemesi'nde incelenmektedir.
+pozitif	belge	n00100	Vekil teyzesi [[KISI|Kaan Aydın]] başvuruda bulundu.
+pozitif	belge	n00110	[[KISI|Metin Arslan]] — iş hattı [[TELEFON|02423575313]], cep [[TELEFON|0530 943 54 58]].
+zor_negatif	belge	n00120	Hasta 37 yaşında kadın. Bilinen [[OZEL|astım]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+pozitif	belge	n00130	Ziyaretçi babası [[KISI|Tolga Polat]] evrakı teslim aldı.
+pozitif	belge	n00140	sanırım [[KISI|Emine]] veteriner olmuş, kayınvalidesi de şoför.
+pozitif	belge	n00150	Ödeme IBAN [[IBAN|TR49 0064 0070 0136 2913 0993 40]] hesabına yapılacaktır. Tutar 633.622 TL.
+pozitif	belge	n00160	[[KISI|Elif Öztürk]]'ün damadı [[KISI|Tuğçe Erdoğan]], hemşire olarak Konak Belediyesi'nde görev yapmaktadır.
+pozitif	belge	n00170	Ödemenin [[KISI|Nurten Kaya]]'ya ait [[IBAN|TR650006101211648463820768]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|nurten.kaya@ornekfirma.com.tr]]
+pozitif	belge	n00180	TCKN: [[TCKN|81475990980]] | VKN: [[VKN|1493272343]] | IBAN: [[IBAN|TR810046006964570926293740]] | GSM: [[TELEFON|+90 505 148 88 73]]
+pozitif	belge	n00190	Hasta 51 y, erkek. [[OZEL|depresyon tedavisi]] ve [[OZEL|guatr]] öyküsü var. Refakatçi baldızı [[KISI|Gamze Turan]], Anadolu Gıda Ltd. Şti. sevkli geldi.
+pozitif	belge	n00200	hocam merhaba, geçen gün bahsettiğim [[KISI|Ömer Bey]]'in dosyası bende. kuzeni [[ADRES|Kocaeli]]'de yaşıyormuş. numarası [[TELEFON|+90 530 529 11 10]]
+pozitif	belge	n00210	Sayın Hâkimliğinize, mirasçı [[KISI|Uğur Çelik]]'in T.C. kimlik numarası [[TCKN|20825328684]] olup, [[ADRES|Gazi Bulvarı No: 57 Ataşehir Eskişehir]]'de ikamet etmektedir.
+pozitif	belge	n00220	[[KISI|Nurten Çelik]]'in teyzesi [[OZEL|bel fıtığı]] nedeniyle Ziraat Bankası Alsancak Şubesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Gazi Bulvarı No: 168 Osmangazi Ankara]].
+pozitif	belge	n00230	merhaba dün konuştuğumuz [[KISI|Sultan Hanım]]'ın dosyası bende. dayısı [[ADRES|Manisa]]'da yaşıyormuş. numarası [[TELEFON|05307919796]]
+pozitif	belge	n00240	[[KISI|Uğur Bulut]]'un amcası [[OZEL|epilepsi]] nedeniyle Ziraat Bankası Alsancak Şubesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Gazi Bulvarı No: 62 Osmangazi Erzurum]].
+zor_negatif	belge	n00250	Belge No: 2022/2559 — Barkod 328437267. Tutar 868.695 TL.
+pozitif	belge	n00260	Ödeme IBAN [[IBAN|TR720046005764446922000684]] hesabına yapılacaktır. Tutar 280.983 TL.
+pozitif	belge	n00270	[[KISI|Yasemin Öztürk]] eskiden elektrikçi olarak çalışıyormuş, şimdi [[ADRES|İstanbul]]'da yaşıyor.
+pozitif	belge	n00280	[[KISI|Özlem Yıldız]]'ın [[KART|4729582138118970]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0322 462 67 69]] numarasını arayınız.
+pozitif	belge	n00290	Ödemenin [[KISI|Ramazan Polat]]'a ait [[IBAN|TR150010004949031137086886]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|rpolat@outlook.com]]
+pozitif	belge	n00300	[[KISI|Fatma Güneş]]'in [[ADRES|Bornova]]'daki dairesi 26 Mayıs 2007 tarihinde amcası [[KISI|Murat]]'a devredilmiştir.
+pozitif	belge	n00310	[[KISI|Gamze Aksoy]]'un [[KART|4451 0611 1206 7416]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02168819313]] numarasını arayınız.
+pozitif	belge	n00320	İzmir 3. Asliye Hukuk Mahkemesi — Vergi No [[VKN|8845790067]], Seyhan Vergi Dairesi.
+pozitif	belge	n00330	Kart No: [[KART|5243812987246992]] | İletişim: [[EPOSTA|aozdemir@ornekfirma.com.tr]] | Plaka No: 49 HN 2870
+pozitif	belge	n00340	[[KISI|Aslı Demir]]'in [[ADRES|Çankaya]]'daki dairesi 5 Ekim 1962 tarihinde annesi [[KISI|Ceren]]'e devredilmiştir.
+pozitif	belge	n00350	TCKN: [[TCKN|48309191814]] | VKN: [[VKN|8204649973]] | IBAN: [[IBAN|TR050046006662323757668683]] | GSM: [[TELEFON|+90 541 490 90 22]]
+pozitif	belge	n00360	Müvekkilimiz [[KISI|Merve Karaca]], [[ADRES|Güzelyalı Mahallesi Cumhuriyet Bulvarı No: 47 Daire: 14 Gebze/Konya]] adresinde ikamet etmekte olup kendisine [[TELEFON|0552-163-79-84]] numarasından ulaşılabilir.
+pozitif	belge	n00370	[[KISI|Gül Sarı]] eskiden veterinerydı, şimdi [[ADRES|Antalya]]'da yaşıyor.
+pozitif	belge	n00380	[[KISI|Şeyma Polat]]'ın dayısı [[KISI|Elif Korkmaz]], terzi olarak İzmir Büyükşehir Belediyesi'nde görev yapmaktadır.
+pozitif	belge	n00390	Dosya No: 2026/4087 — Ödeme [[IBAN|TR32 0064 0051 9347 2491 1363 96]] hesabına, toplam 486.912 TL. Sorular için [[EPOSTA|mkara@outlook.com]]
+pozitif	belge	n00400	[[KISI|Ece Kaya]]'nın [[KART|4435157231108619]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02245865754]] numarasını arayınız.
+pozitif	belge	n00410	Kredi Kartı: [[KART|4757 3254 1491 4257]] | Mail: [[EPOSTA|ugurdogan@outlook.com]] | Araç: 29UHE992
+pozitif	belge	n00420	Fatura No: 2026/3660 — Ödeme [[IBAN|TR20 0046 0032 9788 8434 9551 84]] hesabına, toplam 42.797 TL. Sorular için [[EPOSTA|okomurcu@yandex.com]]
+zor_negatif	belge	n00430	Dosya no 2024/2224, karar sayısı 63061, toplam tutar 3.233.459 TL olarak belirlenmiştir. Sipariş kodu 90237669842 üzerinden takip edilebilir.
+pozitif	belge	n00440	Selam, [[KISI|Gamze]]'yle konuştum, [[TELEFON|0531 372 65 19]] numarasından arayabilirsin. Adres [[ADRES|Anadolu Caddesi No: 144 Çankaya İstanbul]].
+pozitif	belge	n00450	[[KISI|Nurten Korkmaz]]'ın [[KART|4421425931160321]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|03225476528]] numarasını arayınız.
+pozitif	belge	n00460	Ödemenin [[KISI|Büşra Komurcu]]'ya ait [[IBAN|TR240067005199802714398383]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|busrakomurcu@ornekfirma.com.tr]]
+pozitif	belge	n00470	[[KISI|Ahmet Koç]]'un teyzesi [[OZEL|epilepsi]] nedeniyle Ege Üniversitesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Atatürk Caddesi No: 89 Şahinbey Manisa]].
+pozitif	belge	n00480	[[KISI|Gamze Öztürk]] adına Kimlik No [[TCKN|23678564742]] ile kayıt açılmıştır.
+pozitif	belge	n00490	Kredi Kartı: [[KART|4194048570699105]] | E-posta: [[EPOSTA|denizkaplan26@sirket.com.tr]] | Plaka No: 34 CF 544
+pozitif	belge	n00500	İyi günler, [[KISI|Osman]]'la konuştum, [[TELEFON|+90 506 153 98 64]] numarasından arayabilirsin. Adres [[ADRES|Talatpaşa Bulvarı No: 66 İzmit Ankara]].
+pozitif	belge	n00510	[[KISI|Osman Ateş]] adına Kimlik No [[TCKN|86685919844]] ile kayıt açılmıştır.
+pozitif	belge	n00520	Müvekkilim [[KISI|Hülya Arslan]], [[ADRES|İnönü Caddesi No: 75 Nilüfer Trabzon]] adresinde ikamet etmekte olup kendisine [[TELEFON|+90 506 779 92 49]] numarasından ulaşılabilir.
+pozitif	belge	n00530	Belge No: 2024/1114 — Ödeme [[IBAN|TR70 0032 0004 9778 1524 5765 27]] hesabına, toplam 836.506 TL. Sorular için [[EPOSTA|gorkemkaplan55@gmail.com]]
+pozitif	belge	n00540	TCKN: [[TCKN|18786673400]] | VKN: [[VKN|0078800024]] | IBAN: [[IBAN|TR310010007762021146658316]] | GSM: [[TELEFON|0543-692-83-72]]
+pozitif	belge	n00550	Sayın Hâkimliğinize, vekil [[KISI|Esra Yıldız]]'ın T.C. kimlik numarası [[TCKN|76686687262]] olup, [[ADRES|Fevzipaşa Bulvarı No: 19 Çiğli Kayseri]]'de ikamet etmektedir.
+pozitif	belge	n00560	Ödemenin [[KISI|Şükrü Çetin]]'e ait [[IBAN|TR320067005234170510995397]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|sukru.cetin@gmail.com]]
+pozitif	belge	n00570	Selam, [[KISI|Selim]]'le konuştum, [[TELEFON|05359156171]] numarasından arayabilirsin. Adres [[ADRES|Yeni Mah. 8845 Sok. No: 22 Maltepe/Malatya]].
+pozitif	belge	n00580	[[KISI|Deniz Kaplan]]'ın [[KART|4070 5037 4397 7241]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0312 361 29 11]] numarasını arayınız.
+pozitif	belge	n00590	Bayan [[KISI|Ramazan Kaplan]], 07/06/2026 tarihli başvurunuz [[ADRES|Çiğli]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0212 735 70 90]] numarasını arayabilirsiniz.
+pozitif	belge	n00600	[[KISI|Ramazan]] veterinerlık okumuş, abisi de kuaförydi.
+pozitif	belge	n00610	[[KISI|Metin Özkan]] adına TCKN [[TCKN|34617754322]] ile kayıt açılmıştır.
+pozitif	belge	n00620	İşbu tebligat [[KISI|Görkem Bal]]'a [[ADRES|İstiklal Caddesi No: 64 Şişli İstanbul]] adresinde tebliğ edilmiş olup, Tepecik Eğitim ve Araştırma Hastanesi'nin 2021/7194 sayılı dosyası kapsamındadır.
+pozitif	belge	n00630	Belge No: 2025/6767 — Ödeme [[IBAN|TR48 0010 0011 1478 6965 8084 27]] hesabına, toplam 145.466 TL. Sorular için [[EPOSTA|serkankara76@yandex.com]]
+pozitif	belge	n00640	[[KISI|Ali Şimşek]]'in [[KART|4440431677478486]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0224 260 30 10]] numarasını arayınız.
+pozitif	belge	n00650	Ödemenin [[KISI|İpek Çelik]]'e ait [[IBAN|TR160032002760922316869952]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|ipek.celik@hotmail.com]]
+pozitif	belge	n00660	[[ADRES|Buca]]'dan taşınan [[KISI|Ece Aksoy]] hakkında Marmara Bilişim A.Ş. bilgi istenmiştir. [[KISI|Ece]]'yle yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n00670	[[KISI|Halil Şahin]] — iş hattı [[TELEFON|02425473639]], cep [[TELEFON|0542 136 28 72]].
+pozitif	belge	n00680	Karşıyaka Devlet Hastanesi'ne gönderilen 18 Ağustos 2026 tarihli yazımıza istinaden, [[KISI|Zeynep Koç]]'un dosyası Kaya Tekstil San. Tic. Ltd. Şti. incelenmektedir.
+pozitif	belge	n00690	Konak Belediyesi santral Telefon: [[TELEFON|0322 649 20 13]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n00700	[[KISI|Cem Polat]]'ın [[ADRES|Yenimahalle]]'deki dairesi 07/05/1998 tarihinde kayınvalidesi [[KISI|Derya]]'ya devredilmiştir.
+pozitif	belge	n00710	[[KISI|Mustafa Bulut]]'un torunu [[KISI|Merve Komurcu]], elektrikçi olarak Dokuz Eylül Üniversitesi'nde görev yapmaktadır.
+pozitif	belge	n00720	[[KISI|Erdem Çelik]] — iş hattı [[TELEFON|0312 570 59 33]], cep [[TELEFON|05324516346]].
+pozitif	belge	n00730	duyduğuma göre [[KISI|Görkem]] eczacıymış, ablası de terziymiş.
+pozitif	belge	n00740	merhaba geçen gün bahsettiğim [[KISI|Sultan Hanım]]'ın dosyası bende. kayınbiraderi [[ADRES|Bursa]]'da yaşıyormuş. numarası [[TELEFON|0542 947 68 78]]
+pozitif	belge	n00750	TCKN: [[TCKN|11059138682]] | VKN: [[VKN|2324079491]] | IBAN: [[IBAN|TR820111009534271414076242]] | GSM: [[TELEFON|0505 231 55 43]]
+pozitif	belge	n00760	Sayın Hâkimliğinize, sanık [[KISI|Ece Aslan]]'ın T.C. kimlik numarası [[TCKN|72027210854]] olup, [[ADRES|Cumhuriyet Mah. 6991 Sok. No: 11 Seyhan/Kocaeli]]'de ikamet etmektedir.
+pozitif	belge	n00770	[[KISI|Emre Aydın]]'ın [[ADRES|Seyhan]]'daki dairesi 04.03.1956 tarihinde gelini [[KISI|Ramazan]]'a devredilmiştir.
+pozitif	belge	n00780	muris, 1992 doğumlu, [[ADRES|Yıldırım]]'da ikamet eden mimar olup [[OZEL|romatoid artrit]] nedeniyle rapor almıştır.
+pozitif	belge	n00790	[[KISI|Cem Aslan]], 68 yaşında veteriner. [[OZEL|guatr]] tanısıyla takip edilmektedir. Doğum tarihi 7 Ağustos 1983.
+pozitif	belge	n00800	Ege Lojistik A.Ş. — VKN: [[VKN|3604227669]], Yıldırım Vergi Dairesi.
+pozitif	belge	n00810	[[KISI|Tolga Korkmaz]]'ın [[KART|5734 9336 9688 6278]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0242 672 76 73]] numarasını arayınız.
+pozitif	belge	n00820	sanırım [[KISI|Kemal]] yazılım geliştiriciymış, amcası de şoför.
+pozitif	belge	n00830	Kiraya veren [[KISI|Merve Doğan]] (T.C. [[TCKN|10078609180]]) ile kiracı [[KISI|Özlem Şahin]] arasında [[ADRES|Cumhuriyet Mah. 4999 Sok. No: 60 Selçuklu/Konya]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n00840	Marmara Bilişim A.Ş. santral Sabit Hat: [[TELEFON|02247033980]]. Hafta içi 09:00-17:00 arası ulaşabilirsiniz.
+pozitif	belge	n00850	[[KISI|Ali Çelik]]'in [[KART|4581853616560877]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|03223861648]] numarasını arayınız.
+zor_negatif	belge	n00860	Dosya no 2024/9347, karar sayısı 75575, toplam tutar 2.634.327 TL olarak belirlenmiştir. Sipariş kodu 26231209837 üzerinden takip edilebilir.
+pozitif	belge	n00870	hocam merhaba, dün konuştuğumuz [[KISI|Ömer Bey]]'in dosyası bende. annesi [[ADRES|Mersin]]'de yaşıyormuş. numarası [[TELEFON|05302931858]]
+pozitif	belge	n00880	Dosya No: 2025/9373 — Ödeme [[IBAN|TR07 0006 1066 2009 0898 2943 61]] hesabına, toplam 781.327 TL. Sorular için [[EPOSTA|ekorkmaz@outlook.com]]
+pozitif	belge	n00890	48 VBJ 940 plakalı araç [[KISI|Barış Erdoğan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|45674741750]].
+pozitif	belge	n00900	[[KISI|Elif Koç]]'un kızı [[KISI|Osman Duran]], tercüman olarak Bornova Vergi Dairesi'nde görev yapmaktadır.
+pozitif	belge	n00910	Yakını oğlu [[KISI|Murat Bulut]] bilgilendirildi.
+pozitif	belge	n00920	Yılmaz İnşaat Ltd. Şti. — Vergi No: [[VKN|8258838648]], Vergi Dairesi: Konak. Fatura tutarı 134.943 TL, tarih 07.11.2026.
+pozitif	belge	n00930	Müvekkilimiz [[KISI|Hatice Turan]], [[ADRES|Mavişehir Mahallesi Şair Eşref Bulvarı No: 114 Daire: 4 Karşıyaka/Adana]] adresinde ikamet etmekte olup kendisine [[TELEFON|0536-783-24-64]] numarasından ulaşılabilir.
+pozitif	belge	n00940	[[KISI|Hülya Yıldız]], 48 yaşında psikolog. [[OZEL|migren]] tanısıyla takip edilmektedir. Doğum tarihi 07.04.1976.
+pozitif	belge	n00950	[[KISI|Fatih Yılmaz]]'ın [[KART|5254 2627 8624 1081]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0352 792 87 28]] numarasını arayınız.
+pozitif	belge	n00960	Merhaba, [[KISI|Ömer]]'le konuştum, [[TELEFON|05332749493]] numarasından arayabilirsin. Adres [[ADRES|Barbaros Mahallesi Anadolu Caddesi No: 112 Daire: 2 Etimesgut/Gaziantep]].
+pozitif	belge	n00970	Adı Soyadı: [[KISI|Ali Doğan]] Doğum Tarihi: 08.08.1950 Meslek: aşçı E-posta: [[EPOSTA|adogan@sirket.com.tr]] Telefon: [[TELEFON|05411273363]] Adres: [[ADRES|Alsancak Mah. 1007 Sok. No: 46 Maltepe/Denizli]]
+pozitif	belge	n00980	Belge No: 2026/8868 — Ödeme [[IBAN|TR54 0067 0014 2713 7027 0849 84]] hesabına, toplam 198.305 TL. Sorular için [[EPOSTA|ramazanyilmaz@sirket.com.tr]]
+pozitif	belge	n00990	İşbu tebligat [[KISI|Sevgi Kurt]]'a [[ADRES|Yeşilyurt Mah. 1278 Sok. No: 82 Kadıköy/Mersin]] adresinde tebliğ edilmiş olup, Ege Lojistik A.Ş. 2026/972 sayılı dosyası kapsamındadır.
+pozitif	belge	n01000	[[KISI|Sevgi]] teknikerymış, torunu de veterinerymiş.
+pozitif	belge	n01010	Kart No: [[KART|5862624231084958]] | İletişim: [[EPOSTA|mbal@gmail.com]] | Plaka No: 02 YR 2551
+pozitif	belge	n01020	Ziraat Bankası Alsancak Şubesi — VKN: [[VKN|4263432788]], Karşıyaka Vergi Dairesi.
+zor_negatif	belge	n01030	Fatura No: 2025/4041 — Sipariş Kodu 514806, Stok Kodu 48120, toplam 108.282 TL. Teslim süresi 22 iş günüdür.
+pozitif	belge	n01040	Hasta 34 y, erkek. [[OZEL|romatoid artrit]] ve [[OZEL|böbrek yetmezliği]] öyküsü var. Refakatçi kızı [[KISI|Fatma Karaca]], Marmara Bilişim A.Ş. sevkli geldi.
+pozitif	belge	n01050	[[KISI|Hanife Komurcu]] — iş hattı [[TELEFON|0242 255 99 91]], cep [[TELEFON|0551-154-16-11]].
+pozitif	belge	n01060	[[KISI|Ali Özdemir]]'in [[ADRES|Mamak]]'taki dairesi 6 Kasım 2002 tarihinde teyzesi [[KISI|Şeyma]]'ya devredilmiştir.
+pozitif	belge	n01070	Bornova Vergi Dairesi — Vergi No: [[VKN|9766976335]], Vergi Dairesi: Muratpaşa. Fatura tutarı 32.749 TL, tarih 26 Aralık 2026.
+pozitif	belge	n01080	Bayan [[KISI|Yıldırım]], 03/06/2026 tarihli başvurunuz [[ADRES|Şehitkamil]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0242 338 27 61]] numarasını arayabilirsiniz.
+pozitif	belge	n01090	Kiraya veren [[KISI|Derya Şimşek]] (T.C. [[TCKN|18465142012]]) ile kiracı [[KISI|Ayşe Şimşek]] arasında [[ADRES|Yeni Mahallesi Mithatpaşa Caddesi No: 27 Daire: 9 Bayraklı/Antalya]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n01100	muris, 1995 doğumlu, [[ADRES|Gaziemir]]'de ikamet eden mali müşavir olup [[OZEL|hipertansiyon]] nedeniyle rapor almıştır.
+pozitif	belge	n01110	Anadolu Gıda Ltd. Şti. santral Tel: [[TELEFON|02326239558]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n01120	Merhaba,  Ege Üniversitesi'nin talebi doğrultusunda [[KISI|Emine Bozkurt]]'un kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|emine.bozkurt@ornekfirma.com.tr]], sabit hattı [[TELEFON|02243996498]].  İyi çalışmalar.
+pozitif	belge	n01130	29 BSD 948 plakalı araç [[KISI|Gamze Tekin]]'e aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|27968103994]].
+pozitif	belge	n01140	[[KISI|Özlem Korkmaz]] adına Kimlik No [[TCKN|49355170532]] ile kayıt açılmıştır.
+pozitif	belge	n01150	TCKN: [[TCKN|68338547970]] | VKN: [[VKN|3637452694]] | IBAN: [[IBAN|TR680012300991507033298003]] | GSM: [[TELEFON|+90 552 842 69 23]]
+pozitif	belge	n01160	31 BFF 312 plakalı araç [[KISI|Serkan Arslan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|64073591926]].
+pozitif	belge	n01170	Kaya Tekstil San. Tic. Ltd. Şti. — Vergi No: [[VKN|1709156880]], Vergi Dairesi: Konak. Fatura tutarı 875.586 TL, tarih 15/02/2026.
+pozitif	belge	n01180	İşbu tebligat [[KISI|Nurten Ünal]]'a [[ADRES|Gazi Bulvarı No: 61 Şehitkamil Aydın]] adresinde tebliğ edilmiş olup, Ege Lojistik A.Ş. 2022/764 sayılı dosyası kapsamındadır.
+pozitif	belge	n01190	[[KISI|İbrahim Aslan]]'ın [[ADRES|Seyhan]]'daki dairesi 03.06.1946 tarihinde kardeşi [[KISI|Görkem]]'e devredilmiştir.
+pozitif	belge	n01200	Selam, [[KISI|Ahmet]]'le konuştum, [[TELEFON|0541-474-68-22]] numarasından arayabilirsin. Adres [[ADRES|Atatürk Mah. 6609 Sok. No: 18 Muratpaşa/Ankara]].
+zor_negatif	belge	n01210	Fatura No: 2026/9223 — Sipariş Kodu 867443, Stok Kodu 53540, toplam 631.493 TL. Teslim süresi 6 iş günüdür.
+pozitif	belge	n01220	Dosya No: 2025/6917 — Ödeme [[IBAN|TR86 0012 3001 5521 5201 7086 21]] hesabına, toplam 881.261 TL. Sorular için [[EPOSTA|barissimsek@gmail.com]]
+pozitif	belge	n01230	[[KISI|Şeyma Aslan]]'ın [[KART|4070 6647 2713 9685]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0312 760 70 21]] numarasını arayınız.
+pozitif	belge	n01240	Sn. [[KISI|Şahin]], 16.03.2026 tarihli başvurunuz [[ADRES|Bornova]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|03123995362]] numarasını arayabilirsiniz.
+pozitif	belge	n01250	Hasta 66 y, kadın. [[OZEL|hipertansiyon]] ve [[OZEL|anemi]] öyküsü var. Refakatçi kayınvalidesi [[KISI|Mustafa Özdemir]], Ege Üniversitesi'nden sevkli geldi.
+pozitif	belge	n01260	[[KISI|Şükrü Komurcu]]'nun ablası [[OZEL|böbrek yetmezliği]] nedeniyle Konak Belediyesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Gazi Bulvarı No: 135 Selçuklu Trabzon]].
+pozitif	belge	n01270	[[ADRES|Gebze]]'den taşınan [[KISI|Ece Aydın]] hakkında Dokuz Eylül Üniversitesi'nden bilgi istenmiştir. [[KISI|Ece]]'yle yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n01280	İyi günler, [[KISI|Tolga]]'yla konuştum, [[TELEFON|0543-962-48-55]] numarasından arayabilirsin. Adres [[ADRES|İnönü Mah. 4413 Sok. No: 89 Konak/Kocaeli]].
+pozitif	belge	n01290	[[KISI|Nurten Kılıç]], 77 yaşında terzi. [[OZEL|guatr]] tanısıyla takip edilmektedir. Doğum tarihi 21.11.1999.
+pozitif	belge	n01300	[[KISI|Şükrü Koç]], 20 yaşında mali müşavir. [[OZEL|ülser]] tanısıyla takip edilmektedir. Doğum tarihi 05/10/2001.
+zor_negatif	belge	n01310	Hasta 18 yaşında erkek. Bilinen [[OZEL|kronik bronşit]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n01320	Müvekkilim [[KISI|Gül Turan]], [[ADRES|Menderes Mah. 3993 Sok. No: 74 Şahinbey/Ankara]] adresinde ikamet etmekte olup kendisine [[TELEFON|0543 955 38 25]] numarasından ulaşılabilir.
+pozitif	belge	n01330	hastam, 1978 doğumlu, [[ADRES|Şahinbey]]'de ikamet eden kuaför olup [[OZEL|katarakt]] nedeniyle rapor almıştır.
+pozitif	belge	n01340	kiracı, 1955 doğumlu, [[ADRES|Şahinbey]]'de ikamet eden avukat olup [[OZEL|migren]] nedeniyle rapor almıştır.
+pozitif	belge	n01350	Konak Belediyesi — Vergi Kimlik No: [[VKN|6035741045]], Yenimahalle Vergi Dairesi.
+pozitif	belge	n01360	[[ADRES|Bayraklı]]'dan taşınan [[KISI|Aslı Özkan]] hakkında İzmir 3. Asliye Hukuk Mahkemesi'nden bilgi istenmiştir. [[KISI|Aslı]]'yla yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n01370	[[KISI|Ali Polat]] adına T.C. No [[TCKN|90344356420]] ile kayıt açılmıştır.
+pozitif	belge	n01380	Kart Numarası: [[KART|5473172606568529]] | Mail: [[EPOSTA|takgun@gmail.com]] | Plaka: 43 CZ 3810
+pozitif	belge	n01390	Anadolu Gıda Ltd. Şti. santral Sabit Hat: [[TELEFON|03226470080]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n01400	Ödeme Hesap No [[IBAN|TR49 0015 0002 7492 6291 8684 46]] hesabına yapılacaktır. Tutar 829.359 TL.
+pozitif	belge	n01410	Adı Soyadı: [[KISI|Ahmet Doğan]] Doğum Tarihi: 28 Ağustos 1996 Meslek: veteriner E-posta: [[EPOSTA|ahmetdogan18@outlook.com]] Telefon: [[TELEFON|+90 551 105 74 34]] Adres: [[ADRES|Cumhuriyet Bulvarı No: 63 Ataşehir Samsun]]
+pozitif	belge	n01420	İzmir Büyükşehir Belediyesi santral  [[TELEFON|0312 775 13 85]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n01430	Sayın [[KISI|Çetin]], 27.09.2026 tarihli başvurunuz [[ADRES|Üsküdar]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|03224912924]] numarasını arayabilirsiniz.
+pozitif	belge	n01440	Müvekkilimiz [[KISI|Hanife Işık]], [[ADRES|Anadolu Caddesi No: 178 Çankaya Ankara]] adresinde ikamet etmekte olup kendisine [[TELEFON|0506-762-67-31]] numarasından ulaşılabilir.
+pozitif	belge	n01450	[[ADRES|Ataşehir]]'den taşınan [[KISI|Tolga Güneş]] hakkında Marmara Bilişim A.Ş. bilgi istenmiştir. [[KISI|Tolga]]'yla yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n01460	[[KISI|Metin Tekin]] adına TCKN: [[TCKN|55180688630]] ile kayıt açılmıştır.
+pozitif	belge	n01470	[[KISI|Kemal Şahin]] adına T.C. No [[TCKN|61977278502]] ile kayıt açılmıştır.
+pozitif	belge	n01480	Hasta 57 y, kadın. [[OZEL|böbrek yetmezliği]] ve [[OZEL|anemi]] öyküsü var. Refakatçi teyzesi [[KISI|Fatih Yavuz]], Marmara Bilişim A.Ş. sevkli geldi.
+pozitif	belge	n01490	Merhaba,  Karşıyaka Devlet Hastanesi'nin talebi doğrultusunda [[KISI|Gül Yıldız]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|gulyildiz67@gmail.com]], sabit hattı [[TELEFON|03527766366]].  İyi çalışmalar.
+pozitif	belge	n01500	[[KISI|Osman]] eczacıydı, kızı de diş hekimi.
+pozitif	belge	n01510	Refakatçi teyzesi [[KISI|Sultan Işık]] bilgilendirildi.
+pozitif	belge	n01520	İşbu tebligat [[KISI|Elif Komurcu]]'ya [[ADRES|Cumhuriyet Bulvarı No: 173 Şişli İzmir]] adresinde tebliğ edilmiş olup, Anadolu Gıda Ltd. Şti. 2021/9459 sayılı dosyası kapsamındadır.
+pozitif	belge	n01530	[[KISI|Zeynep Kaplan]]'ın [[KART|5553 2708 3690 0240]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0262 266 64 22]] numarasını arayınız.
+pozitif	belge	n01540	Sayın Hâkimliğinize, davacı [[KISI|Serkan Şimşek]]'in T.C. kimlik numarası [[TCKN|14546441920]] olup, [[ADRES|Güzelyalı Mahallesi Şair Eşref Bulvarı No: 141 Daire: 18 Seyhan/Van]]'da ikamet etmektedir.
+pozitif	belge	n01550	Belge No: 2026/2599 — Ödeme [[IBAN|TR91 0046 0085 0434 1644 1018 83]] hesabına, toplam 688.881 TL. Sorular için [[EPOSTA|fatihbal@gmail.com]]
+pozitif	belge	n01560	Kart No: [[KART|5954 7531 3878 6990]] | E-posta: [[EPOSTA|hanife.aslan@gmail.com]] | Plaka: 06ZKC517
+pozitif	belge	n01570	[[KISI|Tuğçe Karaca]]'nın [[KART|5161145133031044]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0332 592 19 49]] numarasını arayınız.
+pozitif	belge	n01580	Sayın [[KISI|Burak Demir]], 17.06.2026 tarihli başvurunuz [[ADRES|Bornova]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|03525656331]] numarasını arayabilirsiniz.
+pozitif	belge	n01590	Merhaba,  Bornova Vergi Dairesi'nin talebi doğrultusunda [[KISI|Deniz Erdoğan]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|derdogan@hotmail.com]], sabit hattı [[TELEFON|03322791083]].  İyi çalışmalar.
+pozitif	belge	n01600	TCKN: [[TCKN|36534386198]] | VKN: [[VKN|5469585362]] | IBAN: [[IBAN|TR440111006674316711662203]] | GSM: [[TELEFON|0530 547 17 59]]
+pozitif	belge	n01610	[[KISI|Pınar Turan]]'ın gelini [[OZEL|guatr]] nedeniyle Dokuz Eylül Üniversitesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Alsancak Mah. 2205 Sok. No: 22 Mamak/Gaziantep]].
+pozitif	belge	n01620	[[KISI|Hatice Korkmaz]]'ın gelini [[KISI|Görkem Bal]], kuaför olarak Tepecik Eğitim ve Araştırma Hastanesi'nde görev yapmaktadır.
+pozitif	belge	n01630	[[KISI|Kemal Kılıç]] — iş hattı [[TELEFON|02325646501]], cep [[TELEFON|0536 119 13 15]].
+pozitif	belge	n01640	[[KISI|Şeyma Komurcu]]'nun oğlu [[OZEL|astım]] nedeniyle Yılmaz İnşaat Ltd. Şti. tedavi görmektedir. İkamet adresi [[ADRES|Alsancak Mah. 3179 Sok. No: 32 Meram/Denizli]].
+pozitif	belge	n01650	abi kusura bakma dün konuştuğumuz [[KISI|Ömer Bey]]'in dosyası bende. annesi [[ADRES|Antalya]]'da yaşıyormuş. numarası [[TELEFON|05315077649]]
+pozitif	belge	n01660	Anadolu Gıda Ltd. Şti. santral Tel: [[TELEFON|0352 816 16 13]]. Hafta içi 09:00-17:00 arası ulaşabilirsiniz.
+pozitif	belge	n01670	80 ZU 1902 plakalı araç [[KISI|Onur Yavuz]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|84888383998]].
+pozitif	belge	n01680	İşbu tebligat [[KISI|Gül Doğan]]'a [[ADRES|Yeşilyurt Mah. 4693 Sok. No: 45 Yenimahalle/Kayseri]] adresinde tebliğ edilmiş olup, Anadolu Gıda Ltd. Şti. 2026/5685 sayılı dosyası kapsamındadır.
+zor_negatif	belge	n01690	Karar No: 2026/6050 — İşlem No 705643303. Tutar 522.487 TL.
+pozitif	belge	n01700	Ödemenin [[KISI|Gamze Işık]]'a ait [[IBAN|TR540006104089887561166162]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|gamzeisik@yandex.com]]
+pozitif	belge	n01710	Vekil yeğeni [[KISI|Fatma Erdoğan]] bilgilendirildi.
+pozitif	belge	n01720	Merhaba,  Marmara Bilişim A.Ş. talebi doğrultusunda [[KISI|Selin Bulut]]'un kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|selinbulut@hotmail.com]], sabit hattı [[TELEFON|0216 776 38 50]].  İyi çalışmalar.
+pozitif	belge	n01730	Müvekkilimiz [[KISI|Elif Komurcu]], [[ADRES|Talatpaşa Bulvarı No: 117 Çiğli Kocaeli]] adresinde ikamet etmekte olup kendisine [[TELEFON|0535-538-43-40]] numarasından ulaşılabilir.
+pozitif	belge	n01740	İşbu tebligat [[KISI|Derya Kaya]]'ya [[ADRES|Barbaros Mah. 5015 Sok. No: 81 Etimesgut/Adana]] adresinde tebliğ edilmiş olup, Marmara Bilişim A.Ş. 2023/4567 sayılı dosyası kapsamındadır.
+pozitif	belge	n01750	29KU4651 plakalı araç [[KISI|Ceren Turan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|48059358888]].
+pozitif	belge	n01760	Selam, [[KISI|Derya]]'yla konuştum, [[TELEFON|0533-208-99-44]] numarasından arayabilirsin. Adres [[ADRES|İstiklal Caddesi No: 111 Etimesgut İstanbul]].
+pozitif	belge	n01770	[[KISI|Duygu Erdoğan]], 20 yaşında yazılım geliştirici. [[OZEL|kalp yetmezliği]] tanısıyla takip edilmektedir. Doğum tarihi 1 Ocak 2005.
+pozitif	belge	n01780	Bornova Vergi Dairesi'ne gönderilen 19.06.2026 tarihli yazımıza istinaden, [[KISI|Volkan Ünal]]'ın dosyası Konak Belediyesi'nde incelenmektedir.
+pozitif	belge	n01790	Müvekkilim [[KISI|Ahmet Karaca]], [[ADRES|Mavişehir Mah. 8910 Sok. No: 45 Şişli/Gaziantep]] adresinde ikamet etmekte olup kendisine [[TELEFON|+90 535 552 94 91]] numarasından ulaşılabilir.
+pozitif	belge	n01800	Ödeme IBAN No: [[IBAN|TR510032008713076916407696]] hesabına yapılacaktır. Tutar 423.330 TL.
+pozitif	belge	n01810	Ödeme Hesap No [[IBAN|TR83 0064 0031 3042 7938 8432 63]] hesabına yapılacaktır. Tutar 318.500 TL.
+pozitif	belge	n01820	[[KISI|Mehmet Sarı]] — iş hattı [[TELEFON|02327616049]], cep [[TELEFON|+90 536 731 68 49]].
+zor_negatif	belge	n01830	Dosya No: 2026/7518 — İşlem No 928365468. Tutar 207.293 TL.
+pozitif	belge	n01840	Kart Numarası: [[KART|5921 9162 5416 2771]] | E-posta: [[EPOSTA|duyguturan@outlook.com]] | Plaka No: 52 NK 7365
+pozitif	belge	n01850	Anadolu Gıda Ltd. Şti. — VKN [[VKN|3332551047]], Kadıköy Vergi Dairesi.
+pozitif	belge	n01860	Kart No: [[KART|4836 3345 9950 2353]] | E-posta: [[EPOSTA|hulya.isik@gmail.com]] | Araç: 05RB1810
+pozitif	belge	n01870	Merhaba, [[KISI|Hüseyin]]'le konuştum, [[TELEFON|+90 542 636 55 25]] numarasından arayabilirsin. Adres [[ADRES|Zafer Mahallesi Atatürk Caddesi No: 24 Daire: 10 Konak/Mersin]].
+pozitif	belge	n01880	Sayın Hâkimliğinize, mağdur [[KISI|Recep Çelik]]'in T.C. kimlik numarası [[TCKN|70154743382]] olup, [[ADRES|İnönü Mahallesi Mithatpaşa Caddesi No: 85 Daire: 3 Konak/Antalya]]'da ikamet etmektedir.
+pozitif	belge	n01890	Ödeme IBAN [[IBAN|TR64 0032 0059 6899 5568 2468 00]] hesabına yapılacaktır. Tutar 830.544 TL.
+pozitif	belge	n01900	[[KISI|Esra Akgün]] adına TC: [[TCKN|71919824810]] ile kayıt açılmıştır.
+pozitif	belge	n01910	Karşıyaka Devlet Hastanesi'ne gönderilen 25 Haziran 2026 tarihli yazımıza istinaden, [[KISI|Onur Yıldız]]'ın dosyası Kaya Tekstil San. Tic. Ltd. Şti. incelenmektedir.
+pozitif	belge	n01920	Ödemenin [[KISI|Görkem Kaplan]]'a ait [[IBAN|TR360046006012577602999881]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|gkaplan@gmail.com]]
+zor_negatif	belge	n01930	Fatura No: 2024/5846 — Sipariş Kodu 647214, Stok Kodu 89672, toplam 569.105 TL. Teslim süresi 28 iş günüdür.
+pozitif	belge	n01940	Merhaba, [[KISI|Hüseyin]]'le konuştum, [[TELEFON|0506 473 77 55]] numarasından arayabilirsin. Adres [[ADRES|Kültür Mahallesi Cumhuriyet Bulvarı No: 37 Daire: 4 Bornova/Manisa]].
+pozitif	belge	n01950	Ödeme IBAN: [[IBAN|TR370046003929594103366225]] hesabına yapılacaktır. Tutar 250.761 TL.
+pozitif	belge	n01960	Dosya No: 2025/7258 — Ödeme [[IBAN|TR96 0062 0088 9203 4474 6520 98]] hesabına, toplam 305.411 TL. Sorular için [[EPOSTA|baris.demir@ornekfirma.com.tr]]
+pozitif	belge	n01970	Müvekkilimiz [[KISI|Aslı Özdemir]], [[ADRES|Bostanlı Mah. 8202 Sok. No: 24 Ataşehir/Gaziantep]] adresinde ikamet etmekte olup kendisine [[TELEFON|0543 296 19 62]] numarasından ulaşılabilir.
+pozitif	belge	n01980	Refakatçi kuzeni [[KISI|Ali Komurcu]] bilgilendirildi.
+pozitif	belge	n01990	İşbu tebligat [[KISI|Burak Koç]]'a [[ADRES|Barbaros Mahallesi Talatpaşa Bulvarı No: 100 Daire: 19 Gaziemir/Van]] adresinde tebliğ edilmiş olup, Anadolu Gıda Ltd. Şti. 2020/1531 sayılı dosyası kapsamındadır.
+pozitif	belge	n02000	[[KISI|Zeynep Erdoğan]]'ın [[KART|4959563892601907]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|03527707424]] numarasını arayınız.
+pozitif	belge	n02010	mağdur, 1963 doğumlu, [[ADRES|Mamak]]'ta ikamet eden tercüman olup [[OZEL|kalp yetmezliği]] nedeniyle rapor almıştır.
+pozitif	belge	n02020	Ziyaretçi dayısı [[KISI|Görkem Şahin]] başvuruda bulundu.
+pozitif	belge	n02030	Tepecik Eğitim ve Araştırma Hastanesi santral Telefon: [[TELEFON|03324153429]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n02040	Hasta 63 y, erkek. [[OZEL|alerjik rinit]] ve [[OZEL|tip 2 diyabet]] öyküsü var. Refakatçi halası [[KISI|İbrahim Ateş]], İzmir 3. Asliye Hukuk Mahkemesi'nden sevkli geldi.
+pozitif	belge	n02050	Sayın Hâkimliğinize, sanık [[KISI|Volkan Aksoy]]'un T.C. kimlik numarası [[TCKN|86431471992]] olup, [[ADRES|Cumhuriyet Mahallesi Anadolu Caddesi No: 201 Daire: 6 Yenimahalle/Kocaeli]]'de ikamet etmektedir.
+pozitif	belge	n02060	TCKN: [[TCKN|21299841938]] | VKN: [[VKN|6849544074]] | IBAN: [[IBAN|TR380015002600329079993415]] | GSM: [[TELEFON|+90 505 115 71 24]]
+pozitif	belge	n02070	Ödemenin [[KISI|Cem Duran]]'a ait [[IBAN|TR810032008939593052041057]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|cem.duran@gmail.com]]
+pozitif	belge	n02080	Merhaba,  Ege Lojistik A.Ş. talebi doğrultusunda [[KISI|Büşra Aydın]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|busraaydin66@sirket.com.tr]], sabit hattı [[TELEFON|0212 233 10 93]].  İyi çalışmalar.
+pozitif	belge	n02090	Merhaba, [[KISI|Meryem]]'le konuştum, [[TELEFON|+90 533 307 98 11]] numarasından arayabilirsin. Adres [[ADRES|Şair Eşref Bulvarı No: 150 Nilüfer Samsun]].
+zor_negatif	belge	n02100	Fatura No: 2023/7354 — Barkod 901437044. Tutar 393.825 TL.
+pozitif	belge	n02110	[[KISI|Selim Özkan]], 48 yaşında şoför. [[OZEL|bel fıtığı]] tanısıyla takip edilmektedir. Doğum tarihi 08.10.1950.
+pozitif	belge	n02120	Ödemenin [[KISI|Kemal Bozkurt]]'a ait [[IBAN|TR870111005311457433644021]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|kemalbozkurt87@outlook.com]]
+pozitif	belge	n02130	Hasta 91 y, erkek. [[OZEL|tip 2 diyabet]] ve [[OZEL|kalp yetmezliği]] öyküsü var. Refakatçi halası [[KISI|Aslı Kurt]], Marmara Bilişim A.Ş. sevkli geldi.
+zor_negatif	belge	n02140	Hasta 47 yaşında erkek. Bilinen [[OZEL|bel fıtığı]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n02150	Hasta 80 y, erkek. [[OZEL|epilepsi]] ve [[OZEL|anemi]] öyküsü var. Refakatçi kuzeni [[KISI|Ali Aslan]], Dokuz Eylül Üniversitesi'nden sevkli geldi.
+pozitif	belge	n02160	Dosya No: 2024/5138 — Ödeme [[IBAN|TR22 0064 0099 8053 5009 9206 81]] hesabına, toplam 746.565 TL. Sorular için [[EPOSTA|bsimsek@yandex.com]]
+pozitif	belge	n02170	Hasta 77 y, erkek. [[OZEL|hipertansiyon]] ve [[OZEL|tip 2 diyabet]] öyküsü var. Refakatçi eşi [[KISI|Merve Akgün]], Bornova Vergi Dairesi'nden sevkli geldi.
+pozitif	belge	n02180	[[ADRES|Osmangazi]]'den taşınan [[KISI|Ömer Karaca]] hakkında İzmir Büyükşehir Belediyesi'nden bilgi istenmiştir. [[KISI|Ömer]]'le yapılan görüşme kayıt altına alınmıştır.
+zor_negatif	belge	n02190	Karar No: 2025/5341 — İşlem No 377725749. Tutar 533.688 TL.
+pozitif	belge	n02200	Merhaba,  İzmir Büyükşehir Belediyesi'nin talebi doğrultusunda [[KISI|Zeynep Çetin]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|zeynep.cetin@outlook.com]], sabit hattı [[TELEFON|02324122244]].  İyi çalışmalar.
+pozitif	belge	n02210	[[KISI|Hasan Erdoğan]], 21 yaşında elektrikçi. [[OZEL|tip 2 diyabet]] tanısıyla takip edilmektedir. Doğum tarihi 24 Nisan 1981.
+pozitif	belge	n02220	İyi günler, [[KISI|Şükrü]]'yle konuştum, [[TELEFON|0535 820 66 58]] numarasından arayabilirsin. Adres [[ADRES|Menderes Mahallesi Fevzipaşa Bulvarı No: 134 Daire: 21 Üsküdar/Eskişehir]].
+pozitif	belge	n02230	[[KISI|Derya Kılıç]], 77 yaşında veteriner. [[OZEL|alerjik rinit]] tanısıyla takip edilmektedir. Doğum tarihi 27/11/2000.
+pozitif	belge	n02240	[[KISI|Hatice Kılıç]]'ın [[KART|4114 8642 7639 5443]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02165430388]] numarasını arayınız.
+pozitif	belge	n02250	Bornova Vergi Dairesi'ne gönderilen 10.03.2026 tarihli yazımıza istinaden, [[KISI|Ali Kılıç]]'ın dosyası Bornova Vergi Dairesi'nde incelenmektedir.
+pozitif	belge	n02260	merhaba şu [[KISI|Halil Bey]]'in dosyası bende. yeğeni [[ADRES|Van]]'da yaşıyormuş. numarası [[TELEFON|05523482514]]
+pozitif	belge	n02270	Ödemenin [[KISI|Selim Polat]]'a ait [[IBAN|TR580006104067231885976631]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|spolat@outlook.com]]
+pozitif	belge	n02280	[[KISI|Hanife Korkmaz]] o zamanlar emlak danışmanılık yapıyordu, şimdi [[ADRES|Eskişehir]]'de yaşıyor.
+pozitif	belge	n02290	Sn. [[KISI|Ünal]], 19/04/2026 tarihli başvurunuz [[ADRES|Konak]]'taki şubemize ulaşmıştır. Bilgi için [[TELEFON|03123815799]] numarasını arayabilirsiniz.
+pozitif	belge	n02300	Sayın Hâkimliğinize, muris [[KISI|Pınar Turan]]'ın T.C. kimlik numarası [[TCKN|43342907866]] olup, [[ADRES|Yeni Mah. 7141 Sok. No: 56 Bakırköy/Denizli]]'de ikamet etmektedir.
+pozitif	belge	n02310	İşbu tebligat [[KISI|Selim Aksoy]]'a [[ADRES|Cumhuriyet Bulvarı No: 145 Şahinbey Eskişehir]] adresinde tebliğ edilmiş olup, Ziraat Bankası Alsancak Şubesi'nin 2020/745 sayılı dosyası kapsamındadır.
+pozitif	belge	n02320	[[KISI|Ahmet Aslan]] adına TCKN: [[TCKN|26281927164]] ile kayıt açılmıştır.
+pozitif	belge	n02330	Müvekkilim [[KISI|Hatice Komurcu]], [[ADRES|Cumhuriyet Bulvarı No: 41 Nilüfer Ankara]] adresinde ikamet etmekte olup kendisine [[TELEFON|0505-672-14-31]] numarasından ulaşılabilir.
+pozitif	belge	n02340	Kiraya veren [[KISI|Büşra Kaplan]] (T.C. [[TCKN|87584218878]]) ile kiracı [[KISI|Metin Öztürk]] arasında [[ADRES|Mavişehir Mah. 2514 Sok. No: 56 Çiğli/Bursa]] adresli taşınmaz için sözleşme düzenlenmiştir.
+zor_negatif	belge	n02350	Hasta 80 yaşında erkek. Bilinen [[OZEL|depresyon tedavisi]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+pozitif	belge	n02360	[[KISI|Tolga Ateş]] adına TCKN [[TCKN|83993999650]] ile kayıt açılmıştır.
+zor_negatif	belge	n02370	Fatura No: 2024/8943 — Sipariş Kodu 230253, Stok Kodu 95914, toplam 368.992 TL. Teslim süresi 18 iş günüdür.
+pozitif	belge	n02380	Bornova Vergi Dairesi santral Telefon: [[TELEFON|02243970113]] üzerinden randevu alınmaktadır.
+zor_negatif	belge	n02390	Karar No: 2024/6340 — Barkod 142601461. Tutar 366.085 TL.
+pozitif	belge	n02400	Dosya No: 2024/4781 — Ödeme [[IBAN|TR56 0111 0037 5484 3982 6672 25]] hesabına, toplam 425.533 TL. Sorular için [[EPOSTA|volkankorkmaz93@yandex.com]]
+pozitif	belge	n02410	Sayın Hâkimliğinize, kiraya veren [[KISI|İpek Koç]]'un T.C. kimlik numarası [[TCKN|54689810450]] olup, [[ADRES|Anadolu Caddesi No: 140 Selçuklu Mersin]]'de ikamet etmektedir.
+pozitif	belge	n02420	[[KISI|Tolga Yıldız]]'ın [[KART|4267664200248576]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02126951648]] numarasını arayınız.
+pozitif	belge	n02430	[[KISI|Sultan Çetin]] adına TCKN: [[TCKN|84384228212]] ile kayıt açılmıştır.
+pozitif	belge	n02440	hocam merhaba, şu [[KISI|Burak Bey]]'in dosyası bende. gelini [[ADRES|Samsun]]'da yaşıyormuş. numarası [[TELEFON|+90 533 820 97 52]]
+pozitif	belge	n02450	İzmir 3. Asliye Hukuk Mahkemesi santral  [[TELEFON|0262 301 95 85]]. Hafta içi 09:00-17:00 arası ulaşabilirsiniz.
+pozitif	belge	n02460	Adı Soyadı: [[KISI|Onur Yıldırım]] Doğum Tarihi: 15/07/1981 Meslek: tercüman E-posta: [[EPOSTA|onur.yildirim@hotmail.com]] Telefon: [[TELEFON|+90 552 530 68 81]] Adres: [[ADRES|Fatih Mah. 9492 Sok. No: 53 Çankaya/Adana]]
+pozitif	belge	n02470	Refakatçi kayınbiraderi [[KISI|Sultan Bal]] başvuruda bulundu.
+pozitif	belge	n02480	Yakını kayınbiraderi [[KISI|Tuğçe Özkan]] başvuruda bulundu.
+pozitif	belge	n02490	Konak Belediyesi — Vergi No: [[VKN|0264221176]], Vergi Dairesi: Kepez. Fatura tutarı 587.465 TL, tarih 21 Ekim 2026.
+pozitif	belge	n02500	Ödeme IBAN: [[IBAN|TR800006106653917300898867]] hesabına yapılacaktır. Tutar 859.601 TL.
+pozitif	belge	n02510	Dosya No: 2025/2007 — Ödeme [[IBAN|TR38 0064 0058 0360 5285 7042 51]] hesabına, toplam 712.639 TL. Sorular için [[EPOSTA|ahmeterdogan@ornekfirma.com.tr]]
+pozitif	belge	n02520	60UK2450 plakalı araç [[KISI|Şükrü Doğan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|99576077202]].
+pozitif	belge	n02530	[[KISI|Nurten Aydın]]'ın yeğeni [[KISI|Sevgi Öztürk]], terzi olarak Anadolu Gıda Ltd. Şti. görev yapmaktadır.
+pozitif	belge	n02540	Merhaba,  Ege Lojistik A.Ş. talebi doğrultusunda [[KISI|Hüseyin Aslan]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|haslan@gmail.com]], sabit hattı [[TELEFON|02625747304]].  İyi çalışmalar.
+pozitif	belge	n02550	Merhaba,  Ege Lojistik A.Ş. talebi doğrultusunda [[KISI|Şerife Işık]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|sisik@gmail.com]], sabit hattı [[TELEFON|02123024251]].  İyi çalışmalar.
+pozitif	belge	n02560	Sayın Hâkimliğinize, davacı [[KISI|Gül Çetin]]'in T.C. kimlik numarası [[TCKN|16559375810]] olup, [[ADRES|Talatpaşa Bulvarı No: 130 Mamak Eskişehir]]'de ikamet etmektedir.
+pozitif	belge	n02570	Merhaba,  Konak Belediyesi'nin talebi doğrultusunda [[KISI|Murat Bozkurt]]'un kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|muratbozkurt65@hotmail.com]], sabit hattı [[TELEFON|0262 601 23 23]].  İyi çalışmalar.
+pozitif	belge	n02580	İşbu tebligat [[KISI|Şerife Ünal]]'a [[ADRES|Çamlık Mahallesi Anadolu Caddesi No: 49 Daire: 3 Çiğli/Adana]] adresinde tebliğ edilmiş olup, Bornova Vergi Dairesi'nin 2021/7601 sayılı dosyası kapsamındadır.
+pozitif	belge	n02590	59 LG 8526 plakalı araç [[KISI|Selim Turan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|53625143256]].
+pozitif	belge	n02600	abi kusura bakma dün konuştuğumuz [[KISI|Görkem Bey]]'in dosyası bende. teyzesi [[ADRES|Ankara]]'da yaşıyormuş. numarası [[TELEFON|0543 913 30 56]]
+pozitif	belge	n02610	Ödemenin [[KISI|Pınar Bal]]'a ait [[IBAN|TR060012304903932393842545]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|pbal@outlook.com]]
+pozitif	belge	n02620	[[KISI|Hülya Işık]]'ın [[ADRES|Kepez]]'deki dairesi 20/07/1999 tarihinde yeğeni [[KISI|Mehmet]]'e devredilmiştir.
+pozitif	belge	n02630	TCKN: [[TCKN|81382836166]] | VKN: [[VKN|7002600216]] | IBAN: [[IBAN|TR980012301966314911033883]] | GSM: [[TELEFON|05318708157]]
+pozitif	belge	n02640	Selam, [[KISI|Serkan]]'la konuştum, [[TELEFON|0552 987 42 31]] numarasından arayabilirsin. Adres [[ADRES|Menderes Mahallesi İstiklal Caddesi No: 3 Daire: 22 Üsküdar/Bursa]].
+pozitif	belge	n02650	Hasta 81 y, kadın. [[OZEL|guatr]] ve [[OZEL|çölyak hastalığı]] öyküsü var. Refakatçi damadı [[KISI|Ayşe Yıldız]], Marmara Bilişim A.Ş. sevkli geldi.
+pozitif	belge	n02660	[[KISI|Mustafa Komurcu]] adına TCKN: [[TCKN|33836073788]] ile kayıt açılmıştır.
+pozitif	belge	n02670	[[ADRES|Osmangazi]]'den taşınan [[KISI|Duygu Arslan]] hakkında Anadolu Gıda Ltd. Şti. bilgi istenmiştir. [[KISI|Duygu]]'yla yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n02680	[[KISI|Hanife Erdoğan]], 64 yaşında aşçı. [[OZEL|kronik bronşit]] tanısıyla takip edilmektedir. Doğum tarihi 10/02/1958.
+pozitif	belge	n02690	[[KISI|Mehmet Özdemir]] adına T.C. Kimlik No: [[TCKN|69157109356]] ile kayıt açılmıştır.
+zor_negatif	belge	n02700	Belge No: 2021/5348 — Barkod 692213634. Tutar 829.607 TL.
+pozitif	belge	n02710	Müvekkilimiz [[KISI|Selin Öztürk]], [[ADRES|Şair Eşref Bulvarı No: 140 Üsküdar İzmir]] adresinde ikamet etmekte olup kendisine [[TELEFON|0533-156-75-77]] numarasından ulaşılabilir.
+pozitif	belge	n02720	[[ADRES|Çiğli]]'den taşınan [[KISI|Pınar Çelik]] hakkında Bornova Vergi Dairesi'nden bilgi istenmiştir. [[KISI|Pınar]]'la yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n02730	76 ACU 512 plakalı araç [[KISI|Deniz Sarı]]'ya aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|25818455996]].
+pozitif	belge	n02740	[[KISI|Osman]] şoförymış, eşi de kuaför.
+pozitif	belge	n02750	Merhaba, [[KISI|Kemal]]'la konuştum, [[TELEFON|+90 532 303 30 22]] numarasından arayabilirsin. Adres [[ADRES|Alsancak Mah. 4828 Sok. No: 42 Beşiktaş/Manisa]].
+pozitif	belge	n02760	sanırım [[KISI|Pınar]] mimarlık okumuş, dayısı de emlak danışmanıydi.
+pozitif	belge	n02770	İşbu tebligat [[KISI|Murat Duran]]'a [[ADRES|Bahçelievler Mahallesi Gazi Bulvarı No: 43 Daire: 28 Bakırköy/Ankara]] adresinde tebliğ edilmiş olup, Yılmaz İnşaat Ltd. Şti. 2023/2401 sayılı dosyası kapsamındadır.
+pozitif	belge	n02780	Kart No: [[KART|5877 7717 1235 1928]] | İletişim: [[EPOSTA|zbozkurt@outlook.com]] | Plaka No: 72DUB610
+pozitif	belge	n02790	merhaba dün konuştuğumuz [[KISI|Selim Bey]]'in dosyası bende. gelini [[ADRES|Gaziantep]]'te yaşıyormuş. numarası [[TELEFON|0530-705-72-16]]
+pozitif	belge	n02800	[[KISI|Esra Yıldız]]'ın damadı [[OZEL|depresyon tedavisi]] nedeniyle Ziraat Bankası Alsancak Şubesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Fatih Mah. 6117 Sok. No: 20 Seyhan/Adana]].
+zor_negatif	belge	n02810	Fatura No: 2024/7010 — Sipariş Kodu 354913, Stok Kodu 74968, toplam 429.086 TL. Teslim süresi 17 iş günüdür.
+zor_negatif	belge	n02820	Fatura No: 2025/2554 — Sipariş Kodu 990946, Stok Kodu 77879, toplam 183.238 TL. Teslim süresi 23 iş günüdür.
+pozitif	belge	n02830	TCKN: [[TCKN|48487149218]] | VKN: [[VKN|1673362227]] | IBAN: [[IBAN|TR270006102398951527546857]] | GSM: [[TELEFON|05356685965]]
+pozitif	belge	n02840	hocam merhaba, şu [[KISI|Hüseyin Bey]]'in dosyası bende. eşi [[ADRES|Konya]]'da yaşıyormuş. numarası [[TELEFON|+90 506 478 45 54]]
+pozitif	belge	n02850	Merhaba,  Marmara Bilişim A.Ş. talebi doğrultusunda [[KISI|Hüseyin Bulut]]'un kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|hbulut@sirket.com.tr]], sabit hattı [[TELEFON|0232 878 35 66]].  İyi çalışmalar.
+pozitif	belge	n02860	Ödeme IBAN: [[IBAN|TR780067006172870669169766]] hesabına yapılacaktır. Tutar 699.989 TL.
+pozitif	belge	n02870	Ege Lojistik A.Ş. — VKN: [[VKN|7758829101]], Osmangazi Vergi Dairesi.
+zor_negatif	belge	n02880	Hasta 75 yaşında kadın. Bilinen [[OZEL|osteoporoz]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n02890	davalı, 1987 doğumlu, [[ADRES|Meram]]'da ikamet eden mali müşavir olup [[OZEL|depresyon tedavisi]] nedeniyle rapor almıştır.
+pozitif	belge	n02900	Yılmaz İnşaat Ltd. Şti. gönderilen 27 Eylül 2026 tarihli yazımıza istinaden, [[KISI|Hatice Bozkurt]]'un dosyası İzmir Büyükşehir Belediyesi'nde incelenmektedir.
+pozitif	belge	n02910	56KC1836 plakalı araç [[KISI|Görkem Yavuz]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|89411866924]].
+zor_negatif	belge	n02920	Fatura No: 2026/8879 — Sipariş Kodu 461314, Stok Kodu 66474, toplam 15.851 TL. Teslim süresi 18 iş günüdür.
+pozitif	belge	n02930	sanırım [[KISI|Hanife]] aşçılık okumuş, annesi de teknikerymiş.
+pozitif	belge	n02940	Hasta 23 y, erkek. [[OZEL|osteoporoz]] ve [[OZEL|böbrek yetmezliği]] öyküsü var. Refakatçi kayınbiraderi [[KISI|Şeyma Yılmaz]], Ziraat Bankası Alsancak Şubesi'nden sevkli geldi.
+pozitif	belge	n02950	Tepecik Eğitim ve Araştırma Hastanesi santral İş Tel: [[TELEFON|02126453197]]. Hafta içi 09:00-17:00 arası ulaşabilirsiniz.
+pozitif	belge	n02960	İyi günler, [[KISI|Ahmet]]'le konuştum, [[TELEFON|0506-180-44-40]] numarasından arayabilirsin. Adres [[ADRES|Güzelyalı Mah. 6409 Sok. No: 83 Yıldırım/Aydın]].
+pozitif	belge	n02970	[[KISI|Ceren Güneş]] — iş hattı [[TELEFON|0224 899 78 44]], cep [[TELEFON|+90 530 314 28 45]].
+pozitif	belge	n02980	Kredi Kartı: [[KART|5292 1462 1662 7965]] | E-posta: [[EPOSTA|ykoc@ornekfirma.com.tr]] | Plaka: 23JZU252
+pozitif	belge	n02990	Sayın Hâkimliğinize, davalı [[KISI|Hasan Tekin]]'in T.C. kimlik numarası [[TCKN|90822800414]] olup, [[ADRES|Menderes Mahallesi Mithatpaşa Caddesi No: 147 Daire: 12 Maltepe/Van]]'da ikamet etmektedir.
+pozitif	belge	n03000	[[KISI|Barış]] terziymış, dayısı de muhasebeciydi.
+pozitif	belge	n03010	hocam merhaba, geçen gün bahsettiğim [[KISI|İbrahim Bey]]'in dosyası bende. gelini [[ADRES|Antalya]]'da yaşıyormuş. numarası [[TELEFON|+90 551 950 63 53]]
+pozitif	belge	n03020	Ödeme IBAN [[IBAN|TR90 0012 3092 8110 2006 9586 89]] hesabına yapılacaktır. Tutar 848.977 TL.
+pozitif	belge	n03030	[[KISI|Uğur]] öğretmenlık okumuş, kuzeni de mimarymiş.
+pozitif	belge	n03040	[[KISI|Nazlı Çetin]]'in eşi [[KISI|Hüseyin Özkan]], şoför olarak Demir Otomotiv A.Ş. görev yapmaktadır.
+pozitif	belge	n03050	Kiraya veren [[KISI|Erdem Aslan]] (T.C. [[TCKN|19211000532]]) ile kiracı [[KISI|Mustafa Yıldız]] arasında [[ADRES|Bahçelievler Mah. 1799 Sok. No: 86 Şahinbey/Manisa]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n03060	Sn. [[KISI|Barış Aslan]], 27 Kasım 2026 tarihli başvurunuz [[ADRES|Kepez]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|03323219938]] numarasını arayabilirsiniz.
+pozitif	belge	n03070	TCKN: [[TCKN|43912045042]] | VKN: [[VKN|6597721517]] | IBAN: [[IBAN|TR570046005375549197025322]] | GSM: [[TELEFON|05301794755]]
+pozitif	belge	n03080	Ege Lojistik A.Ş. — Vergi Kimlik No: [[VKN|3200969139]], Maltepe Vergi Dairesi.
+pozitif	belge	n03090	Yakını damadı [[KISI|Uğur Aksoy]] evrakı teslim aldı.
+pozitif	belge	n03100	başvurucu, 1952 doğumlu, [[ADRES|Osmangazi]]'de ikamet eden psikolog olup [[OZEL|alerjik rinit]] nedeniyle rapor almıştır.
+pozitif	belge	n03110	Ödeme Hesap No [[IBAN|TR780015007295983641878354]] hesabına yapılacaktır. Tutar 183.008 TL.
+pozitif	belge	n03120	Dosya No: 2024/8509 — Ödeme [[IBAN|TR79 0015 0079 3639 6874 0616 43]] hesabına, toplam 798.094 TL. Sorular için [[EPOSTA|kemalduran1@yandex.com]]
+pozitif	belge	n03130	Bay [[KISI|Hatice Ünal]], 27/10/2026 tarihli başvurunuz [[ADRES|Selçuklu]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|02164877572]] numarasını arayabilirsiniz.
+pozitif	belge	n03140	[[KISI|Şükrü Erdoğan]]'ın teyzesi [[KISI|Tolga Arslan]], mali müşavir olarak Tepecik Eğitim ve Araştırma Hastanesi'nde görev yapmaktadır.
+pozitif	belge	n03150	duyduğuma göre [[KISI|Aslı]] tercümanymış, kayınvalidesi de avukatydi.
+pozitif	belge	n03160	Müvekkilim [[KISI|Pınar Güneş]], [[ADRES|Bahçelievler Mahallesi İstiklal Caddesi No: 91 Daire: 27 Çiğli/Aydın]] adresinde ikamet etmekte olup kendisine [[TELEFON|05057225463]] numarasından ulaşılabilir.
+pozitif	belge	n03170	[[KISI|Ahmet Öztürk]]'ün [[KART|4590 6780 4352 0619]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0262 680 17 54]] numarasını arayınız.
+pozitif	belge	n03180	Marmara Bilişim A.Ş. gönderilen 21/12/2026 tarihli yazımıza istinaden, [[KISI|Selim Karaca]]'nın dosyası İzmir 3. Asliye Hukuk Mahkemesi'nde incelenmektedir.
+pozitif	belge	n03190	Ödeme Hesap No [[IBAN|TR08 0010 0089 6654 1648 2226 55]] hesabına yapılacaktır. Tutar 394.059 TL.
+pozitif	belge	n03200	Yılmaz İnşaat Ltd. Şti. gönderilen 15 Kasım 2026 tarihli yazımıza istinaden, [[KISI|Erdem Güneş]]'in dosyası Karşıyaka Devlet Hastanesi'nde incelenmektedir.
+pozitif	belge	n03210	[[KISI|Şeyma Arslan]] adına T.C. Kimlik No: [[TCKN|97188337950]] ile kayıt açılmıştır.
+zor_negatif	belge	n03220	Hasta 21 yaşında kadın. Bilinen [[OZEL|epilepsi]] öyküsü mevcut. Poliklinik başvurusu olarak değerlendirildi.
+pozitif	belge	n03230	İşbu tebligat [[KISI|Elif Korkmaz]]'a [[ADRES|Güzelyalı Mah. 9331 Sok. No: 66 Etimesgut/Kayseri]] adresinde tebliğ edilmiş olup, Ege Üniversitesi'nin 2020/6362 sayılı dosyası kapsamındadır.
+pozitif	belge	n03240	Hasta 87 y, erkek. [[OZEL|epilepsi]] ve [[OZEL|osteoporoz]] öyküsü var. Refakatçi annesi [[KISI|Zeynep Bozkurt]], Demir Otomotiv A.Ş. sevkli geldi.
+pozitif	belge	n03250	Ödemenin [[KISI|Merve Sarı]]'ya ait [[IBAN|TR950067007574451425248913]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|merve.sari@ornekfirma.com.tr]]
+pozitif	belge	n03260	Vekil torunu [[KISI|Hasan Akgün]] evrakı teslim aldı.
+pozitif	belge	n03270	[[KISI|Gül Kaya]] eskiden gazetecilık yapıyordu, şimdi [[ADRES|Trabzon]]'da yaşıyor.
+pozitif	belge	n03280	TCKN: [[TCKN|96058846196]] | VKN: [[VKN|1169242651]] | IBAN: [[IBAN|TR800015000633806223338747]] | GSM: [[TELEFON|+90 530 837 77 47]]
+pozitif	belge	n03290	Kiraya veren [[KISI|Yasemin Kurt]] (T.C. [[TCKN|80230425194]]) ile kiracı [[KISI|Yasemin Kara]] arasında [[ADRES|Yeşilyurt Mah. 3426 Sok. No: 69 Bornova/Konya]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n03300	İşbu tebligat [[KISI|Merve Komurcu]]'ya [[ADRES|Barbaros Mahallesi Talatpaşa Bulvarı No: 169 Daire: 1 Gaziemir/İzmir]] adresinde tebliğ edilmiş olup, Karşıyaka Devlet Hastanesi'nin 2026/9374 sayılı dosyası kapsamındadır.
+pozitif	belge	n03310	Kiraya veren [[KISI|Nazlı Kurt]] (T.C. [[TCKN|44695220350]]) ile kiracı [[KISI|Gül Kılıç]] arasında [[ADRES|Mithatpaşa Caddesi No: 9 Şehitkamil Eskişehir]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n03320	Kiraya veren [[KISI|Yusuf Şahin]] (T.C. [[TCKN|19312123888]]) ile kiracı [[KISI|Hüseyin Özdemir]] arasında [[ADRES|Şair Eşref Bulvarı No: 92 Keçiören İzmir]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n03330	Yılmaz İnşaat Ltd. Şti. gönderilen 03/12/2026 tarihli yazımıza istinaden, [[KISI|Serkan Akgün]]'ün dosyası Ege Lojistik A.Ş. incelenmektedir.
+zor_negatif	belge	n03340	Fatura No: 2025/1305 — Sipariş Kodu 465309, Stok Kodu 50444, toplam 364.749 TL. Teslim süresi 28 iş günüdür.
+pozitif	belge	n03350	hocam merhaba, dün konuştuğumuz [[KISI|Emine Hanım]]'ın dosyası bende. damadı [[ADRES|Mersin]]'de yaşıyormuş. numarası [[TELEFON|05438965415]]
+pozitif	belge	n03360	Marmara Bilişim A.Ş. santral İş Tel: [[TELEFON|0322 847 10 86]] üzerinden randevu alınmaktadır.
+pozitif	belge	n03370	Sayın Hâkimliğinize, hastam [[KISI|Ramazan Korkmaz]]'ın T.C. kimlik numarası [[TCKN|13898502174]] olup, [[ADRES|Bostanlı Mahallesi Anadolu Caddesi No: 170 Daire: 10 Osmangazi/Konya]]'da ikamet etmektedir.
+pozitif	belge	n03380	Bayan [[KISI|Duran]], 23.01.2026 tarihli başvurunuz [[ADRES|Ataşehir]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0232 314 36 31]] numarasını arayabilirsiniz.
+zor_negatif	belge	n03390	Dosya no 2021/898, karar sayısı 24069, toplam tutar 2.396.140 TL olarak belirlenmiştir. Sipariş kodu 81447348458 üzerinden takip edilebilir.
+pozitif	belge	n03400	Fatura No: 2025/8060 — Ödeme [[IBAN|TR06 0062 0009 1344 5878 5300 79]] hesabına, toplam 762.489 TL. Sorular için [[EPOSTA|fatihtekin14@hotmail.com]]
+pozitif	belge	n03410	[[KISI|Nurten Özdemir]]'in [[ADRES|Muratpaşa]]'daki dairesi 20.02.1959 tarihinde teyzesi [[KISI|Melis]]'e devredilmiştir.
+zor_negatif	belge	n03420	Dosya no 2024/502, karar sayısı 51904, toplam tutar 4.277.326 TL olarak belirlenmiştir. Sipariş kodu 17991467769 üzerinden takip edilebilir.
+pozitif	belge	n03430	Ege Üniversitesi santral Tel: [[TELEFON|02426793352]]. Hafta içi 09:00-17:00 arası ulaşabilirsiniz.
+pozitif	belge	n03440	[[KISI|İpek Çelik]]'in [[KART|5868404339174991]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0224 887 84 26]] numarasını arayınız.
+zor_negatif	belge	n03450	Dosya No: 2024/7330 — İşlem No 660205060. Tutar 259.043 TL.
+pozitif	belge	n03460	Karşıyaka Devlet Hastanesi santral İş Tel: [[TELEFON|0322 784 27 29]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n03470	12TB2707 plakalı araç [[KISI|Yusuf Güneş]]'e aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|39521823508]].
+pozitif	belge	n03480	Adı Soyadı: [[KISI|Onur Sarı]] Doğum Tarihi: 09/06/1957 Meslek: aşçı E-posta: [[EPOSTA|onursari@gmail.com]] Telefon: [[TELEFON|+90 535 292 45 31]] Adres: [[ADRES|Menderes Mah. 4374 Sok. No: 49 Gaziemir/Erzurum]]
+zor_negatif	belge	n03490	Belge No: 2025/1053 — Referans 800721182. Tutar 592.208 TL.
+pozitif	belge	n03500	46TMD76 plakalı araç [[KISI|Deniz Kılıç]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|18386081230]].
+pozitif	belge	n03510	[[KISI|Selim Ünal]]'ın gelini [[KISI|Serkan Kılıç]], elektrikçi olarak Ege Üniversitesi'nde görev yapmaktadır.
+pozitif	belge	n03520	[[KISI|Elif]] fizyoterapist olmuş, gelini de mühendis.
+pozitif	belge	n03530	Dokuz Eylül Üniversitesi — Vergi No: [[VKN|6242172058]], Vergi Dairesi: Meram. Fatura tutarı 143.083 TL, tarih 01.06.2026.
+pozitif	belge	n03540	merhaba dün konuştuğumuz [[KISI|Hanife Hanım]]'ın dosyası bende. dayısı [[ADRES|Eskişehir]]'de yaşıyormuş. numarası [[TELEFON|05064797860]]
+pozitif	belge	n03550	Sayın Hâkimliğinize, başvurucu [[KISI|Aslı Erdoğan]]'ın T.C. kimlik numarası [[TCKN|59376546230]] olup, [[ADRES|Fevzipaşa Bulvarı No: 149 Yıldırım Ankara]]'da ikamet etmektedir.
+pozitif	belge	n03560	Hasta 83 y, erkek. [[OZEL|astım]] ve [[OZEL|işitme kaybı]] öyküsü var. Refakatçi kayınvalidesi [[KISI|Şükrü Özkan]], Bornova Vergi Dairesi'nden sevkli geldi.
+pozitif	belge	n03570	Sn. [[KISI|Merve Bozkurt]], 26/12/2026 tarihli başvurunuz [[ADRES|Osmangazi]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0242 732 18 87]] numarasını arayabilirsiniz.
+zor_negatif	belge	n03580	Dosya no 2026/4834, karar sayısı 76168, toplam tutar 1.638.494 TL olarak belirlenmiştir. Sipariş kodu 44956854025 üzerinden takip edilebilir.
+pozitif	belge	n03590	Hasta 73 y, kadın. [[OZEL|bel fıtığı]] ve [[OZEL|işitme kaybı]] öyküsü var. Refakatçi eşi [[KISI|Nazlı Polat]], Ege Üniversitesi'nden sevkli geldi.
+pozitif	belge	n03600	[[KISI|Cem Işık]]'ın annesi [[OZEL|migren]] nedeniyle Konak Belediyesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Yeni Mah. 5662 Sok. No: 20 Şahinbey/Adana]].
+pozitif	belge	n03610	Hasta 54 y, kadın. [[OZEL|migren]] ve [[OZEL|migren]] öyküsü var. Refakatçi annesi [[KISI|Ceren Doğan]], Tepecik Eğitim ve Araştırma Hastanesi'nden sevkli geldi.
+pozitif	belge	n03620	Kaya Tekstil San. Tic. Ltd. Şti. — Vergi No: [[VKN|7123664947]], Vergi Dairesi: Karşıyaka. Fatura tutarı 186.564 TL, tarih 03.04.2026.
+pozitif	belge	n03630	[[KISI|Derya Aydın]]'ın [[KART|5980198314600953]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0332 412 33 56]] numarasını arayınız.
+pozitif	belge	n03640	Yılmaz İnşaat Ltd. Şti. — VKN [[VKN|1681730492]], Osmangazi Vergi Dairesi.
+pozitif	belge	n03650	Hasta 26 y, erkek. [[OZEL|kalp yetmezliği]] ve [[OZEL|kronik bronşit]] öyküsü var. Refakatçi kızı [[KISI|Gül Doğan]], Yılmaz İnşaat Ltd. Şti. sevkli geldi.
+pozitif	belge	n03660	Müvekkilimiz [[KISI|Pınar Güneş]], [[ADRES|Fevzipaşa Bulvarı No: 177 Seyhan Konya]] adresinde ikamet etmekte olup kendisine [[TELEFON|0532-413-25-82]] numarasından ulaşılabilir.
+pozitif	belge	n03670	[[KISI|Duygu Kılıç]]'ın [[ADRES|Nilüfer]]'deki dairesi 06.04.1946 tarihinde amcası [[KISI|Deniz]]'e devredilmiştir.
+pozitif	belge	n03680	[[KISI|Emre Şahin]] — iş hattı [[TELEFON|02626937287]], cep [[TELEFON|05338765185]].
+pozitif	belge	n03690	Vekil eşi [[KISI|Barış Yavuz]] evrakı teslim aldı.
+pozitif	belge	n03700	Sn. [[KISI|Kurt]], 17.02.2026 tarihli başvurunuz [[ADRES|Bayraklı]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|02127324606]] numarasını arayabilirsiniz.
+pozitif	belge	n03710	[[KISI|Ramazan Kaplan]] adına T.C. No [[TCKN|65741635614]] ile kayıt açılmıştır.
+pozitif	belge	n03720	alacaklı, 1970 doğumlu, [[ADRES|Kepez]]'de ikamet eden öğretmen olup [[OZEL|ülser]] nedeniyle rapor almıştır.
+pozitif	belge	n03730	[[KISI|Onur Aksoy]] o zamanlar gazetecilık yapıyordu, şimdi [[ADRES|Bursa]]'da yaşıyor.
+pozitif	belge	n03740	Refakatçi kuzeni [[KISI|Metin Yıldırım]] evrakı teslim aldı.
+pozitif	belge	n03750	TCKN: [[TCKN|65112058042]] | VKN: [[VKN|6498233133]] | IBAN: [[IBAN|TR420032005074076107302900]] | GSM: [[TELEFON|0506 303 58 27]]
+pozitif	belge	n03760	Sayın Hâkimliğinize, müvekkilimiz [[KISI|Şükrü Polat]]'ın T.C. kimlik numarası [[TCKN|27086842546]] olup, [[ADRES|Cumhuriyet Mah. 2458 Sok. No: 81 Çiğli/Manisa]]'da ikamet etmektedir.
+pozitif	belge	n03770	Sayın Hâkimliğinize, tanık [[KISI|Onur Kara]]'nın T.C. kimlik numarası [[TCKN|48667432000]] olup, [[ADRES|Gazi Bulvarı No: 75 Şişli Manisa]]'da ikamet etmektedir.
+pozitif	belge	n03780	[[KISI|Özlem Şahin]]'in [[ADRES|Çiğli]]'deki dairesi 22 Ocak 1970 tarihinde kızı [[KISI|Yasemin]]'e devredilmiştir.
+pozitif	belge	n03790	davacı, 1961 doğumlu, [[ADRES|Ataşehir]]'de ikamet eden doktor olup [[OZEL|migren]] nedeniyle rapor almıştır.
+pozitif	belge	n03800	Adı Soyadı: [[KISI|Şeyma Karaca]] Doğum Tarihi: 19/02/1978 Meslek: mali müşavir E-posta: [[EPOSTA|seymakaraca13@outlook.com]] Telefon: [[TELEFON|0533 765 17 81]] Adres: [[ADRES|Mavişehir Mah. 2140 Sok. No: 32 Çankaya/Gaziantep]]
+pozitif	belge	n03810	İşbu tebligat [[KISI|Meryem Işık]]'a [[ADRES|Alsancak Mahallesi Anadolu Caddesi No: 187 Daire: 13 Şehitkamil/Van]] adresinde tebliğ edilmiş olup, Konak Belediyesi'nin 2022/8630 sayılı dosyası kapsamındadır.
+pozitif	belge	n03820	[[KISI|Zeynep Yavuz]]'un abisi [[KISI|Zeynep Karaca]], kuaför olarak Kaya Tekstil San. Tic. Ltd. Şti. görev yapmaktadır.
+pozitif	belge	n03830	TCKN: [[TCKN|33723548016]] | VKN: [[VKN|0678418615]] | IBAN: [[IBAN|TR630015008615415499847119]] | GSM: [[TELEFON|+90 505 192 40 81]]
+pozitif	belge	n03840	Merhaba,  Kaya Tekstil San. Tic. Ltd. Şti. talebi doğrultusunda [[KISI|Murat Arslan]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|marslan@outlook.com]], sabit hattı [[TELEFON|02625710814]].  İyi çalışmalar.
+pozitif	belge	n03850	Fatura No: 2026/7921 — Ödeme [[IBAN|TR08 0064 0005 3622 1534 6264 38]] hesabına, toplam 628.573 TL. Sorular için [[EPOSTA|dozturk@gmail.com]]
+pozitif	belge	n03860	[[KISI|Emre Aydın]]'ın [[ADRES|Kadıköy]]'deki dairesi 05/04/1990 tarihinde teyzesi [[KISI|Ece]]'ye devredilmiştir.
+pozitif	belge	n03870	Marmara Bilişim A.Ş. — Vergi No: [[VKN|3375254862]], Vergi Dairesi: Mamak. Fatura tutarı 448.145 TL, tarih 09.12.2026.
+pozitif	belge	n03880	Dosya No: 2026/5744 — Ödeme [[IBAN|TR61 0046 0038 1792 0882 7703 44]] hesabına, toplam 692.449 TL. Sorular için [[EPOSTA|hasandogan@outlook.com]]
+pozitif	belge	n03890	Bornova Vergi Dairesi santral  [[TELEFON|0332 281 46 44]] üzerinden randevu alınmaktadır.
+pozitif	belge	n03900	[[KISI|Büşra Şimşek]]'in gelini [[KISI|Ali Bozkurt]], eczacı olarak Ege Lojistik A.Ş. görev yapmaktadır.
+pozitif	belge	n03910	[[KISI|Onur Kaya]]'nın [[ADRES|Üsküdar]]'daki dairesi 10 Aralık 1977 tarihinde yeğeni [[KISI|Fatih]]'e devredilmiştir.
+pozitif	belge	n03920	[[KISI|Selin Çetin]]'in [[KART|5052586603642905]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0212 250 27 16]] numarasını arayınız.
+pozitif	belge	n03930	Vekil kızı [[KISI|Derya Aydın]] evrakı teslim aldı.
+pozitif	belge	n03940	Belge No: 2025/4510 — Ödeme [[IBAN|TR05 0067 0038 8794 1632 6788 02]] hesabına, toplam 140.074 TL. Sorular için [[EPOSTA|gorkem.cetin@sirket.com.tr]]
+pozitif	belge	n03950	TCKN: [[TCKN|91112607850]] | VKN: [[VKN|0619472717]] | IBAN: [[IBAN|TR720046000871051688027529]] | GSM: [[TELEFON|05529618337]]
+pozitif	belge	n03960	[[KISI|Uğur Erdoğan]] uzun yıllar yazılım geliştirici olarak çalışıyormuş, şimdi [[ADRES|Aydın]]'da yaşıyor.
+zor_negatif	belge	n03970	Dosya no 2021/5768, karar sayısı 73174, toplam tutar 3.429.509 TL olarak belirlenmiştir. Sipariş kodu 14615803809 üzerinden takip edilebilir.
+pozitif	belge	n03980	[[KISI|Serkan Kara]] adına TCKN [[TCKN|66874903496]] ile kayıt açılmıştır.
+pozitif	belge	n03990	Fatura No: 2025/3016 — Ödeme [[IBAN|TR30 0006 1071 7471 4358 2227 51]] hesabına, toplam 480.901 TL. Sorular için [[EPOSTA|rsari@hotmail.com]]
+pozitif	belge	n04000	selam, geçen gün bahsettiğim [[KISI|Tolga Bey]]'in dosyası bende. torunu [[ADRES|Gaziantep]]'te yaşıyormuş. numarası [[TELEFON|0506 814 80 13]]
+pozitif	belge	n04010	[[KISI|Zeynep Kılıç]], 48 yaşında fizyoterapist. [[OZEL|kalp yetmezliği]] tanısıyla takip edilmektedir. Doğum tarihi 16/08/1950.
+pozitif	belge	n04020	20 GY 1536 plakalı araç [[KISI|Ece Kara]]'ya aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|93802757494]].
+pozitif	belge	n04030	Adı Soyadı: [[KISI|Şeyma Şahin]] Doğum Tarihi: 17.08.1994 Meslek: mühendis E-posta: [[EPOSTA|seymasahin@ornekfirma.com.tr]] Telefon: [[TELEFON|0530-945-76-42]] Adres: [[ADRES|Fevzipaşa Bulvarı No: 155 Etimesgut Trabzon]]
+pozitif	belge	n04040	Ödemenin [[KISI|Nazlı Yavuz]]'a ait [[IBAN|TR370010008336661933137583]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|nyavuz@outlook.com]]
+pozitif	belge	n04050	Konak Belediyesi'ne gönderilen 20/05/2026 tarihli yazımıza istinaden, [[KISI|Kaan Yavuz]]'un dosyası İzmir 3. Asliye Hukuk Mahkemesi'nde incelenmektedir.
+pozitif	belge	n04060	Kiraya veren [[KISI|Metin Yıldız]] (T.C. [[TCKN|90623778844]]) ile kiracı [[KISI|Halil Işık]] arasında [[ADRES|İnönü Caddesi No: 58 Bakırköy Denizli]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n04070	Adı Soyadı: [[KISI|Murat Duran]] Doğum Tarihi: 17.04.1948 Meslek: avukat E-posta: [[EPOSTA|muratduran@outlook.com]] Telefon: [[TELEFON|+90 543 220 31 60]] Adres: [[ADRES|Gazi Bulvarı No: 132 Ataşehir Bursa]]
+pozitif	belge	n04080	Kiraya veren [[KISI|Kaan Sarı]] (T.C. [[TCKN|76074163958]]) ile kiracı [[KISI|Kemal Şahin]] arasında [[ADRES|Yeni Mah. 4976 Sok. No: 44 Çankaya/Adana]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n04090	[[KISI|Elif Ünal]] — iş hattı [[TELEFON|02327487112]], cep [[TELEFON|+90 533 738 96 81]].
+pozitif	belge	n04100	[[KISI|Görkem Ateş]], 29 yaşında tekniker. [[OZEL|işitme kaybı]] tanısıyla takip edilmektedir. Doğum tarihi 20/04/2004.
+pozitif	belge	n04110	müvekkilim, 1980 doğumlu, [[ADRES|Gaziemir]]'de ikamet eden doktor olup [[OZEL|depresyon tedavisi]] nedeniyle rapor almıştır.
+pozitif	belge	n04120	Ödeme IBAN: [[IBAN|TR40 0046 0074 2562 2308 5591 10]] hesabına yapılacaktır. Tutar 469.416 TL.
+pozitif	belge	n04130	İşbu tebligat [[KISI|Ramazan Şahin]]'e [[ADRES|Cumhuriyet Mahallesi İstiklal Caddesi No: 55 Daire: 27 Keçiören/Denizli]] adresinde tebliğ edilmiş olup, Kaya Tekstil San. Tic. Ltd. Şti. 2021/7710 sayılı dosyası kapsamındadır.
+pozitif	belge	n04140	Ödemenin [[KISI|Tolga Yavuz]]'a ait [[IBAN|TR140015002412547311847854]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|tolgayavuz@outlook.com]]
+pozitif	belge	n04150	[[KISI|Duygu Bozkurt]]'un baldızı [[OZEL|hipertansiyon]] nedeniyle Marmara Bilişim A.Ş. tedavi görmektedir. İkamet adresi [[ADRES|İnönü Mahallesi Talatpaşa Bulvarı No: 93 Daire: 7 Beşiktaş/Malatya]].
+pozitif	belge	n04160	Merhaba,  Marmara Bilişim A.Ş. talebi doğrultusunda [[KISI|İpek Çelik]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|ipekcelik35@gmail.com]], sabit hattı [[TELEFON|0224 589 19 31]].  İyi çalışmalar.
+pozitif	belge	n04170	Adı Soyadı: [[KISI|Esra Şahin]] Doğum Tarihi: 01.11.2003 Meslek: gazeteci E-posta: [[EPOSTA|esahin@hotmail.com]] Telefon: [[TELEFON|+90 532 170 33 92]] Adres: [[ADRES|Atatürk Mah. 6992 Sok. No: 4 Keçiören/İstanbul]]
+pozitif	belge	n04180	hocam merhaba, şu [[KISI|Halil Bey]]'in dosyası bende. kardeşi [[ADRES|Manisa]]'da yaşıyormuş. numarası [[TELEFON|0531-540-55-73]]
+zor_negatif	belge	n04190	Dosya no 2020/3665, karar sayısı 25651, toplam tutar 4.402.124 TL olarak belirlenmiştir. Sipariş kodu 25976255612 üzerinden takip edilebilir.
+pozitif	belge	n04200	Konak Belediyesi santral Sabit Hat: [[TELEFON|0262 893 63 19]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n04210	Kredi Kartı: [[KART|5197491320840716]] | Mail: [[EPOSTA|serife.bozkurt@sirket.com.tr]] | Plaka No: 06RUY72
+pozitif	belge	n04220	[[ADRES|Yenimahalle]]'den taşınan [[KISI|İpek Çetin]] hakkında İzmir Büyükşehir Belediyesi'nden bilgi istenmiştir. [[KISI|İpek]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n04230	merhaba şu [[KISI|Uğur Bey]]'in dosyası bende. oğlu [[ADRES|Ankara]]'da yaşıyormuş. numarası [[TELEFON|0505 324 62 13]]
+pozitif	belge	n04240	[[ADRES|Karşıyaka]]'dan taşınan [[KISI|Recep Sarı]] hakkında Ziraat Bankası Alsancak Şubesi'nden bilgi istenmiştir. [[KISI|Recep]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n04250	Merhaba,  Karşıyaka Devlet Hastanesi'nin talebi doğrultusunda [[KISI|Derya Arslan]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|deryaarslan67@yandex.com]], sabit hattı [[TELEFON|02327413856]].  İyi çalışmalar.
+pozitif	belge	n04260	Hasta 24 y, erkek. [[OZEL|böbrek yetmezliği]] ve [[OZEL|anemi]] öyküsü var. Refakatçi babası [[KISI|Ramazan Özdemir]], Yılmaz İnşaat Ltd. Şti. sevkli geldi.
+pozitif	belge	n04270	Hasta 71 y, erkek. [[OZEL|katarakt]] ve [[OZEL|astım]] öyküsü var. Refakatçi kuzeni [[KISI|Ece Kara]], Kaya Tekstil San. Tic. Ltd. Şti. sevkli geldi.
+zor_negatif	belge	n04280	Fatura No: 2020/4750 — Referans 232110091. Tutar 233.884 TL.
+pozitif	belge	n04290	Merhaba, [[KISI|Fatih]]'le konuştum, [[TELEFON|+90 552 487 53 86]] numarasından arayabilirsin. Adres [[ADRES|Alsancak Mahallesi Anadolu Caddesi No: 47 Daire: 25 Seyhan/Trabzon]].
+pozitif	belge	n04300	[[KISI|Ceren Komurcu]], 62 yaşında mali müşavir. [[OZEL|ülser]] tanısıyla takip edilmektedir. Doğum tarihi 5 Kasım 2006.
+pozitif	belge	n04310	İzmir 3. Asliye Hukuk Mahkemesi — VKN: [[VKN|3236455699]], Şişli Vergi Dairesi.
+pozitif	belge	n04320	Adı Soyadı: [[KISI|Büşra Kara]] Doğum Tarihi: 05/03/1954 Meslek: eczacı E-posta: [[EPOSTA|bkara@gmail.com]] Telefon: [[TELEFON|0541-944-53-73]] Adres: [[ADRES|Fatih Mah. 7862 Sok. No: 3 Bakırköy/Kocaeli]]
+pozitif	belge	n04330	[[KISI|Nurten Aksoy]]'un [[KART|5783 2192 4249 0223]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0322 488 26 30]] numarasını arayınız.
+pozitif	belge	n04340	Müvekkilimiz [[KISI|Hanife Ateş]], [[ADRES|Anadolu Caddesi No: 91 Şişli Gaziantep]] adresinde ikamet etmekte olup kendisine [[TELEFON|0536-512-74-15]] numarasından ulaşılabilir.
+pozitif	belge	n04350	Ege Üniversitesi'ne gönderilen 03.02.2026 tarihli yazımıza istinaden, [[KISI|Melis Özkan]]'ın dosyası Marmara Bilişim A.Ş. incelenmektedir.
+pozitif	belge	n04360	Sayın [[KISI|Emre Kara]], 06/07/2026 tarihli başvurunuz [[ADRES|Buca]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|0322 392 73 67]] numarasını arayabilirsiniz.
+pozitif	belge	n04370	[[ADRES|Konak]]'tan taşınan [[KISI|Kaan Tekin]] hakkında Bornova Vergi Dairesi'nden bilgi istenmiştir. [[KISI|Kaan]]'la yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n04380	Yakını oğlu [[KISI|Büşra Kılıç]] başvuruda bulundu.
+pozitif	belge	n04390	Hasta 88 y, kadın. [[OZEL|migren]] ve [[OZEL|katarakt]] öyküsü var. Refakatçi teyzesi [[KISI|Gamze Çetin]], Demir Otomotiv A.Ş. sevkli geldi.
+pozitif	belge	n04400	Anadolu Gıda Ltd. Şti. — Vergi No [[VKN|4826528664]], Selçuklu Vergi Dairesi.
+pozitif	belge	n04410	Kiraya veren [[KISI|Cem Koç]] (T.C. [[TCKN|30243707084]]) ile kiracı [[KISI|Serkan Özdemir]] arasında [[ADRES|İnönü Mahallesi Cumhuriyet Bulvarı No: 196 Daire: 11 Karşıyaka/Mersin]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n04420	İzmir Büyükşehir Belediyesi — Vergi No: [[VKN|2296997246]], Vergi Dairesi: Üsküdar. Fatura tutarı 367.438 TL, tarih 23.01.2026.
+pozitif	belge	n04430	Kart Numarası: [[KART|4449 1402 1787 3095]] | E-posta: [[EPOSTA|ysari@ornekfirma.com.tr]] | Plaka No: 03BM6153
+pozitif	belge	n04440	TCKN: [[TCKN|32407028332]] | VKN: [[VKN|3271897167]] | IBAN: [[IBAN|TR760015007274182255932034]] | GSM: [[TELEFON|0530 464 71 44]]
+zor_negatif	belge	n04450	Hasta 51 yaşında erkek. Bilinen [[OZEL|çölyak hastalığı]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+pozitif	belge	n04460	[[KISI|Yasemin Şahin]] — iş hattı [[TELEFON|0212 489 18 12]], cep [[TELEFON|0532-326-13-46]].
+zor_negatif	belge	n04470	Dosya No: 2023/4145 — Barkod 826972128. Tutar 742.163 TL.
+pozitif	belge	n04480	Karşıyaka Devlet Hastanesi — Vergi No [[VKN|1690170094]], Üsküdar Vergi Dairesi.
+pozitif	belge	n04490	Kiraya veren [[KISI|Erdem Aslan]] (T.C. [[TCKN|76059100008]]) ile kiracı [[KISI|Selin Kaya]] arasında [[ADRES|İnönü Mah. 6353 Sok. No: 58 Beşiktaş/Konya]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n04500	[[KISI|Gül Tekin]] — iş hattı [[TELEFON|0242 801 78 72]], cep [[TELEFON|0541-604-38-48]].
+pozitif	belge	n04510	[[ADRES|Kepez]]'den taşınan [[KISI|Hüseyin Yılmaz]] hakkında İzmir Büyükşehir Belediyesi'nden bilgi istenmiştir. [[KISI|Hüseyin]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n04520	İşbu tebligat [[KISI|Deniz Demir]]'e [[ADRES|Yeni Mahallesi Gazi Bulvarı No: 113 Daire: 6 Nilüfer/Denizli]] adresinde tebliğ edilmiş olup, Marmara Bilişim A.Ş. 2026/2386 sayılı dosyası kapsamındadır.
+pozitif	belge	n04530	[[KISI|İpek Korkmaz]]'ın amcası [[OZEL|ülser]] nedeniyle Ege Üniversitesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Alsancak Mah. 6903 Sok. No: 44 Meram/Eskişehir]].
+pozitif	belge	n04540	İyi günler, [[KISI|Özlem]]'le konuştum, [[TELEFON|0543-218-72-69]] numarasından arayabilirsin. Adres [[ADRES|Hatay Mahallesi Cumhuriyet Bulvarı No: 113 Daire: 23 Şişli/Antalya]].
+pozitif	belge	n04550	[[KISI|Fatih Çelik]]'in [[ADRES|Bayraklı]]'daki dairesi 22 Nisan 2005 tarihinde halası [[KISI|Aslı]]'ya devredilmiştir.
+zor_negatif	belge	n04560	Fatura No: 2024/6377 — Sipariş Kodu 849637, Stok Kodu 47762, toplam 311.184 TL. Teslim süresi 23 iş günüdür.
+pozitif	belge	n04570	Marmara Bilişim A.Ş. santral  [[TELEFON|0224 651 36 86]] üzerinden randevu alınmaktadır.
+pozitif	belge	n04580	[[KISI|Deniz Yıldırım]]'ın kızı [[KISI|Özlem Ateş]], mimar olarak Demir Otomotiv A.Ş. görev yapmaktadır.
+pozitif	belge	n04590	sanırım [[KISI|Tuğçe]] emlak danışmanılık okumuş, kuzeni de öğretmenydi.
+pozitif	belge	n04600	[[KISI|Uğur Yıldız]]'ın [[KART|4072 9223 9760 1873]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0332 258 23 86]] numarasını arayınız.
+pozitif	belge	n04610	[[KISI|Cem Kılıç]], 30 yaşında muhasebeci. [[OZEL|depresyon tedavisi]] tanısıyla takip edilmektedir. Doğum tarihi 14 Ekim 1948.
+pozitif	belge	n04620	Belge No: 2026/2855 — Ödeme [[IBAN|TR98 0015 0092 2067 1266 5558 06]] hesabına, toplam 38.042 TL. Sorular için [[EPOSTA|omerkoc@hotmail.com]]
+pozitif	belge	n04630	Ödemenin [[KISI|Ahmet Şahin]]'e ait [[IBAN|TR790032002285205918572541]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|ahmetsahin@gmail.com]]
+pozitif	belge	n04640	İşbu tebligat [[KISI|İpek Aydın]]'a [[ADRES|Yeni Mahallesi İnönü Caddesi No: 35 Daire: 20 Çankaya/Aydın]] adresinde tebliğ edilmiş olup, Ziraat Bankası Alsancak Şubesi'nin 2022/2103 sayılı dosyası kapsamındadır.
+pozitif	belge	n04650	Marmara Bilişim A.Ş. santral  [[TELEFON|0232 434 70 45]] üzerinden randevu alınmaktadır.
+pozitif	belge	n04660	Refakatçi halası [[KISI|Kaan Bozkurt]] evrakı teslim aldı.
+pozitif	belge	n04670	galiba [[KISI|Şeyma]] elektrikçiymış, amcası de avukatydi.
+pozitif	belge	n04680	Ödemenin [[KISI|Yusuf Güneş]]'e ait [[IBAN|TR080015002337823096328989]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|yusufgunes@outlook.com]]
+pozitif	belge	n04690	51SE6152 plakalı araç [[KISI|Şeyma Bal]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|22401058282]].
+pozitif	belge	n04700	galiba [[KISI|Sevgi]] fizyoterapistlık okumuş, yeğeni de kuaför.
+pozitif	belge	n04710	[[KISI|Hatice Öztürk]], 51 yaşında şoför. [[OZEL|tip 2 diyabet]] tanısıyla takip edilmektedir. Doğum tarihi 08/01/1946.
+pozitif	belge	n04720	[[KISI|Fatih Tekin]]'in babası [[OZEL|anemi]] nedeniyle Ege Üniversitesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Fevzipaşa Bulvarı No: 173 Üsküdar Manisa]].
+pozitif	belge	n04730	Ödemenin [[KISI|Elif Aslan]]'a ait [[IBAN|TR770111009405886558750467]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|elif.aslan@yandex.com]]
+zor_negatif	belge	n04740	Fatura No: 2024/2015 — Sipariş Kodu 274531, Stok Kodu 98845, toplam 690.102 TL. Teslim süresi 28 iş günüdür.
+zor_negatif	belge	n04750	Karar No: 2025/3352 — Barkod 977422597. Tutar 374.348 TL.
+pozitif	belge	n04760	İşbu tebligat [[KISI|Hanife Turan]]'a [[ADRES|Kültür Mahallesi Anadolu Caddesi No: 3 Daire: 10 Şahinbey/Malatya]] adresinde tebliğ edilmiş olup, Konak Belediyesi'nin 2023/5495 sayılı dosyası kapsamındadır.
+pozitif	belge	n04770	Ziraat Bankası Alsancak Şubesi santral Sabit Hat: [[TELEFON|03225904414]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n04780	Merhaba,  Ege Lojistik A.Ş. talebi doğrultusunda [[KISI|Duygu Çelik]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|duygucelik65@gmail.com]], sabit hattı [[TELEFON|02322684650]].  İyi çalışmalar.
+pozitif	belge	n04790	Merhaba, [[KISI|Barış]]'la konuştum, [[TELEFON|0552-861-67-14]] numarasından arayabilirsin. Adres [[ADRES|İnönü Caddesi No: 35 Kadıköy Adana]].
+pozitif	belge	n04800	Ödeme IBAN: [[IBAN|TR57 0015 0006 5341 4808 1045 43]] hesabına yapılacaktır. Tutar 315.295 TL.
+pozitif	belge	n04810	Ödemenin [[KISI|Ceren Karaca]]'ya ait [[IBAN|TR980015002249498910930583]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|ceren.karaca@yandex.com]]
+pozitif	belge	n04820	37RYU20 plakalı araç [[KISI|Volkan Çelik]]'e aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|16471131846]].
+pozitif	belge	n04830	[[KISI|Fatma Arslan]]'ın [[KART|5506 9293 2925 9939]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0232 715 57 70]] numarasını arayınız.
+pozitif	belge	n04840	Kiraya veren [[KISI|Ömer Işık]] (T.C. [[TCKN|25966009300]]) ile kiracı [[KISI|Kaan Kaplan]] arasında [[ADRES|Alsancak Mah. 4880 Sok. No: 12 Selçuklu/Gaziantep]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n04850	[[KISI|Ramazan Şimşek]]'in kuzeni [[OZEL|bel fıtığı]] nedeniyle Tepecik Eğitim ve Araştırma Hastanesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Atatürk Mah. 9792 Sok. No: 54 Karşıyaka/Erzurum]].
+pozitif	belge	n04860	[[KISI|Osman Kurt]]'un kızı [[OZEL|depresyon tedavisi]] nedeniyle Konak Belediyesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Bostanlı Mah. 1219 Sok. No: 43 Meram/Gaziantep]].
+pozitif	belge	n04870	Adı Soyadı: [[KISI|Kaan Demir]] Doğum Tarihi: 23/01/1967 Meslek: şoför E-posta: [[EPOSTA|kaandemir21@yandex.com]] Telefon: [[TELEFON|+90 551 585 93 90]] Adres: [[ADRES|Hatay Mahallesi Fevzipaşa Bulvarı No: 31 Daire: 28 Bayraklı/Bursa]]
+pozitif	belge	n04880	Hasta 40 y, kadın. [[OZEL|bel fıtığı]] ve [[OZEL|kronik bronşit]] öyküsü var. Refakatçi kızı [[KISI|Ceren Işık]], Ege Lojistik A.Ş. sevkli geldi.
+pozitif	belge	n04890	Sn. [[KISI|Yavuz]], 11 Ocak 2026 tarihli başvurunuz [[ADRES|Seyhan]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|03227407623]] numarasını arayabilirsiniz.
+pozitif	belge	n04900	[[KISI|Yasemin Sarı]]'nın ablası [[KISI|Meryem Korkmaz]], muhasebeci olarak Dokuz Eylül Üniversitesi'nde görev yapmaktadır.
+pozitif	belge	n04910	Kart No: [[KART|5463616189711023]] | E-posta: [[EPOSTA|ibrahimaslan@hotmail.com]] | Araç: 63JM7031
+pozitif	belge	n04920	sanırım [[KISI|Serkan]] hemşireymış, babası de şoförymiş.
+pozitif	belge	n04930	20DN8993 plakalı araç [[KISI|Şerife Bulut]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|80115997358]].
+pozitif	belge	n04940	[[KISI|Gül Tekin]] — iş hattı [[TELEFON|0332 642 53 44]], cep [[TELEFON|05423347495]].
+pozitif	belge	n04950	03NKB413 plakalı araç [[KISI|Büşra Aslan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|63424110090]].
+pozitif	belge	n04960	Ziraat Bankası Alsancak Şubesi'ne gönderilen 15/06/2026 tarihli yazımıza istinaden, [[KISI|Mehmet Bulut]]'un dosyası Dokuz Eylül Üniversitesi'nde incelenmektedir.
+pozitif	belge	n04970	Adı Soyadı: [[KISI|Yusuf Arslan]] Doğum Tarihi: 17 Ocak 1964 Meslek: fizyoterapist E-posta: [[EPOSTA|yusufarslan98@yandex.com]] Telefon: [[TELEFON|0536 982 98 15]] Adres: [[ADRES|Güzelyalı Mah. 1743 Sok. No: 10 Gebze/İstanbul]]
+zor_negatif	belge	n04980	Fatura No: 2026/6199 — Sipariş Kodu 817230, Stok Kodu 67635, toplam 335.568 TL. Teslim süresi 14 iş günüdür.
+pozitif	belge	n04990	Bornova Vergi Dairesi — Vergi No [[VKN|7867275241]], Konak Vergi Dairesi.
+pozitif	belge	n05000	müşteki, 1957 doğumlu, [[ADRES|Bayraklı]]'da ikamet eden muhasebeci olup [[OZEL|migren]] nedeniyle rapor almıştır.
+zor_negatif	belge	n05010	Dosya no 2024/3549, karar sayısı 21014, toplam tutar 2.880.618 TL olarak belirlenmiştir. Sipariş kodu 58263542019 üzerinden takip edilebilir.
+pozitif	belge	n05020	kiraya veren, 1979 doğumlu, [[ADRES|Gaziemir]]'de ikamet eden avukat olup [[OZEL|ülser]] nedeniyle rapor almıştır.
+pozitif	belge	n05030	Ödeme IBAN [[IBAN|TR94 0046 0000 3143 0977 9282 34]] hesabına yapılacaktır. Tutar 701.581 TL.
+pozitif	belge	n05040	Merhaba,  Ege Üniversitesi'nin talebi doğrultusunda [[KISI|Ali Akgün]]'ün kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|aakgun@gmail.com]], sabit hattı [[TELEFON|03326523956]].  İyi çalışmalar.
+pozitif	belge	n05050	[[KISI|Mehmet Aslan]]'ın kardeşi [[KISI|Barış Sarı]], yazılım geliştirici olarak Konak Belediyesi'nde görev yapmaktadır.
+pozitif	belge	n05060	[[KISI|Burak Karaca]] — iş hattı [[TELEFON|03327735577]], cep [[TELEFON|0530 190 19 14]].
+pozitif	belge	n05070	[[KISI|Ramazan Yılmaz]]'ın [[KART|5158706056232342]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02422765592]] numarasını arayınız.
+pozitif	belge	n05080	08 DKM 586 plakalı araç [[KISI|Recep Komurcu]]'ya aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|55766417630]].
+pozitif	belge	n05090	[[KISI|Tuğçe Bal]] o zamanlar elektrikçi olarak çalışıyormuş, şimdi [[ADRES|Ankara]]'da yaşıyor.
+pozitif	belge	n05100	[[ADRES|Şehitkamil]]'den taşınan [[KISI|Metin Işık]] hakkında Marmara Bilişim A.Ş. bilgi istenmiştir. [[KISI|Metin]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n05110	[[KISI|Ece Ünal]]'ın [[KART|5138595535166451]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0322 688 92 10]] numarasını arayınız.
+pozitif	belge	n05120	[[KISI|Merve Özkan]]'ın annesi [[KISI|Elif Kaplan]], emlak danışmanı olarak Dokuz Eylül Üniversitesi'nde görev yapmaktadır.
+pozitif	belge	n05130	İyi günler, [[KISI|Gamze]]'yle konuştum, [[TELEFON|0506 155 44 30]] numarasından arayabilirsin. Adres [[ADRES|Gazi Bulvarı No: 180 Çankaya Denizli]].
+pozitif	belge	n05140	[[ADRES|Osmangazi]]'den taşınan [[KISI|Ceren Özkan]] hakkında Ziraat Bankası Alsancak Şubesi'nden bilgi istenmiştir. [[KISI|Ceren]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n05150	[[KISI|Recep Bal]] o zamanlar yazılım geliştirici olarak çalışıyormuş, şimdi [[ADRES|İzmir]]'de yaşıyor.
+pozitif	belge	n05160	Ödemenin [[KISI|Gamze Aslan]]'a ait [[IBAN|TR310032008792902607040985]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|gamzeaslan24@hotmail.com]]
+zor_negatif	belge	n05170	Fatura No: 2025/5280 — Sipariş Kodu 507135, Stok Kodu 65816, toplam 43.572 TL. Teslim süresi 23 iş günüdür.
+pozitif	belge	n05180	Kredi Kartı: [[KART|5538046530768731]] | Mail: [[EPOSTA|hasankaya@sirket.com.tr]] | Plaka No: 21 ZVR 120
+zor_negatif	belge	n05190	Dosya no 2023/365, karar sayısı 40816, toplam tutar 3.132.117 TL olarak belirlenmiştir. Sipariş kodu 45116646061 üzerinden takip edilebilir.
+pozitif	belge	n05200	[[KISI|Tolga Çetin]] o zamanlar eczacılık yapıyordu, şimdi [[ADRES|Malatya]]'da yaşıyor.
+pozitif	belge	n05210	[[KISI|Hülya Ateş]]'in [[ADRES|Maltepe]]'deki dairesi 21.09.1999 tarihinde kayınvalidesi [[KISI|Esra]]'ya devredilmiştir.
+pozitif	belge	n05220	Kiraya veren [[KISI|Şükrü Bal]] (T.C. [[TCKN|20014173750]]) ile kiracı [[KISI|Fatma Komurcu]] arasında [[ADRES|Cumhuriyet Bulvarı No: 29 Bornova Trabzon]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n05230	33 GDR 213 plakalı araç [[KISI|Ahmet Duran]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|27051045194]].
+pozitif	belge	n05240	Konak Belediyesi — Vergi No: [[VKN|1133780969]], Vergi Dairesi: Keçiören. Fatura tutarı 487.157 TL, tarih 05/01/2026.
+pozitif	belge	n05250	55RTM643 plakalı araç [[KISI|Duygu Koç]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|53752745064]].
+pozitif	belge	n05260	Kart Numarası: [[KART|4398 5282 4085 4366]] | İletişim: [[EPOSTA|sukru.sari@yandex.com]] | Plaka: 78RNP273
+pozitif	belge	n05270	TCKN: [[TCKN|98044598850]] | VKN: [[VKN|7934781539]] | IBAN: [[IBAN|TR130006100230051145546170]] | GSM: [[TELEFON|0552-215-33-29]]
+pozitif	belge	n05280	[[KISI|Fatma Kaya]] — iş hattı [[TELEFON|02424307375]], cep [[TELEFON|05524901924]].
+pozitif	belge	n05290	Ege Lojistik A.Ş. — Vergi No: [[VKN|4585610051]], Vergi Dairesi: Maltepe. Fatura tutarı 191.006 TL, tarih 21/07/2026.
+pozitif	belge	n05300	[[KISI|Cem Yavuz]] eskiden mühendisymış, şimdi [[ADRES|Eskişehir]]'de yaşıyor.
+pozitif	belge	n05310	Bay [[KISI|Onur Yavuz]], 14/04/2026 tarihli başvurunuz [[ADRES|Gaziemir]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0262 206 56 62]] numarasını arayabilirsiniz.
+pozitif	belge	n05320	Ziyaretçi gelini [[KISI|Şerife Ateş]] evrakı teslim aldı.
+pozitif	belge	n05330	İşbu tebligat [[KISI|Yasemin Karaca]]'ya [[ADRES|Anadolu Caddesi No: 101 Gebze Van]] adresinde tebliğ edilmiş olup, Demir Otomotiv A.Ş. 2025/1057 sayılı dosyası kapsamındadır.
+pozitif	belge	n05340	[[KISI|Ayşe Özdemir]]'in babası [[OZEL|bel fıtığı]] nedeniyle Karşıyaka Devlet Hastanesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Göztepe Mah. 9288 Sok. No: 71 Konak/Kayseri]].
+pozitif	belge	n05350	Merhaba, [[KISI|Gül]]'le konuştum, [[TELEFON|+90 533 263 56 67]] numarasından arayabilirsin. Adres [[ADRES|Gazi Bulvarı No: 136 Beşiktaş İzmir]].
+pozitif	belge	n05360	Müvekkilim [[KISI|Aslı Çetin]], [[ADRES|Çamlık Mah. 2445 Sok. No: 80 Muratpaşa/İzmir]] adresinde ikamet etmekte olup kendisine [[TELEFON|0505-209-33-37]] numarasından ulaşılabilir.
+pozitif	belge	n05370	Belge No: 2024/1988 — Ödeme [[IBAN|TR08 0111 0007 9793 1512 4560 67]] hesabına, toplam 209.657 TL. Sorular için [[EPOSTA|metinozkan33@hotmail.com]]
+pozitif	belge	n05380	[[KISI|Erdem Yavuz]]'un [[KART|5613341364344610]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0216 761 85 11]] numarasını arayınız.
+pozitif	belge	n05390	[[KISI|Merve Güneş]]'in kardeşi [[KISI|Duygu Yavuz]], şoför olarak Ege Üniversitesi'nde görev yapmaktadır.
+pozitif	belge	n05400	[[KISI|Meryem]] diş hekimiymış, kardeşi de avukatymiş.
+pozitif	belge	n05410	Hasta 64 y, erkek. [[OZEL|bel fıtığı]] ve [[OZEL|çölyak hastalığı]] öyküsü var. Refakatçi babası [[KISI|Hülya Yılmaz]], Yılmaz İnşaat Ltd. Şti. sevkli geldi.
+pozitif	belge	n05420	Kiraya veren [[KISI|Erdem Duran]] (T.C. [[TCKN|87440998920]]) ile kiracı [[KISI|Fatih Turan]] arasında [[ADRES|Güzelyalı Mahallesi Talatpaşa Bulvarı No: 58 Daire: 5 Maltepe/Ankara]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n05430	Anadolu Gıda Ltd. Şti. — VKN [[VKN|4845457186]], Etimesgut Vergi Dairesi.
+pozitif	belge	n05440	Bayan [[KISI|Ayşe Arslan]], 18 Şubat 2026 tarihli başvurunuz [[ADRES|Beşiktaş]]'taki şubemize ulaşmıştır. Bilgi için [[TELEFON|0312 469 45 39]] numarasını arayabilirsiniz.
+pozitif	belge	n05450	Adı Soyadı: [[KISI|Kaan Polat]] Doğum Tarihi: 27/09/1986 Meslek: emlak danışmanı E-posta: [[EPOSTA|kaanpolat52@outlook.com]] Telefon: [[TELEFON|05437434981]] Adres: [[ADRES|Cumhuriyet Mah. 7625 Sok. No: 25 Çankaya/İzmir]]
+pozitif	belge	n05460	[[KISI|Hatice Şimşek]] — iş hattı [[TELEFON|02126598527]], cep [[TELEFON|0531-814-43-81]].
+pozitif	belge	n05470	Kart Numarası: [[KART|4916910913340183]] | Mail: [[EPOSTA|cemturan@gmail.com]] | Plaka: 26VKE730
+pozitif	belge	n05480	[[KISI|Özlem Demir]] — iş hattı [[TELEFON|0322 546 23 93]], cep [[TELEFON|05518794865]].
+pozitif	belge	n05490	[[KISI|Fatma Yıldız]]'ın [[ADRES|Buca]]'daki dairesi 15 Mayıs 1961 tarihinde yeğeni [[KISI|Volkan]]'a devredilmiştir.
+pozitif	belge	n05500	İyi günler, [[KISI|Osman]]'la konuştum, [[TELEFON|0505 729 64 83]] numarasından arayabilirsin. Adres [[ADRES|Kültür Mah. 3159 Sok. No: 67 Selçuklu/Ankara]].
+pozitif	belge	n05510	[[KISI|Ece Yılmaz]], 33 yaşında doktor. [[OZEL|böbrek yetmezliği]] tanısıyla takip edilmektedir. Doğum tarihi 22/08/2001.
+pozitif	belge	n05520	[[KISI|Derya]] mühendis olmuş, damadı de emlak danışmanıymiş.
+pozitif	belge	n05530	[[KISI|Melis Kılıç]] adına T.C. No [[TCKN|72743156870]] ile kayıt açılmıştır.
+pozitif	belge	n05540	İzmir Büyükşehir Belediyesi — Vergi No: [[VKN|7497828574]], Vergi Dairesi: Üsküdar. Fatura tutarı 373.849 TL, tarih 10.08.2026.
+pozitif	belge	n05550	Merhaba,  Kaya Tekstil San. Tic. Ltd. Şti. talebi doğrultusunda [[KISI|Şükrü Kaplan]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|sukrukaplan80@sirket.com.tr]], sabit hattı [[TELEFON|03125527577]].  İyi çalışmalar.
+pozitif	belge	n05560	[[ADRES|Gaziemir]]'den taşınan [[KISI|İbrahim Aslan]] hakkında Kaya Tekstil San. Tic. Ltd. Şti. bilgi istenmiştir. [[KISI|İbrahim]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n05570	Bayan [[KISI|Barış Polat]], 1 Ekim 2026 tarihli başvurunuz [[ADRES|Bayraklı]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|03127641401]] numarasını arayabilirsiniz.
+pozitif	belge	n05580	[[KISI|Gül Doğan]] eskiden psikologydı, şimdi [[ADRES|Samsun]]'da yaşıyor.
+pozitif	belge	n05590	Ödeme IBAN No: [[IBAN|TR650062002287044462693733]] hesabına yapılacaktır. Tutar 693.156 TL.
+pozitif	belge	n05600	[[ADRES|Buca]]'dan taşınan [[KISI|İbrahim Komurcu]] hakkında Anadolu Gıda Ltd. Şti. bilgi istenmiştir. [[KISI|İbrahim]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n05610	Kiraya veren [[KISI|Merve Turan]] (T.C. [[TCKN|58615397510]]) ile kiracı [[KISI|Burak Turan]] arasında [[ADRES|Bostanlı Mah. 2427 Sok. No: 35 Buca/Kayseri]] adresli taşınmaz için sözleşme düzenlenmiştir.
+zor_negatif	belge	n05620	Dosya no 2020/119, karar sayısı 81722, toplam tutar 951.514 TL olarak belirlenmiştir. Sipariş kodu 34246993979 üzerinden takip edilebilir.
+pozitif	belge	n05630	[[KISI|Osman Koç]]'un [[ADRES|Buca]]'daki dairesi 13/05/1974 tarihinde abisi [[KISI|Recep]]'e devredilmiştir.
+pozitif	belge	n05640	Ödemenin [[KISI|Şerife Korkmaz]]'a ait [[IBAN|TR540046004874951212072243]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|serife.korkmaz@outlook.com]]
+pozitif	belge	n05650	48 FPS 623 plakalı araç [[KISI|Ahmet Şimşek]]'e aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|11791748064]].
+zor_negatif	belge	n05660	Dosya no 2022/1031, karar sayısı 82082, toplam tutar 4.111.579 TL olarak belirlenmiştir. Sipariş kodu 31110940269 üzerinden takip edilebilir.
+pozitif	belge	n05670	Müvekkilim [[KISI|Elif Turan]], [[ADRES|Bahçelievler Mah. 1169 Sok. No: 88 Çankaya/Manisa]] adresinde ikamet etmekte olup kendisine [[TELEFON|+90 535 176 16 36]] numarasından ulaşılabilir.
+pozitif	belge	n05680	selam, dün konuştuğumuz [[KISI|Fatih Bey]]'in dosyası bende. teyzesi [[ADRES|Trabzon]]'da yaşıyormuş. numarası [[TELEFON|05435365588]]
+pozitif	belge	n05690	[[KISI|Ayşe Yavuz]] adına T.C. Kimlik No: [[TCKN|55270034422]] ile kayıt açılmıştır.
+pozitif	belge	n05700	şikayetçi, 1959 doğumlu, [[ADRES|Selçuklu]]'da ikamet eden veteriner olup [[OZEL|tip 2 diyabet]] nedeniyle rapor almıştır.
+pozitif	belge	n05710	İşbu tebligat [[KISI|Serkan Işık]]'a [[ADRES|Bahçelievler Mah. 6057 Sok. No: 36 Gebze/Konya]] adresinde tebliğ edilmiş olup, Karşıyaka Devlet Hastanesi'nin 2025/1398 sayılı dosyası kapsamındadır.
+pozitif	belge	n05720	Dokuz Eylül Üniversitesi santral İş Tel: [[TELEFON|03323169064]] üzerinden randevu alınmaktadır.
+pozitif	belge	n05730	İzmir Büyükşehir Belediyesi'ne gönderilen 05.07.2026 tarihli yazımıza istinaden, [[KISI|Elif Kılıç]]'ın dosyası İzmir Büyükşehir Belediyesi'nde incelenmektedir.
+pozitif	belge	n05740	kiraya veren, 1991 doğumlu, [[ADRES|Maltepe]]'de ikamet eden emlak danışmanı olup [[OZEL|kalp yetmezliği]] nedeniyle rapor almıştır.
+zor_negatif	belge	n05750	Dosya no 2024/2736, karar sayısı 51645, toplam tutar 4.571.358 TL olarak belirlenmiştir. Sipariş kodu 67729611633 üzerinden takip edilebilir.
+pozitif	belge	n05760	[[KISI|Ali]] mali müşavirydı, torunu de terziymiş.
+pozitif	belge	n05770	İzmir Büyükşehir Belediyesi — Vergi No: [[VKN|4501598021]], Vergi Dairesi: Yıldırım. Fatura tutarı 165.302 TL, tarih 25 Eylül 2026.
+pozitif	belge	n05780	[[KISI|Fatma Tekin]]'in amcası [[KISI|Ayşe Bulut]], avukat olarak Demir Otomotiv A.Ş. görev yapmaktadır.
+pozitif	belge	n05790	[[KISI|Esra Şimşek]]'in [[KART|4731232111758279]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02626524781]] numarasını arayınız.
+pozitif	belge	n05800	[[KISI|Serkan Polat]] — iş hattı [[TELEFON|0232 498 29 48]], cep [[TELEFON|+90 506 721 64 91]].
+pozitif	belge	n05810	İyi günler, [[KISI|Deniz]]'le konuştum, [[TELEFON|0506 891 81 57]] numarasından arayabilirsin. Adres [[ADRES|Göztepe Mah. 1885 Sok. No: 1 Gaziemir/Kocaeli]].
+pozitif	belge	n05820	Kredi Kartı: [[KART|5302191655250174]] | İletişim: [[EPOSTA|sbulut@outlook.com]] | Plaka No: 54NSY853
+pozitif	belge	n05830	İşbu tebligat [[KISI|Ömer Ünal]]'a [[ADRES|Hatay Mahallesi Cumhuriyet Bulvarı No: 92 Daire: 14 Etimesgut/Malatya]] adresinde tebliğ edilmiş olup, Demir Otomotiv A.Ş. 2021/7256 sayılı dosyası kapsamındadır.
+pozitif	belge	n05840	[[KISI|Pınar Bal]] uzun yıllar mühendisymış, şimdi [[ADRES|Ankara]]'da yaşıyor.
+pozitif	belge	n05850	Ödeme IBAN No: [[IBAN|TR61 0064 0004 5293 7433 8936 35]] hesabına yapılacaktır. Tutar 739.476 TL.
+pozitif	belge	n05860	Kredi Kartı: [[KART|4608 1855 4353 0775]] | İletişim: [[EPOSTA|mduran@yandex.com]] | Araç: 27 SS 7193
+pozitif	belge	n05870	İyi günler, [[KISI|Fatih]]'le konuştum, [[TELEFON|05513142042]] numarasından arayabilirsin. Adres [[ADRES|Hatay Mahallesi Mithatpaşa Caddesi No: 121 Daire: 3 Kepez/Erzurum]].
+pozitif	belge	n05880	mağdur, 1950 doğumlu, [[ADRES|Şişli]]'de ikamet eden psikolog olup [[OZEL|guatr]] nedeniyle rapor almıştır.
+pozitif	belge	n05890	Müvekkilimiz [[KISI|Esra Kaplan]], [[ADRES|Fevzipaşa Bulvarı No: 41 Seyhan Samsun]] adresinde ikamet etmekte olup kendisine [[TELEFON|05369506350]] numarasından ulaşılabilir.
+pozitif	belge	n05900	[[KISI|Ramazan Ünal]] uzun yıllar doktorymış, şimdi [[ADRES|İstanbul]]'da yaşıyor.
+pozitif	belge	n05910	sanık, 1979 doğumlu, [[ADRES|Çankaya]]'da ikamet eden elektrikçi olup [[OZEL|romatoid artrit]] nedeniyle rapor almıştır.
+pozitif	belge	n05920	sanırım [[KISI|Selin]] mali müşavirydı, kayınvalidesi de fizyoterapistydi.
+pozitif	belge	n05930	borçlu, 1966 doğumlu, [[ADRES|Bakırköy]]'de ikamet eden avukat olup [[OZEL|kronik bronşit]] nedeniyle rapor almıştır.
+pozitif	belge	n05940	Kredi Kartı: [[KART|5485971625361568]] | İletişim: [[EPOSTA|meryem.erdogan@yandex.com]] | Plaka No: 56 UYP 191
+pozitif	belge	n05950	Bay [[KISI|Arslan]], 21.01.2026 tarihli başvurunuz [[ADRES|Gaziemir]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0212 691 79 47]] numarasını arayabilirsiniz.
+pozitif	belge	n05960	[[KISI|Hasan Yavuz]] adına T.C. No [[TCKN|25619072248]] ile kayıt açılmıştır.
+pozitif	belge	n05970	[[KISI|Yasemin Çetin]] uzun yıllar diş hekimi olarak çalışıyormuş, şimdi [[ADRES|Bursa]]'da yaşıyor.
+pozitif	belge	n05980	Merhaba, [[KISI|İpek]]'le konuştum, [[TELEFON|05314034715]] numarasından arayabilirsin. Adres [[ADRES|Güzelyalı Mah. 2922 Sok. No: 18 Beşiktaş/Aydın]].
+pozitif	belge	n05990	Müvekkilim [[KISI|Onur Öztürk]], [[ADRES|İnönü Mahallesi Talatpaşa Bulvarı No: 187 Daire: 1 Şehitkamil/Kocaeli]] adresinde ikamet etmekte olup kendisine [[TELEFON|+90 552 153 75 75]] numarasından ulaşılabilir.
+zor_negatif	belge	n06000	Dosya no 2022/9482, karar sayısı 80837, toplam tutar 103.166 TL olarak belirlenmiştir. Sipariş kodu 43671363895 üzerinden takip edilebilir.
+pozitif	belge	n06010	Merhaba, [[KISI|Ali]]'yle konuştum, [[TELEFON|0552-663-10-48]] numarasından arayabilirsin. Adres [[ADRES|Mavişehir Mahallesi İnönü Caddesi No: 92 Daire: 27 Gebze/İstanbul]].
+pozitif	belge	n06020	[[KISI|Şeyma Polat]]'ın amcası [[KISI|İpek Şahin]], kuaför olarak İzmir Büyükşehir Belediyesi'nde görev yapmaktadır.
+pozitif	belge	n06030	Merhaba,  Konak Belediyesi'nin talebi doğrultusunda [[KISI|Yusuf Kaya]]'nın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|yusufkaya33@gmail.com]], sabit hattı [[TELEFON|03528516391]].  İyi çalışmalar.
+zor_negatif	belge	n06040	Karar No: 2020/4908 — İşlem No 421879207. Tutar 77.846 TL.
+zor_negatif	belge	n06050	Hasta 18 yaşında kadın. Bilinen [[OZEL|osteoporoz]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n06060	Kart Numarası: [[KART|4227 8078 2355 2168]] | İletişim: [[EPOSTA|volkan.karaca@outlook.com]] | Araç: 04 HV 8045
+pozitif	belge	n06070	Kiraya veren [[KISI|Tuğçe Tekin]] (T.C. [[TCKN|98164330330]]) ile kiracı [[KISI|Hasan Kılıç]] arasında [[ADRES|Mavişehir Mah. 4148 Sok. No: 10 Bakırköy/Denizli]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n06080	[[ADRES|Bayraklı]]'dan taşınan [[KISI|Deniz Kılıç]] hakkında Ziraat Bankası Alsancak Şubesi'nden bilgi istenmiştir. [[KISI|Deniz]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n06090	Ödeme IBAN [[IBAN|TR23 0064 0041 9114 3234 5589 30]] hesabına yapılacaktır. Tutar 592.967 TL.
+zor_negatif	belge	n06100	Fatura No: 2024/6520 — Sipariş Kodu 856192, Stok Kodu 58609, toplam 765.895 TL. Teslim süresi 10 iş günüdür.
+pozitif	belge	n06110	[[KISI|Metin Bulut]] — iş hattı [[TELEFON|03322543129]], cep [[TELEFON|+90 552 991 53 65]].
+zor_negatif	belge	n06120	Fatura No: 2024/6786 — Barkod 913912540. Tutar 66.123 TL.
+pozitif	belge	n06130	[[KISI|Fatma Turan]]'ın oğlu [[KISI|Recep Aydın]], mühendis olarak İzmir 3. Asliye Hukuk Mahkemesi'nde görev yapmaktadır.
+pozitif	belge	n06140	Kredi Kartı: [[KART|5726 3565 2655 3266]] | E-posta: [[EPOSTA|fatmaisik1@outlook.com]] | Plaka: 05TR7858
+zor_negatif	belge	n06150	Fatura No: 2026/3767 — Sipariş Kodu 469715, Stok Kodu 96029, toplam 722.146 TL. Teslim süresi 20 iş günüdür.
+pozitif	belge	n06160	Adı Soyadı: [[KISI|İbrahim Doğan]] Doğum Tarihi: 1 Ekim 2001 Meslek: tercüman E-posta: [[EPOSTA|ibrahimdogan@ornekfirma.com.tr]] Telefon: [[TELEFON|0531-279-92-48]] Adres: [[ADRES|İnönü Mah. 5063 Sok. No: 34 Şişli/Ankara]]
+pozitif	belge	n06170	TCKN: [[TCKN|55498351448]] | VKN: [[VKN|5724175619]] | IBAN: [[IBAN|TR850006100079066898940826]] | GSM: [[TELEFON|05425735789]]
+pozitif	belge	n06180	sanırım [[KISI|Mehmet]] mali müşavir olmuş, halası de gazeteci.
+pozitif	belge	n06190	Kredi Kartı: [[KART|5477201796072079]] | E-posta: [[EPOSTA|ibrahimkorkmaz39@gmail.com]] | Plaka: 26VV674
+pozitif	belge	n06200	Kart Numarası: [[KART|5865424850967832]] | E-posta: [[EPOSTA|emreisik@hotmail.com]] | Araç: 14THM701
+pozitif	belge	n06210	Kiraya veren [[KISI|Nurten Komurcu]] (T.C. [[TCKN|56845280312]]) ile kiracı [[KISI|Onur Komurcu]] arasında [[ADRES|Bostanlı Mahallesi Fevzipaşa Bulvarı No: 176 Daire: 21 Muratpaşa/Samsun]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n06220	[[KISI|Tuğçe Duran]]'ın baldızı [[OZEL|bel fıtığı]] nedeniyle Ege Üniversitesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Mithatpaşa Caddesi No: 125 Maltepe Kayseri]].
+pozitif	belge	n06230	[[KISI|Selin Karaca]]'nın [[ADRES|Beşiktaş]]'taki dairesi 5 Eylül 1986 tarihinde dayısı [[KISI|Emine]]'ye devredilmiştir.
+pozitif	belge	n06240	[[ADRES|Karşıyaka]]'dan taşınan [[KISI|Ömer Aksoy]] hakkında Karşıyaka Devlet Hastanesi'nden bilgi istenmiştir. [[KISI|Ömer]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n06250	Müvekkilimiz [[KISI|Şükrü Şimşek]], [[ADRES|Yeşilyurt Mahallesi Fevzipaşa Bulvarı No: 214 Daire: 30 Yenimahalle/Erzurum]] adresinde ikamet etmekte olup kendisine [[TELEFON|0541-539-87-32]] numarasından ulaşılabilir.
+pozitif	belge	n06260	Kiraya veren [[KISI|Selin Aslan]] (T.C. [[TCKN|65288675456]]) ile kiracı [[KISI|Elif Yıldırım]] arasında [[ADRES|Fatih Mahallesi Fevzipaşa Bulvarı No: 158 Daire: 30 Bayraklı/Kocaeli]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n06270	Ödeme IBAN: [[IBAN|TR460006103465198103028919]] hesabına yapılacaktır. Tutar 680.309 TL.
+zor_negatif	belge	n06280	Fatura No: 2025/4298 — Sipariş Kodu 720630, Stok Kodu 92470, toplam 232.806 TL. Teslim süresi 16 iş günüdür.
+pozitif	belge	n06290	TCKN: [[TCKN|51967845746]] | VKN: [[VKN|4935126894]] | IBAN: [[IBAN|TR100067005190283209386134]] | GSM: [[TELEFON|0551 680 38 13]]
+pozitif	belge	n06300	[[KISI|Uğur Ateş]] — iş hattı [[TELEFON|02327308023]], cep [[TELEFON|+90 541 955 55 18]].
+pozitif	belge	n06310	Konak Belediyesi — Vergi No: [[VKN|1385828212]], Vergi Dairesi: Nilüfer. Fatura tutarı 865.074 TL, tarih 07.08.2026.
+pozitif	belge	n06320	Kiraya veren [[KISI|Sultan Demir]] (T.C. [[TCKN|24381603186]]) ile kiracı [[KISI|İpek Kaya]] arasında [[ADRES|Cumhuriyet Mahallesi Şair Eşref Bulvarı No: 138 Daire: 30 Nilüfer/Mersin]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n06330	[[KISI|Uğur Ateş]] — iş hattı [[TELEFON|0332 551 14 59]], cep [[TELEFON|05321034940]].
+pozitif	belge	n06340	11LT2520 plakalı araç [[KISI|Mustafa Akgün]]'e aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|86239416188]].
+pozitif	belge	n06350	Bay [[KISI|Ceren Kaplan]], 6 Şubat 2026 tarihli başvurunuz [[ADRES|Beşiktaş]]'taki şubemize ulaşmıştır. Bilgi için [[TELEFON|02426152229]] numarasını arayabilirsiniz.
+pozitif	belge	n06360	Sayın Hâkimliğinize, tanık [[KISI|Sultan Turan]]'ın T.C. kimlik numarası [[TCKN|77069657490]] olup, [[ADRES|Gazi Bulvarı No: 156 Beşiktaş Mersin]]'de ikamet etmektedir.
+pozitif	belge	n06370	[[ADRES|Çankaya]]'dan taşınan [[KISI|Hanife Çetin]] hakkında Marmara Bilişim A.Ş. bilgi istenmiştir. [[KISI|Hanife]]'yle yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n06380	Kredi Kartı: [[KART|5253896459651927]] | E-posta: [[EPOSTA|derya.polat@hotmail.com]] | Plaka: 41KVA937
+zor_negatif	belge	n06390	Hasta 32 yaşında kadın. Bilinen [[OZEL|katarakt]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+zor_negatif	belge	n06400	Hasta 35 yaşında kadın. Bilinen [[OZEL|alerjik rinit]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n06410	Ege Lojistik A.Ş. santral Telefon: [[TELEFON|0322 637 70 32]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n06420	Anadolu Gıda Ltd. Şti. — Vergi Kimlik No: [[VKN|4692869753]], İzmit Vergi Dairesi.
+pozitif	belge	n06430	[[ADRES|Beşiktaş]]'tan taşınan [[KISI|Emre Yıldırım]] hakkında Yılmaz İnşaat Ltd. Şti. bilgi istenmiştir. [[KISI|Emre]]'yle yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n06440	Dokuz Eylül Üniversitesi — VKN [[VKN|7907822574]], Seyhan Vergi Dairesi.
+zor_negatif	belge	n06450	Hasta 82 yaşında kadın. Bilinen [[OZEL|ülser]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+zor_negatif	belge	n06460	Dosya no 2021/5068, karar sayısı 40040, toplam tutar 965.992 TL olarak belirlenmiştir. Sipariş kodu 71306060368 üzerinden takip edilebilir.
+pozitif	belge	n06470	İşbu tebligat [[KISI|Cem Koç]]'a [[ADRES|Alsancak Mah. 5222 Sok. No: 77 Karşıyaka/Bursa]] adresinde tebliğ edilmiş olup, Kaya Tekstil San. Tic. Ltd. Şti. 2022/7610 sayılı dosyası kapsamındadır.
+zor_negatif	belge	n06480	Fatura No: 2025/2118 — Sipariş Kodu 362967, Stok Kodu 38247, toplam 688.245 TL. Teslim süresi 24 iş günüdür.
+pozitif	belge	n06490	[[KISI|Ayşe Çelik]]'in [[ADRES|Yıldırım]]'daki dairesi 09/11/1994 tarihinde halası [[KISI|Zeynep]]'e devredilmiştir.
+pozitif	belge	n06500	Ödeme IBAN: [[IBAN|TR87 0064 0090 7162 6017 1405 46]] hesabına yapılacaktır. Tutar 42.712 TL.
+pozitif	belge	n06510	Selam, [[KISI|Burak]]'la konuştum, [[TELEFON|05333004015]] numarasından arayabilirsin. Adres [[ADRES|Hatay Mahallesi İstiklal Caddesi No: 90 Daire: 9 Bayraklı/Eskişehir]].
+zor_negatif	belge	n06520	Karar No: 2025/5865 — Barkod 853380664. Tutar 332.669 TL.
+pozitif	belge	n06530	Kiraya veren [[KISI|Ali Özdemir]] (T.C. [[TCKN|61612013000]]) ile kiracı [[KISI|İpek Yavuz]] arasında [[ADRES|Atatürk Mahallesi İnönü Caddesi No: 174 Daire: 26 Nilüfer/Malatya]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n06540	[[KISI|Emre Kaya]] — iş hattı [[TELEFON|02127927503]], cep [[TELEFON|05527904582]].
+pozitif	belge	n06550	İyi günler, [[KISI|Görkem]]'le konuştum, [[TELEFON|0505-518-12-54]] numarasından arayabilirsin. Adres [[ADRES|Cumhuriyet Mah. 9477 Sok. No: 32 Muratpaşa/Trabzon]].
+pozitif	belge	n06560	[[KISI|Hüseyin Kaya]], 39 yaşında doktor. [[OZEL|anemi]] tanısıyla takip edilmektedir. Doğum tarihi 17.05.2003.
+pozitif	belge	n06570	[[KISI|Şerife Güneş]], 21 yaşında mühendis. [[OZEL|depresyon tedavisi]] tanısıyla takip edilmektedir. Doğum tarihi 07.01.1976.
+pozitif	belge	n06580	Sayın Hâkimliğinize, muris [[KISI|Büşra Korkmaz]]'ın T.C. kimlik numarası [[TCKN|90181876594]] olup, [[ADRES|İstiklal Caddesi No: 132 Konak Aydın]]'da ikamet etmektedir.
+pozitif	belge	n06590	[[ADRES|Bayraklı]]'dan taşınan [[KISI|Gül Turan]] hakkında Demir Otomotiv A.Ş. bilgi istenmiştir. [[KISI|Gül]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n06600	[[KISI|Ramazan Güneş]]'in [[ADRES|Çiğli]]'deki dairesi 03.03.1959 tarihinde torunu [[KISI|Meryem]]'e devredilmiştir.
+pozitif	belge	n06610	merhaba dün konuştuğumuz [[KISI|Duygu Hanım]]'ın dosyası bende. kızı [[ADRES|Adana]]'da yaşıyormuş. numarası [[TELEFON|+90 551 130 36 86]]
+pozitif	belge	n06620	Ödemenin [[KISI|Tolga Duran]]'a ait [[IBAN|TR650006104840618236197454]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|tolgaduran22@ornekfirma.com.tr]]
+pozitif	belge	n06630	55 CH 4903 plakalı araç [[KISI|Ceren Bulut]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|67917982706]].
+pozitif	belge	n06640	Kaya Tekstil San. Tic. Ltd. Şti. gönderilen 20 Nisan 2026 tarihli yazımıza istinaden, [[KISI|Deniz Sarı]]'nın dosyası Ege Lojistik A.Ş. incelenmektedir.
+pozitif	belge	n06650	[[KISI|Ahmet Özdemir]] eskiden fizyoterapistymış, şimdi [[ADRES|Denizli]]'de yaşıyor.
+pozitif	belge	n06660	Fatura No: 2026/3806 — Ödeme [[IBAN|TR09 0046 0001 9320 0164 2482 82]] hesabına, toplam 281.527 TL. Sorular için [[EPOSTA|oates@ornekfirma.com.tr]]
+pozitif	belge	n06670	[[ADRES|Yenimahalle]]'den taşınan [[KISI|Ahmet Şahin]] hakkında İzmir Büyükşehir Belediyesi'nden bilgi istenmiştir. [[KISI|Ahmet]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n06680	Yılmaz İnşaat Ltd. Şti. — VKN: [[VKN|4169511152]], Keçiören Vergi Dairesi.
+zor_negatif	belge	n06690	Fatura No: 2026/4696 — Sipariş Kodu 295663, Stok Kodu 12662, toplam 575.653 TL. Teslim süresi 6 iş günüdür.
+pozitif	belge	n06700	İşbu tebligat [[KISI|Emre Işık]]'a [[ADRES|Mithatpaşa Caddesi No: 115 İzmit İzmir]] adresinde tebliğ edilmiş olup, İzmir Büyükşehir Belediyesi'nin 2024/3518 sayılı dosyası kapsamındadır.
+pozitif	belge	n06710	TCKN: [[TCKN|62223369722]] | VKN: [[VKN|8823081105]] | IBAN: [[IBAN|TR290012305581961348785277]] | GSM: [[TELEFON|0552-113-97-70]]
+pozitif	belge	n06720	Müvekkilim [[KISI|Kaan Kaya]], [[ADRES|Anadolu Caddesi No: 159 Bakırköy Gaziantep]] adresinde ikamet etmekte olup kendisine [[TELEFON|+90 505 391 54 86]] numarasından ulaşılabilir.
+pozitif	belge	n06730	[[KISI|Tolga Karaca]] o zamanlar psikologymış, şimdi [[ADRES|İstanbul]]'da yaşıyor.
+pozitif	belge	n06740	Ege Üniversitesi santral  [[TELEFON|03527320662]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n06750	İzmir Büyükşehir Belediyesi — Vergi No: [[VKN|7954151103]], Vergi Dairesi: Gebze. Fatura tutarı 318.796 TL, tarih 09/01/2026.
+pozitif	belge	n06760	[[KISI|Ali Sarı]]'nın kayınbiraderi [[OZEL|ülser]] nedeniyle Demir Otomotiv A.Ş. tedavi görmektedir. İkamet adresi [[ADRES|Kültür Mah. 5141 Sok. No: 83 Seyhan/Ankara]].
+pozitif	belge	n06770	Merhaba, [[KISI|Nazlı]]'yla konuştum, [[TELEFON|+90 532 792 40 48]] numarasından arayabilirsin. Adres [[ADRES|İnönü Mah. 3942 Sok. No: 65 Keçiören/Mersin]].
+pozitif	belge	n06780	[[KISI|Metin Doğan]] adına TC: [[TCKN|99865687334]] ile kayıt açılmıştır.
+pozitif	belge	n06790	Müvekkilimiz [[KISI|Hasan Arslan]], [[ADRES|Alsancak Mah. 6812 Sok. No: 66 Çiğli/Kayseri]] adresinde ikamet etmekte olup kendisine [[TELEFON|05362236866]] numarasından ulaşılabilir.
+pozitif	belge	n06800	[[KISI|Tuğçe Işık]] — iş hattı [[TELEFON|0242 813 15 32]], cep [[TELEFON|0535-680-98-53]].
+zor_negatif	belge	n06810	Fatura No: 2022/8574 — İşlem No 451334857. Tutar 102.487 TL.
+pozitif	belge	n06820	[[KISI|Ayşe Tekin]]'in [[KART|4310660843547439]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02324380813]] numarasını arayınız.
+pozitif	belge	n06830	Merhaba, [[KISI|Şerife]]'yle konuştum, [[TELEFON|0533-914-73-44]] numarasından arayabilirsin. Adres [[ADRES|Göztepe Mahallesi Cumhuriyet Bulvarı No: 74 Daire: 21 Selçuklu/Kayseri]].
+pozitif	belge	n06840	[[KISI|Büşra Özdemir]]'in [[KART|5532595159323877]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02423370614]] numarasını arayınız.
+pozitif	belge	n06850	Sayın Hâkimliğinize, davacı [[KISI|Duygu Duran]]'ın T.C. kimlik numarası [[TCKN|68948801318]] olup, [[ADRES|Yeşilyurt Mahallesi Cumhuriyet Bulvarı No: 187 Daire: 18 Maltepe/Manisa]]'da ikamet etmektedir.
+pozitif	belge	n06860	Kredi Kartı: [[KART|5189732662612175]] | E-posta: [[EPOSTA|hgunes@sirket.com.tr]] | Plaka No: 63PVV51
+pozitif	belge	n06870	Ödemenin [[KISI|Kaan Akgün]]'e ait [[IBAN|TR390006108357746844778565]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|kaanakgun67@outlook.com]]
+pozitif	belge	n06880	Dosya No: 2026/8463 — Ödeme [[IBAN|TR77 0015 0057 7198 7100 7644 70]] hesabına, toplam 79.721 TL. Sorular için [[EPOSTA|ibrahim.isik@outlook.com]]
+pozitif	belge	n06890	[[KISI|Osman Aslan]]'ın [[ADRES|Konak]]'taki dairesi 25 Ocak 1963 tarihinde eşi [[KISI|Serkan]]'a devredilmiştir.
+pozitif	belge	n06900	[[KISI|Ceren Ateş]], 72 yaşında elektrikçi. [[OZEL|tip 2 diyabet]] tanısıyla takip edilmektedir. Doğum tarihi 08/03/1970.
+pozitif	belge	n06910	İşbu tebligat [[KISI|Ceren Kılıç]]'a [[ADRES|Fatih Mahallesi Atatürk Caddesi No: 69 Daire: 19 Yenimahalle/Konya]] adresinde tebliğ edilmiş olup, Ziraat Bankası Alsancak Şubesi'nin 2021/8792 sayılı dosyası kapsamındadır.
+pozitif	belge	n06920	Merhaba,  Marmara Bilişim A.Ş. talebi doğrultusunda [[KISI|Şeyma Şimşek]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|seymasimsek70@gmail.com]], sabit hattı [[TELEFON|03124085004]].  İyi çalışmalar.
+zor_negatif	belge	n06930	Sipariş No: 2020/5419 — Takip Kodu 505386858. Tutar 708.107 TL.
+pozitif	belge	n06940	Merhaba, [[KISI|Nazlı]]'yla konuştum, [[TELEFON|05414738738]] numarasından arayabilirsin. Adres [[ADRES|Güzelyalı Mahallesi İnönü Caddesi No: 158 Daire: 27 Beşiktaş/Erzurum]].
+pozitif	belge	n06950	[[KISI|Selin Bulut]] uzun yıllar diş hekimilık yapıyordu, şimdi [[ADRES|Ankara]]'da yaşıyor.
+pozitif	belge	n06960	[[KISI|Meryem Doğan]] adına TCKN [[TCKN|55356670704]] ile kayıt açılmıştır.
+pozitif	belge	n06970	TCKN: [[TCKN|71581830430]] | VKN: [[VKN|5841310417]] | IBAN: [[IBAN|TR980111008481281181471048]] | GSM: [[TELEFON|+90 505 164 45 83]]
+pozitif	belge	n06980	TCKN: [[TCKN|97354337494]] | VKN: [[VKN|0216982437]] | IBAN: [[IBAN|TR470064002274571576102397]] | GSM: [[TELEFON|0532 166 94 30]]
+pozitif	belge	n06990	[[KISI|Ramazan Öztürk]]'ün [[ADRES|İzmit]]'teki dairesi 7 Temmuz 1948 tarihinde kayınvalidesi [[KISI|Kemal]]'a devredilmiştir.
+pozitif	belge	n07000	Marmara Bilişim A.Ş. — Vergi Kimlik No: [[VKN|6567829925]], Mamak Vergi Dairesi.
+pozitif	belge	n07010	Belge No: 2025/8001 — Ödeme [[IBAN|TR12 0015 0055 5048 0670 1653 04]] hesabına, toplam 110.803 TL. Sorular için [[EPOSTA|gcetin@gmail.com]]
+pozitif	belge	n07020	Sayın Hâkimliğinize, başvurucu [[KISI|Görkem Çetin]]'in T.C. kimlik numarası [[TCKN|61120980726]] olup, [[ADRES|Çamlık Mah. 9645 Sok. No: 29 Mamak/Manisa]]'da ikamet etmektedir.
+pozitif	belge	n07030	[[KISI|Emine Kılıç]] uzun yıllar veterinerymış, şimdi [[ADRES|İstanbul]]'da yaşıyor.
+pozitif	belge	n07040	Belge No: 2025/4289 — Ödeme [[IBAN|TR80 0015 0011 6037 6819 7982 53]] hesabına, toplam 530.981 TL. Sorular için [[EPOSTA|tolgayildirim56@ornekfirma.com.tr]]
+pozitif	belge	n07050	Kaya Tekstil San. Tic. Ltd. Şti. santral Sabit Hat: [[TELEFON|02623574694]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n07060	04VFH214 plakalı araç [[KISI|Erdem Kaya]]'ya aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|99796956752]].
+pozitif	belge	n07070	Sayın [[KISI|Gül Şahin]], 04/02/2026 tarihli başvurunuz [[ADRES|Osmangazi]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|02323131585]] numarasını arayabilirsiniz.
+pozitif	belge	n07080	Merhaba,  Ziraat Bankası Alsancak Şubesi'nin talebi doğrultusunda [[KISI|Emine Çelik]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|eminecelik89@ornekfirma.com.tr]], sabit hattı [[TELEFON|03225378874]].  İyi çalışmalar.
+pozitif	belge	n07090	Kiraya veren [[KISI|Hüseyin Sarı]] (T.C. [[TCKN|96530754896]]) ile kiracı [[KISI|Ayşe Öztürk]] arasında [[ADRES|Göztepe Mahallesi Gazi Bulvarı No: 92 Daire: 25 Seyhan/İstanbul]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n07100	TCKN: [[TCKN|33650122518]] | VKN: [[VKN|0670145527]] | IBAN: [[IBAN|TR300015002269904327471024]] | GSM: [[TELEFON|05528386530]]
+pozitif	belge	n07110	[[KISI|Sultan Akgün]]'ün babası [[OZEL|osteoporoz]] nedeniyle İzmir Büyükşehir Belediyesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Atatürk Mahallesi Gazi Bulvarı No: 67 Daire: 8 Yıldırım/Kayseri]].
+pozitif	belge	n07120	mağdur, 1964 doğumlu, [[ADRES|Nilüfer]]'de ikamet eden şoför olup [[OZEL|alerjik rinit]] nedeniyle rapor almıştır.
+pozitif	belge	n07130	Kiraya veren [[KISI|Deniz Polat]] (T.C. [[TCKN|66584733192]]) ile kiracı [[KISI|Selim Polat]] arasında [[ADRES|Atatürk Caddesi No: 71 Ataşehir Manisa]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n07140	[[KISI|Volkan Aksoy]]'un amcası [[OZEL|astım]] nedeniyle Ege Üniversitesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Fatih Mah. 1410 Sok. No: 8 İzmit/Konya]].
+pozitif	belge	n07150	[[KISI|Ayşe Erdoğan]] eskiden doktorymış, şimdi [[ADRES|İzmir]]'de yaşıyor.
+pozitif	belge	n07160	TCKN: [[TCKN|50903041204]] | VKN: [[VKN|5550752698]] | IBAN: [[IBAN|TR130012308094401677897731]] | GSM: [[TELEFON|+90 505 368 16 91]]
+pozitif	belge	n07170	Ödeme IBAN No: [[IBAN|TR620067000879371202679716]] hesabına yapılacaktır. Tutar 515.616 TL.
+pozitif	belge	n07180	davalı, 1969 doğumlu, [[ADRES|Osmangazi]]'de ikamet eden diş hekimi olup [[OZEL|osteoporoz]] nedeniyle rapor almıştır.
+pozitif	belge	n07190	Kiraya veren [[KISI|Ali Erdoğan]] (T.C. [[TCKN|45189806630]]) ile kiracı [[KISI|Duygu Sarı]] arasında [[ADRES|Fatih Mahallesi Talatpaşa Bulvarı No: 3 Daire: 22 Beşiktaş/Samsun]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n07200	Ödemenin [[KISI|İbrahim Özdemir]]'e ait [[IBAN|TR270032000788649375810658]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|ibrahimozdemir32@ornekfirma.com.tr]]
+pozitif	belge	n07210	[[KISI|Selin Polat]] — iş hattı [[TELEFON|02168258841]], cep [[TELEFON|05416257067]].
+pozitif	belge	n07220	Merhaba, [[KISI|Mehmet]]'le konuştum, [[TELEFON|+90 532 402 92 18]] numarasından arayabilirsin. Adres [[ADRES|Menderes Mahallesi Cumhuriyet Bulvarı No: 180 Daire: 8 Kadıköy/Erzurum]].
+pozitif	belge	n07230	[[KISI|İpek Erdoğan]]'ın torunu [[KISI|Mustafa Sarı]], muhasebeci olarak İzmir Büyükşehir Belediyesi'nde görev yapmaktadır.
+zor_negatif	belge	n07240	Fatura No: 2024/8514 — Sipariş Kodu 546230, Stok Kodu 91702, toplam 698.103 TL. Teslim süresi 20 iş günüdür.
+pozitif	belge	n07250	Müvekkilim [[KISI|Derya Demir]], [[ADRES|Mithatpaşa Caddesi No: 81 Şehitkamil Ankara]] adresinde ikamet etmekte olup kendisine [[TELEFON|0542-792-55-25]] numarasından ulaşılabilir.
+pozitif	belge	n07260	Ödemenin [[KISI|Aslı Aydın]]'a ait [[IBAN|TR470064006292526541249389]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|asliaydin@ornekfirma.com.tr]]
+zor_negatif	belge	n07270	Fatura No: 2024/9908 — Sipariş Kodu 713839, Stok Kodu 98414, toplam 138.289 TL. Teslim süresi 8 iş günüdür.
+pozitif	belge	n07280	Adı Soyadı: [[KISI|Ceren Şimşek]] Doğum Tarihi: 07.09.1949 Meslek: şoför E-posta: [[EPOSTA|ceren.simsek@sirket.com.tr]] Telefon: [[TELEFON|0535-643-19-49]] Adres: [[ADRES|Barbaros Mahallesi Fevzipaşa Bulvarı No: 200 Daire: 22 Keçiören/İstanbul]]
+pozitif	belge	n07290	İzmir 3. Asliye Hukuk Mahkemesi — Vergi No: [[VKN|9054698780]], Vergi Dairesi: Yıldırım. Fatura tutarı 774.854 TL, tarih 13/12/2026.
+pozitif	belge	n07300	TCKN: [[TCKN|75034806126]] | VKN: [[VKN|1490359463]] | IBAN: [[IBAN|TR680010003944082039494248]] | GSM: [[TELEFON|+90 542 313 18 15]]
+pozitif	belge	n07310	[[KISI|Elif Tekin]], 25 yaşında tercüman. [[OZEL|çölyak hastalığı]] tanısıyla takip edilmektedir. Doğum tarihi 07.03.1984.
+pozitif	belge	n07320	Dosya No: 2026/4138 — Ödeme [[IBAN|TR28 0010 0005 0749 6805 8327 53]] hesabına, toplam 397.344 TL. Sorular için [[EPOSTA|metinyildirim84@sirket.com.tr]]
+pozitif	belge	n07330	[[KISI|Hüseyin Bulut]]'un halası [[KISI|Emine Işık]], mali müşavir olarak Anadolu Gıda Ltd. Şti. görev yapmaktadır.
+pozitif	belge	n07340	Kredi Kartı: [[KART|5071758677582237]] | E-posta: [[EPOSTA|ahmet.kilic@sirket.com.tr]] | Plaka: 34 VB 1565
+pozitif	belge	n07350	hastamız, 1966 doğumlu, [[ADRES|Şehitkamil]]'de ikamet eden muhasebeci olup [[OZEL|işitme kaybı]] nedeniyle rapor almıştır.
+pozitif	belge	n07360	Demir Otomotiv A.Ş. — Vergi No: [[VKN|1280303628]], Vergi Dairesi: Üsküdar. Fatura tutarı 125.542 TL, tarih 20.05.2026.
+zor_negatif	belge	n07370	Sipariş No: 2026/9402 — İşlem No 474415247. Tutar 453.943 TL.
+pozitif	belge	n07380	İşbu tebligat [[KISI|Selin Sarı]]'ya [[ADRES|Mavişehir Mahallesi Gazi Bulvarı No: 94 Daire: 25 Muratpaşa/Samsun]] adresinde tebliğ edilmiş olup, Ege Lojistik A.Ş. 2021/7390 sayılı dosyası kapsamındadır.
+pozitif	belge	n07390	Sayın Hâkimliğinize, kiracı [[KISI|Pınar Sarı]]'nın T.C. kimlik numarası [[TCKN|70051054192]] olup, [[ADRES|Güzelyalı Mah. 4062 Sok. No: 30 Gaziemir/İzmir]]'de ikamet etmektedir.
+pozitif	belge	n07400	kiraya veren, 1957 doğumlu, [[ADRES|Meram]]'da ikamet eden diş hekimi olup [[OZEL|bel fıtığı]] nedeniyle rapor almıştır.
+pozitif	belge	n07410	Bayan [[KISI|Çetin]], 24 Haziran 2026 tarihli başvurunuz [[ADRES|Bayraklı]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|02426677045]] numarasını arayabilirsiniz.
+pozitif	belge	n07420	Bornova Vergi Dairesi — VKN [[VKN|3064637453]], Yıldırım Vergi Dairesi.
+pozitif	belge	n07430	Yakını baldızı [[KISI|Volkan Yıldırım]] başvuruda bulundu.
+pozitif	belge	n07440	Marmara Bilişim A.Ş. — Vergi No: [[VKN|6368503375]], Vergi Dairesi: Seyhan. Fatura tutarı 684.015 TL, tarih 14.06.2026.
+pozitif	belge	n07450	Sn. [[KISI|Recep Öztürk]], 5 Aralık 2026 tarihli başvurunuz [[ADRES|Şahinbey]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0322 502 12 47]] numarasını arayabilirsiniz.
+pozitif	belge	n07460	[[KISI|Ahmet Ateş]] adına T.C. Kimlik No: [[TCKN|88149126560]] ile kayıt açılmıştır.
+pozitif	belge	n07470	Karşıyaka Devlet Hastanesi — Vergi No: [[VKN|0193136200]], Vergi Dairesi: Selçuklu. Fatura tutarı 148.477 TL, tarih 25 Ocak 2026.
+pozitif	belge	n07480	Bornova Vergi Dairesi'ne gönderilen 11 Şubat 2026 tarihli yazımıza istinaden, [[KISI|Hüseyin Aksoy]]'un dosyası Karşıyaka Devlet Hastanesi'nde incelenmektedir.
+pozitif	belge	n07490	TCKN: [[TCKN|96892070214]] | VKN: [[VKN|6822609869]] | IBAN: [[IBAN|TR090015006421958985424038]] | GSM: [[TELEFON|05528871069]]
+zor_negatif	belge	n07500	Dosya no 2020/1424, karar sayısı 17181, toplam tutar 4.604.525 TL olarak belirlenmiştir. Sipariş kodu 64484981435 üzerinden takip edilebilir.
+pozitif	belge	n07510	[[KISI|Hüseyin Koç]] — iş hattı [[TELEFON|0352 663 89 12]], cep [[TELEFON|0551-835-10-25]].
+zor_negatif	belge	n07520	Fatura No: 2025/5226 — Sipariş Kodu 321271, Stok Kodu 20857, toplam 858.759 TL. Teslim süresi 5 iş günüdür.
+pozitif	belge	n07530	[[KISI|Selin Kara]] — iş hattı [[TELEFON|0322 316 62 22]], cep [[TELEFON|05335122177]].
+pozitif	belge	n07540	sanık, 2000 doğumlu, [[ADRES|Muratpaşa]]'da ikamet eden emlak danışmanı olup [[OZEL|katarakt]] nedeniyle rapor almıştır.
+pozitif	belge	n07550	Merhaba,  İzmir Büyükşehir Belediyesi'nin talebi doğrultusunda [[KISI|Mehmet Öztürk]]'ün kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|mehmet.ozturk@hotmail.com]], sabit hattı [[TELEFON|0232 889 49 38]].  İyi çalışmalar.
+pozitif	belge	n07560	[[KISI|Erdem Ateş]]'in halası [[KISI|Metin Karaca]], kuaför olarak Ziraat Bankası Alsancak Şubesi'nde görev yapmaktadır.
+pozitif	belge	n07570	[[KISI|Mustafa Tekin]] eskiden yazılım geliştiriciydı, şimdi [[ADRES|Gaziantep]]'te yaşıyor.
+pozitif	belge	n07580	Karşıyaka Devlet Hastanesi'ne gönderilen 23/04/2026 tarihli yazımıza istinaden, [[KISI|Pınar Bal]]'ın dosyası Ege Üniversitesi'nde incelenmektedir.
+pozitif	belge	n07590	[[ADRES|Maltepe]]'den taşınan [[KISI|Metin Işık]] hakkında İzmir Büyükşehir Belediyesi'nden bilgi istenmiştir. [[KISI|Metin]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n07600	Yılmaz İnşaat Ltd. Şti. santral  [[TELEFON|0262 599 79 32]] üzerinden randevu alınmaktadır.
+pozitif	belge	n07610	Adı Soyadı: [[KISI|Ahmet Yıldız]] Doğum Tarihi: 28/11/1976 Meslek: veteriner E-posta: [[EPOSTA|ahmetyildiz@ornekfirma.com.tr]] Telefon: [[TELEFON|05338041593]] Adres: [[ADRES|Atatürk Mah. 2657 Sok. No: 62 Mamak/Konya]]
+zor_negatif	belge	n07620	Fatura No: 2026/2251 — Sipariş Kodu 854960, Stok Kodu 19063, toplam 627.257 TL. Teslim süresi 21 iş günüdür.
+pozitif	belge	n07630	[[KISI|Ece Korkmaz]]'ın baldızı [[KISI|Barış Ateş]], mühendis olarak Dokuz Eylül Üniversitesi'nde görev yapmaktadır.
+pozitif	belge	n07640	[[KISI|Şeyma Bal]] adına Kimlik No [[TCKN|75454211920]] ile kayıt açılmıştır.
+zor_negatif	belge	n07650	Dosya no 2026/7527, karar sayısı 80342, toplam tutar 782.132 TL olarak belirlenmiştir. Sipariş kodu 74359265914 üzerinden takip edilebilir.
+pozitif	belge	n07660	kiracı, 1982 doğumlu, [[ADRES|Kadıköy]]'de ikamet eden fizyoterapist olup [[OZEL|tip 2 diyabet]] nedeniyle rapor almıştır.
+pozitif	belge	n07670	[[KISI|Ceren Erdoğan]]'ın torunu [[KISI|Recep Öztürk]], eczacı olarak Anadolu Gıda Ltd. Şti. görev yapmaktadır.
+pozitif	belge	n07680	İyi günler, [[KISI|Esra]]'yla konuştum, [[TELEFON|0531-257-89-98]] numarasından arayabilirsin. Adres [[ADRES|Barbaros Mahallesi İstiklal Caddesi No: 5 Daire: 22 Keçiören/Ankara]].
+pozitif	belge	n07690	[[KISI|Şerife Duran]]'ın [[KART|5560918594964573]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|02428137816]] numarasını arayınız.
+pozitif	belge	n07700	Adı Soyadı: [[KISI|Murat Kılıç]] Doğum Tarihi: 13/07/1986 Meslek: emlak danışmanı E-posta: [[EPOSTA|muratkilic@yandex.com]] Telefon: [[TELEFON|05356689753]] Adres: [[ADRES|Atatürk Mah. 6424 Sok. No: 55 Bornova/İzmir]]
+pozitif	belge	n07710	[[KISI|Esra Özdemir]] adına TCKN: [[TCKN|82000933588]] ile kayıt açılmıştır.
+pozitif	belge	n07720	Kredi Kartı: [[KART|4431 0450 5439 9817]] | Mail: [[EPOSTA|msari@hotmail.com]] | Plaka: 51PR648
+zor_negatif	belge	n07730	Fatura No: 2022/6154 — Barkod 552841185. Tutar 63.824 TL.
+pozitif	belge	n07740	[[KISI|İpek Yılmaz]] o zamanlar öğretmenydı, şimdi [[ADRES|Denizli]]'de yaşıyor.
+pozitif	belge	n07750	merhaba dün konuştuğumuz [[KISI|Derya Hanım]]'ın dosyası bende. annesi [[ADRES|Ankara]]'da yaşıyormuş. numarası [[TELEFON|+90 533 223 49 42]]
+pozitif	belge	n07760	Merhaba,  Kaya Tekstil San. Tic. Ltd. Şti. talebi doğrultusunda [[KISI|Metin Koç]]'un kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|metinkoc36@hotmail.com]], sabit hattı [[TELEFON|0232 868 44 98]].  İyi çalışmalar.
+pozitif	belge	n07770	duyduğuma göre [[KISI|Fatma]] avukatlık okumuş, teyzesi de öğretmenymiş.
+pozitif	belge	n07780	Kaya Tekstil San. Tic. Ltd. Şti. — Vergi No: [[VKN|6287697798]], Vergi Dairesi: Şahinbey. Fatura tutarı 106.006 TL, tarih 21 Ekim 2026.
+pozitif	belge	n07790	İzmir Büyükşehir Belediyesi'ne gönderilen 24 Eylül 2026 tarihli yazımıza istinaden, [[KISI|Gül Yavuz]]'un dosyası Ege Lojistik A.Ş. incelenmektedir.
+pozitif	belge	n07800	Ziraat Bankası Alsancak Şubesi santral İş Tel: [[TELEFON|0224 698 61 87]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n07810	Sayın Hâkimliğinize, şikayetçi [[KISI|Emine Kaplan]]'ın T.C. kimlik numarası [[TCKN|29725363658]] olup, [[ADRES|İnönü Caddesi No: 38 Etimesgut Bursa]]'da ikamet etmektedir.
+pozitif	belge	n07820	sanırım [[KISI|Uğur]] muhasebeciydı, amcası de diş hekimi.
+pozitif	belge	n07830	merhaba geçen gün bahsettiğim [[KISI|Selim Bey]]'in dosyası bende. ablası [[ADRES|Eskişehir]]'de yaşıyormuş. numarası [[TELEFON|+90 535 563 11 42]]
+pozitif	belge	n07840	Dosya No: 2026/1493 — Ödeme [[IBAN|TR82 0046 0048 9523 1290 3140 29]] hesabına, toplam 402.026 TL. Sorular için [[EPOSTA|mkilic@hotmail.com]]
+pozitif	belge	n07850	TCKN: [[TCKN|82421787920]] | VKN: [[VKN|7399634880]] | IBAN: [[IBAN|TR050015004953087095725754]] | GSM: [[TELEFON|05333773067]]
+pozitif	belge	n07860	sanırım [[KISI|Barış]] diş hekimilık okumuş, babası de avukatydi.
+pozitif	belge	n07870	Adı Soyadı: [[KISI|Ece Işık]] Doğum Tarihi: 24 Ocak 2000 Meslek: fizyoterapist E-posta: [[EPOSTA|eceisik90@ornekfirma.com.tr]] Telefon: [[TELEFON|+90 542 518 42 41]] Adres: [[ADRES|Atatürk Mahallesi Şair Eşref Bulvarı No: 129 Daire: 26 Maltepe/Eskişehir]]
+pozitif	belge	n07880	Adı Soyadı: [[KISI|Deniz Ateş]] Doğum Tarihi: 14 Temmuz 1949 Meslek: kuaför E-posta: [[EPOSTA|denizates75@gmail.com]] Telefon: [[TELEFON|+90 533 470 35 71]] Adres: [[ADRES|İstiklal Caddesi No: 144 İzmit Gaziantep]]
+pozitif	belge	n07890	İzmir 3. Asliye Hukuk Mahkemesi santral Tel: [[TELEFON|0322 618 63 40]]. Hafta içi 09:00-17:00 arası ulaşabilirsiniz.
+zor_negatif	belge	n07900	Belge No: 2023/6156 — Barkod 144116946. Tutar 887.970 TL.
+pozitif	belge	n07910	İzmir 3. Asliye Hukuk Mahkemesi santral İş Tel: [[TELEFON|0224 579 40 84]] üzerinden randevu alınmaktadır.
+pozitif	belge	n07920	Merhaba, [[KISI|Selim]]'le konuştum, [[TELEFON|05317337264]] numarasından arayabilirsin. Adres [[ADRES|Çamlık Mah. 5567 Sok. No: 81 Meram/Bursa]].
+pozitif	belge	n07930	hocam merhaba, şu [[KISI|Emine Hanım]]'ın dosyası bende. gelini [[ADRES|Eskişehir]]'de yaşıyormuş. numarası [[TELEFON|05522906095]]
+pozitif	belge	n07940	Merhaba,  Ege Lojistik A.Ş. talebi doğrultusunda [[KISI|Fatih Demir]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|fatihdemir@yandex.com]], sabit hattı [[TELEFON|0224 408 40 67]].  İyi çalışmalar.
+zor_negatif	belge	n07950	Dosya No: 2024/6183 — Takip Kodu 178905954. Tutar 108.327 TL.
+pozitif	belge	n07960	Hasta 84 y, erkek. [[OZEL|tip 2 diyabet]] ve [[OZEL|romatoid artrit]] öyküsü var. Refakatçi kardeşi [[KISI|Deniz Kılıç]], İzmir 3. Asliye Hukuk Mahkemesi'nden sevkli geldi.
+pozitif	belge	n07970	[[KISI|Sultan Tekin]]'in [[ADRES|Şehitkamil]]'deki dairesi 16 Mart 2006 tarihinde babası [[KISI|Mehmet]]'e devredilmiştir.
+pozitif	belge	n07980	Dokuz Eylül Üniversitesi'ne gönderilen 15.12.2026 tarihli yazımıza istinaden, [[KISI|Esra Aksoy]]'un dosyası Karşıyaka Devlet Hastanesi'nde incelenmektedir.
+pozitif	belge	n07990	Adı Soyadı: [[KISI|Esra Aslan]] Doğum Tarihi: 16 Ağustos 1985 Meslek: yazılım geliştirici E-posta: [[EPOSTA|esra.aslan@outlook.com]] Telefon: [[TELEFON|+90 542 301 97 34]] Adres: [[ADRES|Bostanlı Mah. 2217 Sok. No: 60 İzmit/Bursa]]
+zor_negatif	belge	n08000	Fatura No: 2025/3419 — Sipariş Kodu 333221, Stok Kodu 33882, toplam 618.274 TL. Teslim süresi 20 iş günüdür.
+pozitif	belge	n08010	Adı Soyadı: [[KISI|Burak Öztürk]] Doğum Tarihi: 22.05.1946 Meslek: tekniker E-posta: [[EPOSTA|burakozturk@ornekfirma.com.tr]] Telefon: [[TELEFON|05314589277]] Adres: [[ADRES|Zafer Mah. 6671 Sok. No: 3 Bayraklı/Trabzon]]
+zor_negatif	belge	n08020	Fatura No: 2026/2160 — Sipariş Kodu 949448, Stok Kodu 22162, toplam 686.931 TL. Teslim süresi 10 iş günüdür.
+zor_negatif	belge	n08030	Dosya no 2021/7419, karar sayısı 5367, toplam tutar 776.989 TL olarak belirlenmiştir. Sipariş kodu 54471136209 üzerinden takip edilebilir.
+pozitif	belge	n08040	Vekil kardeşi [[KISI|Mustafa Güneş]] başvuruda bulundu.
+pozitif	belge	n08050	İzmir 3. Asliye Hukuk Mahkemesi — Vergi No: [[VKN|3130321505]], Vergi Dairesi: Çiğli. Fatura tutarı 591.875 TL, tarih 27/01/2026.
+zor_negatif	belge	n08060	Sipariş No: 2026/4536 — İşlem No 108819730. Tutar 409.197 TL.
+pozitif	belge	n08070	Merhaba,  Yılmaz İnşaat Ltd. Şti. talebi doğrultusunda [[KISI|Yasemin Aksoy]]'un kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|yaksoy@yandex.com]], sabit hattı [[TELEFON|03527502807]].  İyi çalışmalar.
+pozitif	belge	n08080	[[KISI|Yasemin]] mühendislık okumuş, damadı de emlak danışmanıymiş.
+pozitif	belge	n08090	Hasta 48 y, kadın. [[OZEL|kronik bronşit]] ve [[OZEL|migren]] öyküsü var. Refakatçi ablası [[KISI|Sultan Güneş]], Anadolu Gıda Ltd. Şti. sevkli geldi.
+pozitif	belge	n08100	Müvekkilim [[KISI|Hanife Aydın]], [[ADRES|Alsancak Mah. 4432 Sok. No: 52 Yenimahalle/Denizli]] adresinde ikamet etmekte olup kendisine [[TELEFON|0543 112 96 34]] numarasından ulaşılabilir.
+zor_negatif	belge	n08110	Fatura No: 2024/9297 — Sipariş Kodu 218473, Stok Kodu 70779, toplam 159.916 TL. Teslim süresi 10 iş günüdür.
+pozitif	belge	n08120	Sayın Hâkimliğinize, müvekkilimiz [[KISI|Burak Çelik]]'in T.C. kimlik numarası [[TCKN|23481429092]] olup, [[ADRES|Talatpaşa Bulvarı No: 155 Bayraklı Mersin]]'de ikamet etmektedir.
+pozitif	belge	n08130	[[KISI|Nazlı Aksoy]]'un [[ADRES|Maltepe]]'deki dairesi 13.03.2004 tarihinde yeğeni [[KISI|Onur]]'a devredilmiştir.
+pozitif	belge	n08140	Demir Otomotiv A.Ş. gönderilen 04.12.2026 tarihli yazımıza istinaden, [[KISI|Kemal Korkmaz]]'ın dosyası Yılmaz İnşaat Ltd. Şti. incelenmektedir.
+pozitif	belge	n08150	Tepecik Eğitim ve Araştırma Hastanesi — Vergi No [[VKN|4454226669]], Meram Vergi Dairesi.
+zor_negatif	belge	n08160	Dosya no 2023/918, karar sayısı 23578, toplam tutar 2.794.194 TL olarak belirlenmiştir. Sipariş kodu 48059235367 üzerinden takip edilebilir.
+pozitif	belge	n08170	Hasta 37 y, erkek. [[OZEL|kalp yetmezliği]] ve [[OZEL|guatr]] öyküsü var. Refakatçi amcası [[KISI|Ali Yıldız]], Dokuz Eylül Üniversitesi'nden sevkli geldi.
+pozitif	belge	n08180	Sayın Hâkimliğinize, alacaklı [[KISI|Aslı Doğan]]'ın T.C. kimlik numarası [[TCKN|93968781562]] olup, [[ADRES|Şair Eşref Bulvarı No: 140 Şişli Adana]]'da ikamet etmektedir.
+pozitif	belge	n08190	Dosya No: 2025/6063 — Ödeme [[IBAN|TR30 0015 0008 9036 3135 8319 51]] hesabına, toplam 657.731 TL. Sorular için [[EPOSTA|ugur.turan@hotmail.com]]
+pozitif	belge	n08200	[[KISI|Emre Kaya]]'nın [[ADRES|Keçiören]]'deki dairesi 26.01.1974 tarihinde gelini [[KISI|Kaan]]'a devredilmiştir.
+pozitif	belge	n08210	İzmir 3. Asliye Hukuk Mahkemesi — Vergi No: [[VKN|4090303164]], Vergi Dairesi: Buca. Fatura tutarı 65.704 TL, tarih 3 Kasım 2026.
+pozitif	belge	n08220	Sayın [[KISI|Karaca]], 15.09.2026 tarihli başvurunuz [[ADRES|Bakırköy]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0312 748 61 18]] numarasını arayabilirsiniz.
+zor_negatif	belge	n08230	Fatura No: 2025/5399 — Sipariş Kodu 460867, Stok Kodu 85273, toplam 49.118 TL. Teslim süresi 20 iş günüdür.
+pozitif	belge	n08240	İzmir Büyükşehir Belediyesi — Vergi No [[VKN|7873197274]], Yıldırım Vergi Dairesi.
+pozitif	belge	n08250	Müvekkilim [[KISI|Hüseyin Işık]], [[ADRES|Atatürk Mah. 5097 Sok. No: 53 Muratpaşa/Gaziantep]] adresinde ikamet etmekte olup kendisine [[TELEFON|05304503095]] numarasından ulaşılabilir.
+pozitif	belge	n08260	müvekkilim, 1984 doğumlu, [[ADRES|Buca]]'da ikamet eden aşçı olup [[OZEL|çölyak hastalığı]] nedeniyle rapor almıştır.
+pozitif	belge	n08270	[[KISI|Meryem Yıldız]]'ın abisi [[OZEL|kronik bronşit]] nedeniyle Anadolu Gıda Ltd. Şti. tedavi görmektedir. İkamet adresi [[ADRES|Talatpaşa Bulvarı No: 68 Buca Van]].
+pozitif	belge	n08280	Dosya No: 2025/3580 — Ödeme [[IBAN|TR74 0062 0074 3519 1410 3969 78]] hesabına, toplam 885.298 TL. Sorular için [[EPOSTA|hdemir@hotmail.com]]
+pozitif	belge	n08290	[[KISI|Esra Duran]], 73 yaşında emlak danışmanı. [[OZEL|tip 2 diyabet]] tanısıyla takip edilmektedir. Doğum tarihi 15/02/1958.
+pozitif	belge	n08300	Hasta 53 y, kadın. [[OZEL|anemi]] ve [[OZEL|anemi]] öyküsü var. Refakatçi amcası [[KISI|Fatih Doğan]], Anadolu Gıda Ltd. Şti. sevkli geldi.
+zor_negatif	belge	n08310	Karar No: 2020/1528 — İşlem No 718791219. Tutar 87.880 TL.
+pozitif	belge	n08320	Dokuz Eylül Üniversitesi — Vergi No: [[VKN|6428219607]], Vergi Dairesi: Şahinbey. Fatura tutarı 367.710 TL, tarih 26.10.2026.
+pozitif	belge	n08330	kiracı, 1983 doğumlu, [[ADRES|Yenimahalle]]'de ikamet eden hemşire olup [[OZEL|kalp yetmezliği]] nedeniyle rapor almıştır.
+zor_negatif	belge	n08340	Sipariş No: 2026/1369 — Barkod 287220441. Tutar 480.019 TL.
+pozitif	belge	n08350	[[KISI|Duygu Koç]]'un amcası [[OZEL|kalp yetmezliği]] nedeniyle Yılmaz İnşaat Ltd. Şti. tedavi görmektedir. İkamet adresi [[ADRES|İstiklal Caddesi No: 163 Osmangazi Antalya]].
+pozitif	belge	n08360	[[KISI|Halil Şahin]]'in [[KART|4456 4064 7078 4950]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0212 531 38 97]] numarasını arayınız.
+pozitif	belge	n08370	Hasta 45 y, erkek. [[OZEL|kronik bronşit]] ve [[OZEL|kalp yetmezliği]] öyküsü var. Refakatçi eşi [[KISI|Derya Özdemir]], Konak Belediyesi'nden sevkli geldi.
+pozitif	belge	n08380	Bornova Vergi Dairesi — VKN [[VKN|5764253175]], Selçuklu Vergi Dairesi.
+pozitif	belge	n08390	Merhaba,  Kaya Tekstil San. Tic. Ltd. Şti. talebi doğrultusunda [[KISI|Kaan Ünal]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|kaan.unal@outlook.com]], sabit hattı [[TELEFON|03328300972]].  İyi çalışmalar.
+pozitif	belge	n08400	TCKN: [[TCKN|66827368938]] | VKN: [[VKN|8928619493]] | IBAN: [[IBAN|TR070046007107887618004160]] | GSM: [[TELEFON|0506-446-79-38]]
+pozitif	belge	n08410	Marmara Bilişim A.Ş. gönderilen 22.10.2026 tarihli yazımıza istinaden, [[KISI|Serkan Güneş]]'in dosyası Yılmaz İnşaat Ltd. Şti. incelenmektedir.
+zor_negatif	belge	n08420	Fatura No: 2024/4388 — Sipariş Kodu 299775, Stok Kodu 79068, toplam 695.925 TL. Teslim süresi 26 iş günüdür.
+pozitif	belge	n08430	Ödeme IBAN No: [[IBAN|TR41 0111 0014 3352 1448 5477 87]] hesabına yapılacaktır. Tutar 340.427 TL.
+pozitif	belge	n08440	Kaya Tekstil San. Tic. Ltd. Şti. — VKN: [[VKN|7197153622]], Çiğli Vergi Dairesi.
+pozitif	belge	n08450	Hasta 75 y, kadın. [[OZEL|ülser]] ve [[OZEL|depresyon tedavisi]] öyküsü var. Refakatçi kayınvalidesi [[KISI|Büşra Özdemir]], Anadolu Gıda Ltd. Şti. sevkli geldi.
+pozitif	belge	n08460	[[KISI|Aslı Kaplan]]'ın [[ADRES|Konak]]'taki dairesi 17 Temmuz 1995 tarihinde dayısı [[KISI|Gamze]]'ye devredilmiştir.
+pozitif	belge	n08470	Kiraya veren [[KISI|Pınar Ateş]] (T.C. [[TCKN|27472401906]]) ile kiracı [[KISI|Fatma Kaya]] arasında [[ADRES|Kültür Mah. 3047 Sok. No: 59 Meram/İstanbul]] adresli taşınmaz için sözleşme düzenlenmiştir.
+zor_negatif	belge	n08480	Hasta 33 yaşında kadın. Bilinen [[OZEL|çölyak hastalığı]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+pozitif	belge	n08490	[[KISI|Uğur Şahin]], 68 yaşında avukat. [[OZEL|ülser]] tanısıyla takip edilmektedir. Doğum tarihi 07.01.2003.
+pozitif	belge	n08500	Fatura No: 2024/5401 — Ödeme [[IBAN|TR53 0010 0060 8832 7326 1219 49]] hesabına, toplam 799.194 TL. Sorular için [[EPOSTA|haksoy@hotmail.com]]
+pozitif	belge	n08510	Hasta 76 y, erkek. [[OZEL|romatoid artrit]] ve [[OZEL|işitme kaybı]] öyküsü var. Refakatçi kardeşi [[KISI|Fatih Korkmaz]], Karşıyaka Devlet Hastanesi'nden sevkli geldi.
+pozitif	belge	n08520	Ödeme IBAN: [[IBAN|TR850064005592441679331466]] hesabına yapılacaktır. Tutar 419.397 TL.
+pozitif	belge	n08530	Ödeme IBAN [[IBAN|TR630032001527285934534536]] hesabına yapılacaktır. Tutar 302.645 TL.
+pozitif	belge	n08540	[[KISI|Deniz Bulut]] — iş hattı [[TELEFON|03525966368]], cep [[TELEFON|0531-481-13-76]].
+pozitif	belge	n08550	İzmir 3. Asliye Hukuk Mahkemesi santral  [[TELEFON|0232 329 16 43]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n08560	Dokuz Eylül Üniversitesi santral  [[TELEFON|0212 646 71 41]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n08570	Ödeme IBAN [[IBAN|TR040010005698608905395922]] hesabına yapılacaktır. Tutar 36.593 TL.
+pozitif	belge	n08580	Bornova Vergi Dairesi santral Telefon: [[TELEFON|03324905333]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n08590	Bayan [[KISI|Hanife Yıldırım]], 07/08/2026 tarihli başvurunuz [[ADRES|Üsküdar]]'daki şubemize ulaşmıştır. Bilgi için [[TELEFON|0312 817 82 93]] numarasını arayabilirsiniz.
+pozitif	belge	n08600	[[KISI|Emre Akgün]]'ün halası [[OZEL|romatoid artrit]] nedeniyle Demir Otomotiv A.Ş. tedavi görmektedir. İkamet adresi [[ADRES|Menderes Mah. 3219 Sok. No: 71 Etimesgut/Ankara]].
+pozitif	belge	n08610	Kiraya veren [[KISI|Nazlı Bozkurt]] (T.C. [[TCKN|82458136210]]) ile kiracı [[KISI|Gül Güneş]] arasında [[ADRES|Atatürk Mahallesi Atatürk Caddesi No: 206 Daire: 2 Konak/Manisa]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n08620	[[KISI|Yasemin Şahin]] — iş hattı [[TELEFON|02628088100]], cep [[TELEFON|0506-609-18-61]].
+pozitif	belge	n08630	[[KISI|Fatma Özdemir]] — iş hattı [[TELEFON|03324914248]], cep [[TELEFON|0533 445 27 58]].
+pozitif	belge	n08640	TCKN: [[TCKN|53732722696]] | VKN: [[VKN|0555503794]] | IBAN: [[IBAN|TR480062008221454711669034]] | GSM: [[TELEFON|0551 600 81 84]]
+pozitif	belge	n08650	Adı Soyadı: [[KISI|Ali Çelik]] Doğum Tarihi: 11.12.1975 Meslek: mühendis E-posta: [[EPOSTA|alicelik60@yandex.com]] Telefon: [[TELEFON|0551 113 18 19]] Adres: [[ADRES|Yeni Mah. 8130 Sok. No: 81 Buca/Denizli]]
+pozitif	belge	n08660	İşbu tebligat [[KISI|Fatih Aksoy]]'a [[ADRES|Hatay Mah. 3807 Sok. No: 56 Gaziemir/Manisa]] adresinde tebliğ edilmiş olup, Konak Belediyesi'nin 2022/7568 sayılı dosyası kapsamındadır.
+pozitif	belge	n08670	Ödeme IBAN: [[IBAN|TR89 0111 0038 4942 0117 4192 88]] hesabına yapılacaktır. Tutar 235.028 TL.
+pozitif	belge	n08680	Kiraya veren [[KISI|Esra Akgün]] (T.C. [[TCKN|10666304084]]) ile kiracı [[KISI|Ahmet Kurt]] arasında [[ADRES|Hatay Mahallesi Şair Eşref Bulvarı No: 139 Daire: 28 Selçuklu/Van]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n08690	[[ADRES|Mamak]]'tan taşınan [[KISI|Osman Işık]] hakkında Ege Lojistik A.Ş. bilgi istenmiştir. [[KISI|Osman]]'la yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n08700	[[KISI|Ali Şahin]]'in [[ADRES|Beşiktaş]]'taki dairesi 16.01.1995 tarihinde kuzeni [[KISI|Büşra]]'ya devredilmiştir.
+pozitif	belge	n08710	[[KISI|Gül Işık]] — iş hattı [[TELEFON|02428985717]], cep [[TELEFON|0505 279 82 64]].
+pozitif	belge	n08720	Karşıyaka Devlet Hastanesi — Vergi No: [[VKN|8886971931]], Vergi Dairesi: Muratpaşa. Fatura tutarı 595.791 TL, tarih 04.12.2026.
+pozitif	belge	n08730	Merhaba,  Bornova Vergi Dairesi'nin talebi doğrultusunda [[KISI|Cem Özdemir]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|cemozdemir23@outlook.com]], sabit hattı [[TELEFON|0312 376 67 12]].  İyi çalışmalar.
+pozitif	belge	n08740	Hasta 84 y, kadın. [[OZEL|böbrek yetmezliği]] ve [[OZEL|osteoporoz]] öyküsü var. Refakatçi kuzeni [[KISI|Elif Kılıç]], Demir Otomotiv A.Ş. sevkli geldi.
+zor_negatif	belge	n08750	Fatura No: 2025/4326 — Sipariş Kodu 834894, Stok Kodu 93910, toplam 855.075 TL. Teslim süresi 27 iş günüdür.
+pozitif	belge	n08760	Demir Otomotiv A.Ş. — Vergi No [[VKN|4533274782]], Çiğli Vergi Dairesi.
+pozitif	belge	n08770	[[KISI|Melis Yavuz]]'un eşi [[KISI|Halil Yavuz]], doktor olarak Dokuz Eylül Üniversitesi'nde görev yapmaktadır.
+pozitif	belge	n08780	İzmir Büyükşehir Belediyesi'ne gönderilen 16/02/2026 tarihli yazımıza istinaden, [[KISI|Kemal Polat]]'ın dosyası Demir Otomotiv A.Ş. incelenmektedir.
+pozitif	belge	n08790	hastamız, 1969 doğumlu, [[ADRES|Kepez]]'de ikamet eden emlak danışmanı olup [[OZEL|tip 2 diyabet]] nedeniyle rapor almıştır.
+pozitif	belge	n08800	Adı Soyadı: [[KISI|Emine Turan]] Doğum Tarihi: 16/10/1973 Meslek: öğretmen E-posta: [[EPOSTA|emineturan@yandex.com]] Telefon: [[TELEFON|0506 672 95 71]] Adres: [[ADRES|Anadolu Caddesi No: 80 Buca İstanbul]]
+pozitif	belge	n08810	Ege Üniversitesi santral Sabit Hat: [[TELEFON|02627404287]]. Hafta içi 09:00-17:00 arası ulaşabilirsiniz.
+pozitif	belge	n08820	Ödeme IBAN [[IBAN|TR49 0064 0034 1211 8849 1509 77]] hesabına yapılacaktır. Tutar 753.820 TL.
+pozitif	belge	n08830	sanırım [[KISI|Ahmet]] gazeteciymış, damadı de eczacıydi.
+pozitif	belge	n08840	başvurucu, 1962 doğumlu, [[ADRES|Gaziemir]]'de ikamet eden kuaför olup [[OZEL|kronik bronşit]] nedeniyle rapor almıştır.
+pozitif	belge	n08850	Hasta 81 y, kadın. [[OZEL|depresyon tedavisi]] ve [[OZEL|işitme kaybı]] öyküsü var. Refakatçi damadı [[KISI|Yasemin Komurcu]], Ziraat Bankası Alsancak Şubesi'nden sevkli geldi.
+pozitif	belge	n08860	[[KISI|İbrahim Ünal]]'ın halası [[OZEL|çölyak hastalığı]] nedeniyle Ege Üniversitesi'nde tedavi görmektedir. İkamet adresi [[ADRES|Zafer Mah. 8553 Sok. No: 3 Kepez/Aydın]].
+pozitif	belge	n08870	Merhaba,  Dokuz Eylül Üniversitesi'nin talebi doğrultusunda [[KISI|Görkem Kaya]]'nın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|gkaya@hotmail.com]], sabit hattı [[TELEFON|0242 701 30 44]].  İyi çalışmalar.
+pozitif	belge	n08880	Ödeme IBAN [[IBAN|TR910032001223837235931420]] hesabına yapılacaktır. Tutar 611.877 TL.
+pozitif	belge	n08890	[[KISI|İpek Aslan]] uzun yıllar mimar olarak çalışıyormuş, şimdi [[ADRES|Kocaeli]]'de yaşıyor.
+pozitif	belge	n08900	Kart Numarası: [[KART|4296 2641 3635 4385]] | Mail: [[EPOSTA|earslan@outlook.com]] | Plaka No: 67PCP927
+pozitif	belge	n08910	İzmir 3. Asliye Hukuk Mahkemesi — Vergi No: [[VKN|3292530876]], Vergi Dairesi: Şişli. Fatura tutarı 551.760 TL, tarih 05/03/2026.
+pozitif	belge	n08920	[[KISI|Görkem Çetin]]'in baldızı [[OZEL|romatoid artrit]] nedeniyle Yılmaz İnşaat Ltd. Şti. tedavi görmektedir. İkamet adresi [[ADRES|Yeni Mahallesi Atatürk Caddesi No: 168 Daire: 7 Seyhan/Gaziantep]].
+pozitif	belge	n08930	[[ADRES|Meram]]'dan taşınan [[KISI|Nazlı Çelik]] hakkında Ege Lojistik A.Ş. bilgi istenmiştir. [[KISI|Nazlı]]'yla yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n08940	Kiraya veren [[KISI|Zeynep Yavuz]] (T.C. [[TCKN|77738420042]]) ile kiracı [[KISI|Ahmet Duran]] arasında [[ADRES|Menderes Mahallesi Gazi Bulvarı No: 1 Daire: 18 Muratpaşa/Kayseri]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n08950	Kart No: [[KART|5016391215222880]] | İletişim: [[EPOSTA|cerenkurt26@yandex.com]] | Araç: 02ZNC893
+pozitif	belge	n08960	Dosya No: 2024/4305 — Ödeme [[IBAN|TR05 0012 3051 0579 4840 6088 73]] hesabına, toplam 703.449 TL. Sorular için [[EPOSTA|yusufkilic@sirket.com.tr]]
+pozitif	belge	n08970	[[KISI|Volkan Özdemir]] — iş hattı [[TELEFON|0216 698 67 32]], cep [[TELEFON|05356941295]].
+pozitif	belge	n08980	Müvekkilim [[KISI|Ahmet Bulut]], [[ADRES|Atatürk Mah. 4197 Sok. No: 56 Seyhan/İstanbul]] adresinde ikamet etmekte olup kendisine [[TELEFON|0541 690 53 53]] numarasından ulaşılabilir.
+pozitif	belge	n08990	Selam, [[KISI|Uğur]]'la konuştum, [[TELEFON|0532-935-42-25]] numarasından arayabilirsin. Adres [[ADRES|Talatpaşa Bulvarı No: 106 Selçuklu Erzurum]].
+zor_negatif	belge	n09000	Dosya No: 2025/1671 — Barkod 753770244. Tutar 518.914 TL.
+pozitif	belge	n09010	08 YMD 192 plakalı araç [[KISI|Selim Özdemir]]'e aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|55701432490]].
+pozitif	belge	n09020	Selam, [[KISI|Nurten]]'le konuştum, [[TELEFON|0551-992-41-41]] numarasından arayabilirsin. Adres [[ADRES|Menderes Mah. 4263 Sok. No: 1 Bayraklı/Antalya]].
+zor_negatif	belge	n09030	Hasta 24 yaşında erkek. Bilinen [[OZEL|romatoid artrit]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+pozitif	belge	n09040	başvurucu, 2005 doğumlu, [[ADRES|Bakırköy]]'de ikamet eden terzi olup [[OZEL|kalp yetmezliği]] nedeniyle rapor almıştır.
+pozitif	belge	n09050	Merhaba,  Karşıyaka Devlet Hastanesi'nin talebi doğrultusunda [[KISI|İbrahim Yılmaz]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|ibrahimyilmaz55@ornekfirma.com.tr]], sabit hattı [[TELEFON|0322 468 27 73]].  İyi çalışmalar.
+pozitif	belge	n09060	Müvekkilim [[KISI|İbrahim Bozkurt]], [[ADRES|İnönü Mah. 5055 Sok. No: 68 Meram/Konya]] adresinde ikamet etmekte olup kendisine [[TELEFON|0530-608-49-49]] numarasından ulaşılabilir.
+pozitif	belge	n09070	[[KISI|Metin Şahin]]'in annesi [[OZEL|bel fıtığı]] nedeniyle Demir Otomotiv A.Ş. tedavi görmektedir. İkamet adresi [[ADRES|Fevzipaşa Bulvarı No: 126 Konak Samsun]].
+zor_negatif	belge	n09080	Fatura No: 2025/3956 — Sipariş Kodu 730976, Stok Kodu 49494, toplam 283.513 TL. Teslim süresi 6 iş günüdür.
+pozitif	belge	n09090	[[KISI|Ramazan Çetin]] — iş hattı [[TELEFON|02165486911]], cep [[TELEFON|0542 762 17 49]].
+zor_negatif	belge	n09100	Hasta 27 yaşında erkek. Bilinen [[OZEL|depresyon tedavisi]] öyküsü mevcut. Poliklinik başvurusu olarak değerlendirildi.
+pozitif	belge	n09110	İşbu tebligat [[KISI|Burak Karaca]]'ya [[ADRES|Göztepe Mah. 7198 Sok. No: 28 Kepez/Manisa]] adresinde tebliğ edilmiş olup, İzmir Büyükşehir Belediyesi'nin 2026/9328 sayılı dosyası kapsamındadır.
+zor_negatif	belge	n09120	Dosya no 2026/1665, karar sayısı 16177, toplam tutar 4.849.669 TL olarak belirlenmiştir. Sipariş kodu 82414505066 üzerinden takip edilebilir.
+zor_negatif	belge	n09130	Fatura No: 2026/5671 — Sipariş Kodu 788755, Stok Kodu 68556, toplam 290.293 TL. Teslim süresi 6 iş günüdür.
+zor_negatif	belge	n09140	Fatura No: 2024/8231 — Sipariş Kodu 941452, Stok Kodu 72546, toplam 144.495 TL. Teslim süresi 3 iş günüdür.
+pozitif	belge	n09150	09 JLN 399 plakalı araç [[KISI|İpek Koç]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|18934527852]].
+pozitif	belge	n09160	Sayın Hâkimliğinize, başvurucu [[KISI|Ramazan Şahin]]'in T.C. kimlik numarası [[TCKN|18624452136]] olup, [[ADRES|Yeşilyurt Mah. 2016 Sok. No: 11 Muratpaşa/İstanbul]]'da ikamet etmektedir.
+pozitif	belge	n09170	[[KISI|Elif Yavuz]], 28 yaşında fizyoterapist. [[OZEL|kronik bronşit]] tanısıyla takip edilmektedir. Doğum tarihi 08.11.1959.
+zor_negatif	belge	n09180	Fatura No: 2024/5384 — Sipariş Kodu 301960, Stok Kodu 59040, toplam 803.595 TL. Teslim süresi 4 iş günüdür.
+pozitif	belge	n09190	57JU8758 plakalı araç [[KISI|Barış Aslan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|22760335086]].
+pozitif	belge	n09200	Ödemenin [[KISI|Ramazan Özdemir]]'e ait [[IBAN|TR300111004096341327348562]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|ramazanozdemir@ornekfirma.com.tr]]
+pozitif	belge	n09210	Selam, [[KISI|Uğur]]'la konuştum, [[TELEFON|0552 389 47 77]] numarasından arayabilirsin. Adres [[ADRES|Fevzipaşa Bulvarı No: 142 Beşiktaş Samsun]].
+pozitif	belge	n09220	Ödeme IBAN No: [[IBAN|TR05 0064 0064 3914 8889 6166 94]] hesabına yapılacaktır. Tutar 826.965 TL.
+pozitif	belge	n09230	Karşıyaka Devlet Hastanesi — Vergi No: [[VKN|5326223240]], Vergi Dairesi: Şişli. Fatura tutarı 768.919 TL, tarih 08/03/2026.
+pozitif	belge	n09240	[[KISI|Ramazan Şimşek]] — iş hattı [[TELEFON|0322 721 65 57]], cep [[TELEFON|05352708257]].
+pozitif	belge	n09250	İzmir 3. Asliye Hukuk Mahkemesi — Vergi Kimlik No: [[VKN|4884325790]], Gaziemir Vergi Dairesi.
+pozitif	belge	n09260	Tepecik Eğitim ve Araştırma Hastanesi'ne gönderilen 9 Ocak 2026 tarihli yazımıza istinaden, [[KISI|Nazlı Arslan]]'ın dosyası Ege Üniversitesi'nde incelenmektedir.
+pozitif	belge	n09270	Karşıyaka Devlet Hastanesi — Vergi No: [[VKN|1055279777]], Vergi Dairesi: Etimesgut. Fatura tutarı 575.176 TL, tarih 16 Nisan 2026.
+pozitif	belge	n09280	Bornova Vergi Dairesi — Vergi Kimlik No: [[VKN|1665048206]], Keçiören Vergi Dairesi.
+zor_negatif	belge	n09290	Hasta 77 yaşında kadın. Bilinen [[OZEL|işitme kaybı]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n09300	[[ADRES|Gaziemir]]'den taşınan [[KISI|Esra Duran]] hakkında Yılmaz İnşaat Ltd. Şti. bilgi istenmiştir. [[KISI|Esra]]'yla yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n09310	sanırım [[KISI|Görkem]] diş hekimiydı, dayısı de elektrikçiymiş.
+pozitif	belge	n09320	73 TA 7277 plakalı araç [[KISI|Ramazan Kılıç]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|78150338960]].
+pozitif	belge	n09330	selam, dün konuştuğumuz [[KISI|Gül Hanım]]'ın dosyası bende. eşi [[ADRES|Adana]]'da yaşıyormuş. numarası [[TELEFON|0543 457 35 68]]
+pozitif	belge	n09340	Müvekkilimiz [[KISI|Volkan Yıldırım]], [[ADRES|Çamlık Mah. 7881 Sok. No: 73 Çankaya/Adana]] adresinde ikamet etmekte olup kendisine [[TELEFON|0542-595-79-71]] numarasından ulaşılabilir.
+pozitif	belge	n09350	TCKN: [[TCKN|48115112058]] | VKN: [[VKN|4779481211]] | IBAN: [[IBAN|TR450067007367660445513932]] | GSM: [[TELEFON|0506-927-14-12]]
+zor_negatif	belge	n09360	Hasta 62 yaşında erkek. Bilinen [[OZEL|tip 2 diyabet]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+pozitif	belge	n09370	Merhaba,  Konak Belediyesi'nin talebi doğrultusunda [[KISI|Ramazan Özdemir]]'in kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|ramazan.ozdemir@outlook.com]], sabit hattı [[TELEFON|0322 889 21 94]].  İyi çalışmalar.
+pozitif	belge	n09380	İşbu tebligat [[KISI|Yasemin Koç]]'a [[ADRES|Menderes Mah. 1729 Sok. No: 14 Şahinbey/Erzurum]] adresinde tebliğ edilmiş olup, İzmir Büyükşehir Belediyesi'nin 2022/1834 sayılı dosyası kapsamındadır.
+pozitif	belge	n09390	Sayın Hâkimliğinize, alacaklı [[KISI|Ayşe Aksoy]]'un T.C. kimlik numarası [[TCKN|17127384722]] olup, [[ADRES|Bostanlı Mah. 5882 Sok. No: 41 Yenimahalle/Denizli]]'de ikamet etmektedir.
+pozitif	belge	n09400	Merhaba,  Ege Lojistik A.Ş. talebi doğrultusunda [[KISI|Görkem Erdoğan]]'ın kaydını güncelledim. Yeni iletişim bilgisi [[EPOSTA|gerdogan@gmail.com]], sabit hattı [[TELEFON|02127612668]].  İyi çalışmalar.
+pozitif	belge	n09410	Adı Soyadı: [[KISI|Kemal Kurt]] Doğum Tarihi: 10/09/1993 Meslek: eczacı E-posta: [[EPOSTA|kkurt@gmail.com]] Telefon: [[TELEFON|0506 503 97 69]] Adres: [[ADRES|Menderes Mahallesi Fevzipaşa Bulvarı No: 154 Daire: 6 Şehitkamil/İzmir]]
+pozitif	belge	n09420	Kart Numarası: [[KART|5943 0087 8400 9963]] | E-posta: [[EPOSTA|yerdogan@ornekfirma.com.tr]] | Plaka No: 27 MD 7427
+pozitif	belge	n09430	[[KISI|Hasan Güneş]] — iş hattı [[TELEFON|03127370966]], cep [[TELEFON|0506-542-13-47]].
+pozitif	belge	n09440	[[ADRES|Maltepe]]'den taşınan [[KISI|Kemal Polat]] hakkında Bornova Vergi Dairesi'nden bilgi istenmiştir. [[KISI|Kemal]]'la yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n09450	Ödemenin [[KISI|Pınar Kılıç]]'a ait [[IBAN|TR020032007683908367011083]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|pinar.kilic@yandex.com]]
+pozitif	belge	n09460	Adı Soyadı: [[KISI|Mehmet Kara]] Doğum Tarihi: 27.08.1995 Meslek: yazılım geliştirici E-posta: [[EPOSTA|mehmet.kara@yandex.com]] Telefon: [[TELEFON|05438163431]] Adres: [[ADRES|Zafer Mah. 9017 Sok. No: 88 Gebze/Ankara]]
+pozitif	belge	n09470	[[ADRES|Osmangazi]]'den taşınan [[KISI|Selim Erdoğan]] hakkında Bornova Vergi Dairesi'nden bilgi istenmiştir. [[KISI|Selim]]'le yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n09480	Bornova Vergi Dairesi santral  [[TELEFON|0242 746 95 50]] numarasından bilgi alabilirsiniz.
+pozitif	belge	n09490	Kiraya veren [[KISI|Şerife Yıldız]] (T.C. [[TCKN|63497728208]]) ile kiracı [[KISI|Selin Duran]] arasında [[ADRES|Fatih Mahallesi Fevzipaşa Bulvarı No: 96 Daire: 13 Etimesgut/Samsun]] adresli taşınmaz için sözleşme düzenlenmiştir.
+pozitif	belge	n09500	Dokuz Eylül Üniversitesi'ne gönderilen 09/06/2026 tarihli yazımıza istinaden, [[KISI|Derya Komurcu]]'nun dosyası Marmara Bilişim A.Ş. incelenmektedir.
+pozitif	belge	n09510	Merhaba, [[KISI|Ali]]'yle konuştum, [[TELEFON|0551-698-79-24]] numarasından arayabilirsin. Adres [[ADRES|Şair Eşref Bulvarı No: 143 Kadıköy Antalya]].
+pozitif	belge	n09520	İyi günler, [[KISI|Şerife]]'yle konuştum, [[TELEFON|0506 468 46 64]] numarasından arayabilirsin. Adres [[ADRES|Atatürk Mah. 7736 Sok. No: 3 Şişli/Bursa]].
+pozitif	belge	n09530	[[ADRES|Şişli]]'den taşınan [[KISI|Nazlı Yavuz]] hakkında Ege Lojistik A.Ş. bilgi istenmiştir. [[KISI|Nazlı]]'yla yapılan görüşme kayıt altına alınmıştır.
+pozitif	belge	n09540	Adı Soyadı: [[KISI|Nazlı Bal]] Doğum Tarihi: 5 Eylül 1973 Meslek: şoför E-posta: [[EPOSTA|nazlibal@yandex.com]] Telefon: [[TELEFON|05326102416]] Adres: [[ADRES|Bostanlı Mahallesi Mithatpaşa Caddesi No: 103 Daire: 6 Üsküdar/Malatya]]
+pozitif	belge	n09550	[[KISI|Gül Bulut]] — iş hattı [[TELEFON|03127461567]], cep [[TELEFON|+90 552 964 51 82]].
+pozitif	belge	n09560	Sn. [[KISI|Tuğçe Şimşek]], 4 Aralık 2026 tarihli başvurunuz [[ADRES|Çiğli]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0332 613 91 47]] numarasını arayabilirsiniz.
+pozitif	belge	n09570	Ödemenin [[KISI|Melis Turan]]'a ait [[IBAN|TR850006109635118653096169]] numaralı hesaba yapılması gerekmektedir. İrtibat: [[EPOSTA|melis.turan@ornekfirma.com.tr]]
+pozitif	belge	n09580	Adı Soyadı: [[KISI|Gamze Işık]] Doğum Tarihi: 16.06.1956 Meslek: şoför E-posta: [[EPOSTA|gamzeisik@ornekfirma.com.tr]] Telefon: [[TELEFON|05429859164]] Adres: [[ADRES|İnönü Caddesi No: 146 Seyhan Ankara]]
+pozitif	belge	n09590	[[KISI|Şerife Aydın]] adına T.C. Kimlik No: [[TCKN|55735147636]] ile kayıt açılmıştır.
+zor_negatif	belge	n09600	Hasta 18 yaşında erkek. Bilinen [[OZEL|işitme kaybı]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.
+pozitif	belge	n09610	[[KISI|Selim Şahin]]'in baldızı [[KISI|Kemal Karaca]], yazılım geliştirici olarak Konak Belediyesi'nde görev yapmaktadır.
+pozitif	belge	n09620	başvurucu, 1980 doğumlu, [[ADRES|Karşıyaka]]'da ikamet eden doktor olup [[OZEL|anemi]] nedeniyle rapor almıştır.
+pozitif	belge	n09630	Dosya No: 2024/2521 — Ödeme [[IBAN|TR34 0111 0041 3032 4096 3607 83]] hesabına, toplam 469.936 TL. Sorular için [[EPOSTA|onur.dogan@gmail.com]]
+pozitif	belge	n09640	[[KISI|Şükrü Polat]] adına TC: [[TCKN|48789919274]] ile kayıt açılmıştır.
+pozitif	belge	n09650	[[KISI|Fatma Kara]]'nın [[KART|5055 9169 3569 3234]] numaralı kartından çekim yapılmıştır. İtiraz için [[TELEFON|0322 276 87 81]] numarasını arayınız.
+pozitif	belge	n09660	[[KISI|Gamze Yıldırım]] adına TCKN [[TCKN|53730005968]] ile kayıt açılmıştır.
+pozitif	belge	n09670	[[ADRES|Seyhan]]'dan taşınan [[KISI|Osman Koç]] hakkında Karşıyaka Devlet Hastanesi'nden bilgi istenmiştir. [[KISI|Osman]]'la yapılan görüşme kayıt altına alınmıştır.
+zor_negatif	belge	n09680	Dosya no 2020/3290, karar sayısı 16459, toplam tutar 1.720.762 TL olarak belirlenmiştir. Sipariş kodu 17602532593 üzerinden takip edilebilir.
+pozitif	belge	n09690	12 HUE 547 plakalı araç [[KISI|Ahmet Şimşek]]'e aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|95446860776]].
+pozitif	belge	n09700	Sn. [[KISI|Fatma Aslan]], 04/12/2026 tarihli başvurunuz [[ADRES|Şehitkamil]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0216 385 49 88]] numarasını arayabilirsiniz.
+zor_negatif	belge	n09710	Hasta 23 yaşında kadın. Bilinen [[OZEL|kalp yetmezliği]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n09720	Fatura No: 2026/4915 — Ödeme [[IBAN|TR24 0046 0062 9355 0584 4239 78]] hesabına, toplam 31.316 TL. Sorular için [[EPOSTA|mbozkurt@hotmail.com]]
+zor_negatif	belge	n09730	Dosya no 2020/1104, karar sayısı 70325, toplam tutar 4.130.761 TL olarak belirlenmiştir. Sipariş kodu 70020808128 üzerinden takip edilebilir.
+pozitif	belge	n09740	08 RR 5638 plakalı araç [[KISI|Nurten Arslan]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|96141348590]].
+zor_negatif	belge	n09750	Hasta 46 yaşında kadın. Bilinen [[OZEL|böbrek yetmezliği]] öyküsü mevcut. Acil başvuru olarak değerlendirildi.
+pozitif	belge	n09760	Marmara Bilişim A.Ş. — VKN [[VKN|0314877565]], Meram Vergi Dairesi.
+pozitif	belge	n09770	34ZJ9224 plakalı araç [[KISI|Şeyma Yıldırım]]'a aittir. Ruhsat sahibinin T.C. kimlik numarası [[TCKN|19044809500]].
+pozitif	belge	n09780	Adı Soyadı: [[KISI|Yusuf Duran]] Doğum Tarihi: 03/06/1966 Meslek: yazılım geliştirici E-posta: [[EPOSTA|yduran@gmail.com]] Telefon: [[TELEFON|+90 505 432 18 13]] Adres: [[ADRES|Menderes Mahallesi Mithatpaşa Caddesi No: 112 Daire: 30 Selçuklu/Mersin]]
+pozitif	belge	n09790	Dosya No: 2026/2508 — Ödeme [[IBAN|TR67 0015 0001 9868 1705 1112 13]] hesabına, toplam 209.108 TL. Sorular için [[EPOSTA|kaanates38@hotmail.com]]
+pozitif	belge	n09800	Ziyaretçi eşi [[KISI|Nurten Şahin]] bilgilendirildi.
+pozitif	belge	n09810	Yakını dayısı [[KISI|Hanife Doğan]] bilgilendirildi.
+pozitif	belge	n09820	[[KISI|Ece Aslan]] — iş hattı [[TELEFON|02124075150]], cep [[TELEFON|+90 536 653 62 40]].
+pozitif	belge	n09830	[[KISI|Gül Bozkurt]] adına TCKN: [[TCKN|85226524790]] ile kayıt açılmıştır.
+pozitif	belge	n09840	TCKN: [[TCKN|68030261792]] | VKN: [[VKN|2995741717]] | IBAN: [[IBAN|TR090012305149244172188407]] | GSM: [[TELEFON|0531 536 79 26]]
+pozitif	belge	n09850	Hasta 76 y, kadın. [[OZEL|bel fıtığı]] ve [[OZEL|anemi]] öyküsü var. Refakatçi babası [[KISI|Yusuf Arslan]], Ege Üniversitesi'nden sevkli geldi.
+pozitif	belge	n09860	[[KISI|Büşra Kurt]] adına Kimlik No [[TCKN|40673070658]] ile kayıt açılmıştır.
+pozitif	belge	n09870	Bayan [[KISI|Erdoğan]], 02.03.2026 tarihli başvurunuz [[ADRES|Şehitkamil]]'deki şubemize ulaşmıştır. Bilgi için [[TELEFON|0232 370 15 34]] numarasını arayabilirsiniz.
+zor_negatif	belge	n09880	Karar No: 2023/5535 — Takip Kodu 317430791. Tutar 103.613 TL.
+pozitif	belge	n09890	davacı, 2001 doğumlu, [[ADRES|Kadıköy]]'de ikamet eden avukat olup [[OZEL|migren]] nedeniyle rapor almıştır.
+pozitif	belge	n09900	Ödeme IBAN: [[IBAN|TR98 0032 0048 0370 2110 0696 19]] hesabına yapılacaktır. Tutar 73.727 TL.
+zor_negatif	belge	n09910	Fatura No: 2026/6894 — Sipariş Kodu 970855, Stok Kodu 37303, toplam 39.072 TL. Teslim süresi 17 iş günüdür.
+pozitif	belge	n09920	Ödeme IBAN [[IBAN|TR480015008886450953569743]] hesabına yapılacaktır. Tutar 781.767 TL.
+pozitif	belge	n09930	Belge No: 2024/8981 — Ödeme [[IBAN|TR54 0006 1096 8671 4622 9767 53]] hesabına, toplam 265.031 TL. Sorular için [[EPOSTA|barisozdemir@gmail.com]]
+zor_negatif	belge	n09940	Dosya no 2020/8373, karar sayısı 55822, toplam tutar 2.327.322 TL olarak belirlenmiştir. Sipariş kodu 35211281335 üzerinden takip edilebilir.
+pozitif	belge	n09950	[[KISI|Deniz Çelik]]'in [[ADRES|Yenimahalle]]'deki dairesi 07/03/1968 tarihinde kayınbiraderi [[KISI|Fatma]]'ya devredilmiştir.
+pozitif	belge	n09960	Ödeme Hesap No [[IBAN|TR490064009973180608624569]] hesabına yapılacaktır. Tutar 475.961 TL.
+pozitif	belge	n09970	[[KISI|Ayşe Özkan]]'ın [[ADRES|Şahinbey]]'deki dairesi 14.05.1973 tarihinde gelini [[KISI|Nazlı]]'ya devredilmiştir.
+pozitif	belge	n09980	Ödeme IBAN No: [[IBAN|TR63 0111 0076 9558 6320 7185 97]] hesabına yapılacaktır. Tutar 856.382 TL.
+zor_negatif	belge	n09990	Hasta 49 yaşında kadın. Bilinen [[OZEL|osteoporoz]] öyküsü mevcut. Rutin kontrol olarak değerlendirildi.

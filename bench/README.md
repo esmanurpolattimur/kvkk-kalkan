@@ -20,6 +20,9 @@ Türkçe kişisel veri tespiti için etiketli, yeniden üretilebilir bir test se
 | `veri/tr-ner-elle-v1.tsv` | TR-NER-Elle v1: elle yazılmış, şablonsuz 50 cümle (58 kişi adı) ve 40 zor negatif. Hiçbir modelin eğitiminde kullanılmaz |
 | `kaynak/gercekci.txt`, `veri/tr-gercekci-v1.tsv` | TR-Gerçekçi v1: elle yazılmış 74 karma metin (e-posta, sohbet, destek kaydı, CRM, JSON, CSV, log, kod; Türkçe ve İngilizce karışık) ve 42 zor negatif. Değerler `kaynak/gercekci_uret.py` ile dolduruldu |
 | `veri/tr-prompt-injection-v0.1.jsonl` | **TR-PI v0.1**: Türkçe prompt injection veri seti (269 örnek: 200 saldırı, 69 zararsız, 39 zor negatif). Kaynak [esmanurpolattimur/tuzak-asistan](https://github.com/esmanurpolattimur/tuzak-asistan) `dataset/tr_prompt_injection.jsonl` (commit `f8807b5`), lisans **CC BY 4.0**; değiştirilmeden kopyalandı. `kalkan olc` eğitim/sınama yarılarına ayırarak ölçer |
+| `veri/dis-wikiner-tr-test.tsv` | **Dış set, gerçek metin**: [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test bölümü, 1000 Vikipedi cümlesi (654 kişi adı, 579 kişisiz cümle). Yalnız `PERSON` → `KISI`. Lisans **CC BY-SA 4.0** (bu dosya için; reponun MIT lisansı bu dosyayı kapsamaz) |
+| `veri/dis-neonredact-tr.tsv` | **Dış set, başka ekip**: [neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) her 10. satır, 1000 sentetik belge (2010 değer). Kapsam dışı etiketler kaldırıldı, `SAGLIK_DURUMU` → `OZEL`. Lisans **CC BY 4.0** |
+| `kaynak/dis_setler.py` | İki dış seti sabit sürümlerinden indirip bu biçime çeviren betik (`python bench/kaynak/dis_setler.py`) |
 | `presidio/` | Presidio çalıştırıcısı ve çıktıları; karşılaştırma: `KARSILASTIRMA.md` |
 | `SONUCLAR.md` | KVKK Kalkanı'nın güncel sonuçları (iki set) |
 
@@ -32,6 +35,8 @@ go run ./bench/uret -tohum 42 > bench/veri/tr-pii-bench-v1.tsv   # yeniden üret
 go run ./cmd/kalkan olc -hatalar 20                               # ölç ve hataları listele
 go run ./cmd/kalkan olc -hatalar 20 bench/veri/tr-ner-elle-v1.tsv  # bağımsız ad seti
 go run ./cmd/kalkan olc -hatalar 20 bench/veri/tr-gercekci-v1.tsv  # karma gerçekçi set
+go run ./cmd/kalkan olc -hatalar 20 bench/veri/dis-wikiner-tr-test.tsv  # dış set: gerçek Vikipedi cümleleri
+go run ./cmd/kalkan olc -hatalar 20 bench/veri/dis-neonredact-tr.tsv    # dış set: başka ekibin sentetik seti
 go run ./cmd/kalkan olc -bolum egitim bench/veri/tr-prompt-injection-v0.1.jsonl  # prompt injection (TR-PI)
 go run ./cmd/kalkan olc -tahmin presidio/sonuc/tr-gercekci-v1.jsonl bench/veri/tr-gercekci-v1.tsv  # başka aracın tahminleri
 ```
@@ -50,5 +55,12 @@ Bu sürümün sınırları:
 1. **Veri seti ve detektör aynı ekipten çıktı.** Şablonlar detektör yazılırken hazırlandı. Ölçümle bulunan hatalardan genellenebilir olanlar düzeltildi: il adı olan soyadlar ("Aydın"), noktalı telefon, görünmez karakter, rol bağlamları, "kanserojen". Yani sayılar **iyimserdir**.
 2. **Metinler şablon tabanlı ve kısadır.** Gerçek e-posta, dilekçe ve sohbet metinlerinin çeşitliliğini temsil etmez.
 3. **Bağımsız set küçük.** TR-NER-Elle v1 yalnız kişi adlarını ölçer ve aynı ekipten çıktı (eğitim verisine bakılmadan yazıldı). Detektörü görmemiş kişilerce, gerçek metinlerden hazırlanmış bir setin katkılarına açığız.
+4. **Dış setler bu açığı kısmen kapatır, tamamen değil.** turkish-wikiNER gerçek metindir ama kişileri çoğunlukla yabancı ve tarihî adlardır, tek kelimelik adlar ve grup adları (`Queen`) da `PERSON` sayılmıştır; KVKK açısından tipik bir iş metnini temsil etmez. neonredact-tr iş belgesine benzer ama sentetiktir. İkisi de detektör yazılırken görülmedi; bu sürümde onlara bakılarak kural değiştirilmedi.
+
+Dış setlerden okunması gerekenler:
+
+- neonredact-tr'de VKN duyarlılığı 0,13 görünür: setteki 83 VKN'nin yalnız 11'i resmî kontrol basamağından geçer ve 11'i de bulunur. Gerçek bir VKN her zaman geçer.
+- neonredact-tr tek başına il adını (`İzmir'de yaşıyor`) adres sayar; Kalkan bilinçli olarak maskelemez. Adres duyarlılığı bu yüzden 0,55'tir.
+- turkish-wikiNER'de kişi adı duyarlılığı 0,18: tek kelimelik ve yabancı adlar sözlükte yok, gömülü model en az iki kelimelik adlara bakar. Gerçek zayıflık budur.
 
 Sayılar şunu gösterir: checksum'lı kimliklerde yanlış alarm pratikte yok. Zayıf noktalar sözlük dışı adlar, yazıyla yazılmış rakamlar ve gizlenmiş e-postalar.

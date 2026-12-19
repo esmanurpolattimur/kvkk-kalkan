@@ -30,6 +30,11 @@ jobs:
       - name: TR-PI (prompt injection)
         if: runner.os == 'Linux'
         run: go run ./cmd/kalkan olc -hatalar 0 bench/veri/tr-prompt-injection-v0.1.jsonl >> "$GITHUB_STEP_SUMMARY"
+      - name: Dış setler (turkish-wikiNER, neonredact-tr)
+        if: runner.os == 'Linux'
+        run: |
+          go run ./cmd/kalkan olc -hatalar 0 bench/veri/dis-wikiner-tr-test.tsv >> "$GITHUB_STEP_SUMMARY"
+          go run ./cmd/kalkan olc -hatalar 0 bench/veri/dis-neonredact-tr.tsv >> "$GITHUB_STEP_SUMMARY"
   surum-denemesi:
     # Etiket göndermeden önce GoReleaser yapılandırmasını doğrular; hiçbir şey yayınlamaz.
     runs-on: ubuntu-latest

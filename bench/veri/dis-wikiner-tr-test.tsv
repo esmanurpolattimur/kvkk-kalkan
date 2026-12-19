@@ -1,0 +1,1001 @@
+# Dış set: turkish-nlp-suite/turkish-wikiNER (rev 99df1dd) test bölümü. Gerçek Vikipedi cümleleri; yalnız PERSON -> KISI. Lisans CC BY-SA 4.0. Üretim: bench/kaynak/dis_setler.py
+pozitif	vikipedi	w0001	[[KISI|Tonio]] yeni tanıdıklarının şerefine kadeh kaldırır.
+zor_negatif	vikipedi	w0002	İsviçre Federal Sarayı İsviçre Federal Meclisi ve İsviçre Federal Konseyine ev sahipliği yapan Bern'de bulunan tarihi yapı.
+zor_negatif	vikipedi	w0003	Genellikle evlerde kullanılan vanilya doğal değildir.
+zor_negatif	vikipedi	w0004	Çok büyük bir kulübe transferi beklenirken o herkesi şaşırtır ve kendisinde özel bir yeri bulunan Bayern Münih'e transfer olur.
+pozitif	vikipedi	w0005	[[KISI|Kral Creon]] gelir ve [[KISI|Medea'nın]] Korint şehrinden ayrılmadığını görüp çok kızar ve muhafız askerlerine onun tutup şehir dışına atmalarına emir verir.
+zor_negatif	vikipedi	w0006	Maasbüll Almanya'nın kuzeyinde Schleswig Holstein eyaletinde, Schleswig Flensburg iline bağlı bölge. 7.71 km yüzölçüme sahiptir.
+pozitif	vikipedi	w0007	1995: Posta. 1995: Fanatik. 1996: Radikal. 1996 2007: Gözcü. 2002 2011: Vatan ([[KISI|Yıldırım Demirören'e]] sattı.).
+pozitif	vikipedi	w0008	Queen II " nin albüm kapağı, sonradan [[KISI|Queen]] grubunun en meşhur pozu olmuş; grup 1975 yılında Bohemian Rhapsody'nin klip çekiminde bu pozu tekrar kullanmıştır.
+zor_negatif	vikipedi	w0009	Avrupa kent pazarları, sermayeleri, teknikleri hatta insanlarıyla 1800 1900 yıllarında Arjantinlilerin önce ülke topraklarının bütününe yerleşmelerini, sonra da bu toprakların tamamını donatıp işlemelerini sağlandı.
+zor_negatif	vikipedi	w0010	1971 İlk Tofaş modeli Fiat 124 (yerel adıyla Murat 124, daha sonraki versiyonu Serçe), Fiat lisansı altında üretildi.
+zor_negatif	vikipedi	w0011	Filmin aynı yıl 2 tane albümü çıktı.
+pozitif	vikipedi	w0012	Video klipte [[KISI|Reagan Gomez Preston]], [[KISI|Jackie Long]], [[KISI|Lil Duval]], parçanın yapımcısı [[KISI|Jim Jonsin]] ve [[KISI|T.I.'ın]] sevgilisi [[KISI|Tameka Cottle]] da yer almıştır.
+zor_negatif	vikipedi	w0013	Albümün kaydında Macintosh bilgisayarların yeri önemli olmakla beraber, tüm şarkıların çoğu öncelikle dijital ortama kaydedilmiş ve bazı teknik problemler yüzünden bazı şarkıların üzerinde yeniden çalışılması gerekilmiştir.
+zor_negatif	vikipedi	w0014	Tarihi açıdan, Yunan soyunun öncüsü sayılan Hellenler Yunanistan bölgesinde yaşayan yerli bir halk değil, Balkanlardan gelen bir halktır.
+pozitif	vikipedi	w0015	[[KISI|Eto'o]], Barcelona formasıyla Real Zaragoza deplasmanında yaptığı bir karşılaşmada ırkçı saldırılara maruz kaldı ve sahayı terk etti.
+pozitif	vikipedi	w0016	Germiyan oğlu [[KISI|Yağız Ali Şir Bey]] Selendi'yi, Kula ve Alaşehir ile birlikte 1282 yılında ele geçirmiştir.
+pozitif	vikipedi	w0017	Aynı zamanda ailenin ikinci kız çocuğu olan [[KISI|Madeleine]], ablası ve abisinden sonra tahtın üçüncü sırasındadır.
+zor_negatif	vikipedi	w0018	Çünkü eskiden Asya'da yaşamış ilkel tavşanlardan geriye sadece Amami tavşanı kalmıştır.
+pozitif	vikipedi	w0019	Bleach da ilk olarak [[KISI|quinchy]] ve [[KISI|shinigami]] güçleri var sanar.
+zor_negatif	vikipedi	w0020	Gözleme dayalı yöntemde ise sisteme müdahale olmaz, bunun yerine veri toplanır ve tahmin edicilerle (bağımsız değişkenler) tepki değişkenleri (bağımlı değişkenler) arasındaki örüntüler araştırılır.
+zor_negatif	vikipedi	w0021	Son dönemlerde Bakü Slavyan Üniversitesi'nde bir takım muteber Ümumrespublika ilmi pratik toplantıları yapılmıştır.
+zor_negatif	vikipedi	w0022	Aynı filmlerle Golden Globe Ödüllerinde de beş adaylığıyla beraber The Reader ve Revolutionary Road filmleriyle bu ödülün sahibi.
+zor_negatif	vikipedi	w0023	Lichtenthal korosunun ilk soprano sesli erkek koristi olarak ünü kısa zamanda Lichtenthal'de yayıldı.
+pozitif	vikipedi	w0024	Amerika Birleşik Devletleri'nde feminizm akımının yenilenmesine büyük katkısı bulunan [[KISI|Kathleen Hanna]], aynı zamanda " Riot Grrrl Hareketi " için de sembol figür olarak görülmüştür.
+zor_negatif	vikipedi	w0025	Oyunda grotesk öğeler kullanmış ve ezen ezilen ilişkisini kara mizahla anlatmıştır.
+pozitif	vikipedi	w0026	[[KISI|Joel]] ve [[KISI|Benji Madden'ın]] " Dead Executives " adlı bir projeleri daha vardır.
+pozitif	vikipedi	w0027	Bir prenses olmanın yanı sıra [[KISI|Yukie]], oyunculuk yapmaya devam eder ve başrol oynayacağı sıradaki filmi de [[KISI|Jiraiya'nın]] Icha Icha romanlarının uyarlamasıdır.
+pozitif	vikipedi	w0028	Bir liman kentinin açıklarındaki platformda yaşayan korkunç bilimadamı [[KISI|Krank]], rüya görme yetisi olmadığı için erken yaşlanmaktadır.
+zor_negatif	vikipedi	w0029	Ardından, Cenevizlerin elinde bulunan Yenice alınmış ve Osmanlı topraklarına katılmıştır.
+pozitif	vikipedi	w0030	[[KISI|Degrelle]], 1994'te Mlaga'da öldü.
+pozitif	vikipedi	w0031	Konusu gerçek bir olaydan esinlenilen film için, filmin çekildiği dönemde Adalet Bakanı olan [[KISI|Mehmet Can'ın]] Adana'nın Kadirli ilçesinde kaymakam olduğu yıllarda başından geçen olaylar [[KISI|İhsan Yüce]] tarafından senaryolaştırıldı.
+zor_negatif	vikipedi	w0032	2010 FIVB Bayanlar Dünya Kulüpler Şampiyonası FIVB Bayanlar Dünya Kulüpler Şampiyonası'nın 4. sezonudur.
+zor_negatif	vikipedi	w0033	Ekim 1956'da Türkiye'de gösterileceği ilan edilmiş olan filmin adı Türkçe literatürde de çoğunlukla " Rififi " olarak anılmaktadır.
+pozitif	vikipedi	w0034	Conversations with Other Women Başrollerini [[KISI|Aaron Eckhart]] ve [[KISI|Helena Bonham Carter'ın]] paylaştığı 2005 yapımı film.
+pozitif	vikipedi	w0035	Görevden azledilme riski ile karşı karşıya olan Mareşal [[KISI|Graziani]], 8 Eylül'de bir sonraki gün Mısır'a taarruz etmeyi kabul etti.
+pozitif	vikipedi	w0036	[[KISI|Dan Brown'un]] Da Vinci Şifresi (kitap) romanı yayınlandığı dönemde tüm Hristiyan alemini ayağa kaldırmış ve Vatikan'ı zor durumda bırakmıştı.
+pozitif	vikipedi	w0037	[[KISI|Courtney Bernard Vance]] (d. 12 Mart 1960) bir ABD'li aktör.
+zor_negatif	vikipedi	w0038	Wigan'da doğmuştur.
+zor_negatif	vikipedi	w0039	Uruk Hai'ların bu özelliği Orta Dünya'da onları en tehlikeli ırk yapmıştır.
+pozitif	vikipedi	w0040	[[KISI|Marcus]] için romantik bir ilgi odağıdır.
+zor_negatif	vikipedi	w0041	Florya Metin Oktay Tesisleri Galatasaray Spor Kulübü " nün çeşitli şubelerinin ve Türk Milli Takımı " nın antrenman yaptığı tesislerdir.
+zor_negatif	vikipedi	w0042	Arma, bayrak, mühür ve unvan bazı meselelerin aydınlatılmasında tarihçiye yardımcı olmasından dolayı tarihin yardımcı bilimlerinden biri olarak sayılmaktır.
+pozitif	vikipedi	w0043	Bu maçın ardınan düzenli olarak şas bulan [[KISI|Ünal]], 28 haftada ise İstanbul BB karşısında ligdeki o sezonki ilk golünü atmıştır.
+pozitif	vikipedi	w0044	24 Ocakta [[KISI|Cassius Caligulaya]] saldırıdı ve imparator öldü.
+zor_negatif	vikipedi	w0045	Daha sonraları diğer bilim adamlarının sürdürdüğü çalışmalar neticesinde şimdiye kadar kar tanecikleri arasında aynı büyüklükte, aynı şekilde ve aynı sayıda su molekülü ihtiva eden iki kristal bile bulunamamıştır.
+pozitif	vikipedi	w0046	[[KISI|Tracy Raye Hickman]], fantazi romanı yazarı.
+zor_negatif	vikipedi	w0047	Bu da kriyojenik değirmen'i yüksek sıcaklıklarda döndürülemeyen bazı materyaller için bir seçenek olarak gösteriyor.
+pozitif	vikipedi	w0048	O kabile şefinin kızıdır ve kabilesinde, gelecekteki kocası [[KISI|Nehiryeli]] hariç, tanrıça olarak görülürdü.
+zor_negatif	vikipedi	w0049	2006 yılında kurulan Karadağ Birinci Ligi " ni ilk sezonunu 7. ikinci sezonunu ise 9. sırada bitirmiştir.
+zor_negatif	vikipedi	w0050	NGC 6881, Yeni Genel Katalog'da yer alan bir gezegenimsi bulutsudur.
+pozitif	vikipedi	w0051	Abbasi Devleti'ndeki iç çatışmaları da açığa çıkaran savaş, yalnızca [[KISI|Memun'la]] kardeşi arasındaki kişisel rekabetten değil, farklı siyasal dinsel eğilimler arasında eskiden beri var olan uyuşmazlıktan da kaynaklanıyordu.
+zor_negatif	vikipedi	w0052	2004 05 sezonu başında ilk önce Fransa kulübü ASVEL Basket ile anlaştı.
+zor_negatif	vikipedi	w0053	1968 ve 1969 yıllarında Council of Economic Advisors'da başkanlık görevini yürüttü.
+zor_negatif	vikipedi	w0054	Kıyının hemen gerisinde Atlas Dağları, Fas'tan başlayarak doğuya doğru iki şerit halinde Tunus'a kadar 2400 km. boyunca uzanır.
+pozitif	vikipedi	w0055	[[KISI|Appak Hoca]] bir müddet Kalmukların yardımlarıyla ikinci defa iktidarını yürütmüş, daha sonra ise Doğu Türkistandaki müritleri ile Kalmuk ve Çinlilere karşı mücadeleye girişmiştir.
+zor_negatif	vikipedi	w0056	Sanal havacılık, internet veya bir yerel ağ ortamı içerisinde, uçuş simulatörü, hava trafik kontrolü veya gerçek havacılık ortamında bulunan farklı görevleri bilgisayar ortamında simüle etme vasıtasıyla gerçekleştirilen sanal uçuş faaliyetleri.
+zor_negatif	vikipedi	w0057	Abbasi devletinin Ermenistan eyaletinin başkentiydi.
+pozitif	vikipedi	w0058	15 yaşında gitar çalmaya, 18 yaşında davul ve yan flüt eğitimi almaya başlayan [[KISI|Cavallo]] birçok ünlü isme beste yaptı.
+pozitif	vikipedi	w0059	Tek geçim kaynağı işsizlik maaşı olan [[KISI|Rowling]], ilk kitabını burada şimdi bir Çin lokantası olan Nicolson's Café'de tamamladı.
+pozitif	vikipedi	w0060	Solo sanatçı olarak ünlenmeden önce Alman hiphop grubu [[KISI|Beginner]] ile tanındı.
+zor_negatif	vikipedi	w0061	İlk resmi maçına 23 Eylül 2008 tarihinde çıktı.
+zor_negatif	vikipedi	w0062	Şehrin 2002 sayımına göre nüfusu 19900 kişidir ve etnik yapısının%43'ünü Azeriler oluşturur.
+pozitif	vikipedi	w0063	25 Kasım 2008'de Sakaryaspor ile 25 yıllık sözleşme imzalayan [[KISI|Engin İpekoğlu]] hedeflerinin " bu sezon ligde kalmak.
+zor_negatif	vikipedi	w0064	Sovyetlerin ve Batılı Müttefikler'in siyasal nedenler yüzünden anlaşamaması nedeniyle kent bölündü ve Berlin Duvarı'nın 1961'te yapılmasıyla şehir resmen duvarlar tarafından bölünmüş oldu.
+zor_negatif	vikipedi	w0065	Bu albümde Adları " The Stranglers IV " olarak basılmıştır.
+pozitif	vikipedi	w0066	[[KISI|Andrew Bynum]], Los Angeles Lakers formasıyla çıktığı ilk maçında [[KISI|Jermaine O'Neal'ın]] NBA'de forma giyen en genç oyuncu rekoruna ortak olmuştur.
+zor_negatif	vikipedi	w0067	Film Bravo'nun En iyi 100 komedi filmleri listesinde 92. sırada yer alıyor.
+zor_negatif	vikipedi	w0068	İngiltere listelerinde 22 numaraya kadar çıkmıştır.
+pozitif	vikipedi	w0069	Bir cürüm bile olsa gerçeği! ") ve onun sözleri ile bir zafer marşı çalmaya başlar (Koro: " [[KISI|Es lebe Sarastro]] "), [[KISI|Sarastro]] ve heyeti gelir.
+zor_negatif	vikipedi	w0070	Britanya yanlısı olarak örgütlenen İrlandalılar ise ayaklanma haberlerinin ardından şüpheli gördükleri İrlandalı önderleri gizli örgüte üye olma suçlamasıyla yakalarak öldürmeye başlayacaklardır.
+pozitif	vikipedi	w0071	Aşk Kaç Beden Giyer? is a 2012 TV series written by [[KISI|Serdar Oğuz]] and directed by [[KISI|Günay Köker]].
+zor_negatif	vikipedi	w0072	Alman kuklası bir rejim tarafından yönetilen Hırvatistan, aktif bir şekilde Yahudilere karşı kendi politikalarıyla savaş açtı.
+pozitif	vikipedi	w0073	Gerçek [[KISI|Larry Flynt]] filmde hakim rolünde.
+zor_negatif	vikipedi	w0074	Çekoslovakya'nın Opava kentinde doğdu.
+zor_negatif	vikipedi	w0075	1972 ve 1982 yılları arasında iki defa Birleşmiş Milletler genel sekreterliği görevini üstlendi.
+pozitif	vikipedi	w0076	[[KISI|Naîma]]; defter eminliği görevi ile atandığı Mora'nın Patras kasabasında hastalanarak 1716 yılında 61 yaşında iken vefat etti ve burada bulunan tek caminin avlusuna gömüldü.
+zor_negatif	vikipedi	w0077	M151 MUTT Kore Savaşı sırasında çok başarılı olan M38 and M 38 A 1 jeeplerinin 1959 ile 1982 yılları arasında üretilen modelidir.
+zor_negatif	vikipedi	w0078	Rus edebiyatına sıradan insanların gerçekçi bir girişi olarak da nitelendirilebilir Palto.
+zor_negatif	vikipedi	w0079	Nuevo Len, (Tr. " Yeni Len ", ok. " nuebo leon ") Meksika'nın kuzeydoğu eyaletlerinden biridir.
+zor_negatif	vikipedi	w0080	1914'te İsviçre'ye döndü ve kendisini sadece yazmaya vererek bir inziva hayatı sürdü.
+pozitif	vikipedi	w0081	[[KISI|Mercedes Jones]], Fox'un müzikal komedi drama dizisi Glee'deki yinelenen kurgusal karakterdir.
+zor_negatif	vikipedi	w0082	1999'da Scream For Me Brazil adlı konser albümü de yayınlandı.
+pozitif	vikipedi	w0083	[[KISI|İvan Aleksandroviç Gonçarov]] Rus yazardır.
+zor_negatif	vikipedi	w0084	Bunda sonra, öğrencileri tamamen değiştiler, 150 öğrenci, ailelerinde liseden mezun olan ilk bireyler oldular; pek çoğu da üniversitede eğitim görme şansı olan ilk kişilerdi.
+zor_negatif	vikipedi	w0085	Kuça, Kaşgar, Aksu ve Hoten pazarlarında altın ve bakırdan işlenmiş eşyalar satılmış, her yıl sergiler düzenlenmiştir.
+zor_negatif	vikipedi	w0086	Başlangıçtaki bu özgün anlama göre, her türden bilimsel araştırmacıya " filozof " adı verilmiştir.
+pozitif	vikipedi	w0087	[[KISI|Vctor Emilio Dreke Cruz]] Kübalı komünist lider ve Küba Devrim Ordusu'nda general.
+pozitif	vikipedi	w0088	Bu ırmakta yıkanan [[KISI|Midas]], her tuttuğunun altına dönüşmesinden kurtulmuş.
+zor_negatif	vikipedi	w0089	Bozyazı İlçesi, Torosların eteklerinde Akdeniz kıyısında bulunmaktadır.
+pozitif	vikipedi	w0090	Oyuncular yine aynı [[KISI|Adam Sandler]] ve [[KISI|Emily Watson]].
+pozitif	vikipedi	w0091	Esaret kampından 5 kez kaçmaya çalıştı ve sonunda [[KISI|Peter Aufschnaiter]] ile beraber 29 Nisan 1944'te kaçmayı başardı.
+pozitif	vikipedi	w0092	[[KISI|Hatch]] bir süre sonra cinayet gibi halüsinasyonlar görmeye başlar.
+zor_negatif	vikipedi	w0093	Bazı iddialara göre Suriye ordusu yıkılmış binaların içinde saklanan asileri öldürmek veya ortaya çıkarmak için zehirli gaz kullandı.
+pozitif	vikipedi	w0094	Kimi kaynaklarca, 1876 yılında yaptığı telefon prototipi ile telefonun gerçek mucidi olarak kabul edilen [[KISI|Gray]], patent alımında uzun süren bir dava sonucu, [[KISI|Graham Bell'e]] yenik düşmesine karşın, yaptığı buluşlarıyla 70'ten fazla patent sahibidir.
+pozitif	vikipedi	w0095	Ünlülerden oluşan geniş bir oyuncu kadrosu olan bu siyah beyaz filmde [[KISI|Sterling Hayden]], [[KISI|Louis Calhern]], [[KISI|Sam Jaffe]], [[KISI|Jean Hagen]], [[KISI|James Whitmore]] ve [[KISI|John McIntire'dan]] başka [[KISI|Marilyn Monroe'nun]] da ikinci dereceden bir rolü vardır.
+pozitif	vikipedi	w0096	[[KISI|Erich Naumann]] on altı yaşında okulu bıraktı ve Meissen şehrinde ticari bir firmada çalıştı.
+zor_negatif	vikipedi	w0097	Buna göre devlet ve toplam İslam şeriatına göre ve bunu uygulayacak dinî liderlik tarafından yönetilmelidir.
+pozitif	vikipedi	w0098	[[KISI|Crosby]] daha sonra kendi adını taşıyan bir yönetim danışmanlığı şirketi (Philip Crosby Associates) kurdu.
+zor_negatif	vikipedi	w0099	2014 yılında Columbia'ya bağlı olarak kendi plak etiketleri olan Hi Or Hey Records'u kurmuşlar, bu etiket altında She Looks So Perfect adında bir EP ve single yayınlamışlardır.
+pozitif	vikipedi	w0100	Christ lag in Todes Banden, BWV 4 [[KISI|Johann Sebastian Bach'ın]] BWV 4 numaralı dini kantatı.
+zor_negatif	vikipedi	w0101	Barkarol formunda bestelenen eserin çoşkulu bir şekilde romantik ve biraz hüzünlü bir tonu vardır.
+pozitif	vikipedi	w0102	Yasamak is a 1988 film directed by [[KISI|Aram Gülyüz]].
+zor_negatif	vikipedi	w0103	Deprem Stel Ormanı'ndaki stellerin birçoğuna hasar vermiştir.
+pozitif	vikipedi	w0104	[[KISI|Santa's Little Helper]], [[KISI|Simpsonlar'ın]] evcil tazısıdır.
+zor_negatif	vikipedi	w0105	Portomarn, İspanya'nın on yedi özerk bölgesinden, ülkenin kuzeybatı köşesinde bulunan Galiçya otonom bölgesine bağlı dört eyaletten biri olan Lugo'ya bağlı 67 belediyeden biridir.
+zor_negatif	vikipedi	w0106	Bu durum, kadın cinselliğinin doğası hakkında birçok araştırma yapılmasını sağlamıştır.
+zor_negatif	vikipedi	w0107	Melodramatik tutum, dramın karikatürleştirilmiş biçimi olduğu kadar gerçeğin de karikatürleştirilmiş biçimidir.
+pozitif	vikipedi	w0108	Bu şarkının kullanılabileceği bir kısmı filme ekleyen [[KISI|Lynch]] ise, Nashville'de kaydettiği şarkıyı filmde kullandı. daki hikayenin tutarlı ve kolayca anlaşılabilir olduğunu söylediğini yazdı.
+pozitif	vikipedi	w0109	[[KISI|Alyson Hannigan]] tarafından canlandırılmaktadır.
+zor_negatif	vikipedi	w0110	Znaym, Çek Cumhuriyetinin güneyinde bir şehirdir.
+pozitif	vikipedi	w0111	[[KISI|Enver Paşa'nın]] amacı kuzeyden kuşatıcı bir manevra yapılmasıydı.
+pozitif	vikipedi	w0112	Bu klipte [[KISI|Özcan Deniz]] rol almamıştır.
+pozitif	vikipedi	w0113	Gücü ve bedeni yok olan [[KISI|Voldemort]] yalnızca hayvanların bedenlerinde yerleşebilir özellikle de yılanların.
+zor_negatif	vikipedi	w0114	Makedonya'nın en iyi şarap ve rakıları Negotin'de imal edilmektedir.
+zor_negatif	vikipedi	w0115	Şişkinliği azaltmak için, romatizma tedavisinde kullanılan ilaçlardan yararlanılabilir.
+zor_negatif	vikipedi	w0116	Makat çatlağından korunmak için, fazla ıkınmadan kaçınmak, diyetteki lif oranını arttırmak (baklagiller ve sebze tüketimi), günde 2 Lt'den fazla su tüketmek, bebeklerde alt bezini sık değiştirmek makat çatlağı oluşumunu önleyebilir.
+zor_negatif	vikipedi	w0117	Dijital Yükleme. " Mean " 3:58.
+zor_negatif	vikipedi	w0118	Belediye La Spezia ilinin 12 km güneyinde, La Spezia Körfezini batıdan sınırlayan burunun güney ucunda yer alır.
+zor_negatif	vikipedi	w0119	Almanya Milli Takımı ile Türkiye Milli Takımı arasında bir yıl süren bir seçimin sonunda Almanya'yı tercih ettiğini Şubat 2009 tarihinde vurgulamıştır.
+zor_negatif	vikipedi	w0120	Eski Yunanistan'da bu tip ilişkiler genelde antrenmanların çıplak yapıldığı spor komplekslerinde ortaya çıkardı.
+pozitif	vikipedi	w0121	Bu takımdan önerilen ücreti bepenmeyen [[KISI|Niasse]] daha sonra ise vatandaşı [[KISI|Ibrahima Sonko'nun]] önerisiyle Süper Lig ekiplerinden Akhisar Belediyespor tarafından idmanlara çağırıldı.
+pozitif	vikipedi	w0122	Angkor Vat, Kamboçya'nın Siem Reap kentinde yer alan, Kral [[KISI|II. Suryavarman]] adına yapılmış bir tapınaktır.
+zor_negatif	vikipedi	w0123	Alpin çayırlar, Yüksek dağlık alanlarda ağaç yetişme sınırının üstünde görülen çayırlıklara verilen ad.
+pozitif	vikipedi	w0124	Güneşin üçüncü çağının 1000. yılında [[KISI|Istari]] ya da Orta Dünya'ya gönderilen 5 büyücüden biri olmak üzere seçildi.
+zor_negatif	vikipedi	w0125	Resimlerinde baroğun taşkın karmaşık tarzını, klasik resme özgü bir denetimle yumuşatarak yeni bir üslup geliştirdi.
+zor_negatif	vikipedi	w0126	Film 2. Dünya Savaşı'nda Nazi'ler tarafından tutuklanan Müttefik subaylarının tutuklu olduğu kamptan kaçışlarını anlatır.
+pozitif	vikipedi	w0127	Şarkı, dünya çapındaki birçok listede ilk ona girerek, [[KISI|Jackson'ın]] ilk yüksek başarı elde eden şarkısı oldu.
+pozitif	vikipedi	w0128	[[KISI|Norm Gunderson]] rolünde [[KISI|John Carroll Lynch]]: [[KISI|Marge Gunderson'ın]] kocası ve vahşi doğa ressamı.
+pozitif	vikipedi	w0129	" Dark Paradise ", Amerikalı şarkıcı şarkı yazarı [[KISI|Lana Del Rey'in]] ikinci stüdyo albümü Born to Die da yer alan bir şarkı.
+zor_negatif	vikipedi	w0130	11 Ağustos 2009'da Bundesliga takımlarından Hannover 96'ya transfer oldu ve takımla 3 yıllık kontrat imzaladı.
+zor_negatif	vikipedi	w0131	Horseshoe Bend, at nalı biçiminde, Kolorado Nehri'nin oluşturduğu bir kıvrımdır.
+pozitif	vikipedi	w0132	[[KISI|Dee Dee]], 1971 yılında ünlü olmaya başlamış ve [[KISI|Thad Jones Mel Lewis Orkestrası'na]] katılmıştır.
+zor_negatif	vikipedi	w0133	1944 yılında Çek ve Sovyet askerlerinden oluşan bir kuvvet, Slovakya Polonya sınırındaki Svidnk kenti yakınlarındaki, Karpatların çok stratejik bir noktası olan Dukla Geçidi'nde Nazi ordusuna karşı koymakla görevliydi.
+pozitif	vikipedi	w0134	) 1989 yapımı komedi ve dram öğeleri içeren [[KISI|Cameron Crowe]] tarafından yazılıp yönetilmiş ve aynı şekilde kendisinin ilk yönetmenlik denemesi olan bir aşk filmidir.
+pozitif	vikipedi	w0135	İkinci monolog ise, patronu olan gizemli [[KISI|Youdi]] tarafından [[KISI|Molloy'u]] bulmakla görevlendirilen, [[KISI|Jaques Moran]] adında bir özel dedektifte aittir.
+pozitif	vikipedi	w0136	[[KISI|The Rolling Stones'ın]] Let It Bleed albümünün çıkışıyla bir hafta için 2. olsa da sonraki hafta yine birinci sıraya çıkıp 6 hafta boyunca birinci kalarak toplam 17 haftayı zirvede geçerdi.
+pozitif	vikipedi	w0137	[[KISI|İbrahim Paşa]], Gülek Boğazını korumak için Tekir'de tabyalar yaptırdı.
+zor_negatif	vikipedi	w0138	Bu miktar Helsinki'de düzenlenen 2007 Eurovision Şarkı Yarışması'ndaki bütçeden daha fazlaydı ama Moskova'daki 2009 Eurovision Şarkı Yarışması'nın bütçesinden fazla değildi.
+zor_negatif	vikipedi	w0139	Columbia her sene Pulitzer Ödülleri'nin kazananlarını belirler.
+zor_negatif	vikipedi	w0140	Eğer kıyı kordonları koyun önünü tamamen kapatmazsa geride kalan kısma deniz kulağı ya da lagün denir.
+pozitif	vikipedi	w0141	[[KISI|Chapman]] ve [[KISI|Cleese'in]] klasikleşmiş skeçleri " The Ministry of Silly Walks " (Saçma salak yürüyüşler bakanlığı), " Raymond Luxury Yacht " ve " Dead Parrot " (Ölü papağan) olmuştur.
+pozitif	vikipedi	w0142	[[KISI|Lungs]], 2010 BRIT Ödülleri'nde Yılın en iyi albümü ödülünü kazanmıştır. 53. Grammy Ödülleri'nde En İyi Yeni Sanatçı ödülüne aday gösterilmiştir.
+pozitif	vikipedi	w0143	" [[KISI|Lonely]] ", diğer adıyla " [[KISI|Mr]].
+pozitif	vikipedi	w0144	Mantıklı bir sebep olmaksızın [[KISI|Edmundo Nobile]] ve konukları evde hapis kalırlar.
+zor_negatif	vikipedi	w0145	Joshua Tree Ulusal Parkı, ABD'nin California Eyaleti'nde bulunan ulusal park.
+pozitif	vikipedi	w0146	[[KISI|Stephen Hunter]] da [[KISI|DiCaprio'nun]] performansını, " [[KISI|Martin Scorsese'nin]] New York Çeteleri'inde fazla yararlanmadığı seviye, rahatlık ve zeka " diyerek değerlendirdi.
+zor_negatif	vikipedi	w0147	2002 2003 sezonundan 2004 2005 sezonuna kadar, Türkiye 2. Ligi B Grubu'nda kategoriler A, B ve C diye oynanıyordu.
+zor_negatif	vikipedi	w0148	Mozambik'te yaşanan iç savaşın etkileri karayollarında da gözlemlenmekte olup, özellikle iç kesimlerde kalan bölümlerin bir kısmı güvenli bir sürüşe uygunluk arz etmektedir.
+pozitif	vikipedi	w0149	[[KISI|Ali Ekber Haşimi Rafsancani]], İranlı din ve devlet adamı.
+pozitif	vikipedi	w0150	Kriz boyunca [[KISI|Hizbullah]] tarafından, güney Lübnan'daki mevzilerinden İsrail'in kuzeyindeki şehir kasaba ve köylere 3970 roket fırlatıldı.
+zor_negatif	vikipedi	w0151	İslamiyet öncesi/Roma zamanında bu bölgelerde çoğunlukla Süryanilerin kaldığı bilinmektedir.
+zor_negatif	vikipedi	w0152	İlki 1986 yılına yapılmıştır, Tier IV turnuvalarındandır.
+zor_negatif	vikipedi	w0153	Tamamen Türkçe sözlü olan bu albümle birlikte grup yine bir ilke imza attı.
+zor_negatif	vikipedi	w0154	Pelitköy Mezar.
+zor_negatif	vikipedi	w0155	Ayrıca yine ilçe sınırları içerisinde ve ilçeye hakim ormanlık alan içerisinde kurulmuş göğüs hastalıkların teşhis ve tedavisi için Türkiyenin ikinci büyük senatoryumu olan Ballıdağ Göğüs hastalıkları hastanesi yer almaktadır.
+zor_negatif	vikipedi	w0156	The Sunday Times, Birleşik Krallık'ın en çok satan pazar gazetesi.
+zor_negatif	vikipedi	w0157	Bütün bu alanlarda mükemmelleşme pantomimi sanatsallaştırmıştır ve acemilerin sunduğu temsilden ayırt etmiştir.
+zor_negatif	vikipedi	w0158	El Vakrah Stadyumunda çoğunlukla futbol müsabakaları yapılmaktadır.
+pozitif	vikipedi	w0159	Ailenin, Özel Mülkiyetin ve Devletin Kökeni, [[KISI|Friedrich Engels'in]] 1884 yılında yazdığı ve insanlık tarihinin ilk dönemlerini incelediği kitabı.
+pozitif	vikipedi	w0160	İki yıl sonra, " İstanbul " u Satıyorum " oyunuyla, Ortaoyuncular " da profesyonel oldu ve [[KISI|Münir Özkul]], [[KISI|Erol Günaydın]] gibi ustalarla aynı sahneyi paylaştı.
+zor_negatif	vikipedi	w0161	Rusça ülke içinde ağırlıklı olarak konuşulan dillerden biridir.
+zor_negatif	vikipedi	w0162	Pepee'nin yerine yapım şirketi Ayas isimli, biraz daha büyük yaşa hitap eden bir filmle vizyona çıkacak.
+pozitif	vikipedi	w0163	[[KISI|Jenny]] [[KISI|Matt'e]] takıntı derecesinde aşık olunca hayat, [[KISI|Matt]] için hayat çekilmez olur çünkü [[KISI|Jenny]] her alanda süper güçlerini isteyerek ya da istemeyerek kullanarak [[KISI|Matt'i]] bıktırır.
+zor_negatif	vikipedi	w0164	Fin Hükümeti de savaşın sona ermesi için antlaşmaya razı olmak durumunda kaldı.
+zor_negatif	vikipedi	w0165	Bosna, 1377'ye kadar Macaristan'a bağlı banlar tarafından yönetildi.
+zor_negatif	vikipedi	w0166	Daha sonra 28 Nisan 1945'de İtalyan komünistler tarafından idam edildi.
+pozitif	vikipedi	w0167	Belçikalı lejyonerin saçları, Belçikalı çizgi roman kahramanı [[KISI|Tenten'e]] göndermedir.. Got, Gotik yazı tipi ile konuşturulmuşlardır.
+pozitif	vikipedi	w0168	[[KISI|Mayer]] ayrıca, Tibet ile Dalai Lama [[KISI|Tenzin Gyatso'yu]] destekleme amacına yönelik ünlülerden oluşan bir inisiyatif olan Songs for Tibet te yer aldı. {{quote boxquote=Aslında tasarımda spor ayakkabılara merak saldığım bir aşamadayım.
+zor_negatif	vikipedi	w0169	Yazarın annesi ve babası o daha genç bir ergenken boşandılar.
+pozitif	vikipedi	w0170	Vahhabiliğin din anlayışı, [[KISI|Muhammed bin Abdülvahhab'in]] üzerinde önemle durduğu tevhit (Allah'ın birlenmesi) konusundaki yorumu çevresinde toplanır.
+zor_negatif	vikipedi	w0171	Raised By Another, Lost dizisi 1. sezonunun 10. bölümüdür.
+pozitif	vikipedi	w0172	Özellikle rap ve heavy metal'i birleştirmesiyle (rapcore olarak da bilinir) ve [[KISI|Johnny Cash]] ile yaptığı albümlerle tanınır.
+zor_negatif	vikipedi	w0173	Türkiye'deki Mason Localarının da kabul ettiği İskoç Ritüeline göre masonluk 33 derece üzerine düzenlenmiş bulunmaktadır.
+pozitif	vikipedi	w0174	Buffy the Vampire Slayer da gözlemci [[KISI|Wesley'i]] canlandıran [[KISI|Alexis Denisof]] ile evlenmiştir.
+zor_negatif	vikipedi	w0175	1804 yılında yayınlanan " Deneyler ve Fiziksel Optik Göreli Hesaplamalar " çalışmasında " Işık demeti " ile oynayarak yaptığı bir deneyi açıklar.
+pozitif	vikipedi	w0176	1733'te İran'da iktidarı ele geçiren [[KISI|Nadir Şah]], Osmanlıların eline geçen bölgeleri almak için tekrar savaş açtı.
+zor_negatif	vikipedi	w0177	Modern kasımpatılar yabani akrabalarından çok daha göz alıcı.
+zor_negatif	vikipedi	w0178	44 kadir derecesine varabilen parlaklığı ile en parlak yıldızlardan ve diğer tüm gezegenlerden çok daha ışıklıdır ve Güneş ve Ay'dan sonra gökyüzünün en parlak cismidir.
+zor_negatif	vikipedi	w0179	Fransa'da pusuladan ilk olarak 1200'de söz edilmeye başlandı.
+zor_negatif	vikipedi	w0180	Yunanistan Futbol Federasyonu, (HFF); Greek Football Federation () Yunanistan futbolunun yönetim organı.
+zor_negatif	vikipedi	w0181	Altın kurbağa, küçük ve parlak sarı turuncu renkli, tropikal ormanlarda bulunan ve günümüzde soyu tükendiği sanılan bir kurbağa türüdür.
+zor_negatif	vikipedi	w0182	Hem sentezi bozulduğunda Anemi ortaya çıkar.
+zor_negatif	vikipedi	w0183	Japon yediuyuru, Gliridae familyasından bir kemirgen çeşididir.
+zor_negatif	vikipedi	w0184	Tombul Camii şu an restore aşamasında olmakla beraber, ibadete açıktır.
+pozitif	vikipedi	w0185	Böylece, 1891 yılında hukuk alanındaki kariyerine son vererek tamamıyla resme yöneldi ve Paris'e giderek Academie Julian'da [[KISI|William Bourgereau'nun]] sınıfına kaydoldu.
+zor_negatif	vikipedi	w0186	Apple büyümeye devam ederken, şirketin genişlemesini sağlayabilecek bir yönetici aranıyordu.
+zor_negatif	vikipedi	w0187	Filmin neredeyse aynı ekiple ilkinden tam 9 sene sonra çekilmesinin gerçekçiliği arttırdığına inanıyor.
+zor_negatif	vikipedi	w0188	Bu gerçek ilaç enjeksiyonu özelliği olan ilk film olduğuna inanılıyor.
+zor_negatif	vikipedi	w0189	2000 yılında ABD takımı Metro Stars'da 16 maç forma giymiş ve futbolu bırakmıştır.
+zor_negatif	vikipedi	w0190	Ayrıca yayla turizmi olarak yerli ve yabancı turistler için yaylalara turlar düzenlenir.
+pozitif	vikipedi	w0191	[[KISI|Rainer Candidus Barzel]] CDU'da Alman siyasetçi.
+pozitif	vikipedi	w0192	[[KISI|Ivar]] komutasındaki Vikingler Northumbrialıların şehri geri alma çabalarına direnerek 867 yılındaki saldırıyı savuştururlar.
+pozitif	vikipedi	w0193	Onun [[KISI|Debra]], [[KISI|Rita]], [[KISI|Astor]] ve [[KISI|Cody'e]] (ve daha sonra biyolojik oğlu [[KISI|Harrison'a]]) bağlılığı, onun öldürmek için " ihtiyaç " duyduğu şey [[KISI|Dexter'ın]] hayatını zorlaştırmaktadır.
+zor_negatif	vikipedi	w0194	Macadamia, Meksika'ya giren ve Michoacn, Jalisco eyaletlerinden yetiştirilen bu ürün ve Meksika marketlerinde önemli bir ihracat girdisi olmuştur.
+zor_negatif	vikipedi	w0195	Kartaca kuvvetleri şimdi Adys'i savunmak üzere harekete geçmişlerdi.
+pozitif	vikipedi	w0196	İkinci sonda [[KISI|Sarah'ın]] yaşadığı evin dışında dikilmekte olan anlatıcı arabasına binip mekanı terk etmeden önce cep saatini 15 dakika geri alır.
+zor_negatif	vikipedi	w0197	Ordu 1921 İran Sovyet Antlaşması gereğince Ağustos 1945'e kadar İran'da görevlendirilmiştir.
+pozitif	vikipedi	w0198	[[KISI|Siegfried Nagl]] 2003'ten beri Graz şehrinin belediye başkanıdır.
+pozitif	vikipedi	w0199	Verona'daki günlerinde [[KISI|Sharon]] " Stars and Stripes " adlı ordu dergisine kapak olunca küçük çaplı bir ün kazandı.
+pozitif	vikipedi	w0200	2012 senesinde Rooftop Prince dizisinde Veliaht Prens [[KISI|Lee Gak]] adlı karakteri canlandırmıştır.
+zor_negatif	vikipedi	w0201	1881 ylında Fobello kentinde Lancia ailesinin 2. oğlu olarak dünyaya gelmiştir.
+pozitif	vikipedi	w0202	[[KISI|Cadı Kral]], [[KISI|J. R]].
+zor_negatif	vikipedi	w0203	Stockton ve Darlington Trenyolu (S&DR), Witton Park Colliery " den ve Batı Durham Kontluğundan Tees Irmağı doğusuna kömür taşınması için kuruldu.
+zor_negatif	vikipedi	w0204	Bektaşi üzümü, ufak, sarımsı yeşil veya kırmızımsı renkte, şeffaf, tüylü kabuklu, yumuşak bir meyve.
+pozitif	vikipedi	w0205	Anlatıcı eve geldiğinde [[KISI|Legrand]] ona, bir ipin ucuna bağlanış olan altın böcekle birlikte bir keşif gezisine çıkmaları gerektiğini söyler.
+pozitif	vikipedi	w0206	[[KISI|Einstein'ın]] fotoelektrik çalışması, bu gelişmeyi tersine çevirmiş, hem de [[KISI|Planck'ın]] 1900'de ortaya sürdüğü kuantum teorisini de çarpıcı bir biçimde doğrulamıştır.
+zor_negatif	vikipedi	w0207	2 Mayıs 1808in sol tarafında gözle görülür renk kayıpları oldu ve bunlar düzeltilmeden bırakıldı.
+pozitif	vikipedi	w0208	[[KISI|Matt " Raggs " Ragghianti]], Amerikan TV senaristi ve senarist yardımcısı.
+pozitif	vikipedi	w0209	Oyunculuk sınavını da başarıyla veren sanatçı, 1988'de başrollerini [[KISI|Michael Atkins'le]] paylaştıkları ve yönetmenliğini [[KISI|Jonathan Hardy'nin]] yaptığı Backstage isimli filmde ünlü bir ses sanatçısını canlandırdı.
+pozitif	vikipedi	w0210	[[KISI|Meazza]] ayrıca ilk iki maçını oynattığı Fuar Şehirleri Kupası'nın devamında iki maç daha oynattı ancak gruptan çıkan takımı belirleyecek Birmingham City FC maçını kaybedince elendiler.
+pozitif	vikipedi	w0211	Ride it İngiltere'li R&B sanatçısı [[KISI|Jay Sean'ın]] 2. Stüdyo albümü My Own Way den gelen ilk teklisidir.
+zor_negatif	vikipedi	w0212	Babylon 5 İstasyonu da bu kargaşadan nasibini alır.
+zor_negatif	vikipedi	w0213	Ağustos 1917'de kolordu aşağıdaki şekilde yapılandırıldı: 12.
+zor_negatif	vikipedi	w0214	Meksika Savaşı dönemini California'da pasif bir konumda geçirdi.
+zor_negatif	vikipedi	w0215	Bu nedenle kente Gurkstaden (Salatalık Kenti) lakabı verildi.
+pozitif	vikipedi	w0216	[[KISI|Osiris Re Atum'un]] oğlu ve Mısır'ın kralıydı.
+pozitif	vikipedi	w0217	İstanbul Profesyonel Ligi'nde takımının oynadığı 18 maçın tamamında görev alan [[KISI|Şeren]], bu maçlarda kalesinde 19 gol görürken 6 maçı gol yemeden tamamladı.
+zor_negatif	vikipedi	w0218	Yayınlayanlar ise Avrupa'da Games masters, Kuzey Amerika'da ESTsoft, Asya'da AsiaSoft, Filipinler'de E Games, Brezilya'da Gamemaxx, Çin'de Moliyo ve Almanya'da Gameforge AG şirketleridir.
+zor_negatif	vikipedi	w0219	Ancak bu Makam egemen entitelerle, yani bağımsız devlet ve kurumlarla antlaşmalar ve konkordatlar (kilise anlaşmaları) kurabilir.
+pozitif	vikipedi	w0220	[[KISI|Riera]] sezonun devamında da sol bek mevkiinde görev yaptı.
+pozitif	vikipedi	w0221	[[KISI|Clarke]], 2003 yılında Laurence Olivier Ödülü ve 2009 yılında BAFTA Turuncu Yükselen Yıldız Ödülü almıştır.
+pozitif	vikipedi	w0222	[[KISI|Danny Meehan]] ([[KISI|Vinnie Jones]]) İngiltere futbol takımının kaptanıdır.
+zor_negatif	vikipedi	w0223	Şarkı ABD listelerinde kırk yedi numarada kalarak ilk yirmiye girememiş olsa da, İngiltere, Avustralya, İtalya, Danimarka ve Birleşmiş Milletler listelerinde ilk yirmiye; Macaristan, İspanya ve Kanada'da ilk beşe girebilmiştir.
+zor_negatif	vikipedi	w0224	Hindistan'ın en önemli limanıdır.
+pozitif	vikipedi	w0225	Everything Must Go, [[KISI|Steely Dan]] grubunun 2003 yılında çıkardığı son stüdyo albümüdür.
+zor_negatif	vikipedi	w0226	2004 05 sezonunda Alman ekibi Deutsche Bank Skyliners " çalıştırdı.
+zor_negatif	vikipedi	w0227	Phoenix, ABD'nin en büyük 5. şehri ve Arizona eyaletinin en büyük şehridir.
+pozitif	vikipedi	w0228	Din Savaşları sırasında [[KISI|Chartres'a]] saldıran Protestanlar başarılı olamadılar.
+pozitif	vikipedi	w0229	[[KISI|Natalie Anne Merchant]] ABD'li müzisyen ve söz yazarı.
+pozitif	vikipedi	w0230	[[KISI|Baylor]] Yirmi Birinci Kongre'de Alabama'nın 2. kongre bölgesinden Jacksonian olarak seçildi ve 1830'da Yirmi İkinci Kongre'de seçim için başarısız bir aday oldu.
+pozitif	vikipedi	w0231	[[KISI|Celal Talabani]] (,) (d. 12 Kasım 1933, Kelkan, Irak), Kürt siyasetçi ve 2005 2014 yılları arası Irak'ın eski Cumhurbaşkanı.
+zor_negatif	vikipedi	w0232	İşletim Sistemi: AmigaOS 1.2 ya da 1.3. 512 KB CHIPRAM. Hafıza için üst limit 16 MB. Orijinal /Genişletilmiş çipset.
+pozitif	vikipedi	w0233	[[KISI|Sobotka]] ilk olarak 1996 yılında Temsilciler Meclisine seçildi.
+pozitif	vikipedi	w0234	[[KISI|Charles de Freycinet]] Başbakan ve Dışişleri Bakanı.
+pozitif	vikipedi	w0235	Aynı yıl [[KISI|Jül Sezar'ın]] yeğeni [[KISI|Atia Balba Caesonia]] ile evlendi.
+zor_negatif	vikipedi	w0236	Bu albümü iyi eleştiriler alan grup, ülkelerinde dört konser verdikten sonra Hollanda'nın en büyük heavy metal festivallerinden biri olan Eindhoven'daki Dynamo Open Aire davet edildi.
+pozitif	vikipedi	w0237	Saraybosna, tarihi boyunca uluslararası önemi olan birçok olay yaşamıştır: 1914 yılında I. Dünya Savaşı'nın başlamasına neden olarak gösterilen Arşidük [[KISI|Franz Ferdinand'ın]] [[KISI|Gavrilo Princip]] tarafından suikasti bu kentte gerçekleşti.
+zor_negatif	vikipedi	w0238	Yunanistan'daki en büyük nehir olan Achelous Nehri'nin tanrısıdır.
+zor_negatif	vikipedi	w0239	Böylece bugünkü Beyaz Rusya, Letonya, Litvanya'nın tamamı ile Moldova, Polonya, Rusya ve Ukrayna'nın bir kısmını kapsar hale gelmişti. 15. yüzyılda en geniş sınırlara ulaştığında Avrupa'daki en geniş sınırlara sahip ülke konumundaydı.
+pozitif	vikipedi	w0240	[[KISI|Panikos Kristallis]], Kıbrıs Rumu eski millî forvet futbolcusu.
+zor_negatif	vikipedi	w0241	. pg Papua Yeni Gine için internet ülke kodu üst seviye alan adıdır.
+pozitif	vikipedi	w0242	Bunun Mısır'da kızkardeşi Kraliçe [[KISI|Kleopatra]] ile birlikte hükümdar olan Kral [[KISI|Tolomeo'nun]] [[KISI|Cesare'ye]] bağlılık nişanı olduğunu bildirir.
+zor_negatif	vikipedi	w0243	O ayrıca Yunanistan milli takımı ile Eurobasket 2005'te altın madalya kazanmıştır ve turnuvanın asist kralı olup turnuvanın en iyi 5'ine seçilmiştir.
+zor_negatif	vikipedi	w0244	Ertesi sezon Liverpool'a geri dönen oyuncu 2010 11 sezonu öncesi Dinamo Moskova takımına transfer olmuştur.
+pozitif	vikipedi	w0245	[[KISI|Shakespeare'in]] eserlerinin bir çoğunda olduğu gibi bu filmde de görünüşte birbiri ile fazlaca ilgili olmayan olaylar dizisi sonunda ortaya çıkan tek bir olay ile birbirine bağlanır.
+zor_negatif	vikipedi	w0246	Hem yönü hem de büyüklüğü olan kuvvet vektörel bir niceliktir.
+zor_negatif	vikipedi	w0247	Avusturya ve İsviçre'nin ev sahipliğinde, 7 29 Haziran 2008 tarihleri arasında düzenlenen turnuvayı, finalde Almanya'yı 1 0 yenen İspanya şampiyon olarak tamamladı.
+pozitif	vikipedi	w0248	Bu coğrafya I3. yüzyıl kaynaklarında Cibal (İran tarafı) ve Cezire (Diyarbekir) den oluşmaktaydı. 14. yüzyılda [[KISI|Hamdullah Mustafa Kazvini'ye]] ait Nüzhet'ül Külub adlı eserde Kürdistan 16 kasaba olarak tanımlamıştır.
+zor_negatif	vikipedi	w0249	Filmin uyarlandığı orijinal oyun her bülüm için sekiz ayrı hikaye içerse de filmde her bölüm için üç hikaye seçilmiştir.
+zor_negatif	vikipedi	w0250	21 Haziran 1955 başlayan yapım süreci, 19 Mayıs 1957 yılında hizmete girmesi ile sona ermiştir.
+pozitif	vikipedi	w0251	Galatasaray formasıyla ilk defa üç maçta üst üste gol atan [[KISI|Sneijder]], 6 yıl aradan sonra ilk kez bir kulüp forması altında üst üste 3 maçta gol atmış oldu.
+zor_negatif	vikipedi	w0252	Eskiden Cava gergedanı Cava Adası'nın batısından Çin'in güneyine kadar bir alanda yaşardı.
+zor_negatif	vikipedi	w0253	Bazı düşük bütçeli kulüplerde betondan yapılma körling taşları da kullanılmaktadır.
+zor_negatif	vikipedi	w0254	Ancak 90'lı yılların sonunda tekrardan maddi sıkıntılardan arınmış bir şekilde liglere başlayan Union Berlin 98/99 sezonunda Amatör kümeden bir üst lige çıkmayı son maçta kaçırmıştır.
+pozitif	vikipedi	w0255	2007'de Alman oyuncu [[KISI|Dirk Nowitzki]] NBA normal sezon MVP'si oldu.
+pozitif	vikipedi	w0256	Nazi casusları tarafından [[KISI|Celil]] ve arkadaşları yakalandı.
+zor_negatif	vikipedi	w0257	Askerlik yaşamını konu alan Piyadenin Özel Notları, Collier's dergisinin 12 Aralık 1942'de çıkan sayısında yayınlandı.
+pozitif	vikipedi	w0258	[[KISI|Robin]]; o cips ve sos yerken, kendi telefonunu düşürüp o yerden alırken ve ceketinde bir delik olduğunu söyleyip ceketini çıkarttırırken kötü fotoğraflarını çekmeye çalışır ancak başaramaz.
+pozitif	vikipedi	w0259	" My Immortal " [[KISI|Evanescence'in]] Fallen albümünden çıkan üçüncü teklidir.
+zor_negatif	vikipedi	w0260	Sancak bölgesinin merkezi olan Yeni Pazar bölünmeden sonra Sancak bölgesinin Sırbistan tarafında kalmıştır.
+zor_negatif	vikipedi	w0261	9 Temmuz 2011 tarihinde ise kulüp ile olan sözleşmesini karşılıklı feshetmiştir.
+pozitif	vikipedi	w0262	Konuşma sona erdikten sonra, yaşlı bir adam eskiden [[KISI|Rue'nun]] [[KISI|Katniss'e]] güvende olduğunu belirttiği ıslığı çaldı.
+zor_negatif	vikipedi	w0263	Metre hesabıyla çarşı arşını 68 cm'dir. bir mimr arşını = 24 parmak = 240 a, ortalama 75774 cm'dir.
+zor_negatif	vikipedi	w0264	İspanya, Güney Afrika'yı uzatmalarda yenerek turnuva üçüncüsü oldu.
+zor_negatif	vikipedi	w0265	Dalmaçya kıyısı yakınlarında bulunur.
+pozitif	vikipedi	w0266	Bu [[KISI|Sellers'ın]] [[KISI|Van Fleet'i]] aktörler ve çekim ekibi önünde uzun azarlamalarına başlamasına sebep oldu.
+zor_negatif	vikipedi	w0267	Nalçik adı, Kuzeybatı Kafkas dillerinden Kabardeyce'de ve Türk dillerinden biri olan Karaçay Balkarca'da " küçük at nalı " anlamına gelir.
+zor_negatif	vikipedi	w0268	Heptatlon, yedili yarışmadır; sadece bayanlar yarışır.
+pozitif	vikipedi	w0269	İmparator [[KISI|Huizong]] Çin Song Hanedanı'nın sekizinci ve aynı zamanda en ünlü imparatorlarından biridir.
+zor_negatif	vikipedi	w0270	Gişe başarısı iyiydi lakin genel olarak yönetmenin daha az önemli filmlerinden biri olarak görüldü.
+zor_negatif	vikipedi	w0271	2005 yılı itibarıyla 105 otel, 71000 yatak ve 17000 çalışanı ile 1 milyar Euro'nun üstünde yıllık ciroya sahiptir.
+zor_negatif	vikipedi	w0272	Diğer halüsinojen Psilocybe türleri gibi çoğu ülkede yetiştirilmesi ve kullanılması yasadışıdır.
+zor_negatif	vikipedi	w0273	Teknik direktör olarak, İngiltere, ABD ve Danimarka'nın çeşitli takımlarında görev yapmıştır.
+zor_negatif	vikipedi	w0274	Rus ulusal takımıyla 1997 Avrupa Şampiyonası, 1997 World Grand Prix, 1999 Avrupa Şampiyonası, 1999 World Grand Prix ve 2001 Avrupa Şampiyonası'nda şampiyonluğa ulaştı.
+pozitif	vikipedi	w0275	Gıda, Dondurulmuş Ürünler ve Kişisel Bakım Grubu Başkanlığı: Grup Başkanı [[KISI|Zeki Ziya Sözen]].
+pozitif	vikipedi	w0276	[[KISI|Vito Badalamenti]] (Cinisi, 29 Nisan 1957), Sicilya Mafya üyesi.
+pozitif	vikipedi	w0277	Müzik tarzları [[KISI|Dirty Three]], [[KISI|Joy Division]], [[KISI|Pink Floyd]], [[KISI|The Jesus and Mary Chain]], [[KISI|My Bloody Valentine]] ve [[KISI|Slint]] gibi grupların müziğinden etkilenmiştir.
+zor_negatif	vikipedi	w0278	Estdio Nacional, Portekiz'in başkenti Lizbon'da bulunan bir futbol stadyumdur.
+zor_negatif	vikipedi	w0279	Anansi Boys, Amerikan Tanrıları, Yıldız Tozu, Koralin, Mezarlık Kitabı isimli kitapları da bulunmaktadır.
+zor_negatif	vikipedi	w0280	Century, Toyota Motor Corparation'nın limuzin modeli olmaya hak kazanan ilk araçlardan biridir.
+zor_negatif	vikipedi	w0281	Boyun, obanın dini önderi olan kam veya şaman, evlilik kurumunun gerçekleşmesinde en önemli görevi yerine getirir: evlenmeye kararlı çiftleri törenle birleştirir, bölgenin durumuna göre ev veya çadır sahibi yapardı.
+zor_negatif	vikipedi	w0282	Gürcistan'ın ve dünya kamuoyunun endişesine rağmen Rus ordusu Tiflis'e ilerlemedi.
+zor_negatif	vikipedi	w0283	CRUX i686 işlemci mimarili bilgisayarlar için geliştirilmiş hafif bir GNU/Linux dağıtımıdır. tar. gz tabanlı bir paket sistemi ve BSD tarzı başlangıç betikleri kullanan CRUX daha çok deneyimli kullanıcıları hedeflemektedir.
+zor_negatif	vikipedi	w0284	Bursa'nın doğusunda ve Bursa şehir merkezine uzaklığı 52 km'dir.
+zor_negatif	vikipedi	w0285	Türkiye ve birçok Batı Avrupa ülkesi arasında düzenlediği uçuşların yanı sıra, İstanbul 12 ayrı Türkiye kenti arasında no frills seferler düzenlemektedir.
+zor_negatif	vikipedi	w0286	Hohenschönhausen ve Lichtenberg Berlin Duvarı yıkılmadan önce Doğu Berlin'de bulunuyordu.
+pozitif	vikipedi	w0287	Lisede amigo kızların lideri olan [[KISI|Rose Lorkowski]] ([[KISI|Amy Adams]]) otuzlu yaşlarına geldiğinde evlere temizliğe giden bekar bir anne olmuştur.
+pozitif	vikipedi	w0288	[[KISI|Timberlake]] albümü tanıtmak amacaıyla 2007'de çıktığı dünya turundan sonra müziğe ara verdi oyunculuk kariyerine odaklandı.
+zor_negatif	vikipedi	w0289	Ortalama 20 40 cm uzunluğunda olan ve çok kaygan bir derisi olan gelincik balığı, sıcak ve ılıman suların taşlık diplerinde sahile yakın yaşar.
+zor_negatif	vikipedi	w0290	1993 2000 arasında Türkiye'nin 9. cumhurbaşkanı olup, 1965 1993 yılları arasında da 7 farklı hükümette toplam 10 yıl 5 aylık bir süreyle başbakanlık yapmıştır.
+zor_negatif	vikipedi	w0291	2013 yılında Banvit Basketbol Kulübüne transfer olmuştur.
+zor_negatif	vikipedi	w0292	Ana yerli halk Guçinlerin Dendu Gwich'in kabilesinden Kızılderili Alaska Atabasklarıdır.
+zor_negatif	vikipedi	w0293	Lima ili (), Peru'nun bir ilidir.
+pozitif	vikipedi	w0294	[[KISI|Gamow'un]] ömrü boyunca şaka yapmaya, kelime oyunu yapmaya, edebi değeri olmayan komik şiir mısralarına ilgisi olduğunu onun popüler yazılarında rastlıyoruz, özellikle onun Mr.
+pozitif	vikipedi	w0295	[[KISI|Wittgenstein'a]] göre, filolojik ya da tarihsel eleştirel metotların incelenmesine ait olan ya da anlam, gelişim ve eleştirisinin karşılaştırılması, kullanım ilişkisi ve dil oyunlarının canlandırılmasını açığa kavuşturur.
+zor_negatif	vikipedi	w0296	Bugün Madagaskar halkının konuştuğu Malgaş dili de bu göçmenlerce Güneydoğu Asya adalarından buraya taşındı.
+zor_negatif	vikipedi	w0297	İtalyan Somalisi (İtalyanca: Somalia Italiana), İtalya Krallığı'nın, 1889'dan, 1936'ya kadar bugünün Kuzeydoğu Afrikası'nda kurduğu ilk kolonidir.
+pozitif	vikipedi	w0298	[[KISI|Carlos Moy Llompart]], (,, d. 27 Ağustos 1976), emekli eski dünya 1 numarası İspanyol tenisçi.
+pozitif	vikipedi	w0299	" Romantica ", İtalyan şarkıcı [[KISI|Renato Rascel]] tarafından seslendirilen şarkı.
+pozitif	vikipedi	w0300	Oğulları [[KISI|Nat Kelly Cole]], 1959 yılında doğdu ve henüz otuz altı yaşında iken 1995 yılında öldü.
+zor_negatif	vikipedi	w0301	Ormandan elde edilen doğal kauçükün bu şehirde toplanması ve buradan ihracatı nedeniyle Manaus 1800'li yılların sonlarında Güney Amerika'nın en zengin şehirlerinin başında gelmeye başladı.
+zor_negatif	vikipedi	w0302	Albümün sözel ve müzikal kurgusu, aynı adı taşıyan karmaşık sahne gösterisi temel alınarak tasarlanmıştır.
+zor_negatif	vikipedi	w0303	Trakai Tarihi Milli Parkı Litvanya'daki beş milli parktan biridir.
+zor_negatif	vikipedi	w0304	Plüton'un yörünge hızı 4666 km/sn ve kütlesi 130510 kg'dir.
+zor_negatif	vikipedi	w0305	Doktorasını 1969'da Yale Üniversitesi'nde yapmıştır.
+pozitif	vikipedi	w0306	Bir çocuğun bakış açısıyla yazılan ilk primetime dizilerinden biri olan program, [[KISI|Joe Connelly]] and [[KISI|Bob Mosher]] tarafından yaratıldı.
+zor_negatif	vikipedi	w0307	Çağdaş fiziksel kozmoloji, teknolojik olanakların sağladığı gelişmiş gözlemlerle birçok keşfe konu olmuştur.
+zor_negatif	vikipedi	w0308	Ukrayna'nın kuruluş temelini teşkil eden köylülük bilincinin bu dönemde aldığı yara, günümüzde hala halkına acısını hissettirmektedir.
+zor_negatif	vikipedi	w0309	X. yy'da iki rakip klan, Tairalarla Minamotolar, Fujiaların yerini almaya çalışmıştır.
+pozitif	vikipedi	w0310	[[KISI|Valerian]] ve [[KISI|Gallienus]] döneminden birkaç sikke üzerinde görülen ve genellikle tahta çıkmış kocalarından önce ölen kadınları tanrılaştırmak için kullanılan DIVAE MARINIANAE ibaresine istinaden büyük olasılıkla [[KISI|Mariniana]] 253 yılından önce ölmüştür.
+zor_negatif	vikipedi	w0311	Raket sporlarının yanında Head ayrıca dalma ekipmanları ve kayak ekipmanları ile de tanınmaktadır.
+pozitif	vikipedi	w0312	Vexin Kontluğunu yağmalamadan önce [[KISI|Robert]], dayısı Flanders Kontu [[KISI|I. Robert'in]] sarayına sığındı ve bu kargaşa babası Kral [[KISI|William'ın]] asi oğlunu durdurmak için kendisinin Fransa Kralı [[KISI|I. Filip]] ile ittifak yapmasına neden oldu.
+zor_negatif	vikipedi	w0313	Ekran kartından sinyal geldiği müddetçe bu ışında monitörün sol üst köşesinden başlayarak fosfor ile kaplı ön yüzeyi tarar.
+zor_negatif	vikipedi	w0314	Battlefield: Bad Company 2 (kısaca BFBC 2 ya da BC 2), Electronic Arts firmasının, Battlefield: Bad Company'nin devamı niteliğindeki, Battlefield serisi için hazırladığı video oyunudur.
+zor_negatif	vikipedi	w0315	İşlevsellerin maksimum ve minimumları için olan Euler Lagrange denklemlerinin türetilmesi ile ortaya çıkan değişkenler kalkülüsünün yaratıcılarındandır.
+zor_negatif	vikipedi	w0316	Bu girişimler Roma dünyasını istikrara oturtmayı ve pasifize etmeyi, aynı zamanda da yeni rejimin kabul görmesini sağlamayı amaçlıyordu.
+zor_negatif	vikipedi	w0317	Stepanavan'da bulunan Lori Kalesi 10. yüzyılda inşaa edilmiştir.
+zor_negatif	vikipedi	w0318	Gramsci düşüncesi örgütlü soldan çıkmakla birlikte çağdaş akademik tartışmalarda, kültürel araştırmalar ve eleştirel kuram (critical theory) ile ilgili önemli bir kişilik haline gelmiştir.
+zor_negatif	vikipedi	w0319	Annesinin ölümünden sonra babası ile Paris'de o zaman yukarı burjuva sınıfından kişilerin evlerinin bulunduğu Rue Saint Honoré'de yaşadılar.
+pozitif	vikipedi	w0320	10 Mayıs 2006'da yayınlanan bölümün yazarları [[KISI|Damon Lindelof]] ve [[KISI|Carlton Cuse]], yönetmeni [[KISI|Deran Sarafian'dır]].
+pozitif	vikipedi	w0321	Film belirgin bir biçimde anakronik'tir, [[KISI|Michel Legrand'ın]] müziği 1960'ları yansıtırken, [[KISI|Peter Falk]] yine 60'ların asi gençliğinin (Beat Generation) şiirsel ağzıyla konuşur.
+zor_negatif	vikipedi	w0322	Hollanda Milli Takımı'nın yanı sıra Katalonya Milli Futbol Takımı'nda da forma giymiştir.
+pozitif	vikipedi	w0323	Japonya'daki çok sayıda bulunan savaş geleneklerinin efsanevi bulucuları için yıllar öncesine gitmek gerekmesine rağmen çoğu inanışa göre bu tekniği ilk bulanın ismi [[KISI|Hayaşizaki Jinsuke]].
+pozitif	vikipedi	w0324	2000'li yılların başlarında [[KISI|David Fincher]], [[KISI|Gore Verbinski]], [[KISI|Lasse Halström]], [[KISI|Milos Forman]] ve [[KISI|Cameron Crowe]] gibi film yönetmenleri Sıkıysa Yakala projesinde yer alma konusunda anlaştılar.
+pozitif	vikipedi	w0325	Sanat hayatına tiyatro ile başlayan [[KISI|Yosi Mizrahi]], Dormen Tiyatrosu, Espri Standartları Enstitüsü Kurumu, Tiyatrokare gibi topluluklarda çalıştı.
+pozitif	vikipedi	w0326	[[KISI|T. Jackie Brown]] (1997) Telefon kayıt makinesindeki ses.
+zor_negatif	vikipedi	w0327	Hayran ya fan, çok beğenen, hayranlık duyan kimse.
+zor_negatif	vikipedi	w0328	Üreme mevsimini Kuzey Amerika'nın kuzeybatısında ve ortasında geçiren bu kuğu türü kışları Kanada'nın güneyine ve ABD'nin kuzeybatı eyaletlerinin doğusuna göçer.
+pozitif	vikipedi	w0329	Kariyerinde artık kesin bir başarı sahibi olan [[KISI|Lerman]], yine [[KISI|Emma Watson]] ile birlikte 2014'de Noah filmi için anlaşma imzalamıştır.
+zor_negatif	vikipedi	w0330	Makas yerine, varlıklarını kanıksadığımız birçok faydalı günlük nesne, örneğin bir ev ya da araba, bile kullanılabilirdi. " Oyun, bir dizi hayal kırıklığından sonra varılan bir vazgeçişin meseli olarak da değerlendirilebilir.
+pozitif	vikipedi	w0331	[[KISI|Rüştü]] ise 3 maçta 5 gol yedi.
+zor_negatif	vikipedi	w0332	İslam ülkeleri, nüfusun yarıdan fazlasının Müslüman olduğu ülkeler, İslam'ın resmi din olduğu ülkeler ya da en yaygın dinin İslam olduğu ülkeleri tanımlar.
+zor_negatif	vikipedi	w0333	Ayrıca Club Brugge finale çıkan ilk Belçika takımı oldu.
+zor_negatif	vikipedi	w0334	2010 Kral Müzik Ödülleri ile Radyo Boğaziçi tarafından düzenlenen ödüllerde En İyi Albüm kategorisinde aday gösterildi ancak iki ödülün de sahibi olamadı.
+zor_negatif	vikipedi	w0335	Telekomünikasyon İletişim Başkanlığı'nın kararı ile idari tedbir uygulanarak erişime kapatılan uygulamanın sansürüne gerekçe olarak İstanbul Anadolu 14. Sulh Ceza Mahkemesi'nin " koruma tedbiri " olarak Grindr'a erişimi engelleme kararı gösterilmiştir.
+zor_negatif	vikipedi	w0336	Mac OS X 10.9 sürümüne ise Mavericks ismi verilmiştir.
+zor_negatif	vikipedi	w0337	Bane, İran'ın Kürdistan Eyaleti'nde şehir.
+pozitif	vikipedi	w0338	Bu kısa sürenin yapmasına izin verdiği tek şey krallığının savunmaktı ancak ondan önce ya da sonra tahta çıkanlardan farklı olarak, [[KISI|Gallienus]] anladı ki, İmparatorluk tarihinde eğer uğruna dövüşmek gereken değerli bir şey varsa korunmuştu.
+pozitif	vikipedi	w0339	Maybach Motorenbau GmbH veya bilinen adıyla Maybach, [[KISI|Wilhelm Maybach]] ve oğlu [[KISI|Karl'ın]] kurduğu bir Alman motor şirketidir.
+pozitif	vikipedi	w0340	İran Şahı [[KISI|I. Abbas'ın]] yöreye saldırması ile başlayan savaşlarda kesin bir sonuç alınamadı ve 1639'da imzalanan Kasr ı Şirin Antlaşması ile Karakoyunlu ve çevresi 95 yıl süren bir dönem boyunca Osmanlı toprağı olarak kaldı.
+zor_negatif	vikipedi	w0341	Kalamar, Teuthida takımını oluşturan uzunca, ovalimsi bedenli kafadan bacaklıların ortak adı.
+zor_negatif	vikipedi	w0342	Landkreis Schwäbisch Hall, Almanyanın Baden Württemberg eyaletinde bir ilçe.
+zor_negatif	vikipedi	w0343	Dien Bien Phu Muharebesi, I. Çinhindi Savaşı'nın sonucunu belirleyen çarpışma.
+zor_negatif	vikipedi	w0344	2005 Yaz Üniversite Oyunları'ndaki sutopu karşılaşmaları, 12 Ağustos ile 19 Ağustos tarihleri arasında İzmir'deki Alsancak Atatürk Yüzme Tesisleri'nde yapıldı.
+zor_negatif	vikipedi	w0345	2011 2012 sezonundada 15i ilk 11 olmak üzere 22 maçta forma giydi ve takımın kötü performansından dolayı kadro dışı bırakıldı.
+pozitif	vikipedi	w0346	Feminizmin yol gösterici klasiklerinden olan The Feminine Mystique (Kadınlığın Gizemi, 1963) adlı eserin yazarı [[KISI|Betty Friedan]], örgütün 28 kurucuları arasında yer almaktadır ve örgütün ilk başkanlık görevini yapmıştır.
+pozitif	vikipedi	w0347	Bu sırada [[KISI|Buffy]] onu ziyarete gelen [[KISI|Spike'ı]] tersler ve [[KISI|Spike]] ona arkadaşlarına ilişkilerini anlatmazsa kendisinin anlatacağını söyler.
+zor_negatif	vikipedi	w0348	Ordunun sol kanadına hücum etti ve Romalılara etkili bir şekilde kesti.
+zor_negatif	vikipedi	w0349	Lappeenranta Havalimanı Finlandiya'nın Lappeenranta şehrindeki uluslararası havalimanıdır.
+pozitif	vikipedi	w0350	[[KISI|İzzy Stradlin]] bu kararının ardından Indiana'ya döndü.
+zor_negatif	vikipedi	w0351	Hayatı boyunca ressamı sessiz bir gölge gibi takip eden karısı, ölümünden çok kısa süre sonra, ressamın ölüdüğü odada öldü ve sonra kocasının yanına gömüldü.
+zor_negatif	vikipedi	w0352	Bir gurub Amerikan ressamın oluşturduğu bir resim topluluğudur.
+zor_negatif	vikipedi	w0353	Buhar gücü kullanan gemiler, pistonlu buhar makinesi ya da buhar türbinleri ile üretilen gücü kullanırlar.
+pozitif	vikipedi	w0354	[[KISI|Tarkovsky'nin]] Ivan'ın Çocukluğu (film) Ivan'ın Çocukluğu'nda doruk noktasına çıkacak olan alışılmadık kamera açıları ve karmaşık kurgusu bu filmde de açıkça görülür.
+pozitif	vikipedi	w0355	[[KISI|Brian]] ayrıca Irak Savaşı'nda da görev yapmıştır.
+pozitif	vikipedi	w0356	Vogue dergisinin Fransız edisyonu olan Vogue Paris, [[KISI|Roslyakova'yı]] 2000lerin en iyi 30 top modellerinden biri olarak tanımlamaktadır.
+zor_negatif	vikipedi	w0357	O senenin 23 Ağustos'unda Doğu Almanya hükumeti 3 Ekim'de birleşmeyi açıkladı.
+pozitif	vikipedi	w0358	" My Immortal " ın ardından 7 Haziran 2004 tarihinde Wind up üzerinden yayınlanan bu parça; [[KISI|Amy Lee]], [[KISI|David Hodges]] ve [[KISI|Ben Moody]] tarafından yazılmıştır.
+pozitif	vikipedi	w0359	[[KISI|Rebek]] Kansas Üniversitesi kimya bölümünden mezun oldu.
+pozitif	vikipedi	w0360	Bu yıl [[KISI|Jackson 5]] tarafından, bu albüm, ABC ve Third Album albümü olmak üzere grup tarafından üç albüm yayınlandı.
+pozitif	vikipedi	w0361	[[KISI|Zephaniah]] veya [[KISI|Zefanya]] İncil Eski Ahit'te ve Yahudi Tanah'ında geçen birçok insanın adıdır.
+pozitif	vikipedi	w0362	Dönüşünden sonra kısa bir süre [[KISI|CM Punk]] ile çekişen [[KISI|Orton Cody Rhodes]], [[KISI|Manu]] ve [[KISI|Sim Snuka]] ile [[KISI|The Legacy]] grubunu kurdu.
+zor_negatif	vikipedi	w0363	Daha dar anlamda Kıta felsefesi tarihinin Alman idealizmi ile başladığı düşünülür.
+zor_negatif	vikipedi	w0364	2009 Aralık ayı içerisinde Ssangyong Motor'un yeniden yapılanma planı, bu şirketin gözetiminden sorumlu mahkeme tarafından kabul edildi.
+zor_negatif	vikipedi	w0365	2013 yılı itibariyle, Avrupa'da toplam 480 maça çıkan Efes Pilsen 282 galibiyet almıştır.
+zor_negatif	vikipedi	w0366	Mast hücreleri genellikle alerjik reaksiyonlarda oynadıkları rol ile tanınmakla beraber; kazanılmış bağışıklık (immünite), doku tamiri, pıhtılaşma, fibrinoliz ve anjiogenez gibi durumlarda da rol almaktadır.
+zor_negatif	vikipedi	w0367	Maç 2 1 Bayern Münih galibiyeti ile bitti ve Almanya Süper Kupası'nı Bayern Münih kazanmış oldu.
+pozitif	vikipedi	w0368	[[KISI|Brecht]] bu konuda dikkatli davranıyordu ve teorik tartışmalara katılmıyordu.
+pozitif	vikipedi	w0369	Kolej kariyeri için 2005'te University of Tennessee yerine Mississippi State University'yi seçen [[KISI|Jamont Gordon]] eğitim psikolojisi dalında çalıştı.
+pozitif	vikipedi	w0370	Kaliteli filmlerde oynamayı tercih eden [[KISI|Bulut]]; halen sinema ve dizi filmlerde rol almanın yanı sıra seslendirme çalışmaları da yapmaktadır.
+pozitif	vikipedi	w0371	Bunun başlıca sebebi olarak [[KISI|II. Wilhelm'in]] savaş yanlısı bir tutum izlemesi ve Kral [[KISI|Edward'ın]] da yakın bir tarihte Avrupa'da bir savaşın başlayabileceğine dair içindeki şüphelerin artması gösterilmektedir.
+zor_negatif	vikipedi	w0372	Kulüp 1921 yılında İstanbul'un Kasımpaşa semtinde kurulmuştur.
+zor_negatif	vikipedi	w0373	Yazarın ilk kitabı olan " Kaze no uta o kike " Gunzou Edebiyat Ödülü'nü aldı (1979). Bu eseri takiben yazar " Hitsuci o meguru Booken " (1982) isimli romanını yazdı.
+pozitif	vikipedi	w0374	[[KISI|Celegorm]] büyük bir avcı ve [[KISI|Vala Oromë'nin]] dostuydu.
+zor_negatif	vikipedi	w0375	Geniş eliptik ve sarmal gökadaların ününe karşılık evrendeki gökadaların çoğunun cüce gökadalar oldukları görülmektedir.
+pozitif	vikipedi	w0376	[[KISI|Krisafius]] ve [[KISI|Pulchheria]] [[KISI|Theodosius'un]] ölümünün ardından iktidar için mücadeleye girdiler.
+zor_negatif	vikipedi	w0377	Sun Capital iştirakleri kurulduğu 1995 yılında dünya çapında 145ten fazla şirkete yatırım yapmış, yönetmiş ve 35 milyar USD gibi abartılı bir rakamla kombine satış yapmıştır.
+pozitif	vikipedi	w0378	[[KISI|George Berkeley]] The Analyst ve De Motu kitapçıklarında bunu eleştirdi.
+zor_negatif	vikipedi	w0379	Salt Lake City'de doğan sanatçı oyunculuğa 11 yaşında Utah Üniversitesi'nin tiyatro programında başladı.
+zor_negatif	vikipedi	w0380	Romalılar'ın Lescar'dan Zaragoza'ya giden yolu Somport'tan geçiyordu.
+zor_negatif	vikipedi	w0381	Erdebil serin bir iklime sahiptir.
+zor_negatif	vikipedi	w0382	On dört yaşındayken denizci olarak çalışmaya başladı.
+zor_negatif	vikipedi	w0383	Bu tür sistemler bir Çoklu görev işletim sistemi olarak sınıflandırılır yani çoklu görev, iki tip ön veya kooperatif davranarak olabilir.
+pozitif	vikipedi	w0384	[[KISI|Bon Jovi'nin]] festival kapsamında verdiği konserler beklenmedik derecede büyük ilgi gördü.
+zor_negatif	vikipedi	w0385	Yeni bir sınıflandırmada muhtemelen Barbus cinsi B. barbus türü etrafında yalnızca Avrupa ile Hazar Denizi arasında kalan büyük boylu türler için kullanılacaktır.
+pozitif	vikipedi	w0386	[[KISI|Valeria Bruni Tedeschi]], İtalyan asıllı Fransız sinema oyuncusu ve müzisyen.
+pozitif	vikipedi	w0387	Olaydan sonra birçok maçta görev alan [[KISI|Poll]], hiçbir final maçını yönetme şansına sahip olamadı.
+zor_negatif	vikipedi	w0388	2007 Dünya Kupası'nda ve 2008 Pekin Olimpiyat Oyunları'nda en iyi servis ödülünü kazandı.
+pozitif	vikipedi	w0389	1985 yılında [[KISI|Karl Malone]] Utah tarafından seçilince tüm zamanların en iyi ikililerinden biri oluşmuş oldu.
+zor_negatif	vikipedi	w0390	Bu sefer, Anadolu boyunca Antalya ve Klikya'ya kadar yolları açmıştır.
+zor_negatif	vikipedi	w0391	O tarihlerde Hughes Aircraft tarafından şekillendirilen Apache, ilk uçuşunu 30 Eylül 1975'de gerçekleştirmiştir.
+zor_negatif	vikipedi	w0392	Porsche 912, Alman otomobil üreticisi Porsche tarafından 1965 1969 yılları arasında giriş seviyesi modeli olarak üretilen spor otomobil.
+pozitif	vikipedi	w0393	[[KISI|McCartney]] aynı yıl Amerikalı fotoğrafçı [[KISI|Linda Eastman'la]] dünya evine girdi.
+zor_negatif	vikipedi	w0394	Şimdilik Japonya'nın kontrolünde olan fakat Çin Halk Cumhuriyeti ile Tayvan'ın hak iddia ettiği tartışmalı Senkaku adalarında endemiktir.
+pozitif	vikipedi	w0395	Deniz piyadeleri, paraşütçü birliklerini taşıma amacı ile.. R 3 D 3: [[KISI|Willam E. Boeing]] tarafından kullanılan prototip.
+pozitif	vikipedi	w0396	Mossafer (Farsça:, İngilizce: The Traveller), 1974 İran yapımı [[KISI|Abbas Kiyarüstemi]] filmidir.
+pozitif	vikipedi	w0397	Sol bek mevkiinde oynayan [[KISI|José Enrique]], futbola ülkesi İspanya'da Levante altyapısında başladı.
+pozitif	vikipedi	w0398	Şarkılar, özellikle [[KISI|Green Day'in]] aynı adlı parçasının coverı olan " BASKET CASE " adlı parçanın da dahil olmasıyla açıkça belli olan bir punk rock havasındadır.
+pozitif	vikipedi	w0399	Filo komutanlığına donanmanın en seçkin komutanlarından olan [[KISI|Nelson]] getirildi.
+pozitif	vikipedi	w0400	[[KISI|Ronald Harry Coase]] (d. 29 Aralık 1910 Wiilesden, Londra ö. 2 Eylül 2013), Britanya asıllı fakat çalışma hayatının çoğunu ABD'de geçirmiş bir ekonomisttir.
+zor_negatif	vikipedi	w0401	İngiltere'de Hull ve Birmingham üniversitelerinde öğretim üyeliği yaptı.
+zor_negatif	vikipedi	w0402	Böylelikle İzlandaca'da hl (eğim), hnga (reverans) and hringr " halka " Norveççe'de sırasıyla, l, nga ve ringr'ya dönüştü.
+zor_negatif	vikipedi	w0403	1942'ye kadar bu görevde kaldı.
+zor_negatif	vikipedi	w0404	1975 yılında Çukurova Üniversitesi Mühendislik Yüksek Okulu'ndan, İnşaat Mühendisi olarak mezun oldu.
+zor_negatif	vikipedi	w0405	Bunun dışında Ermeni Tehciri'nden sonra sürgüne giden Hemşinlilerce; Gürcistan'ın özellikle Gagra kentinde, Rusya'nın da Stravropol oblastında yaşayan halk tarafından konuşulur.
+zor_negatif	vikipedi	w0406	Bloke edici azınlık ise, nüfus esası dikkate alınmak suretiyle en az 4 üye devlet olarak belirlendi.
+zor_negatif	vikipedi	w0407	Karabağ Savaşı sırasında Ermenistan, Dağlık Karabağ bölgesini ve bu bölgenin çevresindeki yedi ili işgal etti.
+pozitif	vikipedi	w0408	Bunlardan ilki [[KISI|Bernard L. Ross]] takma adıyla [[KISI|Ken Follett'ın]] İngiltere'de yazdığı roman, diğeri de [[KISI|Ron Goulart'ın]] ABD'de yayımladığı romanıdır.
+zor_negatif	vikipedi	w0409	Fakat Osmanlı ordusu kaleyi kuşatıp çok geçmeden alıp kenti fet ettiler.
+zor_negatif	vikipedi	w0410	Kentte en onemli profesyonel spor 1975'den beri yapilan ve Wimbeldon Tenis Turnucasi'nna hazirlik seklinde oldugu kabul edilen sehrin " Devoinshire Parki " kortlarinda oynanan Eastbourne Tenis Turnuvasi'dir.
+zor_negatif	vikipedi	w0411	İlk gösterimi 18 Ocak 2008 tarihinde ABD'de Sundance Film Festivali'nde yapılan film, 13 Nisan 2008'de İstanbul Film Festivali'nde de gösterilmişti.
+pozitif	vikipedi	w0412	[[KISI|Lyotard'ın]] ilk çalışmalarından itibaren Fenomenoloji, Yapısalcılık, Hegelci diyalektik ve Marksçi siyaset kuramı gibi belli başlı alanlarda farklı açılımlar ortaya koyduğu ve eleştirel bir bakış açısı geliştirmeye yöneldiği söylenebilir.
+pozitif	vikipedi	w0413	Şarkının sözleri [[KISI|Willie Dixon]] tarafından yazılmıştır.
+zor_negatif	vikipedi	w0414	Ve Yeni Zelanda'da ikinci bir numara olan teklisi oldu.
+zor_negatif	vikipedi	w0415	Üç farklı 787B 1991 Le Mans 24 saat yarışına katılmış; birincilik, altıncılık ve sekizincilik kazanmışlardır.
+pozitif	vikipedi	w0416	Okulun ünlü Tabiat Bilgisi Müzesi'ni (şimdi Doğa Bilimleri Merkezi) [[KISI|Frère Possesseur Jean]] ve [[KISI|Frère Paramont Félix]], yıllarca Türkiye'nin ve dünyanın her tarafından topladıkları böcek ve taş parçaları ile 1910'da kurdular.
+zor_negatif	vikipedi	w0417	Bu topluluk, yaşadıkları yerdeki üniversitelere girmek isteyen gençlerin yaşadıkları zorlukları anlatan bir doküman hazırladı. Yahudi öğrenciler için, teknik eğitim almakta yaşadıkları problemlerin diğerlerinden çok daha ciddi olduğunu yazdılar.
+zor_negatif	vikipedi	w0418	Böcecik & Sıcak Sımsıcaksın.
+pozitif	vikipedi	w0419	Kızıl Köşkün Rüyası, Kızıl Odanın Rüyası veya Taşın Hikayesi (geleneksel Çince:; pinyin: Hng Lu Mèng); [[KISI|Cao Xueqin]] tarafından kaleme alınmış, Çincenin dört büyük klasik romanından biri. 18. yy'ın ortalarında, [[KISI|Qing Hanedanı]] döneminde yazılmıştır.
+zor_negatif	vikipedi	w0420	Ayrıca, 30 gram LSD 300000 doz için yeterlidir.
+zor_negatif	vikipedi	w0421	Elektronegatif yapısı nedeniyle, brom elektropozitif elementlerle kolayca tuz oluşturur.
+pozitif	vikipedi	w0422	[[KISI|Pirsig]] kalite üzerine de çalışmalar yapmıştır.
+zor_negatif	vikipedi	w0423	Sodyum metali suda yüzer; şiddetli bir şekilde reaksiyona girerek ısı çıkışına, yanıcı hidrojen gazı çıkışına ve kostik (NaOH) çözeltisi oluşumuna yol açar.
+zor_negatif	vikipedi	w0424	Yunan kökenli Selevkos İmparatorluğu MÖ 323 yılında tüm Suriye topraklarını kontrol altına aldı ancak Palmira kentini bağımsız olarak bıraktı ve şehir ticari önemini korumaya devam etti.
+pozitif	vikipedi	w0425	[[KISI|David]], [[KISI|Gore'un]] slayt gösterisinden öylesine etkilenmişti ki, yapımcı [[KISI|Lawrence Bender'le]] birlikte sunumu filme dönüştürmek için yönetmen [[KISI|Guggenheim'la]] buluştu.
+zor_negatif	vikipedi	w0426	Bu durum genelde bir odada birden fazla muhabbet kuşu besleyen insanlarda görülmektedir.
+pozitif	vikipedi	w0427	[[KISI|Aristoxenus]] Taranto'lu bir Yunan filozofudur.
+pozitif	vikipedi	w0428	Consequence of Sound'dan [[KISI|Chris Bosman]] ise şarkıdan " [[KISI|Hercules and Love Affair'ın]] yeniden yorumlanan vanilyası " olarak bahsetti.
+pozitif	vikipedi	w0429	Lübnan'a Ermenilerin göçü, [[KISI|II. Dikran'ın]] Fenike bölgesini Selevkos İmparatorluğu'ndan almasıyla başlamıştır.
+zor_negatif	vikipedi	w0430	Sinemacılar kimileyin bir tür, daha çok bir anlatım yolu olarak melodramdan yararlanmaktadırlar.
+pozitif	vikipedi	w0431	Uluslararası Dans Günü Mesajı Yazarları: 1982 20121982 [[KISI|Henrik NEUBAUER]] 1983 Verilen bir mesaj olmamıştır.
+pozitif	vikipedi	w0432	[[KISI|Drakula]] ölür.
+zor_negatif	vikipedi	w0433	Hidrojenin emniyet faktörü 1 iken, benzinde 0.53 ve metanda 0.80 olmaktadır.
+zor_negatif	vikipedi	w0434	Bardonecchia, İtalya'nın Piyemonte bölgesinin Torino ili'ne bağlı olan bir komündür.
+zor_negatif	vikipedi	w0435	Ancak bazı Hemşinliler, kendilerinin ayrı bir Müslüman halk olduğunu iddia edip Ermeniler ve Ermenice ile olan akrabalıklarını kabul etmezler ve kendilerini Hemşinliler olarak adlandırırlar.
+pozitif	vikipedi	w0436	Film 31 yaşındaki, bir Kanadalı antropolog olan, 12 yaşından bu yana heavy metal hayranı olan [[KISI|Sam Dunn'ın]] yolculuğunu konu alır.
+pozitif	vikipedi	w0437	Megasztr (2004). Best Of Megasztr (2004). Nézhetnélek (2005). [[KISI|Schmidt'e]] albümlerini hazırlamasında, [[KISI|Jamie Wichester]] ve [[KISI|Rbert Hrutka]] yardım etmişlerdir.
+zor_negatif	vikipedi	w0438	Çok kullanılan çoklu birimle hectopascal, kilopascal ve megapascal'dir.
+pozitif	vikipedi	w0439	[[KISI|Aalto'nun]] cam işleri (Aino ve Alvar) Iittala tarafından üretildi.
+zor_negatif	vikipedi	w0440	2007 08 sezonunda maç başına 23.7 sayı 2.1 asist 4.5 ribaunt ortalamaları ve%45 3 sayı yüzdesi ile oynadı.
+zor_negatif	vikipedi	w0441	Bazı erkekler ise yüzme gibi bazı sporlarda yer aldıkları ya da benzer sebeplerden ötürü koltuk altını temizlemeyi seçtiler.
+pozitif	vikipedi	w0442	İslam peygamberi [[KISI|Muhammed]] Medine'ye vardığında Ensar ve Muhacirler'den oluşan Müslümanlar onu şehrin girişinde karşıladı.
+zor_negatif	vikipedi	w0443	Bu düğmeler, İndus medeniyetinin Kot Diji devrine (m.ö. 2800 2600) aittir.
+pozitif	vikipedi	w0444	[[KISI|Everaert]], 1904 yılında daha 16 yaşındayken Meksika'nın Guadalajara şehrine gitmiştir ve Casa Comercial L. Gas y Ca adlı bir mağazada çalışmaya başlamıştır.
+zor_negatif	vikipedi	w0445	12 bölümlük ilk sezonu çok büyük bir başarı sağladı, ilk sezonuyla 2008 Emmy Ödülleri'ne en iyi yönetmen (komedi dizisi) ve en iyi senaryo (komedi dizisi) dahil olmak üzere tam dört dalda aday oldu.
+zor_negatif	vikipedi	w0446	Bir müzisyen gibi hissediyorlar.
+pozitif	vikipedi	w0447	Yaratıcısı [[KISI|Craig McCracken'dır]]. 1992 yılında yaratıldığında adı [[KISI|Whoopass Stew'dir]].
+zor_negatif	vikipedi	w0448	Böylece Lincoln şehri Omaha'dan sonra Nebraska eyaletinde ikinci büyük nüfuslu kent olup ve ABD'nin tümünde 72. sırada bulunmaktadır.
+pozitif	vikipedi	w0449	A Doll's House [[KISI|Henrik Ibsen'in]] nesir şeklinde yazdığı üç perdelik tiyatro oyunudur.
+zor_negatif	vikipedi	w0450	Yerlilerin kökeni ile ilgili elde hiçbir bilimsel kanıt bulunmamaktadır.
+pozitif	vikipedi	w0451	[[KISI|West Hartford]], Connecticut'ta yaşadı.
+zor_negatif	vikipedi	w0452	Sezon sonuna kadar Williams'ta kalıp, 2007'de Red Bull'a geçti.
+pozitif	vikipedi	w0453	Kayıtlar sırasında [[KISI|West'i]] ziyaret eden [[KISI|Noah Callahan Bever]], " yaratıcılıkta duvara çarptığında... bir başka şarkı üzerinde çalışmak üzere stüdyonun diğer odasına gidiyor. " yazdı.
+zor_negatif	vikipedi	w0454	Bir kat krema, bir kat bisküvi ve üzerine tekrar bir kat krema konulur ve kahve ile süslenir.
+zor_negatif	vikipedi	w0455	Yeşil elma (2003) (Fanta Gröna Äpplen). Portakal Mango (2005). Free Portakal (Diyet/Light). Free Ananas Greyfurt (2004 Diyet/Light).
+zor_negatif	vikipedi	w0456	Bu üniversite kendisini, Filistin'in özgürlük, bağımsızlık ve adalet hayalini icra edecek yetenek ve kalite üzerine kurulmuş ulusal kurumlar kurmaya muktedir mezunlar yetiştirmeye adamıştır.
+pozitif	vikipedi	w0457	Perde: [[KISI|Karagöz]] perdesi zaman zaman farklılıklar gösterse de genellikle 180x100 cm ebatlarındadır ve beyaz renklidir.
+zor_negatif	vikipedi	w0458	Thailandın anayasası askıya alınmıştır.
+pozitif	vikipedi	w0459	[[KISI|Long]] ise ikinci olarak gümüş madalya kazandı ve [[KISI|Owens'ı]] tebrik eden ilk kişi oldu: İkisi beraber fotoğraflar çekilirken birlikte poz verdiler ve soyunma odasına kol kola yürüdüler.
+zor_negatif	vikipedi	w0460	Kardinal olacak din adamları mevcut Papa tarafından aday gösterilirler.
+zor_negatif	vikipedi	w0461	Hafif yanıklar genellikle evde tedavi edilebilmekte, orta yanıklar genellikle hastanede tedavi edilmekte, ağır yanıklara ise yanık tedavi merkezlerinde bakılmaktadır.
+pozitif	vikipedi	w0462	Bu sırada Sultan [[KISI|II. Abdülhamit'ten]] özür dileyen bir şiir de yazdı.
+pozitif	vikipedi	w0463	Lehim yapan [[KISI|Hermann Hesse]], işin mekanik yapısından bunalmış ruhunda çıkış noktaları aradığı bir dönemde edebiyata ve entelektüel bir tartışmaya yönelmiştir.
+zor_negatif	vikipedi	w0464	Bir süre Berlin'de çalıştıktan sonra 1952'de Ren Friedrich Wilhelm Üniversitesi'ne geçti.
+zor_negatif	vikipedi	w0465	Avrupa'da ise Xbox 360 için 28 Eylül 2007'de ve PlayStation 3 için 5 Ekim 2007'de piyasaya çıktı.
+pozitif	vikipedi	w0466	[[KISI|Jül Sezar]] Galyayı Roma adına M.Ö. 58 M.Ö 50 döneminde süren Galya Savaşları ile fethetmesine Narbonne merkezli " Gallia Narbonessis " valiliği ile başladı.
+pozitif	vikipedi	w0467	[[KISI|Pauli]] 2x2 lik [[KISI|Pauli]] matrisini dönme işlemcilerinin bir temeli olarak gösterdi ve ardından göreceli olmayan spin teorisini çözdü.
+zor_negatif	vikipedi	w0468	Cumhuriyet döneminde büyük bölümü Yunanca olan Akçaabat köy adları da değiştirilerek yerlerine Türkçe isimler konulmuştur.
+pozitif	vikipedi	w0469	[[KISI|Aristagoras'ın]] böylesi bir istilaya girişmesindeki temel neden Milet'deki durumunu güçlendirmekti.
+zor_negatif	vikipedi	w0470	Bu albüm satışları 10 milyondan fazlaydı.
+pozitif	vikipedi	w0471	[[KISI|Yemişçi Hasan Paşa'nın]] Sütlüce'de ve Beylerbeyi'nin zamanında çok iyi tanınmış bahçeleri bulunmakta idi.
+pozitif	vikipedi	w0472	[[KISI|Ana'nın]] kimsesiz ve parasız kalan çocuğun babasına mektup yazdırma isteğini geri çevirir, hatta yardım etmeyi kabullendikten sonra, bir çocuk avcısına bile satmaya kalkar.
+zor_negatif	vikipedi	w0473	Kendi içinde ise; erkeğe, kadına, çift cinsiyetli olana ve cinsiyet değiştirene karşı ayrımcılık olarak bölümlendirilebilir.
+pozitif	vikipedi	w0474	2 Ekim 2009 tarihinde yayınlanan Late Night with Jimmy Fallon programına [[KISI|Dr. Öz]] konuk olarak katılmıştır.
+zor_negatif	vikipedi	w0475	Hatta başta İngiltere olmak üzere İtilaf Devletleri, I. Dünya Savaşı bittikten sonra Bolşeviklerle mücadele eden Çarlık yanlısı Rusları desteklemiş ve bu amaçla Vladivostok, Murmansk ve Archangelsk limanlarına asker çıkarmışlardı.
+zor_negatif	vikipedi	w0476	Litvancada 12 sesli harf vardır.
+pozitif	vikipedi	w0477	[[KISI|Özgür İleri]], Türk futbolcu.
+pozitif	vikipedi	w0478	Spin den [[KISI|Bönz Malone]], " Celebration: The Video Collection, [[KISI|Madonna'nın]] gerçek bir video sanatçısı olduğunun ve her zaman olacağının anımsatıcısı.
+pozitif	vikipedi	w0479	[[KISI|Nocioni]] bu sezon en çok sayıyı Phoenix Suns'u 123 110 yendikleri maçta 22 sayı atarak gösterdi.
+pozitif	vikipedi	w0480	Osmanlılara karşı hazırlanan Haçlı ordusunun yaklaştığı haberinin gelmesi üzerine toplanan savaş meclisinde [[KISI|Uluç Paşa]] savaşın açık denizde yapılmasını savundu ancak kaptan ı derya [[KISI|Ali Paşa]] bunu kabul etmedi.
+zor_negatif	vikipedi	w0481	Cotabalo Şehri toplam 176 km alana sahiptir.
+pozitif	vikipedi	w0482	Oyunculuğa 1982 yılında, Bakırköy İdil Abla Çocuk Tiyatrosu'nda başlayan [[KISI|Orhan]], 1993 yılından beri Antalya Devlet Tiyatrosu'nda çalışmaktadır.
+pozitif	vikipedi	w0483	[[KISI|Carlos Emilio Orranta]] (d. 1 Şubat 1991), Meksikalı milli futbolcu.
+zor_negatif	vikipedi	w0484	Bollywood olarak bilinen Hint Sinema endüstrisi burada yer almaktadır.
+zor_negatif	vikipedi	w0485	Yarımada Kolombiya ve Venezuela tarafından paylaşılması yanında Wayuu yerlilerini barındırır.
+pozitif	vikipedi	w0486	[[KISI|Frederic Henry]]: Romanın asıl kahramanıdır.
+zor_negatif	vikipedi	w0487	Özgün adı Il Decameron olan film ABD'de The Decameron adıyla gösterime sunulmuştur.
+pozitif	vikipedi	w0488	[[KISI|Dunant]], yeni misyonu olan savaş mahkumları için bir uluslararası sözleşme imzalanması konusunda destekçiler bulmak için Ağustos 1872'de Londra'ya gitti.
+zor_negatif	vikipedi	w0489	Türkiye'de, başta Milas ve Efes olmak üzere Ege Bölgesinde, svastika kullanımıyla ilgili birçok tarihsel iz bulunur.
+zor_negatif	vikipedi	w0490	Pop, alternatif, house, R&B, club, dans, elektronik ve rock ritimleri içeren albüm, şarkıcının müzikal anlamda değişiklik yaptığı bir albümdür.
+pozitif	vikipedi	w0491	1943 yapımı film piyasaya çıktığında henüz var olmadığından [[KISI|Panchito]], Üç Caballeros içinde Saludos Amigos'ta görünmeyen tek kişiydi.
+pozitif	vikipedi	w0492	173 metre yüksekliğinde, 27 katlı ve 37000 metrekarelik bu binanın içinde bir özel klinik vardır ve altı katı [[KISI|Ambani'nin]] otomobil koleksiyonu için tahsis edilmiştir.
+pozitif	vikipedi	w0493	Tıpkı [[KISI|Cassandra]] gibi [[KISI|Helenus]] da daima doğru kehanetlerde bulunmuştur.
+pozitif	vikipedi	w0494	Resmi maskotu, siyah tüyleri ve sarı gagası olan [[KISI|Paule]] adında bir kartaldır (26 Mart 2006'dan beri).
+zor_negatif	vikipedi	w0495	Adada çok küçükte olsa Fransız askerleri konuşlandırılmıştır.
+pozitif	vikipedi	w0496	2010 yılında vali olarak [[KISI|Michaelle Jean'in]] yerine, Kanada Başbakanı [[KISI|Stephen Harper'ın]] tavsiyesi üzerine, Kanada Kraliçesi [[KISI|II. Elizabeth]] tarafından 1 Ekim 2010'da genel vali olarak atandı.
+zor_negatif	vikipedi	w0497	Çıkarma sahiline yönelen Osmanlı topçu ateşinin isabetliliği, cephenin güney tarafındaki Kabatepe ve kuzeyindeki Kemikli Burnu sırtlarındaki Osmanlı topçu gözetleme postalarından kaynaklanmaktadır.
+zor_negatif	vikipedi	w0498	GameSpot oyunun 1998 standartlarına göre sıkıcı olduğunu ve oyunda takımlar arası dengenin bozuk olduğunu söyledi.
+zor_negatif	vikipedi	w0499	Malezya'nın Batı Malezya coğrafi bölgesinde bir devlet.
+zor_negatif	vikipedi	w0500	Vitaya, Belçika televizyon kanalıdır.
+zor_negatif	vikipedi	w0501	Buckow, Almanya'da Brandenburg eyaletinde yer alan bir şehirdir.
+zor_negatif	vikipedi	w0502	Eyaletin yüzölçümü 9033579 kilometre kare, böylece alan bakımından Mato Grosso, Brezilya'nın en büyük üçüncü eyaletidir.
+zor_negatif	vikipedi	w0503	1972 Yaz Olimpiyatları ile birlikte ön yüzdeki tasarımda ufak değişiklikler yapıldı ve Antik Olimpiyat Oyunları'na atıfta bulunmak amacıyla bir Roma amfitiyatrosu eklendi.
+zor_negatif	vikipedi	w0504	Dimetiltriptamin veya kısa adıyla DMT, beyin dolaylarındaki pineal bez tarafından uyku sırasında salgılanan bir çeşit halüsinojendir.
+pozitif	vikipedi	w0505	Albümde, önceki iki albümden farklı olarak, [[KISI|Madonna]], albümdeki tüm şarkıların sözlerinde bulunmamıştır.
+pozitif	vikipedi	w0506	[[KISI|Mussolini'nin]] dış politikada amacı ise pasifist anti emperyalizmin yerine agresif milliyetçilik getirmekti.
+pozitif	vikipedi	w0507	Bir tek Rumeli ve Sırp müttefikleriyle Yeniçeriler sırt çevirmeyerek [[KISI|I. Bayezid'in]] yanında sonuna kadar savaştılar.
+zor_negatif	vikipedi	w0508	4 gün sonrasında yapılan ikinci ayak maçında ise Galatasaray'ı 4 0 yenen Sarı Kanaryalar ilk kez düzenlenen ligde şampiyonluğa ulaştı.
+zor_negatif	vikipedi	w0509	Burgaz ili (Bulgarca: Oblast Burgas), güneydoğu Bulgaristan'da, Karadeniz kıyısında bulunan bir ildir.
+zor_negatif	vikipedi	w0510	23 Haziran 2011'de beşinci stüdyo albümleri olan " A Rose For The Apocalype " Napalm Records etiketiyle yayınlandı.
+pozitif	vikipedi	w0511	[[KISI|Jolie'nin]] diğer çocukları gibi o da basının hatırı sayılır bir ilgisini aldı ve düzenli olarak medyada göründü.
+zor_negatif	vikipedi	w0512	Sayın Herşeyi Bilen. Bir Dilek Tut Benim İçin. Git Burdan. Direniyorum. Aç Kapıyı. Aşk Hakları. Güle Güle.
+pozitif	vikipedi	w0513	[[KISI|John F. Kennedy]] tarafından 1962'de ithaf ettiği anıt, başlangıçta ortasından bel vermiş olarak tasarlanması nedeniyle " ezilmiş süt kutusu " olarak eleştirildi.
+zor_negatif	vikipedi	w0514	Turizm sezonu kısa olduğundan, gölden yeteri kadar yararlanılamamaktadır.
+zor_negatif	vikipedi	w0515	Kimya, maddenin yapısını, özelliklerini, bileşimini, etkileşimlerini ve tepkimelerini araştıran bilim dalıdır.
+pozitif	vikipedi	w0516	[[KISI|George A. Romero]] arkadaşı [[KISI|Mark Mason]] tarafından filme davet edildiğinde Oxford Geliştirme Şirketi [[KISI|Romero'nun]] okul'daki bir tanıdık olduğunu biliyordu, ve [[KISI|Romero]] arkadaşının Carnegie Mellon şirketine bağlı Monroeville Alışveriş Merkezi ziyaret etti.
+zor_negatif	vikipedi	w0517	Güney Kalimantan, Endonezya'nın Borneo adasındaki topraklarında bulunan dört ilden biri.
+pozitif	vikipedi	w0518	[[KISI|Christina]], sahnelere 6 yaşında iken okuldaki yetenek yarışmalarına katılarak başladı.
+zor_negatif	vikipedi	w0519	Meydanın batı kenarında, 19. yy'da birkaç önemli bina daha yapılmıştı.
+pozitif	vikipedi	w0520	" Hallelujah İris OST " (2009) ([[KISI|TOP]] ve [[KISI|G Dragon]] ile düet).
+pozitif	vikipedi	w0521	Başrollerinde [[KISI|Monica Bellucci]], [[KISI|Behruz Vüsuki]], [[KISI|Yılmaz Erdoğan]], [[KISI|Caner Cindoruk]], [[KISI|Beren Saat]], [[KISI|Belçim Bilgin]], [[KISI|Arash Labaf]] ve [[KISI|Ali Pourtash]] oynamaktadır.
+zor_negatif	vikipedi	w0522	Uzay Yolu: İlk Temas filmindeki olaylar ve orijinal Uzay Yolu arasındaki bir zamanda geçer.
+pozitif	vikipedi	w0523	[[KISI|Neel Jani]] Hindistan asıllı İsviçreli yarış pilotu.
+pozitif	vikipedi	w0524	11 Nisan 2007'de yayınlanan bölümün yazarları [[KISI|Carlton Cuse]] ve [[KISI|Drew Goddard]], yönetmeni [[KISI|Jack Bender'dır]].
+pozitif	vikipedi	w0525	[[KISI|Banksy]], 10 yıldır başta İngiltere olmak üzere farklı ülkelerde yaptığı çarpıcı duvar resimleriyle ünlenen sanatçı.
+pozitif	vikipedi	w0526	Eski Yunan mitolojisi ndeki [[KISI|Hermes'in]] ve Eski Mısır mitolojisindeki [[KISI|Thot'un]] Kur'an'daki [[KISI|İdris]] ile aynı kişi olduğu ve M.Ö. 14000 civarında yaşadığı iddia edilir.
+zor_negatif	vikipedi	w0527	Kulübüyle dört yıl üst üste şampiyonluk sevinci yaşayan futbolcu 2009 yılının Temmuz ayında 35 miyon avro karşılığında Real Madrid'a transfer olmuştur.
+zor_negatif	vikipedi	w0528	Rebab köken bakımından " küçük yay " anlamına gelen Farsça bir sözcük olup, daha çok " küçük yaylı çalgı " anlamında kullanılır.
+zor_negatif	vikipedi	w0529	Yazın insanlar cildine ve bazı hastalıkların iyi gelen deniz suyu ve deniz kumundan faydalanılırlar.
+zor_negatif	vikipedi	w0530	Kaysar ilçesi, Afganistan'ın Faryab Vilayeti'ne bağlı olan 15 ilçeden birisidir.
+pozitif	vikipedi	w0531	[[KISI|Hugo Wilhelm Traugott Erdmann]] (8 Mayıs 1862 25 Haziran 1910), doktora hocası [[KISI|Jacob Volhard]] ile beraber [[KISI|Volhard Erdmann]] çevrimini keşfeden Alman kimyagerdir.
+zor_negatif	vikipedi	w0532	İsviçre'nin Cenevre kentini mekan olarak kullanan filmde, üçlemenin diğer iki filmine göre daha rahat izlenen, doğrusal anlatımlı çok sayıda öykü vardır.
+zor_negatif	vikipedi	w0533	Uzun yıllar bu ligde mücadele eden Erzurumspor, 199798 sezonunda önce 2. Lig 4. Grubu lider olarak tamamladı.
+zor_negatif	vikipedi	w0534	Ancak kadro genişliği olan Bayern Münih'te oyuna genel olarak sonradan dahil olan oyuncu rolündeydi.
+zor_negatif	vikipedi	w0535	Çin'in son imparatorluk hanedanıdır. 19. yüzyıl, ipek ve çay gibi ürünler almak isteyen Batılı ülkelerin etki alanlarına giren Çin'in imparatorluk otoritesinin zayıflamaya başladığı dönemdir.
+zor_negatif	vikipedi	w0536	Özgeçmişine göre, NetJets Europe ve Barclays bankalarında çalıştı.
+zor_negatif	vikipedi	w0537	Benishangul Gumuz Bölgesi, Etiyopya'nın 11 yönetim bölgesinden birisidir.
+pozitif	vikipedi	w0538	Bu sırada [[KISI|Donald Duck]] kaybolur, [[KISI|José]] ve [[KISI|Panchito]] da Meksika çevresinde çeşitli yerlerde seyahate çıkan [[KISI|Donald'ı]] aramak zorunda kalır.
+pozitif	vikipedi	w0539	Bu albümün yayımlanmasının ardından sırasıyla 1992 ve 1993 yıllarında [[KISI|Jon Oliva]] ve [[KISI|Steve Wacholz]] gruptan ayrıldılar.
+zor_negatif	vikipedi	w0540	1992'de İsrail seçim sistemi değişti ve seçmenler istedikleri kişiye başbakan olmaları için direkt oy ve mecliste görmek istediği partiye ayrı ayrı oy verme şansı buldu.
+zor_negatif	vikipedi	w0541	Freske en fazla zararı rutubet verir.
+pozitif	vikipedi	w0542	XIX. Asır Türk Edebiyatı Tarihi, [[KISI|Ahmet Hamdi Tanpınar'ın]], Tanzimat Fermanı'nın 100. yıldönümü olan 1939 tarihinde yazdığı bir kitaptır.
+zor_negatif	vikipedi	w0543	1998 yılında, Kudüs Gelişim Kurumu şehrin batı kanadını genişletip, daha fazla Yahudi'nin yaşadığı yerler yaratmayı önerdi. Böylece şehrin Yahudi nüfusu çoğunluk olarak artacaktı.
+pozitif	vikipedi	w0544	[[KISI|Dossena]], Liverpool'dan ayrılarak Roma'ya transfer olan takımın önemli oyuncularından [[KISI|John Arne Riise'nin]] yerine direk olarak alınan bir oyuncu oldu.
+zor_negatif	vikipedi	w0545	İzleyicilerin BBC Entertainment'ın yeni ve çağdaş yayın görünümünü beğeneceğine ve yüzlerce saatlik yeni programın bu sene kendileriyle buluşmasından keyif alacağına eminim.
+zor_negatif	vikipedi	w0546	" Chicken Huntin ", adlı şarkıları bundan bir evvelki albümlerinde de mevcuttur.
+zor_negatif	vikipedi	w0547	Stafilokoklar yuvarlak şekilli, gram pozitif ve katalaz pozitif mikroorganizmalardır.
+zor_negatif	vikipedi	w0548	Project Euler, bilgisayar programlarıyla çözülecek matematik sorularını barındıran bir web sayfasıdır.
+zor_negatif	vikipedi	w0549	2011 NBA Lokavtı süresince takım oyuncuları formda kalmak için başka takımlarda veya hazırlık maçlarında oynama kararı aldı.
+pozitif	vikipedi	w0550	Hapse gittiğini sanır ancak polis onu karakol yerine [[KISI|Edna'nın]] güzel evine götürür.
+pozitif	vikipedi	w0551	1814 yılı Nisan ayında imzalanan Fontainebleau Antlaşmasına göre Fransa tahtından uzaklaştırılan [[KISI|Napolyon]], görece rahat koşullarda Elba Adasına sürgüne gönderilir.
+pozitif	vikipedi	w0552	Üstelik çocukluklarından beri [[KISI|Lucilla'yla]] da birbirlerine aşıktırlar ve evlenmeyi düşünmektedirler.
+zor_negatif	vikipedi	w0553	Resmin burada üç yıl sergilendikten sonra Toronto'daki Art Gallery of Ontario'ya ödünç verilmesi amaçlanıyordu.
+zor_negatif	vikipedi	w0554	Aslında bu İslamlaşma hadisesi daha Arap istilası vuku bulmadan başlamış, İran ruhanilerinin ve Dehkan adı verilen Farisî yöneticilerinin baskısından usanan Maveraünnehir ahalisi İslam'ı kendiliğinden kabullenmişlerdi.
+zor_negatif	vikipedi	w0555	Denizlispor'a da bu renklerin mücadeleci ve kazanımcı bir ruh kazandıracağı görüşüyle kulübün renklerinin Yeşil Siyah olmasını uygun görür ve kabul edilir. 1980li yıllara gelindiğinde formalarda kırmızı renkli horozdan oluşan arma kullanılmaya başlanmıştır.
+zor_negatif	vikipedi	w0556	Bu ikili Leeds United'ın seçmelerinde en çok dikkati çeken futbolcu adaylarıydı.
+zor_negatif	vikipedi	w0557	1964 1969 yılları arasında TRT'de yönetim kurulu üyeliği, 1979 1980 yıllarında da Paris'te eğitim müşavirliği görevlerinde bulundu.
+pozitif	vikipedi	w0558	[[KISI|David Davies]] İngiliz uzun mesafe yüzücüsü.
+pozitif	vikipedi	w0559	Berberi kabilesi Beni Uriyagel'in nüfuzlu üyelerinden birinin oğlu olan [[KISI|Abdülkerim]] geleneksel İslam eğitiminin yanı sıra İspanyol eğitimi de aldı.
+pozitif	vikipedi	w0560	[[KISI|Juliya]] bir ağlamaklı ayrılış sahnesinde [[KISI|Proteus'a]] olan sonsuz aşkı üzerine and içer; ikisi birbirlerine yüzük ve yemin verirler ve [[KISI|Proteus]] mümkün olan en yakın zamanda geri dönecegine söz verir.
+zor_negatif	vikipedi	w0561	İki yüz ailelik ilk sabetaycı çekirdek toplum işte burada kurulur.
+zor_negatif	vikipedi	w0562	Sağlık Kültür ve Spor Daire Başkanlığı.
+pozitif	vikipedi	w0563	İyiliği, doğruluğu, suçsuzluğu, zayıflığı ve çaresizliği [[KISI|Mem]] ve [[KISI|Zîn'in]] şahsında toplayarak; kötülüğü, dalkavukluğu, fitneciliği ve ikiyüzlülüğü de [[KISI|Bekir]] karakterinde somutlaştırarak gözler önüne sermiştir.
+pozitif	vikipedi	w0564	[[KISI|Figaro]] ile [[KISI|Marcellina]] [[KISI|Barbarina'yi]] görürler ve [[KISI|Figaro]] ona ne yaptığını sorar.
+pozitif	vikipedi	w0565	Haziran 2010 yılında [[KISI|Millan]] boşanacağını açıkladı [[KISI|Millan'ın]] çocuklarını ziyaret etme hakkını vererek çocukların vasiyetini ve nafaka istemiyleIlusîon Millan boşanma davasını açtı.
+pozitif	vikipedi	w0566	O da [[KISI|Viridiana'yı]] arzular fakat karşılık alamaz; [[KISI|Viridiana]] bağnazlığa varacak dindar yaşamını sürdürüp geceleri sert yataklarda yatmaya devam etmektedir.
+zor_negatif	vikipedi	w0567	Hint Ayaklanması, 1857 10 Mayıs 1857'de Meerut şehirinde bulunan Britanya Doğu Hindistan Şirketi ordusuna bağlı olan sepoy askerlerinin isyanı ile başladı.
+zor_negatif	vikipedi	w0568	}} Brezilya dövüş tilkisi (Pseudalopex vetulus), köpekgiller familyasının Canini oymağına ait bir türdür.
+zor_negatif	vikipedi	w0569	Kediri bir Endonezya kentidir.
+pozitif	vikipedi	w0570	[[KISI|Kavakçı]], 19 Ağustos 1968'de Sakarya doğumlu Eşinden ayrıldıktan sonra Türkiye'ye döndü, siyasi hayatına başladı.
+zor_negatif	vikipedi	w0571	Adi huş, huşgiller familyasından 30 m'ye kadar boylanabilen ağaç veya ağaççık formunda bir huş türü.
+pozitif	vikipedi	w0572	Yerine eşinden olan tek çocuğu [[KISI|VI. Konstantin]] geçti.
+zor_negatif	vikipedi	w0573	Tillo, Doğu Anadolu'daki din eğitiminde önemli yeri olan medrese kültürünün önemli merkezlerinden birisiydi.
+zor_negatif	vikipedi	w0574	Masallardaki bu şarkılar, eski kahramanlara ya da efsanevi karakterlere, kıyıya vurmuş balinalara, on ayaklı kutup ayılarına, insanımsı kurt, tilki, kuş ve değişik Arktika hayvanlarına eşlik eder.
+zor_negatif	vikipedi	w0575	Özgür olunca yaşamını felsefeye adamıştır.
+zor_negatif	vikipedi	w0576	Bunkardan Chipping Barnet Kilisesi'nin yapımı 1250'ye değin uzanır; Monken Hadley adı kilisenin, 1494'ten kalma bir kulesi vardır.
+zor_negatif	vikipedi	w0577	İmam Hasan, İran'ın Buşehr Eyaleti'nde şehir.
+pozitif	vikipedi	w0578	Nükleik asitlerin biyokimyası, özellikle rekombinant DNA teknolojisi üzerinde yaptığı temel nitelikteki çalışmalarından ötürü 1980 yılında [[KISI|Walter Gilbert]] ve [[KISI|Frederick Sanger]] ile birlikte Nobel Kimya Ödülüne layık görülmüştür.
+pozitif	vikipedi	w0579	[[KISI|Beatles]] dağıldıktan sonra [[KISI|Ringo Starr]], solo çalışmalara başladı.
+zor_negatif	vikipedi	w0580	Sıvı halde bulunan ve oral yoldan kullanılan ilaçların çoğunlukla saklamak için kullanılır.
+zor_negatif	vikipedi	w0581	Birçok kez Fransa'yı olimpiyat oyunlarında bu adadan çıkan oyuncular temsil etmiştir.
+zor_negatif	vikipedi	w0582	Ama sonra popüler olmuş; İtalya'da büyük opera evlerinde ve Avrupa'daki opera evlerinde gala temsilleri ve devamlı performanslar yapılmıştır. 19. yüzyılda popülerliği daha önce bestelenmiş olan Sevil Berberi eserinden daha fazla olmuştur.
+pozitif	vikipedi	w0583	[[KISI|Guile]], bu olaydan sonra kendisine bahşedilen gücün farkına varır; artık [[KISI|Guile'ın]] vücudunda yoğun titreşim birikmeleri olmaktadır ve bu özellikten sonra [[KISI|Guile]] bu titreşimleri bir enerji olarak atabilmektedir.
+zor_negatif	vikipedi	w0584	2006 yılı resmi nüfusu 11987'dir. Rudsar, Elburz sıradağlarının ve Hazar Denizi arasında bulunur. ılımlı ve nemli bir iklime sahip Rudsar ilçesi yemyeşil bir ova 326 km bulunur.
+zor_negatif	vikipedi	w0585	21 yaşındayken Sonradan Petersburg Konservatuvarı'na dönüşecek yeni bir müzik okuluna kaydoldu.
+zor_negatif	vikipedi	w0586	Prato'da resmi kayıtlı olarak ikamet eden Çinli sayısı (2006 sonu itibariyle) 9927 dir.
+pozitif	vikipedi	w0587	[[KISI|Shakespeare]] uyarlaması Othello ve [[KISI|F. W. Murnau'nun]] yönettiği sessiz klasik Der Letzte Mann'da (Son Adam) (1924) rol aldığında uluslararası alanda da tanınmış bir oyuncu oldu.
+pozitif	vikipedi	w0588	Meclis Ayan Üyeliğine getirilen ve bir süre sonra meclis başkanı olan [[KISI|Hamid]], I. Dünya Savaşı sonunda eşi ile birlikte Viyana'ya gitti.
+pozitif	vikipedi	w0589	Ancak [[KISI|Domercant]] tercihini 2003/2004 sezonunda Türkiye Basketbol Ligi takımlarından Pınar Karşıyaka yönünde kullandı.
+pozitif	vikipedi	w0590	[[KISI|Şair Vehbi'nin]], [[KISI|III. Ahmet'in]] şehzadelerinin 1720'deki sünnet düğünün anlatan Surname'sini süsleyen minyatürleri [[KISI|Levni'nin]] en ünlü eserleri arasındadır.
+zor_negatif	vikipedi	w0591	AIX, BSD, HP UX, IRIX, Linux, Mac OS X, Solaris, Tru 64 UNIX sistemleri için derlenebilir.
+zor_negatif	vikipedi	w0592	Yeteneklerini her geçen gün daha fazla ortaya koyan Hollanda'lı, her geçen yıl Ajax formasıyla Hollanda futboluna damga vurmaya başladı.
+zor_negatif	vikipedi	w0593	Özgün adı Convoy olan film Aralık 1978'de Türkiye de gösterime girmiştir.
+pozitif	vikipedi	w0594	Parti Anavatan Partisi'nin kurucusu [[KISI|Turgut Özal'ın]] görüşlerini savunuyordu.
+zor_negatif	vikipedi	w0595	Dublin, üç üniversitesi ve birçok diğer yüksek öğrenim kurumuyla, İrlanda'nın birincil eğitim merkezidir.
+pozitif	vikipedi	w0596	[[KISI|Naci el Ali]] Filistinli karikatürist.
+pozitif	vikipedi	w0597	[[KISI|Spears'ın]] House of Blues mekanlarındaki gösterilerinin önceden duyulması her gösterinin biletlerinin tükenmesine yol açtı.
+zor_negatif	vikipedi	w0598	Tahiriler soyundan hükümdarların yönettiği bölgenin stratejik önemi ve yerel yöneticilerin Kızıldeniz coğrafyasında giderek daha büyük tehlike arzeden Portekiz'e meyletmeleri nedeniyle, Yemen ve Aden'in doğrudan Osmanlı idaresine bağlanması düşünüldü.
+zor_negatif	vikipedi	w0599	Buna karşılık Novi Pazar'ın taraftar grubu ise kendi lig maçında " Sancak'ta atıyor, Fenerbahçe'nin kalbi " yazılı pankartı açmıştır.
+zor_negatif	vikipedi	w0600	Bu muhteşem başarı tiyatro yöneticilerini harekete geçirmişti: Brecht, hiçbir risk almaksızın sahnelenebilir.
+pozitif	vikipedi	w0601	Teknolojideki ilerlemelerden dolayı üç boyutlu bir film çekmek isteyen [[KISI|Jackson]], [[KISI|Steven Spielberg]] ile işbirliği yaparak [[KISI|Georges " Hergé " Remi'nin]] çizgi romanı The Adventures of Tenten'i uyarlamayı kabul etti.
+zor_negatif	vikipedi	w0602	Bu açıdan bakıldığında sonsuz sayılar hiperral alanının bir parçasıdır.
+pozitif	vikipedi	w0603	[[KISI|Kim Novak]], The Great Bank Robbery (1969) filminin ardından dört yıl kadar sahnelerden uzak kaldı.
+pozitif	vikipedi	w0604	150 yıl önce yaşamış korsan [[KISI|Tranicos'un]] hazinesini bulmuş, büyük bir ordu toplayıp kral [[KISI|Numedides'i]] devirmiş kendini kral ilan etmiştir, kendisini Ophir Kralının zindanlarından kurtaran köle [[KISI|Zenobia'yı]] da kraliçesi yapmıştır.
+pozitif	vikipedi	w0605	[[KISI|Vehbi]], " Statta Mısırlı bir kadının üstünde kan gördüğüm anda, ağlamaktan başka bir şey yapamadım. " diye sözlerine devam etti.
+zor_negatif	vikipedi	w0606	MÖ. 133'ten sonra Efes ve Milet, Roma İmparatorluğu'nun " Asia " eyaletinin önemli kentleri olarak yeniden kalkındılarsa da, MÖ. 6. yüzyıldaki kültürel ve siyasi önemlerine tekrar kavuşamadılar.
+zor_negatif	vikipedi	w0607	Leonca, İspanya'nın Len illeri ile Portekiz'in kuzeydoğusunda konuşulan Latin dilidir.
+zor_negatif	vikipedi	w0608	The Pseudo Prodigal (1913), ilk yönettiği film.
+zor_negatif	vikipedi	w0609	Felsefedeki estetik yaklaşımda ruhbilimsel güzellik tanımı tarihte felsefenin incelediği bir konu ve felsefenin temel dallarından bir oldu.
+pozitif	vikipedi	w0610	[[KISI|Bryan Williams]] sahne adıyla [[KISI|Birdman]] veya [[KISI|Baby]] tarafından bilinen New Orleans, Louisianalı Amerikalı rapçi ve kayıt yöneticisidir.
+pozitif	vikipedi	w0611	[[KISI|Tevfik Fikret'in]] aruz ölçüsü yerine hece ölçüsü kullandığı tek eserdir.
+zor_negatif	vikipedi	w0612	Akrabalarını görmek için gittiği Londra'da damak zevki iyice gelişir.
+pozitif	vikipedi	w0613	Yine About.com'dan [[KISI|Bill Lamb]], şarkının, [[KISI|Gaga'nın]] o ana kadarki en sanatsal başarısı olduğunu belirtti.
+zor_negatif	vikipedi	w0614	İpek Yolu Asya'yı Avrupa'ya bağlayan bir ticaret yolu olmasının ötesinde, 2000 yıldan beri bölgede yaşayan kültürlerin, dinlerin, ırkların da izlerini taşımakta ve olağanüstü bir tarihsel ve kültürel zenginlik sunmaktadır.
+pozitif	vikipedi	w0615	Bir sonraki sezon İngiltere Ligi Kupası'nı kazanırlarken, [[KISI|Atkinson]] 8 maçta biri finalde Manchester United FC'ye olmak üzere attığı 6 golle önemli bir katkı yapmış, [[KISI|Saunders]] ile beraber de takımın en golcü oyuncusu olmuştu.
+zor_negatif	vikipedi	w0616	Hürremşehr, İran'ın Huzistan Eyaleti'nde şehir.
+zor_negatif	vikipedi	w0617	Eski Sovyet cumhuriyetlerinden biri olan Gürcistan'ın kuzeyinde Rusya, doğusunda Azerbaycan, güneyinde Ermenistan ve güneybatısında Türkiye yer alır.
+zor_negatif	vikipedi	w0618	İkinci safhada ise, üst sıranın ağırlığı henüz alt sıra tarafından taşınabiliyordu, bu sayede iskele bir sonraki kemer boşluğunda kullanılmak üzere hazırdı.
+pozitif	vikipedi	w0619	[[KISI|Jones]] profesyonel futbol kariyerine 2002 yılında ülkesindeki Joe Public kulübünde başladı.
+zor_negatif	vikipedi	w0620	Burdan salgılanan hormonlar hipotalamusta üretilir ve burada depolanır, burdan salgılanan hormonlar: Oksitosin, Vasopressin, ya da " antidiüretik hormon " (ADH). Çoğu canlının hipofizinde bir de ara lob bulunmaktadır.
+pozitif	vikipedi	w0621	Bu eylem sayesinde [[KISI|Draco]] onların değer kanıtlamak ejderha için bir cennet onun adaşı takımyıldızında, bir yer kazanmak için umuyordu.
+pozitif	vikipedi	w0622	[[KISI|William Walker]] yüksek öğrenimini Nashville Universitesinde tamamladıktan sonra Avrupa'ya gider.
+zor_negatif	vikipedi	w0623	Büyük Anadolu Partisi, 31 Temmuz 1986'da, YSK'nın kararı üzerine partinin amblemini " Davulu delen Jaguar " olarak değiştirdi.
+zor_negatif	vikipedi	w0624	Ardından 2005 Dünya Atletizm Şampiyonası'nı aynı kategorilerde birinci tamamladı.
+pozitif	vikipedi	w0625	[[KISI|Yuugi Mutou'nun]] büyükbabası, ona kimsenin çözemeyeceği eski bir MısırYap Bozu hediye eder ama [[KISI|Yugi]] parçaları bir araya getirince, hayatısonsuza kadar değişir.
+zor_negatif	vikipedi	w0626	Ve döndüğünde gel beni gör " Sonuç, Afrika Komisyonu'ydu.
+zor_negatif	vikipedi	w0627	Olib, Adriyatik Denizi'nde, Hırvatistan'a bağlı olan bir adadır.
+zor_negatif	vikipedi	w0628	Messier 78, Avcı takımyıldızı yönünde yaklaşık olarak 1600 ışık yılı uzaklıkta bulunan bir yansıma bulutsusu.
+pozitif	vikipedi	w0629	[[KISI|Papaloukas'ın]] takımı Olympiakos BC Euroleague'de 2010 11 sezonunda çeyrek finalde Montepaschi Siena'ya 3 1'lik serinin ardından elendiler.
+pozitif	vikipedi	w0630	Köydekiler bu konuyu tartışırken, konuya yorumlarıyla dahil olan devrimci üniversiteli genç [[KISI|Perchik]] ile [[KISI|Tevye]] tanışır.
+pozitif	vikipedi	w0631	Ama karısının aldığı ve onu kırmamak için giydiği bir kürk palto [[KISI|Lucas'ın]] takibe alınmasına ve yakalanmasına neden oldu.
+pozitif	vikipedi	w0632	Kaliforniya Universitesi'nden Doktor [[KISI|Cedric Garland'ın]] 20 yıllık bir araştırması, süt tüketen kişilerin daha sağlıklı bağırsaklara sahip olduğunu gösterdi.
+zor_negatif	vikipedi	w0633	Buraya sonradan Babil denir.
+zor_negatif	vikipedi	w0634	Küçük yaşlardan itibaren yaşadığı bölgenin folklorunu gözlemlemeye başladı ve bağlamayla o yaşlarda tanıştı.
+pozitif	vikipedi	w0635	Acun Medya'nın Türk televizyonlarına getirmiş olduğu bu formatın sunuculuğunu da yine [[KISI|Acun Ilıcalı]] yapmaktadır.
+pozitif	vikipedi	w0636	[[KISI|Beckmesser]] [[KISI|Sachs'ın]] işaretçilik görevi yapma teklifini, yani [[KISI|Beckmesser'in]] seranadı sırasında yaptığı her hata için [[KISI|Sachs'ın]] çekicini yapılan ayakkabıya vurmasını, pek isteksiz olmakla beraber kabul eder.
+pozitif	vikipedi	w0637	Milliyetten [[KISI|Mehmet Tez]], albümü başarılı ve yıl boyunca konuşulacak bir albüm olarak buldu ve " Klasik şarkılar tamam ama yine de bir iki yeni şarkı duymak iyi olmaz mıydı bu ekipten? " diye ekledi.
+zor_negatif	vikipedi	w0638	Danimarka'nın büyük bir bölümü Jylland yarımadası üzerindedir.
+zor_negatif	vikipedi	w0639	Malt viskileri tatmak için en iyi kadeh ise hafif tombul karınlı, ağzı yukarıya doğru daralan tadım kadehleridir.
+pozitif	vikipedi	w0640	[[KISI|Sonic]] ve [[KISI|Shadow]] bu formdayken yenilmez olur ve savaşırken hiçbir zaman yorulmazlar.
+zor_negatif	vikipedi	w0641	Hem Japonya'da hem de yurt dışında, yaşayan Japon şairleri arasında en çok önemsenenlerden ve okunanlardandır.
+pozitif	vikipedi	w0642	Schalke 04'te geçirdiği iki sezonun ardından Mayıs 2012'de Katar'ın Al Sadd takımına transfer olan [[KISI|Raul]], yeni kulübünde de 7 numaralı formayı giydi.
+zor_negatif	vikipedi	w0643	Höyükler, günümüze göre en yakını en üstte olmak üzere eskiye doğru uzanan bir katmanlaşma gösterirler.
+zor_negatif	vikipedi	w0644	Framework'ün nasıl kullanılacağını göstermek için birkaç örnek sunulmuştur.
+pozitif	vikipedi	w0645	1368'de Yuan Hanedanlığı'nın yıkılmasıyla birlikte [[KISI|Biliktü Kağan]] Karakurum'a yerleşti. 1388'de, Ming Hanedanlığı'ndan kamutan [[KISI|Hu Da]] şehre girip, Karakurum'u yağmaladı.
+pozitif	vikipedi	w0646	Bad Medicine, rock grubu [[KISI|Bon Jovi'nin]] " 1988 çıkışlı dördüncü albümleri New Jersey'nin ikinci şarkısıdır ve albümden yayınlanan ilk şarkıdır.
+zor_negatif	vikipedi	w0647	Bu alanda yetiştirilen çeltik ve üretilen pirinç İtalya'da başta gelmektedir.
+zor_negatif	vikipedi	w0648	Kadayıf Dolması, Erzurum'un meşhur tatlısı.
+zor_negatif	vikipedi	w0649	Aynı zamanda filmin konu edildiği bir bilgisayar oyunu da yapılmıştır.
+zor_negatif	vikipedi	w0650	2002 03 sezonunda şampiyon olan Gençlerbirliği PAF takımı, Gençlerbirliği ASAŞ'ın iskeletini oluşturdu.
+zor_negatif	vikipedi	w0651	1945 1946 yıllarında Vientiane'da kurulan geçici hükümette görev aldı.
+pozitif	vikipedi	w0652	Tanrının yedi ruhu olduğuna inanılır ve antik Çadır Tapınak Mişkan'daki ve Kudüs Tapınağı'ndaki [[KISI|Menora]] adlı şamdanın yedi kolu vardır.
+zor_negatif	vikipedi	w0653	Savaş sonrasında Japonya'daki Müttefik işgal kuvvetlerinin komutanı olarak bu ülkeyi yönetmiş ve Kore Savaşı'nın ilk dokuz ayında Birleşmiş Milletler kuvvetlerinin komutanlığını yapmıştır.
+zor_negatif	vikipedi	w0654	Eyaletin Rudan şehristanı'ndaki, Rudhane bahşı'nın yönetim merkezi olan şehrin 2006 yılı resmi nüfusu 2506 kişi ve 523 hanedir.
+pozitif	vikipedi	w0655	[[KISI|Papaloukas]] 2005 06 sezonunda berkide kariyerinin en iyi sezonunu geçirdi ve lig'de maç başına 8.3 sayı Euroleague'de ise 9.3 sayı 4.0 asist ortalamaları ile oynadı.
+pozitif	vikipedi	w0656	[[KISI|Kopernik'in]] zamanında insanlar isimlerini yaşadıkları yerlerden alırlardı.
+zor_negatif	vikipedi	w0657	Günümüzde ödemelerde sikkeler ve banknotların artık maddesel değerleri ön planda değildir ve istendiği zaman değerli metallerle takas edilememektedir.
+pozitif	vikipedi	w0658	[[KISI|Esmee Denter]] yeni şarkılarını ve 2. albümünü Ocak 2011'de yapmaya başlamıştır. 2. albümü için Sonraki albümüm ilk albümünden farklı olacal demiştir.
+zor_negatif	vikipedi	w0659	Bu kısaltma, nasyonal sosyalistleri küçümsemek amacıyla ortaya çıkarılmıştı.
+pozitif	vikipedi	w0660	Kral [[KISI|VII. Edward]] diğer Avrupa ülkeleriyle kurduğu yakın münasebetler dolayısıyla döneminde barışçıl bir hükümdar olarak anıldı.
+zor_negatif	vikipedi	w0661	Albümden iki tekli çıkardı: " It's Me Bitches " ve " Money in the Bank ".
+pozitif	vikipedi	w0662	[[KISI|As I Lay Dying]], ABD'li bir Metalcore müzik grubu.
+zor_negatif	vikipedi	w0663	Üç yıl da burada kaldıktan sonra VfR Frankenthal'a geçmiş ve sekiz yıl bu kulübün altyapısında boy göstermiştir.
+zor_negatif	vikipedi	w0664	1999 yazında geçirdiği büyük trafik kazası sonrası yaşaıklarını da yazma anlayışı ile sentezleyerek kitabını tamamlıyor.
+zor_negatif	vikipedi	w0665	Bu işlem güncellemelerinin pek çoğu tam sayı taşma zayıflığı içerir, bu durum ise saldırganlara arka planda çalışan SSH'ın haklarıyla (genellikle yönetici olarak) isteklerine göre kod çalıştırmaya izin verir.
+zor_negatif	vikipedi	w0666	İlkel retina hücreleri santral sinir sistemini oluşturacak olan nöral tüpün kapanmasından önce göz organı nöral tüpün ön kısmında henüz bir çukurcuk şeklinde iken bile vardır.
+zor_negatif	vikipedi	w0667	Fakat Greater Manchester yine de kraliyet seremonileri için törensel kontluk olarak kalmıştır.
+pozitif	vikipedi	w0668	Alman işgalinden sonra Yunan ve Türk Yahudiler Korfu Adası'ndan ölüm kamplarına gönderildi; ama Rodos Adası'nda Türkiye başkonsolosluğu görevi yapan [[KISI|Selahattin Ülkümen]], yaklaşık 1700 nüfusluk Yahudi toplumundan 42 kişinin hayatını kurtardı.
+pozitif	vikipedi	w0669	[[KISI|Roosevelt]] ailesi daha 17. yüzyılda Kuzey Amerika'da henüz İngiliz kolonileri kurulmamış iken Hollanda'dan gelerek New York bölgesinde yerleşmiş bir ailedir.
+zor_negatif	vikipedi	w0670	Çölün sınırları bir tür palmiye olan Yucca brevifolia ağaçlarının doğal yaşam alanı olarak belirlenmiştir.
+zor_negatif	vikipedi	w0671	Kırmızı muz çarkıfeleği, çarkıfelekgiller familyasından çarkıfelek cinsinin bir türüdür.
+zor_negatif	vikipedi	w0672	Aile hekimlerinin hizmet sunduğu nüfus yaşayan herkestir.
+zor_negatif	vikipedi	w0673	2005 yılındaki AB Anayasası'na evet oyu vermiştir, sıkı bir Avrupa Birliği yanlısıdır.
+pozitif	vikipedi	w0674	Bir süre sonra [[KISI|Anlatıcı]], [[KISI|Tyler'ın]] yanına taşınır.
+zor_negatif	vikipedi	w0675	Hard Bop ise beboptan esinlenerek, Blues ile Gospel müziğinin birleştirilmiş bir şeklini oluşturmaktadır.
+zor_negatif	vikipedi	w0676	Alaca, Bayburt ilinin Aydıntepe ilçesine bağlı bir köydür.
+zor_negatif	vikipedi	w0677	1999 Avrupa Artistik Patinaj Şampiyonası 1998 1999 sezonunda düzenlenen Avrupa Artistik Patinaj Şampiyonası.
+zor_negatif	vikipedi	w0678	Yazar romanı 1964 yılında kaleme aldı.
+pozitif	vikipedi	w0679	[[KISI|General Grievous]]: Işın kılıcı eğitimini [[KISI|Dooku'dan]] almıştır.
+pozitif	vikipedi	w0680	[[KISI|Terry]] burada burlesque'in de dahil olduğu çok geniş çeşitlilikteki oyunlarda yer aldı, [[KISI|Terry]] burada şarkı söylemek ve dans etmek zorunda olduğu rollerde oynadı.
+zor_negatif	vikipedi	w0681	Bu da özellikle KOBİ'lerin (Küçük ve Orta Ölçekli İşletmelerin) dünya ticaretinde daha fazla yer almalarına olanak sağlamaktadır.
+zor_negatif	vikipedi	w0682	1995 yılında kulüp Livingston şehrine taşınmış ve tekrar isim değiştirerek Livingston FC adını almıştır.
+zor_negatif	vikipedi	w0683	Bu zamana kadar dönücü yunuslara göre daha uzak oldukları ve aynı tür olduğu düşünüldüğü için üzerinde çok araştırma yapılmamıştır.
+zor_negatif	vikipedi	w0684	Maddeciler de mutlağın yani insan düşüncesinin uğraştığı ilk ve son gerçeğin, doğanın üstünde değil, doğanın içinde olduğunu söylemesine ilgi duydular.
+zor_negatif	vikipedi	w0685	Deutsches Jungvolk'a yeni üye olan acemi çocuklar, Pimpfen diye çağrılırlardı.
+zor_negatif	vikipedi	w0686	Batı Kanada (ya da Batı eyaletleri) en yaygın tanımlamada batıdan doğuya dört eyaleti içerir: Britanya Kolumbiyası, Alberta, Saskatchewan veManitoba.
+zor_negatif	vikipedi	w0687	Atatürk Barajı'nın bir kısmı Adıyaman ili sınırları içerisinde yer alır.
+zor_negatif	vikipedi	w0688	27 Nisan 1969'da Merkezi otoritenin bölgelere dağılması ve Senato'ya üye olma kriterlerini yeniden düzenlemeye yönelik referandumun arkasına siyasi ağırlığını koyar, ancak " hayır " ın%5241 ile galip gelmesi sonucu görevinden ayrılır.
+zor_negatif	vikipedi	w0689	Vega, bir zamanlar " Kutup yıldızı " ydı.
+zor_negatif	vikipedi	w0690	Sadece anne tarafından yapılabilecek görevler sona erdiğinde, çocuğun gelişimi ve yetiştirilmesi görevi ailedeki diğer yetişkinlerle anne arasında paylaşılır.
+zor_negatif	vikipedi	w0691	1987 yılında Premier Lig'in efsane takımlarından Manchester United'a imza attı.
+pozitif	vikipedi	w0692	El Fetih, [[KISI|Yaser Arafat'ın]] önderliğinde 1959'da kurulan Filistin kökenli direniş örgütü ve Filistin Ulusal Yönetimindeki iktidar partisi.
+zor_negatif	vikipedi	w0693	Çoğu tamburda dört sıra halinde toplam 6 tel vardır ama 7 8 tele kadar takılabilir.
+zor_negatif	vikipedi	w0694	Lappeenranta Havalimanı Finlandiya'daki en eski havalimanlarındandır.
+pozitif	vikipedi	w0695	Önde gelen Amazonlar arasında aşağıdaki isimler sayılabilir: [[KISI|Ainiaan]], [[KISI|Aşil'in]] düşmanı, Truva Savaşında kraliçe [[KISI|Penthesilea'nın]] yanında katılan 12 komutandan biri.
+zor_negatif	vikipedi	w0696	1960 Roma Olimpiyatları'nda 800 metrede 1:46.3 ile şampiyon oldu.
+pozitif	vikipedi	w0697	[[KISI|Priscilla Chan]], Hong Kong'lu Cantopop şarkıcısı.
+zor_negatif	vikipedi	w0698	Abhazların nüfus içindeki oranı% 17 idi. 1990'ların başında, Abhazya'daki savaş sırasında Abhaz ayrılıkçı yönetimi Megrellerin ve Svanların çoğu (yaklaşık 250000) göç ettirildi ve bu nüfusun ancak 45 bin kadarı Gali bölgesine dönebildi.
+zor_negatif	vikipedi	w0699	İlk olarak Lovers düşünüldü albüm adı olarak ama daha sonra albüme adını verecek olan bu şarkı Hexagram olarak albümde yayımlandı ve albüm ismi Deftones olarak değiştirildi.
+zor_negatif	vikipedi	w0700	Maçlarını İzmir Halkapınar Spor Salonu'nda yapmaktadırlar.
+pozitif	vikipedi	w0701	[[KISI|Emel]] ilk anda adamı avuçlarının içine almak ister planlarına başlar ve [[KISI|Sarp'ın]] bir huzurevinde yaşlılara yardım ettiğini öğrenir.
+pozitif	vikipedi	w0702	[[KISI|Ian McEwan]], Man Booker Ödülü sahibi İngiliz roman yazarı.
+pozitif	vikipedi	w0703	[[KISI|Abass Bonfoh]] Togolu siyaset adamı.
+zor_negatif	vikipedi	w0704	İdil ticaret yolu yakınında konumlanan Bulgar'dan zamanla ortaçağın önemli bir ticaret merkezi oluşmuştur.
+pozitif	vikipedi	w0705	[[KISI|Bebel]] ilk olarak yedi yaşında annesinin Miucha isimli ilk albümünde şarkı söyledi.
+pozitif	vikipedi	w0706	[[KISI|Orhan (Pamuk]]) ve [[KISI|Şevket (Pamuk]]) da, kısa birkaç cümleyle romanda yer alırlar. Sessiz Ev: Bölümler. Sessiz Ev: Bilinç Akışı.
+pozitif	vikipedi	w0707	Rusya Satranç Federasyonu'nun dikkatsizliği ile [[KISI|Garri Kasparov]], henüz derecelendirilmemişken, Banya Luka'da büyükusta turnuvasına katılmıştır (federasyon bunun küçük bir turnuva olduğunu sanmıştı).
+zor_negatif	vikipedi	w0708	Ama soyluların tepkisinden çekineen ve bir otorite boşluğunun doğmasından korkan dönemin her iki imparatoru da bu kuruma dokunamadı.
+zor_negatif	vikipedi	w0709	Kalkanın üzerindeki kırmızı rengi Kırım'ın dramatik ve kahramanca tarihini simgeler.
+zor_negatif	vikipedi	w0710	Kuzeyi Aomori, batısı Akita, güneyi Miyagi ve güneybatısı Yamagata iline bağlıdır.
+zor_negatif	vikipedi	w0711	Çeşitli sinema ve dizi filmlerde rol alan sanatçı, aynı zamanda seslendirme çalışmaları yapıyor.
+zor_negatif	vikipedi	w0712	Bear Golü mevki, bazıları kolayca yürünebilecek bazıları gayet büyük efor sarfı gerektirecek, birka yürüyüş patikalarının başlangıç noktasıdır.
+zor_negatif	vikipedi	w0713	Melgaço belediyesi, Portekiz'in Norte bölgesine bağlı Minho Lima altbölgesinin belediyelerinden biridir.
+zor_negatif	vikipedi	w0714	MDMA diye satılan tabletlerin bazılarında bulunan DXM maddesi SSRI ve NMDA antagonisti özellikleri gösterir ve ekstazi ile karıştırıldığında " serotonin sendromu " olarak bilinen rahatsızlığıa yol açabilir.
+zor_negatif	vikipedi	w0715	Litvanya Komünist Partisi Sovyetler Birliği Komünist Partisi'nden ayrıldıktan sonra alternatif bir Yeni Sovyetler Birliği Komünist Partisi kurdu, 1990'da partinin merkez komitesinde genel sekteri oldu, parti 1991 yılında yasaklandı.
+pozitif	vikipedi	w0716	Neubau'da bulunan Justizpalast Adliye Sarayı 1875 ile 1881 yılları arasında mimar [[KISI|Alexander Wielemans von Monteforte]] tarafından yapılmıştır.
+pozitif	vikipedi	w0717	KOZA, KOZA Yayın veya tam adıyla KOZA Yayın Dağıtım AŞ, 1971 yılında eğitimci yazar [[KISI|Aliyar Karaca]] ve arkadaşları tarafından kuruldu.
+pozitif	vikipedi	w0718	Bu ilk kez bir ABD takımının bu yarışmada altın madalya almasıydı.. Vancouver, Kanada'da düzenlenen 2010 Kış Olimpiyatları'nda çift buz dansı kategorisimde Canada'dan [[KISI|Virtue]] & [[KISI|Moir'in]] ardında ikinci sırada yer aldı ve gümüş madalya kazandı.
+pozitif	vikipedi	w0719	[[KISI|Yamato'nun]] doğumgününde [[KISI|Gray]] adlı bir çocuk, Kobalt Blade'i almak ister ve ona meydan okur.
+pozitif	vikipedi	w0720	Bu özelliği bilinçli olarak istemediğini belirten [[KISI|Lynch]], bu sayede izleyicilerin filmi bir oturuşta bitireceğini düşündüğünü söyledi.
+zor_negatif	vikipedi	w0721	Yalnızlığı, ruhsal şaşkınlığı ve insan bilincinin olanaklarını inceleyen romanları ile tanınır.
+zor_negatif	vikipedi	w0722	Bu değişimi yapıp yapmama hususunda senarist ve yönetmen uzun bir süre tartışmışlar.
+zor_negatif	vikipedi	w0723	Bazı palmiyelerden şekerimsi bir madde çıkartılır.
+zor_negatif	vikipedi	w0724	2 sene Kings takımında oynadı.
+zor_negatif	vikipedi	w0725	Arsenal forması ilk kez 15 Ağustos 2004 tarihinde, Everton maçında giydi.
+pozitif	vikipedi	w0726	[[KISI|Casatt]], bu güçlüklerle uğraşırken bir başpiskopostan İtalyan sanatçı [[KISI|Correggio'nun]] iki eserinin kopyasını yapmak üzere sipariş aldı.
+pozitif	vikipedi	w0727	[[KISI|Floris]] 1988 Seul ve 1996 Atlanta Olimpiyatları'nda ülkesini temsil etti.
+pozitif	vikipedi	w0728	1932'de [[KISI|Édouard Manet'nin]] yüzüncü doğum yılı anısına düzenlenen büyük retrospektif sergi bu alanda gerçekleştirildi.
+pozitif	vikipedi	w0729	[[KISI|Jak İhmalyan]] İstanbul'da doğdu.
+pozitif	vikipedi	w0730	[[KISI|Proximo]] rolünü oynadığı [[KISI|Ridley Scott]] filmi Gladyatör'ün çekimleri sırasında geçirdiği bir kalp krizi sonucunda 2 Mayıs 1999'da Malta'da öldü, 61 yaşındaydı.
+zor_negatif	vikipedi	w0731	Başörtüsü sadece başın örtülmesini ifade ederken, tesettür daha kapsayıcı bir terimdir ve genel anlamda bedensel örtünmeyi tanımlar.
+zor_negatif	vikipedi	w0732	Şehir, Almanya'nın batısında yer alır.
+zor_negatif	vikipedi	w0733	Palmira (Arapça:, Tedmur veya Tadmor, İngilizce: Palmyra) orta Suriye'de antik zamanların önemli dini ve ticari merkezi olan, UNESCO tarafından 1980 yılında Dünya Miras Listesi'ne alınan şehir.
+zor_negatif	vikipedi	w0734	Kalan diller Sibirya'daki Yenisey dilleri ile birlikte Denesey adı altında yeni bir grup oluşturur.
+pozitif	vikipedi	w0735	[[KISI|Erdal Beşikçioğlu]] Başkomiser [[KISI|Behzat Ç.]]
+zor_negatif	vikipedi	w0736	Bir play off maçında en çok sayı 46 (2003 Doğu Konferansı Play off'ları, İlk tur 1. maç vs. Detroit Pistons).
+pozitif	vikipedi	w0737	[[KISI|Gabriele Fiesco]] ile karşılaşır; ona [[KISI|Amelia]] ile evlilik planlarını açıklar ve iznini ister.
+pozitif	vikipedi	w0738	[[KISI|Teoman'ın]] [[KISI|Barış Bıçakçı'nın]] aynı adlı romanından uyarladığı Bizim Büyük Çaresizliğimiz filmi ise, 2011 yılında 61. Berlin Film Festivali'nde ana yarışma bölümüne seçildi.
+zor_negatif	vikipedi	w0739	Safevi Hanedanı zamanında Karabağ ve Revan'da Kaçarlar egemen idi.
+zor_negatif	vikipedi	w0740	Zorlu bir stüdyo döneminden sonra 1985'te ilk albüm " First and Last and Always " yayınlandı.
+zor_negatif	vikipedi	w0741	Storsjön Gölü 464 kilometrekatelik yüzölçümü ile İsveç'in en büyük beşinci gölüdür.
+zor_negatif	vikipedi	w0742	Albümden yayınlanan ilk şarkı " I Love Music " idi.
+zor_negatif	vikipedi	w0743	Buhara'da iyi bir eğitim aldı.
+pozitif	vikipedi	w0744	22 Mayıs 1953'te Gyeonggi Eyaleti Hwaseong şehrinde doğan [[KISI|Cha Bum kun]], futbol kariyerine 1971'de Korean Air Force Kulübü'nde başladı.
+pozitif	vikipedi	w0745	[[KISI|Rodriguez'e]] karakteri ile ilgili tüm söylenen; kendisinin ve annesinin de polis kuvvetlerinde olacağı idi.
+pozitif	vikipedi	w0746	[[KISI|Uluocak]], [[KISI|Ali Kepenek'ten]] sonra yurtdışında bir dağa tırmanırken hayatını kaybeden ikinci Türk dağcıdır.
+zor_negatif	vikipedi	w0747	Müttefikler'in planları nisan ayından önce Ren Nehri'ni geçmeyi öngörmemektedir.
+zor_negatif	vikipedi	w0748	On yıl kadar çeşitli savaşlarda bulunduktan sonra İstanbul'a döndü ve çeşitli alanlardaki bilimlerle uğraşır oldu.
+zor_negatif	vikipedi	w0749	Yenisey Kırgızları.
+zor_negatif	vikipedi	w0750	Kentleşme günümüzden 5000 yılı aşkın bir süre önce Mezopotamya'da ortaya çıktı.
+zor_negatif	vikipedi	w0751	Teknik ve tarihi bakımdan olağanüstü önemine rağmen Kırkgöz Kemeri köprüsü, veya diğer adıyla Limyra Köprüsü Türkiye'de çok az bilinir.
+pozitif	vikipedi	w0752	Mardinli [[KISI|Wadi Haddad]] ile Lübnanlı Süryani [[KISI|Maruni Liza Alboustani'nin]] ilk kızı olarak 21 Kasım 1935'te Jabal Alarz'da doğdu.
+pozitif	vikipedi	w0753	[[KISI|Eric Stefani]] ile Eric'in kız kardeşi [[KISI|Gwen Stefani]], 1986'da [[KISI|Apple Core]] adında bir grup kurdular [[KISI|No Doubt]] dağıldı fakat birkaç hafta sonra [[KISI|Alan Meade'in]] vokale getirilmesiyle grup tekrar toplandı.
+zor_negatif	vikipedi	w0754	) ithafen verilen " Yezdan Gerd " isminden kaynaklanmıştır.
+zor_negatif	vikipedi	w0755	Las Tunas, Küba'nın ortagüney kesiminde il.
+zor_negatif	vikipedi	w0756	2014 Kış Olimpiyatları'nda kayaklı koşu Laura Biathlon ve Kayak Kompleksi'ta yapılmıştır. 823 Şubat 2014 tarihleri arasında 11 branşta gerçekleşmiştir.
+zor_negatif	vikipedi	w0757	Geyve, Sakarya iline bağlı ilçedir.
+zor_negatif	vikipedi	w0758	Termodinamik değişkenler vasıtasıyla dört tane termodinamik potansiyel tanımlanabilir: Entalpi, özel bir fonksiyondur.
+zor_negatif	vikipedi	w0759	Bu ağrılar genelde özellile yağlı bir yemeğin ardından ve çoğu zaman gece vakti olur.
+zor_negatif	vikipedi	w0760	Ayrıca feodalizm zamanında kiliselerden zaptettiği toprakları mülk olarak askerlere bağışlayarak ortaçağın şövalye sınıfının doğuşunu sağlamıştır.
+pozitif	vikipedi	w0761	1908 yılında [[KISI|Henry Campbell Bannerman'in]] İngiltere başbakanlığından istifa etmesiyle [[KISI|Herbert Henry Asquith]] yeni İngiltere başbakanı oldu.
+zor_negatif	vikipedi	w0762	İsme getirilen iş, len ve leş ekleri de dönüşlülük anlamı katabilir: Olaya pek içlenmişti., Hasta, iğne etki edince sakinleşti.. İşteş fiilerde eylem birden fazla özne tarafından birlikte ya da karşılıklı yapılır.
+zor_negatif	vikipedi	w0763	Dizi ilk gösterimini Nickelodeon kanalında 7 Şubat 2011 tarihinde yapmıştır.
+zor_negatif	vikipedi	w0764	Fakat Cheshire bir " Törensel Kontluk " olarak hala İngiltere'nin bir yerel idare birimi olarak bulunmaktadadır.
+pozitif	vikipedi	w0765	[[KISI|Konstantinos Kavafis]] (29 Nisan 1863 29 Nisan 1933) Yunan şair.
+zor_negatif	vikipedi	w0766	Bugün Marsilya artık Fransa'nın en kalabalık varoşlarından birine sahiptir.
+pozitif	vikipedi	w0767	[[KISI|Cynthia]] grubu karşılar ve [[KISI|Alan'ı]] " İyi Aydınlanmış Oda " ya (Well Lit Room) götürür.
+zor_negatif	vikipedi	w0768	Bulut uygulamalarının çoğu istemciler üzerinde spesifik bir yazılım gereksinimi duymaz ve bulut uygulamalarıyla etkileşmek için web tarayıcısı kullanırlar.
+zor_negatif	vikipedi	w0769	Şarkılarında İzlanda Tarihi ve İskandinav kültürünü işlemektedir.
+zor_negatif	vikipedi	w0770	Aktinitler ismi serideki ilk element olan aktinyumdan ve esas olarak elementlerin radyoaktivitelerini ima eden Yunanca, " ışın " kelimesinden alır.
+zor_negatif	vikipedi	w0771	İklim türleri, sıcaklık ve yağış rejimi gibi durumlara bakılarak sınıflandırılabilir.
+pozitif	vikipedi	w0772	Müzik kariyerine devam ederken " [[KISI|Louie Fabrix]] " takma adıyla 3 boyutlu gözlük sergisi açmıştır.
+pozitif	vikipedi	w0773	[[KISI|Mould]], [[KISI|Sugar]] adlı benzer bir grupta çalmaya başlamadan önce 1990'ların başında iki tane solo albüm çıkarmıştır.
+zor_negatif	vikipedi	w0774	Aynı yıl Kentucky Üniversitesi draftta 5 oyuncu vereek nba e en çok oyuncu gönderen üniversite olarak rekor kırmıştır.
+pozitif	vikipedi	w0775	[[KISI|Saliha Dilaşub Sultan]] 1627 yılında Sırp bir ailede dünyaya geldi.
+zor_negatif	vikipedi	w0776	Yönettiği bazı filmler bazıları şunlardır: House of 1000 Corpses, The Devil's Rejects.
+zor_negatif	vikipedi	w0777	Hayattan fazlaca bir beklentisi olmayan bu mutsuz entellektüel, bir süreliğine kendisini dinlemek ve yaşantısına çeki düzen vermek üzere kitaplarını bir kenara koyarak Yunanistan'ın Girit adasına gelir.
+zor_negatif	vikipedi	w0778	Normal, sağlıklı eritrositler%. 0.4'lük bir tuz (NaCl) çözeltisine kadar hemolize uğramadan dayanabilir.
+zor_negatif	vikipedi	w0779	1824 900. 1875 3060. 1905 6074 Pinnebergerdorf ile birleşme.
+pozitif	vikipedi	w0780	[[KISI|Helmet]], 1989 yılında New York'ta kurulmuş bir post hardcore grubudur.
+zor_negatif	vikipedi	w0781	Hidroklorik asit, oda sıcaklığında bir litre suda, yaklaşık 450 litre gibi çok yüksek oranda çözünür.
+zor_negatif	vikipedi	w0782	Orta sahanın ortasında da oynayabilmesine rağmen, forvet arkası mevkide görev yapmaktadır.
+pozitif	vikipedi	w0783	Lezbiyen olduğunu seneler önce açıklayan ve o zamandan beridir LGBT hakları için çalışmalar yapan [[KISI|Martina Navratilova]] 2010 yılında meme kanseri olduğunu açıkladı.
+zor_negatif	vikipedi	w0784	Bu kullanım asırlarca sürmüştür. 20. yüzyıla değin komşuları Moğollarla birlikte Uygur Alfabesini kullanan Tuva Türkleri 20. asırda Latin Alfabesine geçmiştir.
+zor_negatif	vikipedi	w0785	Sovyet dönemi sırasında, Litvanyalı oyuncular sık sık Sovyet ulusal takımı'nın çekirdeğini oluştururdu.
+pozitif	vikipedi	w0786	Almanya'da işçi bir Türk ailenin çocuğu olarak dünyaya gelen [[KISI|Cihan Özkara]], burada LR Ahlen altyapısında futbola başladı.
+zor_negatif	vikipedi	w0787	İlçe 2005 yılında Bilçirag ilçesi'nden ayrılarak müstakil bir ilçe yapılmıştır.
+pozitif	vikipedi	w0788	1996 yılında [[KISI|Damon " Dame " Dash]], [[KISI|Kareem " Biggs " Burke]], ve [[KISI|Shawn " Jay Z " Carter]] tarafından New York'ta kurulmuştur.
+zor_negatif	vikipedi	w0789	Ayrıca Filipinler gibi İspanyol kolonilerine Hollanda saldırıları başlamış, ilerleme de kaydedilmiştir.
+pozitif	vikipedi	w0790	[[KISI|Toron Karacaoğlu]] (d. 20 Ağustos 1930 Mudanya) Türk yönetmen, tiyatro, sinema ve dizi oyuncusu, seslendirme sanatçısı.
+zor_negatif	vikipedi	w0791	}} Palaeoloxodon falconeri (Elephas falconeri ya da Pigme fil olarak da bilinir) filgiller familyasından, Asya fili ile yakın akraba olan Sicilya ve Malta'da yaşamış soyu tükenmiş bir fil türüdür.
+pozitif	vikipedi	w0792	Kriz Sonrası romanlarında [[KISI|Alfred]], [[KISI|Bruce Wayne'in]] bütün yaşamında yer aldı.
+pozitif	vikipedi	w0793	[[KISI|Quadros]], Çin Halk Cumhuriyeti'nde düzenlenen 2008 Yaz Olimpiyatları bayanlar judo 57 kg kategorisinde Çin'li judocu [[KISI|Xu Yan'la]] birlikte 3. olarak bronz madalyanın sahibi oldu.
+zor_negatif	vikipedi	w0794	Örneğin, 18. yüzyılda Şam'da bir festival düzenleyen bir Müslüman soylu, tüm sosyal sınıfları önem sırasına göre davet ederken, Yahudiler sadece köylüler ve fahişelerin üzerinde kalmışlardı.
+zor_negatif	vikipedi	w0795	Analiz edildiğinde günümüzde sert tonlarla kullanılan alternatif rock, Hard Rock tabanlıdır.
+pozitif	vikipedi	w0796	[[KISI|Vincent Ward'un]] yönetmenliğini yaptığı filmin adı Hamlet'in To be or not to be adlı bölümünden alınmıştır.
+zor_negatif	vikipedi	w0797	Fürst Bismarck ın modeli, önceki Victoria Louise sınıfı korumalı kruvazörlere göre geliştirilmiştiFürst Bismarck, öncüllerinden önemli ölçüde daha büyük ve daha iyi silahlandırılmıştı.
+zor_negatif	vikipedi	w0798	Ayrıca Atina 2004 Yaz Olimpiyatları'nda 8. sırada yer aldı.
+pozitif	vikipedi	w0799	[[KISI|Eric Bana]] ve [[KISI|Scarlett Johansson]] ile birlikte rol aldığı The Other Boleyn Girl filminde ise [[KISI|Anne Boleyn'i]] canlandırdı.
+pozitif	vikipedi	w0800	[[KISI|Turnbull]] halen Leeds Üniversitesi'nde Uzak Doğu Dinleri öğretim üyeliği görevini sürdürmektedir.
+zor_negatif	vikipedi	w0801	Şarkı son olarak Bad albümündeki şarkılar arasında art arda gelen 5 birincilikle, zor kırılabilecek bir rekoru tekrar kırmıştır.
+zor_negatif	vikipedi	w0802	Birleşik Devletler'in bu şehri ve Filipin takımadalarını 1898'de başlayan işgal etme ve kontrolü ele geçirmesi 1946'ya kadar sürdü.
+zor_negatif	vikipedi	w0803	Özellikle tanklara karşı geliştirilen Il 2 Ştrumovik uçaklarının kullanılmasında başarılı taktikler geliştirdi.
+zor_negatif	vikipedi	w0804	Sekizinci Kilometre İlçe Stadyumu, Azerbaycan'ın Bakü şehrinde inşa edilmiş stadyumlardan biridir.
+pozitif	vikipedi	w0805	The Beatles at the Hollywood Bowl, İngiliz [[KISI|The Beatles]] grubunun 1964 ve 1965 yıllarında verdikleri Hollywood Bowl konserlerindeki performanslarından derlenerek 1977 yılında piyasaya sürülen rock and roll türündeki konser albümleri.
+pozitif	vikipedi	w0806	Beş kardeşin en büyüğü olan [[KISI|Muhammed Mursi]] ilk eğitimini orada aldı.
+zor_negatif	vikipedi	w0807	Kutup ayıları bahar gibi sıcak aylarda genellikle karasal hayvanları ağırlıklı olarak avlar.
+zor_negatif	vikipedi	w0808	Polikarbonatlar, termoplastiklerin özel bir grubudur.
+zor_negatif	vikipedi	w0809	Aynı zamanda 21 kez İngiltere Millî Futbol Takımı forması giymiş ve 2 gol kaydetmiştir.
+pozitif	vikipedi	w0810	[[KISI|Sabiha Gökçen]] ise, olaylarla ilgili olarak 1956 yılında [[KISI|Halit Kıvanç'a]] verdiği bir röportajda; " Canlı ne görürseniz ateş edin! emrini almıştık.
+pozitif	vikipedi	w0811	[[KISI|Flavius Belisarius]],. Döneminin en büyük komutanı olarak kabul edilir.
+pozitif	vikipedi	w0812	Ayrıca filmin promosyon malzemelerinde gerçek ev gösterildiği için evin o günkü sahipleri, [[KISI|Jim]] ve [[KISI|Barbara Cromerty]], filmin yapımcılarına dava açmıştır.
+zor_negatif	vikipedi	w0813	24 Ekim 1848'de resmen " şehir " statüsü verildi ve ismi " Cidade da Barra do Rio Negro (Rio Negro Nehri Yakınlarında Şehir) " olarak değiştirildi.
+zor_negatif	vikipedi	w0814	Platin arsenik (sperilit minerali (PtAs 2)), Kanada'daki Sudbury cevher yataklarında nikel cevherleriyle bir arada bulunan ana platin kaynağıdır.
+zor_negatif	vikipedi	w0815	Krakow 19 Ocak 1945 tarihinde 59. ve 60. Ordular ile 4. Muhafız Tank Kolordusu tarafından kuşatılarak hasarsız olarak ele geçirildi.
+pozitif	vikipedi	w0816	" No one ", [[KISI|Maja Keuc]] tarafından seslendirilen ve Slovenya'yı Eurovision 2011'de temsil eden şarkıdır.
+zor_negatif	vikipedi	w0817	Ayrıca, temsili demokraside halk istediği zaman yöneticilerini değiştirme hakkına sahiptir.
+pozitif	vikipedi	w0818	17 Şubat 1959 Başbakan [[KISI|Adnan Menderes'i]] Londra'ya götüren THY'nin Viscount tipi SEV adlı yolcu uçağı, Gatwick Havaalanı yakınlarında düştü.
+pozitif	vikipedi	w0819	Albümde yeralan şarkıların tamamına yakınında, albümün isminden anlaşılabileceği üzre, [[KISI|Fecri Ebcioğlu]] imzası bulunmaktadır.
+pozitif	vikipedi	w0820	[[KISI|Mustafa Ertan]] (21 Nisan 1926, Ankara 17 Aralık 2005, Bursa), Türk eski millî futbolcu, teknik direktör.
+pozitif	vikipedi	w0821	Sonunda idam cezasına çarptırılan [[KISI|Humeyni]] Ayetullah el uzma [[KISI|Shariatmadari]] tarafından idam edilmesin diye en büyük Ayetullah anlamına gelen ve Şii mezhebinde idamı caiz olmayan Ayetullah el uzma makamına bir gecede getirildi.
+zor_negatif	vikipedi	w0822	30. Uluslararası İstanbul Film Festivali, İstanbul Kültür Sanat Vakfı tarafından Akbank ana sponsorluğunda 2 17 Nisan 2011 tarihleri arasında gerçekleştirilen film festivalidir.
+zor_negatif	vikipedi	w0823	En önemli endikasyonu anksiyete hastalıklarıyla anksiyeteye bağlı semptomların kısa süreli tedavileridir.
+pozitif	vikipedi	w0824	[[KISI|Carlson]] 1962 yılında düzenlenecek olan ana teması 21. yüzyıl olan Seattle Dünya Fuarı için yaptığı tasarım ile Space Needle fikri ortaya çıkmış olur.
+pozitif	vikipedi	w0825	[[KISI|Ii]] ailesinin geleneklerine göre daimyo olan babanın ölümünden sonra ardılı dışındaki bütün erkek çocukları kendilerini evlat edinecek başka bir daimyo ailesi bulmak ya da kendi ailelerinin mülklerinde düşük bir maaşla çalışmak zorundaydılar.
+zor_negatif	vikipedi	w0826	Uzun gagalı dikenli karıncayiyenler sırf Yeni gine de bulunan bir endemik cinsdir.
+pozitif	vikipedi	w0827	Ancak gerçekten [[KISI|I. Mustafa]] devlet işleri ile ilgilenmeyip, devlet işlerini ehline teslim etmek istedi.
+zor_negatif	vikipedi	w0828	TÜBİTAK Ulusal Bilim Olimpiyatlarında da Türkiye'de önemli dereceler almışlardır.
+pozitif	vikipedi	w0829	Yazarlıkta umudunu kırılan [[KISI|Dostoyevski]], politikayla ilgilenmeye başladı ve genç liberallerin (Tetrashevski) grubuna girdi.
+pozitif	vikipedi	w0830	[[KISI|Tuğrul Bey]] isyancı üvey kardeşi [[KISI|İbrahim Yınal]] ve Buveyhoğulları orduları ile zor bir savaşa girmek zorunda kaldı.
+pozitif	vikipedi	w0831	[[KISI|Spike]] ise bunun sevgi olmadığını sadece kendisini inciten erkekleri sevdiğini çünkü avcılık için buna ihtiyaç duyduğunu söyler.
+zor_negatif	vikipedi	w0832	Torbat Cam, İran'ın kuzeydoğusunda Razavi Horasan Eyaleti'nde şehir.
+zor_negatif	vikipedi	w0833	Azerbaycan Cumhuriyeti Kültür ve Turizm Bakanlığı nin sitesinde 11. 12. yüzyıllara ait yerli önemli savunma kuleleri, envanter N4640 gibi gösteriliyor.
+zor_negatif	vikipedi	w0834	14 Kasım 2003'te Amerika Birleşik Devletleri'nde Roc A Fella Records ve Island Def Jam etiketiyle yayımlandı.
+pozitif	vikipedi	w0835	Katalan komutanlardan [[KISI|Bernat de Rocafort]] 1305 yılında Bulgar çarı [[KISI|II. Theodor Svetoslav]] ile müttefik olur.
+pozitif	vikipedi	w0836	Quetzaltenango'da doğan [[KISI|Arbenz]] Guatemala'ya göçeden İsviçreli bir eczacının oğludur.
+zor_negatif	vikipedi	w0837	1995 senesinde kendi internet sitesini yapmaya karar vermiştir. danni. com adını verdiği site kısa süre içerisinde büyük ilgi görmüş, 2001 yılına gelindiğinde sitenin karının 6500.000 dolar olduğu saptanmıştır.
+pozitif	vikipedi	w0838	[[KISI|Louis Alexander Slotin]], Manhattan Projesi'nde görev almış Kanadalı fizikçi ve kimyager.
+zor_negatif	vikipedi	w0839	KPD de dahil kimse hükümetin devrilmesi gerektiğinden emin değildi.
+zor_negatif	vikipedi	w0840	Ancak daha sonra Salamis Deniz Muharebesi'nde Pers Donanması ağır bir darbe almıştır.
+pozitif	vikipedi	w0841	[[KISI|Yeremya]], gayri ihtiyadi de olsa [[KISI|Musa'nın]] Mısır'dan çıkarken aldığı yolu kullandığına inanılır.
+pozitif	vikipedi	w0842	Dış dünyadan kopuk ve sessiz bir kişiliğe sahip [[KISI|Gökhan]] tesadüfen tanıştığı [[KISI|Sanem'in]] çocukça oyunlarından etkilenir.
+zor_negatif	vikipedi	w0843	Sucre, Bolivya'nın Yargıtay'ı olan Corte Suprema de Justicia'yı barındırdığı gibi, Chuquisaca bölgesinin de bölgesel başkentidir.
+zor_negatif	vikipedi	w0844	Ayın evreleri veya fazları, (genel olarak Dünya'daki) bir gözlemcinin gördüğü Ay'ın aydınlık yüzünün, Ay'ın toplam görünür yüzeyine oranını belirtir.
+zor_negatif	vikipedi	w0845	Venedik'in yaklaşık 120 km kuzeyinde ve Belluno'nun yaklaşık 40 km kuzeybatısında yer alır.
+zor_negatif	vikipedi	w0846	Daha sonraları enzim sözcüğü canlı olmayan bileşikler (örneğin pepsin) için kullanılmış, canlılar tarafından üretilen kimyasal aktiviteler için de " ferment " sözcüğü kullanılmaya başlanmıştır.
+zor_negatif	vikipedi	w0847	2002 yılından beri ise birinci ligde oynamaktadir.
+zor_negatif	vikipedi	w0848	Yukarı Paran Havzasının iklimi hemen bütün yıl sıcak ve nemlidir.
+zor_negatif	vikipedi	w0849	Kuzey bölgesi hem yüz ölçümü açısından hem de nüfus açısından ülkenin açık ara en küçük bölgesi konumundadır.
+zor_negatif	vikipedi	w0850	Farklı temaları, farklı dil özellikleri ve eklenti yükleyebilmesiyle geleceği parlak bir PHP tabanlı Wiki yazılımı olmaya adaydır.
+zor_negatif	vikipedi	w0851	1994 sezonu FIA aldığı kararlarda sezonun kötü geçmesine sebep olmuştur.
+pozitif	vikipedi	w0852	[[KISI|Amy]] kirpi olduğu halde diğerleri gibi sırtında dikenler yoktur.
+pozitif	vikipedi	w0853	[[KISI|Frank Herbert]] ölmeseydi serinin sonunun onun üzerine kurulacağını düşündüğüm bir karakter.
+pozitif	vikipedi	w0854	Konsül [[KISI|Lucius Manlisu Vulso]] ve Konsül [[KISI|Marcus Atilius Regulus]] komutasında bir Roma ordusu MÖ. 255 yılında Kuzey Afrika'ya çıkarma yapmış ve Aspis Kuşatması'nın sonunda kenti ele geçirmişti.
+pozitif	vikipedi	w0855	Film çekimi esnasında, diğer aktörler ve kamera arkası ekibi [[KISI|Sellers'ın]] aktörlük yaparken gayet eğlendiğini fark ettiler.
+zor_negatif	vikipedi	w0856	1973'te piyasaya çıkan Piano Man adlı şarkısı hit olunca, ismini duyurmuştur.
+zor_negatif	vikipedi	w0857	Mart 2008'de Smackdown'da bir mayo yarışmasına çıkarak debut yapmıştır.
+pozitif	vikipedi	w0858	[[KISI|Sezar]] bile savaşın ardından bu durum için, " pek çok kez zafer için savaştım ama Mundada hayatım için savaştım " diyecekti.
+zor_negatif	vikipedi	w0859	Kulüp Dünya Kupası'na toplamda 7 tane futbolcu göndermiştir.
+zor_negatif	vikipedi	w0860	Karakoyunlu ve çevresi 1239'da Moğolların, 1256'da ise Altınordu Devleti'nin yönetimine geçti.
+zor_negatif	vikipedi	w0861	Bu piramid kutunun bir tarafında Amerikan Airlines logosu bulunmaktadir.
+zor_negatif	vikipedi	w0862	Diğer iki küme her biri yüzlerce yıldızdan oluşan Hyades ve Ülker (yıldız kümesi) dir.
+zor_negatif	vikipedi	w0863	İlk aşamada Conkbayırı Kocaçimentepe çizgisi denetim altına alınıp, oradan Maltepe bölgesi ele geçirilecek, böylece, kuzeydeki Türk kuvvetlerinin Güneyde, Seddülbahir bölgesindeki Türk birliklerine yardımı engellenmiş olacaktı.
+pozitif	vikipedi	w0864	[[KISI|Rooney'nin]] çocukken tuttuğu takım Everton, çocukluk kahramanı ise İskoç futbolcu [[KISI|Duncan Ferguson]] idi. {{Quote_box| width= 25%align=right. quote= " Liverpool'dan nefret eden bir Everton taraftarı olarak büyüdüm.
+zor_negatif	vikipedi	w0865	Bunların dışında Yahoo!
+zor_negatif	vikipedi	w0866	Turnuvanın şampiyonu final maçında Hırvatistan'ı 2125 mağlup eden Fransa olmuştur.
+pozitif	vikipedi	w0867	[[KISI|Büyükbaba Simpson'ın]] yeni kız arkadaşı [[KISI|Beatrice " Bea " Simmons]] rolüyle [[KISI|Audrey Meadows]] konuk oyuncu olarak şovda yer aldı.
+pozitif	vikipedi	w0868	[[KISI|Aslı Bayram]] (1 Nisan 1981, Darmstadt), Türk asıllı Almanya güzeli, oyuncu, yazar. 2010da [[KISI|Aslı Bayram]] Almanya Hessen Eyaleti'nde Eyalet Sorun Önleme Komisyonu'nda iyi niyet elçisi oldu.
+zor_negatif	vikipedi	w0869	Marşın ana teması Slovaklar için tehlike sembolize olduğu, Tatra dağlarının üzerinde bir fırtına olduğu ve tehdidin çözümü için bir arzu vardır.
+zor_negatif	vikipedi	w0870	Adıyla Roma rakamlarında 1990'ı ifade eden çalışma, bu yılın 3 Aralık gününde piyasaya çıktı.
+pozitif	vikipedi	w0871	İngiliz komutan [[KISI|Lord Charles Cornwallis'in]] kuvvetlerini Virginia'dan geri çekilmek zorunda bıraktıktan sonra, temmuz sonlarında da [[KISI|Cornwallis'i]] Yorktown'da kıstırmayı başardı.
+pozitif	vikipedi	w0872	[[KISI|Chapman]], Melton Mowbray Grammar School okulunda eğitim gördü ve Emmanuel College University of Cambridge'de tıp eğitimine başladı.
+zor_negatif	vikipedi	w0873	Önemli ısırıklar; Isırık sonucu yara yeri çok derin veya parçalanmış ise ve kanama dinmiyorsa, kanı durdurmak için üzerine tampon yapılmalı ve hemen acil yardım çağrılmalıdır.
+pozitif	vikipedi	w0874	27 Ekim 1975'te Indianapolis'de doğan [[KISI|Ralston]], henüz 11 yaşındayken ailesiyle Denver'a yerleşti.
+pozitif	vikipedi	w0875	1903 yılında kentin başsavcısı olan [[KISI|Ferguson]] burada Farmers State Bank adlı bir banka kurmuştur.
+zor_negatif	vikipedi	w0876	Günümüzde DR 1 haberler ve son gelişmeleri yayınlayan bir formata sahiptir.
+pozitif	vikipedi	w0877	Teknik direktör [[KISI|Şenol Güneş]] tarafından hazırlık karşılaşmaları ve Ziraat Türkiye Kupası karşılaşmalarında forma şansı almaya başlayan [[KISI|Onur Kıvrak]], 2012 13 sezonunda tekrar formasına kavuştu.
+pozitif	vikipedi	w0878	Ayrıca [[KISI|Pharrell]], 2007 yılında [[KISI|Britney Spears'ın]] Blackout albümündeki " Why Should I Be Sad " şarkısının yazarlığını ve prodüktörlüğünü yaptı.
+zor_negatif	vikipedi	w0879	Eski zamanlarda Capoeirista'ların (Capoeira yapan kişi) Berimbau'nun ucuna jilet, bıçak gibi keskin aletler yerleştirerek silah olarak da kullandıkları söylenir.
+zor_negatif	vikipedi	w0880	Bayağı şempanzelerin gülmeleri insanlarca hemen algılanamaz.
+zor_negatif	vikipedi	w0881	2008 yılında Inter " e kiralık olarak formaları giyen futbolcu, bir sonraki yıl Köln takımına katılmıştır.
+zor_negatif	vikipedi	w0882	1999 yılından bu yana özellikle Bağdat ve Kabİl " de Amerikan Elçiliklerinin açılmasından sonra, Dişişleri Bakanlığı " nın Diplomatik Güvenlik Servisi kararlarını desteklemesi ve kabulu etmesinde artış görülmektedir.
+zor_negatif	vikipedi	w0883	Burindi de operasyonda 24 barış gücü askeri ölmüştür.
+pozitif	vikipedi	w0884	[[KISI|Deniz Gezmiş]] ve [[KISI|Cihan Alptekin]], bu süreçte [[KISI|Ömer Ayna]], [[KISI|Avni Gökoğlu]], [[KISI|Yavuz Yıldırımtürk]], [[KISI|Zerruh Vakıfahmetoğlu]] gibi Devrimci Doğu Kültür Ocakları (DDKO) çevresinden gençlerle birleşecektir.
+zor_negatif	vikipedi	w0885	1917 yılındaki Şubat Devrimi sonucunda Çarlık rejiminin yıkılması üzerine Nisan 1917'de Rusya'ya döner.
+pozitif	vikipedi	w0886	Diğer tarafta ise [[KISI|Folivia Peter " la]] olan yakınlaşmasının sonucu hamile kalır.
+zor_negatif	vikipedi	w0887	Enerjinin bir formu olarak iş kuvvet yol çarpımıdır.: W = \int_C \mathbf {F} \cdot \mathrm {d} \mathbf {s} Bu denklem; işin, bir C yolu boyunca uygulanan F kuvvetinin çizgi tümlevine eşit olduğunu söyler.
+pozitif	vikipedi	w0888	2000 yılında [[KISI|Füle]], Savunma Birinci Bakan Yardımcısı olarak görev almayı kabul etmiş ancak daha sonra diplomatik çalışmalarına geri dönmüştür.
+pozitif	vikipedi	w0889	1948 yılında [[KISI|William Zeckendorf]] Webb and Knapp adlı bir emlak geliştirme şirketinde yeni bir iş memuriyeti, Mimarlık Yönetmeni, [[KISI|Pei'e]] verdi.
+zor_negatif	vikipedi	w0890	A Estrada, İspanya'nın güneybatısında bulunan Galiçya özerk bölgesinin Pontevedra eyaletine bağlı bulunan belediyesi.
+zor_negatif	vikipedi	w0891	Les Fourmis (Karıncalar), 1991, Bilim ve Gelecek Ödülü, (30'dan fazla dile çevrildi).
+zor_negatif	vikipedi	w0892	2009 Türkiye yerel seçimlerinde Hatay'ın Samandağ ilçesinin belediye başkanlığını almıştır.
+pozitif	vikipedi	w0893	20 Temmuz suikast girişiminin ertesi günü Wolfsschanze'de yakalanmış ve 8 Ağustos'ta [[KISI|Roland Freisler]] başkanlığındaki Halk Mahkemesi'nin kararıyla Plötzensee Hapishanesinde piyano teliyle asılarak idam edilmiştir.
+zor_negatif	vikipedi	w0894	Muynak ve Moynaq şeklinde de telaffuz edilen Moynak, Özbekistan'nın batısında yer alan Karakalpakistan'ın kuzeyinde bulunan bir şehirdir.
+pozitif	vikipedi	w0895	[[KISI|Yates]] ayrıca Vengeance ve Night of the Living Dead: Origins 3D filmlerinde oyuncu olarak yer aldı.
+zor_negatif	vikipedi	w0896	Albümde, grubun 1983 1990 tarihleri arasında yayınlanmış stüdyo albümlerinden (Queensryche EP, The Warning, Rage For Order, Operation Mindcrime, Empire) seçilmiş 8 şarkıya yer verilmiştir.
+pozitif	vikipedi	w0897	Küçük Ev, 1974 1983 yılları arasında yayınlanmış, 19. yüzyılda geçen ve [[KISI|Laura Ingalls Wilder]] adında bir yazarın hayatını konu alan bir televizyon dizisidir.
+pozitif	vikipedi	w0898	Ayrıca birkaç kilo aldı. 2. sezonun başında 17 Aralıkta [[KISI|Michael Jordan'lı]] Chicago Bulls karşısında kariyerinin en başarılı oyunlarından birini çıkardı ve 33 sayı üretti.
+zor_negatif	vikipedi	w0899	Yayınların içerikleri ise genel olarak Setanta Sports 1'in yayınlarına (Futbol, Golf v. b) benzetilebilir.
+pozitif	vikipedi	w0900	1290'da Kral [[KISI|Dom Diniz (Dionysius)]] tarafindan kurulan Coimbra Üniversitesi (portekiz'ce: Universidade de Coimbra) Portekiz'in ve tüm Avrupanin en eski Üniversitesidir ve halen Avrupa'nin en önemli bilgi ve arastima merkezlerinden biridir.
+zor_negatif	vikipedi	w0901	Avusturyalılar, Avusturya'nın çoğunluğunu oluşturan Cermen kökenli bir etnik gruptur.
+zor_negatif	vikipedi	w0902	Hawaii Kontluğu yerel idaresi tek bir " belediye reisi konsey " şekilli yerel idare tarafından yöneltilmektedir.
+pozitif	vikipedi	w0903	Tam adı [[KISI|Ebu Abdillah Malik bin Enes bin Malik bin Ebî Âmir b Amr el Asbahi el Medenî'dir]].
+pozitif	vikipedi	w0904	19 Mart 1992'de [[KISI|Andrew]] ve [[KISI|Sarah]] boşanma fikrinde olduklarını açıkladılar.
+pozitif	vikipedi	w0905	Bunu duyan [[KISI|Ramiro]] ortaya çıkar, kendinin Prens olduğunu ifşa eder ve ona karşı duyduğu aşkını ilana koyulur.
+pozitif	vikipedi	w0906	The Pursuit of Happyness filminde babası [[KISI|Will Smith]] ile birlikte baba oğul karakterlerini oynamışlardır. 79.
+zor_negatif	vikipedi	w0907	Aynı adı taşıyan müzikal uyarlanması Temmuz 2009 tarihinde 5. Avenue Theatre da (5. Avenue Tiyatrosu) Seattle, Washington'da yapıldı.
+pozitif	vikipedi	w0908	Aynı zamanda [[KISI|Frank]] öldü sanılır.
+pozitif	vikipedi	w0909	[[KISI|Agnieszka Holland]] Polonyalı televizyon ve film yönetmeni, senaristi.
+zor_negatif	vikipedi	w0910	Halen Vakıfbank Kadın Voleybol Takımı oyuncusudur.
+zor_negatif	vikipedi	w0911	ABD'de 8 Ağustos 1986'da, Avustralya'da 1 Aralık 1986'da, Japonya'da 9 Ağustos 1989'da, İngiltere'de ise 4 Mayıs 2007'de vizyona girmiştir.
+zor_negatif	vikipedi	w0912	Aynı addaki Gürcistan ilçesiyle aynı alanı kapsar.
+zor_negatif	vikipedi	w0913	Anı kitabı A Liar's Autobiography, 1980 yılında basıldı.
+zor_negatif	vikipedi	w0914	1986'da Çernobil reaktör kazası nedeni ile boşaltılmıştır..
+zor_negatif	vikipedi	w0915	Hücreye desteklik ve dayanıklılık sağlar.
+pozitif	vikipedi	w0916	[[KISI|Nuserre İli'nin]] piramidinin tapınaktan daha küçük boyutlarda yapılmış olması Ra kültürünün 5. Hanedan Dönemi'ndeki etkisinin göstergesidir.
+pozitif	vikipedi	w0917	[[KISI|Karen]], Inverness İskoçya'da doğdu ve büyüdü.
+zor_negatif	vikipedi	w0918	Bosna Hersek Sosyalist Cumhuriyeti (Sırp Hırvatça: Socijalistika Republika Bosna i Hercegovina) Yugoslavya Sosyalist Federal Cumhuriyeti'ni oluşturmuş olan anayasal federal cumhuriyettir.
+pozitif	vikipedi	w0919	[[KISI|Polona Hercog]] Slovenyalı profesyonel bir tenis oyuncusudur.
+zor_negatif	vikipedi	w0920	AEK Atina 3 kez Euroleague dörtlü finali'nde mücadele etti ve 1 kez Euroleague Final'inde oynadı.
+zor_negatif	vikipedi	w0921	Lao dilinde şehrin anlamı ise Ayın Şehridir.
+zor_negatif	vikipedi	w0922	Nickelodeon yapımıdır.
+zor_negatif	vikipedi	w0923	İflas eden bankadan talep ettiği ödeme 1821'de gerçekleşince üniversiteyi terk etti ve İtalya seyahatine kaldığı yerden devam etti.
+pozitif	vikipedi	w0924	[[KISI|Hakol Over Habibi]], İsrailli müzik grubu.
+zor_negatif	vikipedi	w0925	Diyabetik ayak, gelişmiş ülkelerdeki yetişkinlerde travma (yaralanma] sonucu oluşmamış ampütasyonların (parmak ya da ayakların cerrahi olarak kesilip alınması) başlıca sorumlusudur.
+zor_negatif	vikipedi	w0926	Coğrafi konum olarak Bengal Körfezi'nin Coromandel sahilinde ve Hindistan'ın güneydoğusundadır.
+pozitif	vikipedi	w0927	1982 yılında yeni Anayasa kabul edilmiş, aynı zamanda [[KISI|Obiang]], yedi yıllık bir dönem için başkan olarak seçildi ve 1989 yılında tek aday olarak seçildi.
+pozitif	vikipedi	w0928	Oscar ödüllü oyuncu [[KISI|Goldie Hawn]] ve müzisyen [[KISI|Bill Hudson'ın]] oğlu olarak 1976 yılında Los Angeles, California'da doğdu.
+pozitif	vikipedi	w0929	L'Absente, Fransız müzisyen [[KISI|Yann Tiersen'in]] 2001 yılında çıkardığı 7. albümüdür.
+zor_negatif	vikipedi	w0930	Tarsus Etnografya Müzesi.
+pozitif	vikipedi	w0931	Tractatus'un [[KISI|Wittgenstein'in]] dünya, gerçeklik, bilim, etik, mantık, din, mistisizm, felsefe, dil ve düşünce alanında yaptığı önermeler ve bu önermeleri açıklamak için kullandığı alt önermelerden oluşan bir yapısı vardır.
+zor_negatif	vikipedi	w0932	Denizaltı.
+zor_negatif	vikipedi	w0933	Şili flamingosu, flamingogiller familyasından Güney Amerika'da Andlar'ın tropik ve sub tropik enlemlerinde görülen bir flamingo türü.
+zor_negatif	vikipedi	w0934	1970'li yılların başlarında Türk sineması ile başladığı oyunculuk kariyeri 1990'ların ortasında TV dizileriyle devam etti.
+pozitif	vikipedi	w0935	1940 1943 arsında Amsterdam Kraliyet Güzel Sanatlar Akademisi'nde eğitim gördü ve 1948'de Kobra topluluğunun önceli olan " [[KISI|Reflex]] " kurubunun kurulmasına katıldı.
+zor_negatif	vikipedi	w0936	Ancak günümüzde mistisizm sözcüğü Eleusis gizemlerinden daha çok Neoplatoncu manevi gerçek veya Tanrı ile doğrudan deneyim, sezgi veya içe bakış yoluyla özdeşleşme veya yeni bir idrak düzeyine varma anlamında kullanılmaktadır.
+pozitif	vikipedi	w0937	[[KISI|Skinner'e]] göre insan davranışsal koşullar sonucu dili edinir.
+zor_negatif	vikipedi	w0938	1971 yılında Dünya Ekonomik Forumu'nu kar amacı olmayan bir kurum olarak kurdu.
+zor_negatif	vikipedi	w0939	Meslek yaşamının çoğunu Milano'da imparatorluk darphanesinin yöneticisi olarak geçirdi.
+zor_negatif	vikipedi	w0940	The Elder Scrolls serisinin dördüncü oyunudur.
+zor_negatif	vikipedi	w0941	Çan Kay Şek'in sürekli saldırılarına hedef olan eyalette eşit olmayan şartlarda gerçekleşen çatışmalarda 1934'te komünistler iyice zor duruma düşmüşlerdir.
+pozitif	vikipedi	w0942	[[KISI|Ashe'nin]] 1979'daki düğününü yöneten [[KISI|Andrew Young]], cenazesini de idare eden isimdi.
+pozitif	vikipedi	w0943	20 Ekim 1819'da İran'ın Şiraz şehrinde doğan [[KISI|Seyyid Ali Muhammed]], küçük yaşta babasını kaybedince dayısının himayesine kaldı.
+pozitif	vikipedi	w0944	[[KISI|Orihime'nin]] güçleri ilk olarak [[KISI|Ichigo]] ile [[KISI|Ishida]] arasındaki düello esnasında, arkadaşı [[KISI|Tatsuki'yi]] [[KISI|Numb Chandelier'den]] korumaya çalışırken ortaya çıkar.
+zor_negatif	vikipedi	w0945	Heyecan ve duyguları olağanüstü bir şiirle dile getirmeyi başardı. 19. yüzyıl Gürcü edebiyatında yeni bir lirik tür yaratarak, çok derin düşünceleri açık seçik, düz ve basit bir anlatımla dile getirdi.
+pozitif	vikipedi	w0946	İstari Büyücüsü [[KISI|Gandalf]] [[KISI|Balrog'u]] etkisiz hale getirmesine rağmen [[KISI|Balrog]] düşerken onu da kırbacıyla çeker.
+zor_negatif	vikipedi	w0947	Futbol kariyerine Şili'nin Santiago Morning takımında başlamış ve çeşitli üst düzey takımlarda da forma giymiştir.
+zor_negatif	vikipedi	w0948	Römnitz Almanya'nın kuzeyinde Schleswig Holstein eyaletinde, Herzogtum Lauenburg iline bağlı bölge. 5.21 km 2 yüzölçüme sahiptir.
+zor_negatif	vikipedi	w0949	Batı Alaska'dan kuzey Kanada'ya, güneyde Panama'ya ve Karayipler'e kadar Kuzey Amerika'nın büyük bölümünde ürer ve bu bölgede en yaygın Buteo türlerinden biridir.
+zor_negatif	vikipedi	w0950	Kudüs'te Tapınak Dağı'ndaki Birinci ve İkinci Tapınaklar döneminde de Kohenler aynı vazifelerine devam etti.
+zor_negatif	vikipedi	w0951	Alverca do Ribatejo Portekiz'de Vila Franca de Xira belediyesine bağlı olan, 1789 km yüzölçümüne sahip, 29086 nüfuslu bir bucaktır.
+zor_negatif	vikipedi	w0952	MiG 17 Fresco, 1949 yılında Mikoyan Gurevich bürosu tarafından geliştirilen tek motorlu, subsonik ve tek kişilik bir uçaktır.
+zor_negatif	vikipedi	w0953	Jeolojik olarak kömürlerin yaşları 400 milyon yıl ile 15 milyon yıl arasında değişir.
+pozitif	vikipedi	w0954	[[KISI|Sarah Wayne Callies]] tarafından canlandırılmaktadır. 3. sezon 4. bölümde doğumda ölmüştür.
+zor_negatif	vikipedi	w0955	Devekuşları hariç idrar keseleri yoktur.
+zor_negatif	vikipedi	w0956	Taylor'un Bilimsel Yönetim İlkeleri (The Principles of Scientific Management) isimli makalesi üç bölüm içerir: Giriş, Bölüm 1: Bilimsel Yönetim Esasları, Bölüm 2: Bilimsel Yönetim İlkeleri.
+pozitif	vikipedi	w0957	[[KISI|Tului'nin]] oğlu [[KISI|Hülagû Han]] Orta Doğu'da günümüz Filistin'ine kadar ulaşmış, Abbasi Halife'sini de öldürmesi de günümüzde hala Iraklıların Moğolları sevmemesine sebep olmuştur.
+pozitif	vikipedi	w0958	" Bahar Şarkısı " ([[KISI|Dick Powell]] da mırıldanarak eşlik etmiştir).
+pozitif	vikipedi	w0959	[[KISI|Marshal]] komutasındaki 42. Tümen tarafından saat 09:40'da başladı.
+pozitif	vikipedi	w0960	Emevi halifesi [[KISI|Ömer bin Abdülaziz]] (717 720) Yahudilere karşı zulümlerde bulundu.
+zor_negatif	vikipedi	w0961	Ben Harvard Üniversitesinin rektörüyüm " diyerek döneminin karşıtlıkların giderileceği bir dönem olmasını diledi.
+zor_negatif	vikipedi	w0962	Sovyet zamanında planı çizilmiş olan şehirde caddeler ve sokaklar daha düzgün ve orantılıdır, ancak ihmal nedniyle çoğu asfaltısz veya kötü asfaltlıdır.
+pozitif	vikipedi	w0963	[[KISI|Eymen el Zevahiri]], Kahire'de tıp okudu.
+pozitif	vikipedi	w0964	Türkiye'de Beşiktaş'ta forma giyen [[KISI|Taş]], Almanya'da forma giyen ilk Türk futbolcu olmuştur.
+zor_negatif	vikipedi	w0965	Hastalık olarak anjina pektoris ve kalp krizi başlıca sebeplerdendir ve hastanın miyokardında iskemi gözlenir.
+zor_negatif	vikipedi	w0966	Bahsi geçen filmde bir tiyatro başrol oyuncusunun arkadaşını canlandırıyordu.
+zor_negatif	vikipedi	w0967	Daha içerilerde sayısız su yolu ile sulanan yumuşak ve yavaşça yükselen kuzeybatı Campine (Kempen) kumsal alanı uzanır.
+zor_negatif	vikipedi	w0968	Konstantinopolis'i talandan sonra merkezi bir yerde toplanıp değerlendirilen talan eşyalarının resmen bildirilen değeri 300000 gümüş marka geldi.
+zor_negatif	vikipedi	w0969	Küba şiiri üzerine incelemeleri ve antolojileriyle tanınır.
+zor_negatif	vikipedi	w0970	Hükümetin 20 Mayıs'ta sıkıyönetim ilan etmesine karşın, protestocu kalabalık ordunun Pekin'e girişini engelledi ve akabinde ordu geri çekilme emri aldı.
+zor_negatif	vikipedi	w0971	St John's kent merkezinde 99512, tüm yerleşim bölgesinde ise 170000'inin üzerinde bir nüfusa sahiptir.
+zor_negatif	vikipedi	w0972	1968 Meksiko Olimpiyatları'nda 48.1 ile dünya ve olimpiyat rekoru kırarak altın madalya kazandı.
+zor_negatif	vikipedi	w0973	Kanadalı doktor ve enternasyonalist.
+pozitif	vikipedi	w0974	[[KISI|Boko Jankovi]], Hellas Verona kulübünde forma giyen Sırp Orta saha oyuncusu.
+pozitif	vikipedi	w0975	[[KISI|Medae]] [[KISI|Delfa]] ilebirlikte döner ve ikizleri olan kendisinin olduğunu assiki olduğu [[KISI|Giasone'ye]] ifşa eder.
+zor_negatif	vikipedi	w0976	Parçalı, renkli, monolitik olmayan rönesans düşüncesi böylece ortaya çıkmıştır.
+pozitif	vikipedi	w0977	[[KISI|Necmettin Erbakan]], [[KISI|Şevket Kazan]], [[KISI|Ahmet Tekdal]], [[KISI|Şevki Yılmaz]], [[KISI|Hasan Hüseyin Ceylan]] ve [[KISI|İbrahim Halil Çelik'e]] 5 yıl süreyle siyaset yasağı getirildi.
+zor_negatif	vikipedi	w0978	Kendi evindeki maçlarını Kent bölgesindeki Northfleet Gravesend'de bulunan Stonebridge Road stadyumunda oynar.
+pozitif	vikipedi	w0979	[[KISI|Clodia]] ile olan evliliği mükemmel değildi ve onu annesine geri gönderdi.
+pozitif	vikipedi	w0980	[[KISI|Steven Yeun Glenn'i]] canlandırmaktadır; eski bir pizza dağıtıcısı ve frubun ayrılmaz üyesi.
+pozitif	vikipedi	w0981	[[KISI|Togo'nun]] oğlu ve torunu da Japon İmparatorluk Donanması görev yaptı.
+zor_negatif	vikipedi	w0982	Konu hakkında kendisiyle yazışmış ve bundan sonra da muhtemelen yazmaya devam edecektir.
+pozitif	vikipedi	w0983	[[KISI|Willis]] kendi karakterini yazımının içine katar ve okurlarına şahsen hitap ederdi.
+zor_negatif	vikipedi	w0984	Umm Qasr Muharebesi, 2003 yılında Irak'ın işgali sırasında 21 25 Mart 2003 tarihleri arasında gerçekleşen ilk büyük muharebedir.
+zor_negatif	vikipedi	w0985	Halifan bahşı, İran'ın Batı Azerbaycan Eyaleti'nde bulunan Mahabad şehristanı'nın 2 bahşından birisidir.
+pozitif	vikipedi	w0986	[[KISI|Bent Fabricius Bjerre]] veya uluslararası müzik piyasasında daha çok bilinen ismi ile [[KISI|Bent Fabric]], Danimarkalı bir piyanist ve bestecidir.
+zor_negatif	vikipedi	w0987	Fakat, birçok baba bu konuda rahat olmadığı ve işin eğitimini almadığı için bir moheli temsilci olarak seçer.
+zor_negatif	vikipedi	w0988	Somali dili, 1972'den beri Latin alfabesini kullanmakta;.
+pozitif	vikipedi	w0989	Ardından [[KISI|Tarık Tarcan]] sunmuştur.
+zor_negatif	vikipedi	w0990	İli Türkçesi, Türk dilinin Çağatay öbeğine benzerlik gösterse de bazı özellikleri ileKıpçak altkatman (dil) izlenimini uyandırır.
+zor_negatif	vikipedi	w0991	Vilamarn, İspanya'nın kuzeybatısında, ülkenin on yedi özerk bölgesinden biri olan Galiçya'nın dört eyaletinden güneydoğu köşesinde bulunan Ourense eyaletine bağlı belediyesi.
+pozitif	vikipedi	w0992	En yakın arkadaşı Teen Wolf dizi setinde tanıştığı [[KISI|Scott]] rolünü oynayan [[KISI|Tyler Posey'dir]].
+zor_negatif	vikipedi	w0993	Yalnız Adam şarkısıyla tanınmıştır.
+pozitif	vikipedi	w0994	[[KISI|Adam Johnson]], Premier League takımlarından Sunderland'de forma giyen İngiliz kanat oyuncusu.
+zor_negatif	vikipedi	w0995	Uçağın üstlenicisi Hongdu Aviation Industry Corporation'dır.
+pozitif	vikipedi	w0996	[[KISI|Royo'nun]] eserleri sadece dergi kapakları değildi.
+zor_negatif	vikipedi	w0997	Kentin sınırları içinde yer alan Gwalior Kalesi tarih boyunca birçok kez el değiştirmiş; 8. yüzyılda Tomaralar, daha sonra ise Mughallar ve Marathaların egemenliği altında kalmıştır.
+zor_negatif	vikipedi	w0998	Zaman zaman meridyen kavramı herhangi bir boylamdan ve kutuplardan geçen " tam " çember anlamında kullanılır.
+pozitif	vikipedi	w0999	12 Aralık 1972'de, kazanın üstünden iki ay geçtikten sonra [[KISI|Parrado]], [[KISI|Canessa]] ve [[KISI|Vizintn]] tırmanmaya başladılar.
+pozitif	vikipedi	w1000	[[KISI|Hurşid Mahmud Kesuri]], Pakistanlı diplomat ve politikacı.

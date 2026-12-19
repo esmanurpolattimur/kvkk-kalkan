@@ -151,6 +151,15 @@ All test sets are open and reproducible under [`bench/`](bench/). "Leak" = a lab
 
 > **These numbers are optimistic.** The sets were written alongside the detector, and errors found by measuring were fixed. On the small name-only set Presidio misses fewer names. Details and how to reproduce: [`bench/KARSILASTIRMA.md`](bench/KARSILASTIRMA.md). An independently labeled set from real text is the most useful contribution you could make.
 
+**External sets** (not written by us, not seen while building the detector, no rules changed after measuring):
+
+| Set | What | Leak | Notes |
+|---|---|---:|---|
+| [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test | Real Wikipedia sentences, 654 person names | 82.0% | Person recall **0.18**, precision 0.66 |
+| [neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) (1000 docs) | Another team's synthetic business documents, 2010 values | 13.8% | All TCKN, IBAN, card, email and phone values found; person recall 0.92 |
+
+The Wikipedia result shows a real weakness: single-word and foreign names are missed. Most neonredact-tr losses come from the set itself: only 11 of its 83 tax numbers pass the checksum (all 11 found), and bare city names are labeled as addresses. Details: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
+
 A typical LLM request (a few KB) is scanned in well under a millisecond; 1 MB of mixed content takes about 0.7 s.
 
 ## Audit log and reports

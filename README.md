@@ -243,6 +243,17 @@ Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dış�
 go run ./cmd/kalkan olc -hatalar 20
 ```
 
+### Dış setler: bizim hazırlamadığımız veriler
+
+İki açık Hugging Face setini aynı biçime çevirip ölçtük. İkisi de detektör yazılırken görülmedi ve sonuçlara bakılarak kural değiştirilmedi.
+
+| Set | Ne | Sızıntı | Öne çıkan |
+|---|---|---:|---|
+| [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test | Gerçek Vikipedi cümleleri, 654 kişi adı | %82,0 | Kişi adı duyarlılığı **0,18**, kesinlik 0,66 |
+| [neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) (1000 belge) | Başka ekibin sentetik iş belgeleri, 2010 değer | %13,8 | TCKN, IBAN, kart, e-posta, telefon **tamamı** bulundu; kişi adı 0,92 |
+
+Vikipedi sonucu gerçek bir zayıflığı gösteriyor: tek kelimelik ve yabancı adlar ("Tonio", "Madeleine", "Eto'o") bulunmuyor. neonredact-tr'deki kayıpların çoğu setin kendisinden: VKN'lerin yalnız 11/83'ü geçerli (11'i de bulundu), tek başına il adları adres sayılmış. Ayrıntı: [`bench/SONUCLAR.md`](bench/SONUCLAR.md), [`bench/README.md`](bench/README.md).
+
 ### Presidio ile karşılaştırma
 
 Aynı setlerde, aynı puanlamayla, Microsoft Presidio'nun Türkçe için açılmış hazır kurulumuna karşı. KVKK Kalkanı sayıları v0.3.0'a aittir: setler o sürüm henüz onları görmeden ölçüldü.
@@ -344,7 +355,8 @@ internal/lisans     Ed25519 imzalı lisans dosyası (Ekip, Kurumsal), çevrimdı
 - [x] Elle yazılmış bağımsız ad seti (TR-NER-Elle v1, küçük)
 - [x] Karma gerçekçi test seti (TR-Gerçekçi v1) ve Presidio karşılaştırması
 - [x] Türkçe prompt injection ölçümü (TR-PI, eğitim/sınama ayrımıyla) ve genişletilmiş enjeksiyon kuralları
-- [ ] Dışarıdan katkıyla, gerçek metinlerden etiketlenmiş test seti
+- [x] Dış kaynaklı iki set: turkish-wikiNER (gerçek metin) ve neonredact-tr
+- [ ] Dışarıdan katkıyla, gerçek iş metinlerinden etiketlenmiş test seti
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
 - [x] Gömülü yerel web paneli: canlı özet, metin deneme, politika, rapor indirme
