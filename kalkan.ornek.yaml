@@ -29,6 +29,14 @@ anthropic_hedef: anthropic
 #                             # özel nitelikli veri içeren istekler buluta gitmez, engellenir.
 yerelde_maskele: false      # yerel modele giden veri de maskelensin mi?
 
+# Modelin araç çağrılarında tokenların gerçek değere çevrileceği araçlar.
+# Varsayılan boş: hiçbir araç gerçek değer almaz (prompt injection ile veri
+# dışarı yollanamasın). URL içindeki tokenlar hiçbir zaman geri çevrilmez.
+# arac_geri_cozme:
+#   izinli:
+#     - eposta_gonder
+#     - mcp__crm__*        # önek eşleşmesi
+
 denetim:
   dosya: kalkan-denetim.jsonl
   anahtar_env: KALKAN_DENETIM_ANAHTARI

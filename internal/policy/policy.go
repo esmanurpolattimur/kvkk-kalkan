@@ -56,7 +56,14 @@ type Policy struct {
 	AnthropicHedef      string `yaml:"anthropic_hedef"`
 	AnthropicYerelHedef string `yaml:"anthropic_yerel_hedef"`
 	YereldeMaskele      bool   `yaml:"yerelde_maskele"`
-	Denetim             struct {
+	// AracGeriCozme: modelin araç çağrılarında tokenların gerçek değere
+	// çevrilmesine izin verilen araçlar. Varsayılan boş: hiçbir araç
+	// gerçek değer almaz, çünkü prompt injection ile yönlendirilen bir
+	// model "[TCKN_1]" yazarak veriyi bir araçla dışarı yollayabilir.
+	AracGeriCozme struct {
+		Izinli []string `yaml:"izinli"`
+	} `yaml:"arac_geri_cozme"`
+	Denetim struct {
 		Dosya      string `yaml:"dosya"`
 		AnahtarEnv string `yaml:"anahtar_env"`
 	} `yaml:"denetim"`
@@ -181,6 +188,25 @@ func (p *Policy) Action(c detect.Category) Action {
 		return Uyar
 	}
 	return Maskele
+}
+
+// ToolMayRestore reports whether a tool call to name may receive real
+// values in place of tokens. Entries match exactly; a trailing "*"
+// matches a prefix ("mcp__crm__*"), and "*" alone allows every tool.
+func (p *Policy) ToolMayRestore(name string) bool {
+	if name == "" {
+		return false
+	}
+	for _, pat := range p.AracGeriCozme.Izinli {
+		if pre, ok := strings.CutSuffix(pat, "*"); ok {
+			if strings.HasPrefix(name, pre) {
+				return true
+			}
+		} else if pat == name {
+			return true
+		}
+	}
+	return false
 }
 
 // OpenAIRoute is used for /v1/chat/completions.

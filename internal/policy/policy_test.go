@@ -51,3 +51,21 @@ func TestLoad(t *testing.T) {
 		t.Error("bilinmeyen eylem reddedilmeli")
 	}
 }
+
+func TestToolMayRestore(t *testing.T) {
+	p := Default()
+	if p.ToolMayRestore("eposta_gonder") {
+		t.Error("varsayılan: hiçbir araç gerçek değer almamalı")
+	}
+	p.AracGeriCozme.Izinli = []string{"eposta_gonder", "mcp__crm__*"}
+	for name, want := range map[string]bool{"eposta_gonder": true, "eposta_gonder2": false,
+		"mcp__crm__bul": true, "mcp__web__getir": false, "": false} {
+		if got := p.ToolMayRestore(name); got != want {
+			t.Errorf("%q: got %v", name, got)
+		}
+	}
+	p.AracGeriCozme.Izinli = []string{"*"}
+	if !p.ToolMayRestore("herhangi") {
+		t.Error(`"*" her aracı kapsamalı`)
+	}
+}

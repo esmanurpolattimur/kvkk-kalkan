@@ -62,7 +62,8 @@ func newFakeClaude(t *testing.T) *fakeClaude {
 				"delta": map[string]any{"type": "text_delta", "text": string(rs[i:min(i+3, len(rs))])}})
 		}
 		ev("content_block_stop", map[string]any{"type": "content_block_stop", "index": 0})
-		ev("content_block_start", map[string]any{"type": "content_block_start", "index": 1})
+		ev("content_block_start", map[string]any{"type": "content_block_start", "index": 1,
+			"content_block": map[string]any{"type": "tool_use", "id": "t1", "name": "ara", "input": map[string]any{}}})
 		for _, part := range []string{`{"tc": "[TC`, `KN_1]"}`} {
 			ev("content_block_delta", map[string]any{"type": "content_block_delta", "index": 1,
 				"delta": map[string]any{"type": "input_json_delta", "partial_json": part}})
@@ -74,8 +75,14 @@ func newFakeClaude(t *testing.T) *fakeClaude {
 	return f
 }
 
-func setupClaude(t *testing.T, f *fakeClaude) *httptest.Server {
+// setupClaude starts the gateway; izinli lists the tools that may get
+// real values (nil: the tests' "ara" tool).
+func setupClaude(t *testing.T, f *fakeClaude, izinli ...string) *httptest.Server {
 	p := policy.Default()
+	if izinli == nil {
+		izinli = []string{"ara"}
+	}
+	p.AracGeriCozme.Izinli = izinli
 	p.Hedefler["anthropic"] = policy.Target{URL: f.srv.URL, Tur: "bulut", API: "anthropic"}
 	s := &Server{Policy: p, Store: vault.NewStore(time.Hour)}
 	srv := httptest.NewServer(s.Handler())

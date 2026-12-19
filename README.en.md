@@ -76,7 +76,7 @@ kalkan baslat
 ANTHROPIC_BASE_URL=http://127.0.0.1:8787 claude
 ```
 
-Every prompt, every file Claude Code reads and every tool result is scanned. The model sees `[KISI_1]`, `[TCKN_1]`; your screen shows the real values. Streaming and tool-call arguments are restored too.
+Every prompt, every file Claude Code reads and every tool result is scanned. The model sees `[KISI_1]`, `[TCKN_1]`; your screen shows the real values. Streaming answers are restored too; tool-call arguments only for tools listed under `arac_geri_cozme.izinli` in the policy.
 
 ### Wrapping MCP servers
 
@@ -88,7 +88,7 @@ Every prompt, every file Claude Code reads and every tool result is scanned. The
 }
 ```
 
-Tool results are masked before the model sees them. When the model calls a tool with a token (`send_email(to="[KISI_1]")`), the tool receives the real value: the agent can do its job without ever learning who the customer is. Tool results with secrets are blocked, and hidden instructions in documents or web pages (**indirect prompt injection**) are flagged.
+Tool results are masked before the model sees them. When the model calls a tool with a token (`send_email(to="[KISI_1]")`), the tool receives the real value if the policy allows that tool (`arac_geri_cozme.izinli`; none by default). Tokens inside URLs are never restored, and only tokens issued for the current request are, so a prompt injection cannot exfiltrate data through a tool or a link. Tool results with secrets are blocked, and hidden instructions in documents or web pages (**indirect prompt injection**) are flagged.
 
 ### Check a text from the command line
 

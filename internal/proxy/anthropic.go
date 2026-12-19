@@ -127,7 +127,7 @@ func (s *Server) messages(w http.ResponseWriter, r *http.Request) {
 	}
 	defer resp.Body.Close()
 	if strings.HasPrefix(resp.Header.Get("Content-Type"), "text/event-stream") {
-		s.relayAnthropicStream(w, resp, p.vault)
+		s.relayAnthropicStream(w, resp, p.scope)
 		return
 	}
 	data, _ := io.ReadAll(resp.Body)
@@ -138,16 +138,40 @@ func (s *Server) messages(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if content, ok := m["content"].([]any); ok {
-		var refs []textRef
-		blockRefs(content, &refs)
-		for _, ref := range refs {
-			ref.set(p.vault.Unmask(ref.val))
-		}
+		s.unmaskAnthropic(content, p.scope)
 	}
 	out, _ := encode(m)
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(resp.StatusCode)
 	w.Write(out)
+}
+
+// unmaskAnthropic restores tokens in an answer's content blocks. Text is
+// always restored; a tool_use input only when the policy allows that tool.
+func (s *Server) unmaskAnthropic(content []any, v *vault.Scope) {
+	for _, b := range content {
+		bm, ok := b.(map[string]any)
+		if !ok {
+			continue
+		}
+		var refs []textRef
+		if bm["type"] == "tool_use" {
+			name, _ := bm["name"].(string)
+			stringRefs(bm["input"], &refs)
+			var all strings.Builder
+			for _, r := range refs {
+				all.WriteString(r.val)
+			}
+			if !s.toolRestore(name, all.String()) {
+				continue
+			}
+		} else {
+			blockRefs([]any{bm}, &refs)
+		}
+		for _, ref := range refs {
+			ref.set(v.Unmask(ref.val))
+		}
+	}
 }
 
 // countTokens masks exactly like messages, so the count matches what the
@@ -170,16 +194,17 @@ func (s *Server) countTokens(w http.ResponseWriter, r *http.Request) {
 // relayAnthropicStream rewrites text_delta and input_json_delta events.
 // Before each content_block_stop it emits whatever a split token held
 // back, so no character is lost.
-func (s *Server) relayAnthropicStream(w http.ResponseWriter, resp *http.Response, v *vault.Vault) {
+func (s *Server) relayAnthropicStream(w http.ResponseWriter, resp *http.Response, v *vault.Scope) {
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-cache")
 	w.WriteHeader(http.StatusOK)
 	flusher, _ := w.(http.Flusher)
 	type block struct {
-		u     *vault.StreamUnmasker
-		delta string // text_delta | input_json_delta
+		u     *vault.StreamUnmasker // nil: argümanlar olduğu gibi iletilir
+		delta string                // text_delta | input_json_delta
 	}
 	blocks := map[string]*block{}
+	toolNames := map[string]string{} // içerik bloğu dizini -> araç adı
 
 	writeEvent := func(name string, payload any) {
 		b, _ := encode(payload)
@@ -187,7 +212,7 @@ func (s *Server) relayAnthropicStream(w http.ResponseWriter, resp *http.Response
 	}
 	flushBlock := func(idx json.Number) {
 		bl := blocks[idx.String()]
-		if bl == nil {
+		if bl == nil || bl.u == nil {
 			return
 		}
 		if rest := bl.u.Flush(); rest != "" {
@@ -227,21 +252,33 @@ func (s *Server) relayAnthropicStream(w http.ResponseWriter, resp *http.Response
 			if key == "" {
 				break
 			}
+			t, _ := d[key].(string)
 			bl := blocks[idx.String()]
 			if bl == nil {
 				bl = &block{delta: typ, u: v.NewStream()}
 				if typ == "input_json_delta" {
-					bl.u = v.NewJSONStream()
+					bl.u = nil
+					if s.toolRestore(toolNames[idx.String()], t) {
+						bl.u = v.NewJSONStream()
+					}
 				}
 				blocks[idx.String()] = bl
 			}
-			t, _ := d[key].(string)
+			if bl.u == nil {
+				break
+			}
 			d[key] = bl.u.Push(t)
 			if d[key] == "" {
 				return // whole chunk held back; nothing to send yet
 			}
 			writeEvent(name, m)
 			return
+		case "content_block_start":
+			if cb, _ := m["content_block"].(map[string]any); cb != nil {
+				if name, ok := cb["name"].(string); ok {
+					toolNames[idx.String()] = name
+				}
+			}
 		case "content_block_stop":
 			flushBlock(idx)
 		}

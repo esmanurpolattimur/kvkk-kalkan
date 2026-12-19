@@ -133,6 +133,15 @@ func (w *Wrapper) fromClient(line []byte) []byte {
 		return line
 	}
 	params, _ := m["params"].(map[string]any)
+	// Tokenlar yalnız politikada izin verilen araçlarda gerçek değere
+	// çevrilir; aksi halde araç tokenı olduğu gibi alır.
+	name, _ := params["name"].(string)
+	if !w.Policy.ToolMayRestore(name) {
+		if vault.HasToken(string(line)) {
+			w.Log.Warn("MCP araç argümanındaki tokenlar geri çözülmedi (arac_geri_cozme.izinli listesinde değil)", "yontem", msg.Method, "ad", name)
+		}
+		return line
+	}
 	changed := false
 	walkStrings(params["arguments"], func(s string) string {
 		u := w.Vault.Unmask(s)

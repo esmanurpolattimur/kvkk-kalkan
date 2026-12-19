@@ -7,6 +7,7 @@ import (
 	"bufio"
 	"bytes"
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"io"
@@ -143,7 +144,7 @@ func toolArgs(m map[string]any) []textRef {
 type prepared struct {
 	id     string
 	body   map[string]any
-	vault  *vault.Vault
+	scope  *vault.Scope
 	dec    policy.Decision
 	masked int
 }
@@ -186,9 +187,9 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(ma
 		return nil, false
 	}
 
-	p.vault = s.Store.Get(sid)
+	p.scope = s.Store.Get(sessionKey(sid, r)).NewScope()
 	for i, ref := range refs {
-		if out, n := p.vault.Mask(ref.val, per[i], p.dec.ShouldMask); n > 0 {
+		if out, n := p.scope.Mask(ref.val, per[i], p.dec.ShouldMask); n > 0 {
 			ref.set(out)
 			p.masked += n
 		}
@@ -205,6 +206,22 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(ma
 		p.body["model"] = p.dec.Target.Model
 	}
 	return p, true
+}
+
+// sessionKey binds a client-chosen session id to the credentials that
+// came with the request, so two clients with different API keys never
+// share a vault even if they send the same id. An empty id stays empty:
+// the request gets a fresh vault of its own.
+func sessionKey(sid string, r *http.Request) string {
+	if sid == "" {
+		return ""
+	}
+	cred := r.Header.Get("Authorization") + "\x00" + r.Header.Get("X-Api-Key")
+	if cred == "\x00" {
+		return sid
+	}
+	sum := sha256.Sum256([]byte(cred))
+	return sid + "|" + hex.EncodeToString(sum[:8])
 }
 
 // forward sends the prepared body to path on the decided target. It
@@ -249,10 +266,10 @@ func (s *Server) chat(w http.ResponseWriter, r *http.Request) {
 	}
 	defer resp.Body.Close()
 	if strings.HasPrefix(resp.Header.Get("Content-Type"), "text/event-stream") {
-		s.relayStream(w, resp, p.vault)
+		s.relayStream(w, resp, p.scope)
 		return
 	}
-	s.relayJSON(w, resp, p.vault)
+	s.relayJSON(w, resp, p.scope)
 }
 
 func (s *Server) record(id, session string, d policy.Decision, fs []detect.Finding, action string) {
@@ -272,7 +289,19 @@ func (s *Server) record(id, session string, d policy.Decision, fs []detect.Findi
 	}
 }
 
-func (s *Server) relayJSON(w http.ResponseWriter, resp *http.Response, v *vault.Vault) {
+// toolRestore reports whether the arguments of a tool call to name may
+// carry real values, and logs a refusal when they held tokens.
+func (s *Server) toolRestore(name, args string) bool {
+	if s.pol().ToolMayRestore(name) {
+		return true
+	}
+	if vault.HasToken(args) {
+		s.Log.Warn("araç argümanındaki tokenlar geri çözülmedi (arac_geri_cozme.izinli listesinde değil)", "arac", name)
+	}
+	return false
+}
+
+func (s *Server) relayJSON(w http.ResponseWriter, resp *http.Response, v *vault.Scope) {
 	data, _ := io.ReadAll(resp.Body)
 	m, err := decode(data)
 	if err != nil {
@@ -290,8 +319,14 @@ func (s *Server) relayJSON(w http.ResponseWriter, resp *http.Response, v *vault.
 		if t, ok := msg["content"].(string); ok {
 			msg["content"] = v.Unmask(t)
 		}
-		for _, ref := range toolArgs(msg) {
-			ref.set(v.Unmask(ref.val))
+		tcs, _ := msg["tool_calls"].([]any)
+		for _, tc := range tcs {
+			tm, _ := tc.(map[string]any)
+			fn, _ := tm["function"].(map[string]any)
+			name, _ := fn["name"].(string)
+			if a, ok := fn["arguments"].(string); ok && s.toolRestore(name, a) {
+				fn["arguments"] = v.UnmaskJSON(a)
+			}
 		}
 	}
 	out, _ := encode(m)
@@ -300,7 +335,7 @@ func (s *Server) relayJSON(w http.ResponseWriter, resp *http.Response, v *vault.
 	w.Write(out)
 }
 
-func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vault.Vault) {
+func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vault.Scope) {
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-cache")
 	w.WriteHeader(http.StatusOK)
@@ -312,12 +347,19 @@ func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vaul
 		}
 		return streams[idx]
 	}
-	tools := map[string]*vault.StreamUnmasker{}
-	getTool := func(key string) *vault.StreamUnmasker {
-		if tools[key] == nil {
-			tools[key] = v.NewJSONStream()
+	// Her araç çağrısı için karar, adının göründüğü ilk parçada verilir:
+	// izinli değilse argümanlar olduğu gibi (tokenlı) iletilir.
+	tools := map[string]*toolStream{}
+	getTool := func(key, name, args string) *toolStream {
+		t := tools[key]
+		if t == nil {
+			t = &toolStream{}
+			if s.toolRestore(name, args) {
+				t.u = v.NewJSONStream()
+			}
+			tools[key] = t
 		}
-		return tools[key]
+		return t
 	}
 	br := bufio.NewReader(resp.Body)
 	for {
@@ -336,7 +378,7 @@ func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vaul
 						}
 					}
 					io.WriteString(w, line)
-				} else if out, ok := rewriteChunk(payload, get, getTool); ok {
+				} else if out, ok := rewriteChunk(payload, get, getTool, tools); ok {
 					io.WriteString(w, "data: "+out+"\n")
 				} else {
 					io.WriteString(w, line)
@@ -354,7 +396,26 @@ func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vaul
 	}
 }
 
-func rewriteChunk(payload string, get, getTool func(string) *vault.StreamUnmasker) (string, bool) {
+// toolStream is one streamed tool call; u is nil when its arguments must
+// not be unmasked.
+type toolStream struct{ u *vault.StreamUnmasker }
+
+func (t *toolStream) push(a string) string {
+	if t.u == nil {
+		return a
+	}
+	return t.u.Push(a)
+}
+
+func (t *toolStream) flush() string {
+	if t.u == nil {
+		return ""
+	}
+	return t.u.Flush()
+}
+
+func rewriteChunk(payload string, get func(string) *vault.StreamUnmasker,
+	getTool func(key, name, args string) *toolStream, tools map[string]*toolStream) (string, bool) {
 	m, err := decode([]byte(payload))
 	if err != nil {
 		return "", false
@@ -392,10 +453,13 @@ func rewriteChunk(payload string, get, getTool func(string) *vault.StreamUnmaske
 				ti, _ := tm["index"].(json.Number)
 				key := idx + "/" + ti.String()
 				seen[key] = true
-				if a, ok := fn["arguments"].(string); ok {
-					a = getTool(key).Push(a)
+				name, _ := fn["name"].(string)
+				a, ok := fn["arguments"].(string)
+				ts := getTool(key, name, a)
+				if ok {
+					a = ts.push(a)
 					if finished {
-						a += getTool(key).Flush()
+						a += ts.flush()
 					}
 					fn["arguments"] = a
 				}
@@ -403,12 +467,12 @@ func rewriteChunk(payload string, get, getTool func(string) *vault.StreamUnmaske
 		}
 		if finished {
 			var extra []any
-			for _, n := range []string{"0", "1", "2", "3", "4", "5", "6", "7"} {
-				key := idx + "/" + n
-				if seen[key] {
+			for key, ts := range tools {
+				n, ok := strings.CutPrefix(key, idx+"/")
+				if !ok || seen[key] {
 					continue
 				}
-				if rest := getTool(key).Flush(); rest != "" {
+				if rest := ts.flush(); rest != "" {
 					ti, _ := strconv.Atoi(n)
 					extra = append(extra, map[string]any{"index": ti, "function": map[string]any{"arguments": rest}})
 				}
