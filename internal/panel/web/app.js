@@ -78,6 +78,20 @@ function lisansYazi(l) {
   return " · " + l.ad + (l.yakinda ? " · " + l.kalan_gun + " gün kaldı" : "");
 }
 
+// Kullanıcı girişi açıksa (Ekip) kim olduğun sürüm yazısının yanında görünür.
+let ben = null;
+async function benYukle() {
+  try {
+    ben = await api("ben");
+  } catch (e) {
+    ben = null;
+  }
+}
+function benYazi() {
+  if (!ben || !ben.kullanicilar) return "";
+  return " · " + ben.ad + " (" + (ben.rol === "yonetici" ? "yönetici" : "izleyici") + ")";
+}
+
 function durum(ok, surum) {
   const d = $("durum");
   d.classList.toggle("ok", ok);
@@ -175,7 +189,8 @@ async function genelYukle() {
     return;
   }
   sonOzet = o;
-  durum(true, (o.surum || "") + lisansYazi(o.lisans));
+  if (ben === null) await benYukle();
+  durum(true, (o.surum || "") + lisansYazi(o.lisans) + benYazi());
   for (const b of document.querySelectorAll("[data-aralik]")) b.setAttribute("aria-pressed", String(b.dataset.aralik === aralik));
   $("g-eyebrow").textContent = ARALIK[aralik][1];
   kurulumCiz();
@@ -460,7 +475,9 @@ function politikaCiz() {
   const edit = politika.duzenlenebilir;
   $("p-aciklama").textContent = edit
     ? `Değişiklikler kaydedildiği anda yürürlüğe girer, ${politika.dosya || "yapılandırma"} dosyasına yazılır ve denetim kaydına işlenir.`
-    : "Bu modda politika yalnız görüntülenir.";
+    : ben && ben.kullanicilar && ben.rol !== "yonetici"
+      ? "İzleyici rolündesiniz: politikayı görebilir, değiştiremezsiniz. Değişiklik için yönetici rolünde bir kullanıcıyla girin."
+      : "Bu modda politika yalnız görüntülenir.";
   $("p-hazir-kutu").hidden = !edit;
   $("p-yerelde").disabled = !edit;
   $("p-yerelde").checked = taslak.yerelde_maskele;

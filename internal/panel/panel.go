@@ -6,6 +6,7 @@
 package panel
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
@@ -27,6 +28,7 @@ import (
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/kullanici"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
@@ -57,6 +59,36 @@ type Server struct {
 	AllowPlainHTTP bool
 	// License is the Ekip/Kurumsal license; nil means Topluluk.
 	License *lisans.Lisans
+	// Users is the panel's users file (Ekip). It takes effect only with a
+	// license that includes lisans.Kullanicilar and once it holds at least
+	// one user; then every client, this computer included, signs in with
+	// a user name and password, and only yonetici may change the policy.
+	Users *kullanici.Depo
+}
+
+type ctxKey struct{}
+
+// oturum is who is using the panel. Without users it is "yerel" with full
+// rights, as before.
+type oturum struct {
+	Ad  string
+	Rol kullanici.Rol
+}
+
+func kim(r *http.Request) oturum {
+	if o, ok := r.Context().Value(ctxKey{}).(oturum); ok {
+		return o
+	}
+	return oturum{Ad: "yerel", Rol: kullanici.Yonetici}
+}
+
+// usersOn reports whether user sign-in applies, and why it does not when a
+// users file exists but the license does not cover it.
+func (s *Server) usersOn() (bool, error) {
+	if s.Users == nil || !s.License.Var(lisans.Kullanicilar, s.Now()) {
+		return false, nil
+	}
+	return s.Users.Etkin()
 }
 
 func (s *Server) auditKey() []byte {
@@ -79,6 +111,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("PUT /panel/api/politika", s.updatePolicy)
 	mux.HandleFunc("POST /panel/api/dene", s.try)
 	mux.HandleFunc("GET /panel/api/rapor", s.report)
+	mux.HandleFunc("GET /panel/api/ben", s.me)
 	return s.guard(mux)
 }
 
@@ -87,7 +120,30 @@ func (s *Server) Handler() http.Handler {
 // rejects cross-site writes (CSRF).
 func (s *Server) guard(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !loopbackAddr(r.RemoteAddr) || !loopbackHost(r.Host) {
+		users, usersErr := s.usersOn()
+		local := loopbackAddr(r.RemoteAddr) && loopbackHost(r.Host)
+		if users {
+			if usersErr != nil {
+				http.Error(w, "kullanıcı dosyası okunamadı: "+usersErr.Error(), http.StatusInternalServerError)
+				return
+			}
+			if !local && r.TLS == nil && r.Header.Get("X-Forwarded-Proto") != "https" && !s.AllowPlainHTTP {
+				http.Error(w, "panele uzaktan yalnız HTTPS ile girilir (kalkan baslat -tls-sertifika/-tls-anahtar ya da önünde HTTPS sunan bir vekil); port yalnız 127.0.0.1'e yayınlanıyorsa KALKAN_PANEL_TLSSIZ=1", http.StatusForbidden)
+				return
+			}
+			if wait := fails.blocked(clientIP(r.RemoteAddr), time.Now()); wait > 0 {
+				w.Header().Set("Retry-After", strconv.Itoa(int(wait.Seconds())+1))
+				http.Error(w, "çok fazla hatalı deneme; biraz sonra tekrar deneyin", http.StatusTooManyRequests)
+				return
+			}
+			u, ok := s.checkUser(r)
+			if !ok {
+				w.Header().Set("WWW-Authenticate", `Basic realm="KVKK Kalkani", charset="UTF-8"`)
+				http.Error(w, "kullanıcı adı ve parola gerekli", http.StatusUnauthorized)
+				return
+			}
+			r = r.WithContext(context.WithValue(r.Context(), ctxKey{}, oturum{Ad: u.Ad, Rol: u.Rol}))
+		} else if !local {
 			if s.Password == "" {
 				http.Error(w, "panel yalnız bu bilgisayardan açılabilir; uzaktan erişim için KALKAN_PANEL_PAROLA tanımlayın", http.StatusForbidden)
 				return
@@ -203,6 +259,21 @@ func (s *Server) checkPassword(r *http.Request) bool {
 		time.Sleep(failDelay) // yalnız bu isteği yavaşlatır, başkalarını değil
 	}
 	return false
+}
+
+func (s *Server) checkUser(r *http.Request) (kullanici.Kullanici, bool) {
+	ad, pw, ok := r.BasicAuth()
+	ip := clientIP(r.RemoteAddr)
+	if !ok {
+		return kullanici.Kullanici{}, false // tarayıcının ilk (parolasız) isteği sayılmaz
+	}
+	if u, ok := s.Users.Dogrula(ad, pw); ok {
+		fails.reset(ip)
+		return u, true
+	}
+	fails.fail(ip, time.Now())
+	time.Sleep(failDelay)
+	return kullanici.Kullanici{}, false
 }
 
 func loopbackAddr(addr string) bool {
@@ -461,8 +532,15 @@ func (s *Server) pol() *policy.Policy {
 	return s.Policy
 }
 
-func (s *Server) policy(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, s.policyView(s.pol()))
+func (s *Server) policy(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, s.policyView(s.pol(), kim(r)))
+}
+
+// me tells the panel who is signed in.
+func (s *Server) me(w http.ResponseWriter, r *http.Request) {
+	o := kim(r)
+	on, _ := s.usersOn()
+	writeJSON(w, map[string]any{"ad": o.Ad, "rol": o.Rol, "kullanicilar": on})
 }
 
 // allowed lists the actions the panel offers for each category.
@@ -475,7 +553,7 @@ var allowed = map[detect.Category][]policy.Action{
 	detect.Enjeksiyon:    {policy.Uyar, policy.Engelle, policy.Yerel, policy.Izin},
 }
 
-func (s *Server) policyView(p *policy.Policy) map[string]any {
+func (s *Server) policyView(p *policy.Policy, o oturum) map[string]any {
 	type target struct {
 		Ad, URL, Tur, API, Model string
 	}
@@ -491,7 +569,7 @@ func (s *Server) policyView(p *policy.Policy) map[string]any {
 		izinli[string(c)] = allowed[c]
 	}
 	return map[string]any{
-		"duzenlenebilir": s.Live != nil, "dosya": s.ConfigPath, "izinli": izinli,
+		"duzenlenebilir": s.Live != nil && o.Rol == kullanici.Yonetici, "dosya": s.ConfigPath, "izinli": izinli,
 		"surum": s.Version, "kategoriler": cats, "hedefler": ts,
 		"openai":          map[string]string{"varsayilan": p.VarsayilanHedef, "yerel": p.YerelHedef},
 		"anthropic":       map[string]string{"varsayilan": p.AnthropicHedef, "yerel": p.AnthropicYerelHedef},
@@ -507,6 +585,11 @@ func (s *Server) updatePolicy(w http.ResponseWriter, r *http.Request) {
 	}
 	if s.Live == nil {
 		http.Error(w, "bu modda politika panelden değiştirilemez", http.StatusConflict)
+		return
+	}
+	who := kim(r)
+	if who.Rol != kullanici.Yonetici {
+		http.Error(w, "politikayı yalnız yonetici rolündeki kullanıcılar değiştirebilir", http.StatusForbidden)
 		return
 	}
 	var in struct {
@@ -549,12 +632,12 @@ func (s *Server) updatePolicy(w http.ResponseWriter, r *http.Request) {
 	change := Describe(old, updated)
 	if change != "" && s.Audit != nil {
 		if err := s.Audit.Append(audit.Record{IstekID: "panel-" + randomID(), Hedef: "panel",
-			Eylem: audit.PolicyChange, Gerekce: change}); err != nil {
+			Eylem: audit.PolicyChange, Gerekce: change + " (değiştiren: " + who.Ad + ")"}); err != nil {
 			http.Error(w, "politika değişti ama denetim kaydına yazılamadı: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 	}
-	out := s.policyView(updated)
+	out := s.policyView(updated, who)
 	out["degisiklik"] = change
 	writeJSON(w, out)
 }

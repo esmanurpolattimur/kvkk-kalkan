@@ -25,6 +25,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/bench"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/kullanici"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/mcpwrap"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/panel"
@@ -49,6 +50,7 @@ Kullanım:
   kalkan olc     [-hatalar 20] [-bolum egitim|sinama|hepsi] bench/veri/tr-prompt-injection-v0.1.jsonl
   kalkan lisans [-dosya kalkan.lisans]
   kalkan saglik  [-adres 127.0.0.1:8787] [-https]
+  kalkan kullanici ekle <ad> [-rol yonetici|izleyici] | sil <ad> | liste   (Ekip)
   kalkan surum
 
 Politika dosyası: -yapilandirma verilmezse çalışma klasöründeki, yoksa programın
@@ -59,6 +61,9 @@ Ortam değişkenleri:
                        diske anahtar dosyası yazılmaz (en az 12 karakter)
   KALKAN_PANEL_PAROLA  panele bu bilgisayar dışından (Docker, sunucu) parolayla
                        girilmesine izin verir (en az 12 karakter)
+  KALKAN_KULLANICILAR  panel kullanıcı dosyası (Ekip); verilmezse politika
+                       dosyasının yanındaki kalkan-kullanicilar.json
+  KALKAN_YENI_PAROLA   "kullanici ekle" için parola (verilmezse sorulur)
   KALKAN_LISANS        Ekip/Kurumsal lisans dosyası; verilmezse çalışma
                        klasöründe, politika dosyasının ve programın yanında
                        kalkan.lisans aranır. Lisanssız: ücretsiz Topluluk sürümü
@@ -87,6 +92,8 @@ func main() {
 		err = runLicense(os.Args[2:])
 	case "saglik":
 		err = runHealth(os.Args[2:])
+	case "kullanici":
+		err = runUsers(os.Args[2:])
 	case "surum", "version", "-v", "--version":
 		fmt.Println("kalkan", version)
 	case "-h", "--help", "yardim":
@@ -233,7 +240,8 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
-	fmt.Println("Not:       Ekip ve Kurumsal özellikleri (kullanıcılar, çoklu ağ geçidi, rapor e-postası, uyarılar, arşiv, SSO, VERBİS) yakında; bu sürümde henüz yok.")
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici)")
+	fmt.Println("Yakında:   çoklu ağ geçidi, rapor e-postası, uyarılar, arşiv, SSO, VERBİS")
 	return nil
 }
 
@@ -357,12 +365,20 @@ func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
 		logger.Warn("ağ geçidi ağa açık dinliyor ve erişim anahtarı yok; ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
 			"Docker'da portu yalnız 127.0.0.1'e yayınlayın (-p 127.0.0.1:8787:8787) ya da önüne erişim denetimi koyun", "adres", *addr)
 	}
+	users := &kullanici.Depo{Yol: usersPath(configPath)}
+	if on, err := users.Etkin(); err != nil {
+		logger.Error("kullanıcı dosyası okunamadı; lisans kapsıyorsa panel kimseyi içeri almaz", "dosya", users.Yol, "hata", err)
+	} else if on && !lic.Var(lisans.Kullanicilar, time.Now()) {
+		logger.Warn("panel kullanıcıları Ekip/Kurumsal lisans gerektirir; yok sayılıyor", "dosya", users.Yol)
+	} else if on {
+		logger.Info("panelde kullanıcı girişi açık", "dosya", users.Yol)
+	}
 	handler := srv.Handler()
 	if *withPanel {
 		mux := http.NewServeMux()
 		mux.Handle("/panel/", (&panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
 			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic,
-			AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1"}).Handler())
+			AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1", Users: users}).Handler())
 		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("/", handler)

@@ -30,8 +30,8 @@ const (
 	Kurumsal Paket = "kurumsal"
 )
 
-// Ozellik is a paid feature that a license may unlock. None of them is
-// built yet: the site and README list them as "yakında" (coming soon).
+// Ozellik is a paid feature that a license may unlock. Kullanicilar is
+// built (internal/kullanici); the rest are listed as "yakında".
 type Ozellik string
 
 const (
@@ -259,4 +259,14 @@ func (l *Lisans) Ozetle(now time.Time) Ozet {
 	o.Doldu = !l.Gecerli(now)
 	o.Yakinda = !o.Doldu && o.KalanGun <= UyariGun
 	return o
+}
+
+// YalnizTest returns a license with the given content without a signature.
+// It is for other packages' tests: a running program only ever gets a
+// license from Load or Parse, which check the signature.
+func YalnizTest(b Bilgi) (*Lisans, error) {
+	if b.Surum == 0 {
+		b.Surum = 1
+	}
+	return check(b)
 }

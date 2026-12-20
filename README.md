@@ -387,9 +387,27 @@ kalkan lisans
 - Dosyada şirket adı, paket, ağ geçidi sayısı ve bitiş tarihi yazar. Tek harfi değişen dosya reddedilir.
 - Süre dolarsa ya da dosya bozuksa ücretli özellikler kapanır, **koruma (tespit, maskeleme, denetim) hiç durmaz**. Bitişe 30 gün kala program ve panel uyarır.
 
-> **Yakında:** Ekip ve Kurumsal özellikleri henüz geliştiriliyor; bu sürümde **hiçbiri yok**. Lisans dosyası şimdilik yalnız doğrulanır ve panelde gösterilir.
+### Panel kullanıcıları ve roller (Ekip)
+
+Lisans Ekip ya da Kurumsal ise panele kişi kişi kullanıcı adı ve parolayla girilir. Kullanıcı varken bu bilgisayardan açılan panel de giriş ister.
+
+```bash
+KALKAN_YENI_PAROLA='en az 12 karakter' kalkan kullanici ekle ayse -rol yonetici
+kalkan kullanici ekle mehmet            # parolayı sorar; varsayılan rol izleyici
+kalkan kullanici liste
+kalkan kullanici sil mehmet
+```
+
+- **yonetici** politikayı değiştirebilir; **izleyici** özeti, raporları ve "dene" kutusunu kullanır, politikayı yalnız görür.
+- Kullanıcılar politika dosyasının yanındaki `kalkan-kullanicilar.json` dosyasında (`KALKAN_KULLANICILAR` ile başka yer) tutulur. Parolalar yalnız PBKDF2-SHA256 özetiyle saklanır. Dosya değişince panel yeniden başlatmadan okur.
+- Panelden yapılan politika değişikliği denetim kaydına değiştirenin adıyla yazılır.
+- Uzaktan giriş yalnız HTTPS ile kabul edilir; aynı adresten 5 yanlış denemeden sonra bekletme başlar.
+- Docker'da: `docker compose exec -e KALKAN_YENI_PAROLA=... kalkan /kalkan kullanici ekle ayse -rol yonetici`.
+- Lisans süresi dolarsa kullanıcı dosyası yok sayılır ve panel Topluluk kurallarına döner (yalnız bu bilgisayardan ya da `KALKAN_PANEL_PAROLA` ile).
+
+> **Yakında:** Diğer Ekip ve Kurumsal özellikleri henüz geliştiriliyor.
 >
-> - **Ekip:** panelde kullanıcı girişi ve roller, birden çok ağ geçidi tek panel, zamanlanmış rapor e-postası, sızıntı uyarıları (e-posta, Slack, Teams), rapor arşivi.
+> - **Ekip:** birden çok ağ geçidi tek panel, zamanlanmış rapor e-postası, sızıntı uyarıları (e-posta, Slack, Teams), rapor arşivi.
 > - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi, kuruma özel kurallar ve sözlükler.
 >
 > Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.

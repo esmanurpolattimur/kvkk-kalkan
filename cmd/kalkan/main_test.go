@@ -29,7 +29,8 @@ func testEnv(t *testing.T) string {
 	dir := t.TempDir()
 	t.Chdir(dir)
 	for _, k := range []string{"KALKAN_PAROLA", "KALKAN_PANEL_PAROLA", "KALKAN_ERISIM_ANAHTARI",
-		"KALKAN_DENETIM_ANAHTARI", "KALKAN_KASA_ANAHTARI", "KALKAN_LISANS", "KALKAN_PANEL_TLSSIZ"} {
+		"KALKAN_DENETIM_ANAHTARI", "KALKAN_KASA_ANAHTARI", "KALKAN_LISANS", "KALKAN_PANEL_TLSSIZ",
+		"KALKAN_KULLANICILAR", "KALKAN_YENI_PAROLA"} {
 		t.Setenv(k, "")
 	}
 	return dir
@@ -559,5 +560,65 @@ func TestHelpers(t *testing.T) {
 	parseInterleaved(fs, []string{"sil", "oturum-1", "-yapilandirma", "k.yaml"})
 	if *cfg != "k.yaml" || fs.NArg() != 2 || fs.Arg(1) != "oturum-1" {
 		t.Fatalf("parseInterleaved: %q %v", *cfg, fs.Args())
+	}
+}
+
+func TestUsersCommand(t *testing.T) {
+	dir := testEnv(t)
+	t.Setenv("KALKAN_KULLANICILAR", "")
+	t.Setenv("KALKAN_YENI_PAROLA", "")
+	path := filepath.Join(dir, "kalkan-kullanicilar.json")
+
+	out, err := capture(t, func() error { return runUsers([]string{"liste"}) })
+	if err != nil || !strings.Contains(out, "Kullanıcı yok") {
+		t.Fatalf("boş liste: %q %v", out, err)
+	}
+	// İlk kullanıcı yönetici olmalı.
+	t.Setenv("KALKAN_YENI_PAROLA", "yonetici-parola-1")
+	if err := runUsers([]string{"ekle", "mehmet"}); err == nil {
+		t.Fatal("yöneticisiz liste kabul edildi")
+	}
+	if _, err := os.Stat(path); err == nil {
+		t.Fatal("reddedilen ekleme dosya yazdı")
+	}
+	if out, err := capture(t, func() error { return runUsers([]string{"ekle", "ayse", "-rol", "yonetici"}) }); err != nil || !strings.Contains(out, "eklendi") {
+		t.Fatalf("ekle: %q %v", out, err)
+	}
+	// Parola stdin'den de okunur.
+	t.Setenv("KALKAN_YENI_PAROLA", "")
+	stdin = strings.NewReader("izleyici-parola-1\r\n")
+	t.Cleanup(func() { stdin = os.Stdin })
+	if _, err := capture(t, func() error { return runUsers([]string{"ekle", "mehmet"}) }); err != nil {
+		t.Fatalf("stdin parolası: %v", err)
+	}
+	out, _ = capture(t, func() error { return runUsers([]string{"liste"}) })
+	if !strings.Contains(out, "ayse") || !strings.Contains(out, "mehmet") || !strings.Contains(out, "izleyici") {
+		t.Fatalf("liste: %s", out)
+	}
+	raw, _ := os.ReadFile(path)
+	if strings.Contains(string(raw), "parola-1") {
+		t.Fatal("parola dosyada açık")
+	}
+	if err := runUsers([]string{"sil", "ayse"}); err == nil {
+		t.Fatal("son yönetici silindi")
+	}
+	if _, err := capture(t, func() error { return runUsers([]string{"sil", "mehmet"}) }); err != nil {
+		t.Fatal(err)
+	}
+	if err := runUsers([]string{"sil", "olmayan"}); err == nil {
+		t.Fatal("olmayan kullanıcı silindi")
+	}
+	t.Setenv("KALKAN_YENI_PAROLA", "kisa")
+	if err := runUsers([]string{"ekle", "ali", "-rol", "yonetici"}); err == nil {
+		t.Fatal("kısa parola kabul edildi")
+	}
+	for _, args := range [][]string{nil, {"ekle"}, {"sil"}, {"bilinmeyen"}} {
+		if err := runUsers(args); err == nil {
+			t.Errorf("%v kabul edildi", args)
+		}
+	}
+	t.Setenv("KALKAN_KULLANICILAR", "/baska/yer.json")
+	if got := usersPath("kalkan.yaml"); got != "/baska/yer.json" {
+		t.Errorf("KALKAN_KULLANICILAR: %q", got)
 	}
 }
