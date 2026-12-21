@@ -33,8 +33,8 @@ const (
 // Ozellik is a paid feature that a license may unlock. Kullanicilar
 // (internal/kullanici), RaporEposta and Arsiv (internal/zamanli),
 // UyariKanallari (internal/uyari) and CokluGecit (panel/gecitler.go) are
-// built, and of Kurumsal OzelKurallar (detect/ozel.go); SSO and Verbis
-// are "yakında".
+// built, and of Kurumsal OzelKurallar (detect/ozel.go) and Verbis
+// (internal/verbis); SSO is "yakında".
 type Ozellik string
 
 const (

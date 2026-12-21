@@ -479,9 +479,30 @@ ozel_kurallar:
 - Özel bulgu yerleşik bir bulguyla çakışırsa uzun olan kazanır; eşitse yerleşik olan. Gevşek bir desen bir TCKN'yi başka türe çeviremez.
 - Panelin **Politika** sayfasında kuralların adı ve kategorisi görünür; desen ve sözlük içeriği gösterilmez.
 
+### VERBİS dışa aktarım paketi (Kurumsal)
+
+Ağ geçidinin gördüğü ve yaptığı işlemleri VERBİS kaydının bölümlerine göre düzenler:
+
+```bash
+kalkan denetim verbis -bas 2026-01-01 -son 2026-12-31 -cikti kalkan-verbis.zip
+```
+
+Panelde **Denetim raporu** sayfasındaki **VERBİS paketini indir** düğmesi aynı paketi seçili dönem için verir. ZIP içinde:
+
+| Dosya | İçerik |
+|---|---|
+| `verbis-ozet.html` | Yazdırılabilir özet (tarayıcıdan PDF) |
+| `veri-kategorileri.csv` | VERBİS veri kategorileri (Kimlik, İletişim, Finans, Sağlık Bilgileri…): bulunan, maskelenen, engellenen, yerel modele ve buluta maskesiz giden |
+| `alicilar-ve-aktarimlar.csv` | Her model hedefi: alıcı grubu, sağlayıcı, tahmini ülke, maskesiz giden kategoriler (yurt dışı aktarım için) |
+| `teknik-ve-idari-tedbirler.csv` | Ayarlardan çıkarılan tedbirler ve kanıtı (maskeleme, değiştirilemez kayıt, şifreli kasa, roller, erişim anahtarı, TLS) |
+| `verbis.json` | Aynısı, makine okunur |
+| `denetim-raporu.html` | Aynı dönemin denetim raporu |
+
+Paket bir başvuru değil, taslak ve kanıttır: VERBİS'e ne girileceğine veri sorumlusu karar verir. Kategori eşlemeleri ve ülke tahminleri öneridir. Pakette kişisel veri ya da parmak izi yoktur.
+
 > **Yakında:** Kurumsal özellikleri henüz geliştiriliyor.
 >
-> - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi.
+> - **Kurumsal:** tek oturum açma (SAML, OIDC).
 >
 > Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.
 

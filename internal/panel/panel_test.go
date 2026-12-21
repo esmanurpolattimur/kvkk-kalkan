@@ -1,6 +1,7 @@
 package panel
 
 import (
+	"bytes"
 	"encoding/base64"
 	"encoding/json"
 	"net/http"
@@ -581,5 +582,24 @@ func TestMultiGateway(t *testing.T) {
 	s.License = nil
 	if w := do(s.Handler(), "GET", "/panel/api/gecitler", "", nil); !strings.Contains(w.Body.String(), `"etkin":false`) {
 		t.Fatalf("lisanssız: %s", w.Body)
+	}
+}
+
+func TestVerbisExport(t *testing.T) {
+	s, _, _ := usersServer(t, lisans.Ekip)
+	os.Remove(s.Users.Yol)
+	s.Audit.Append(audit.Record{IstekID: "v1", Hedef: "bulut", Eylem: "iletildi", Bulgular: []audit.Finding{{Tur: "TCKN", Kategori: "kisisel", Maskelendi: true}}})
+	h := s.Handler()
+	if w := do(h, "GET", "/panel/api/verbis", "", nil); w.Code != http.StatusForbidden {
+		t.Fatalf("Ekip lisansıyla VERBİS: %d", w.Code)
+	}
+	lic, _ := lisans.YalnizTest(lisans.Bilgi{No: "K-1", Musteri: "Kurum A.Ş.", Paket: lisans.Kurumsal, AgGecidi: 1, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	s.License = lic
+	w := do(h, "GET", "/panel/api/verbis?gun=0", "", nil)
+	if w.Code != 200 || w.Header().Get("Content-Type") != "application/zip" || !bytes.HasPrefix(w.Body.Bytes(), []byte("PK")) {
+		t.Fatalf("paket: %d %s", w.Code, w.Header())
+	}
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); !strings.Contains(w.Body.String(), `"verbis":true`) {
+		t.Fatal("özet verbis bayrağı yok")
 	}
 }

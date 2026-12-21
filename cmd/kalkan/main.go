@@ -33,6 +33,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/uyari"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/verbis"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/zamanli"
 )
 
@@ -47,6 +48,7 @@ Kullanım:
   kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
   kalkan mcp-sar [-yapilandirma kalkan.yaml] -- <mcp sunucu komutu> [argümanlar]
   kalkan denetim rapor [-bicim md|csv|html] [-cikti dosya] [-bas YYYY-AA-GG] [-son YYYY-AA-GG] [-yapilandirma kalkan.yaml]
+  kalkan denetim verbis [-cikti kalkan-verbis.zip] [-bas YYYY-AA-GG] [-son YYYY-AA-GG]   (Kurumsal)
   kalkan kasa durum|sil <oturum>|imha [-yapilandirma kalkan.yaml]
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan olc     [-hatalar 20] [-bolum egitim|sinama|hepsi] bench/veri/tr-prompt-injection-v0.1.jsonl
@@ -255,8 +257,8 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
-	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi, özel kurallar")
-	fmt.Println("Yakında:   SSO, VERBİS (Kurumsal)")
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi, özel kurallar, VERBİS paketi")
+	fmt.Println("Yakında:   SSO (Kurumsal)")
 	return nil
 }
 
@@ -409,7 +411,7 @@ func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
 	}
 	ps := &panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
 		AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic,
-		AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1", Users: users}
+		AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1", Users: users, AccessKey: len(accessKeys) > 0}
 	mux := http.NewServeMux()
 	// Ekip: merkezi panel bu ağ geçidinin özetini erişim anahtarıyla okur.
 	mux.Handle("GET /kalkan/api/ozet", ps.RemoteSummary(accessKeys))
@@ -539,7 +541,7 @@ func preview(v string) string {
 
 func runAudit(args []string) error {
 	if len(args) == 0 {
-		return errors.New("alt komut gerekli: dogrula | ara | rapor")
+		return errors.New("alt komut gerekli: dogrula | ara | rapor | verbis")
 	}
 	fs := flag.NewFlagSet("denetim", flag.ExitOnError)
 	file := fs.String("dosya", "kalkan-denetim.jsonl", "denetim kaydı")
@@ -593,8 +595,64 @@ func runAudit(args []string) error {
 		return nil
 	case "rapor":
 		return runReport(*file, *keyEnv, *format, *outPath, *from, *to, *cfg)
+	case "verbis":
+		return runVerbis(*file, *keyEnv, *outPath, *from, *to, *cfg)
 	}
 	return fmt.Errorf("bilinmeyen alt komut %q", args[0])
+}
+
+// runVerbis writes the VERBİS export package (Kurumsal) as a zip.
+func runVerbis(file, keyEnv, outPath, from, to, cfg string) error {
+	p, _, err := loadPolicy(cfg)
+	if err != nil {
+		return err
+	}
+	_, save := findConfig(cfg)
+	lic := loadLicenseQuiet(save)
+	now := time.Now()
+	if !lic.Var(lisans.Verbis, now) {
+		return errors.New("VERBİS dışa aktarım paketi Kurumsal lisans gerektirir (kalkan lisans durum)")
+	}
+	g := verbis.Girdi{AuditPath: file, Policy: p, Now: now, Surum: version, Musteri: lic.Musteri,
+		ErisimAnahtari: os.Getenv("KALKAN_ERISIM_ANAHTARI") != ""}
+	g.AuditKey, _ = audit.ReadKey(file, keyEnv)
+	if u, err := (&kullanici.Depo{Yol: usersPath(save)}).Etkin(); err == nil {
+		g.KullanicilarAcik = u && lic.Var(lisans.Kullanicilar, now)
+	}
+	g.OzelKurallarAcik = len(p.OzelKurallar) > 0 && lic.Var(lisans.OzelKurallar, now)
+	day := func(s string) (time.Time, error) { return time.ParseInLocation("2006-01-02", s, time.Local) }
+	if from != "" {
+		if g.Bas, err = day(from); err != nil {
+			return fmt.Errorf("-bas: %w", err)
+		}
+	}
+	if to != "" {
+		t, err := day(to)
+		if err != nil {
+			return fmt.Errorf("-son: %w", err)
+		}
+		g.Son = t.AddDate(0, 0, 1)
+	}
+	pk, err := verbis.Olustur(g)
+	if err != nil {
+		return err
+	}
+	if outPath == "" {
+		outPath = "kalkan-verbis-" + now.Format("2006-01-02") + ".zip"
+	}
+	f, err := os.OpenFile(outPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+	if err != nil {
+		return err
+	}
+	if err := pk.Yaz(f); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "VERBİS paketi yazıldı: %s (%d istek, %d veri kategorisi, %d alıcı)\n", outPath, pk.Istek, len(pk.Kategoriler), len(pk.Aktarimlar))
+	return nil
 }
 
 func runReport(file, keyEnv, format, outPath, from, to, cfg string) error {

@@ -6,6 +6,7 @@
 package panel
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"crypto/sha256"
@@ -33,6 +34,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/verbis"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/zamanli"
 )
 
@@ -66,6 +68,9 @@ type Server struct {
 	// one user; then every client, this computer included, signs in with
 	// a user name and password, and only yonetici may change the policy.
 	Users *kullanici.Depo
+	// AccessKey: the gateway requires KALKAN_ERISIM_ANAHTARI (evidence
+	// for the VERBİS package).
+	AccessKey bool
 }
 
 type ctxKey struct{}
@@ -116,6 +121,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /panel/api/ben", s.me)
 	mux.HandleFunc("GET /panel/api/arsiv", s.archive)
 	mux.HandleFunc("GET /panel/api/gecitler", s.gateways)
+	mux.HandleFunc("GET /panel/api/verbis", s.verbisExport)
 	mux.HandleFunc("GET /panel/api/arsiv/{ad}", s.archiveFile)
 	return s.guard(mux)
 }
@@ -426,7 +432,8 @@ type recent struct {
 }
 
 func (s *Server) summary(w http.ResponseWriter, r *http.Request) {
-	out := map[string]any{"surum": s.Version, "denetim": s.AuditPath != "", "lisans": s.License.Ozetle(s.Now())}
+	out := map[string]any{"surum": s.Version, "denetim": s.AuditPath != "", "lisans": s.License.Ozetle(s.Now()),
+		"verbis": s.License.Var(lisans.Verbis, s.Now())}
 	if s.AuditPath == "" {
 		writeJSON(w, out)
 		return
@@ -539,6 +546,39 @@ func (s *Server) pol() *policy.Policy {
 
 func (s *Server) policy(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, s.policyView(s.pol(), kim(r)))
+}
+
+// verbisExport downloads the VERBİS export package (Kurumsal).
+func (s *Server) verbisExport(w http.ResponseWriter, r *http.Request) {
+	now := s.Now()
+	if !s.License.Var(lisans.Verbis, now) {
+		http.Error(w, "VERBİS dışa aktarım paketi Kurumsal lisans gerektirir", http.StatusForbidden)
+		return
+	}
+	if s.AuditPath == "" {
+		http.Error(w, "denetim kaydı kapalı", http.StatusNotFound)
+		return
+	}
+	p := s.pol()
+	from, _ := s.period(r)
+	tls := r.TLS != nil
+	users, _ := s.usersOn()
+	g := verbis.Girdi{AuditPath: s.AuditPath, AuditKey: s.auditKey(), Policy: p, Bas: from, Now: now, Surum: s.Version,
+		Musteri: s.License.Musteri, KullanicilarAcik: users, ErisimAnahtari: s.AccessKey, TLS: &tls,
+		OzelKurallarAcik: p.CustomRulesActive()}
+	pk, err := verbis.Olustur(g)
+	if err != nil {
+		http.Error(w, "paket üretilemedi: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+	var b bytes.Buffer
+	if err := pk.Yaz(&b); err != nil {
+		http.Error(w, "paket üretilemedi: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/zip")
+	w.Header().Set("Content-Disposition", `attachment; filename="kalkan-verbis-`+now.Format("2006-01-02")+`.zip"`)
+	w.Write(b.Bytes())
 }
 
 // archiveDir is the report archive, or "" when it is off or unlicensed.

@@ -601,6 +601,8 @@ async function raporYukle() {
   try { o = await api("ozet?gun=" + g); } catch (e) { hataGoster("Özet okunamadı: " + e.message); return; }
   $("r-donem").textContent = donemYazi(g) + "\nKVKK Kalkanı " + (o.surum || "");
   $("r-indir").toggleAttribute("aria-disabled", !o.denetim);
+  $("r-verbis").href = `api/verbis?gun=${g}`;
+  $("r-verbis").hidden = $("r-verbis-not").hidden = !(o.verbis && o.denetim);
   if (!o.denetim || o.bos || !o.kayit) {
     $("r-ozet").textContent = o.denetim ? "Bu dönemde kayıt yok." : "Denetim kaydı kapalı.";
     clear($("r-tablo")); clear($("r-toplam")); $("r-zincir").textContent = "";
