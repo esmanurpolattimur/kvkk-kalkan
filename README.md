@@ -532,7 +532,7 @@ Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir
 ## Mimari
 
 ```
-cmd/kalkan          CLI: baslat, tara, mcp-sar, kasa, denetim, olc, lisans, saglik
+cmd/kalkan          CLI: baslat, tara, mcp-sar, kasa, denetim, olc, lisans, saglik, kullanici
 cmd/kalkan-lisans   lisans üretme aracı (yalnız satıcı kullanır, dağıtılmaz)
 internal/detect     tespit motoru (checksum doğrulamalı) + Türkçe ad/soyad/il sözlükleri
 internal/vault      geri alınabilir maskeleme, streaming, oturumlar, şifreli kasa
@@ -545,6 +545,12 @@ internal/mcpwrap    MCP sarmalayıcı (stdio JSON-RPC)
 internal/panel      gömülü yerel web paneli (/panel/)
 internal/anahtar    paroladan anahtar türetme (PBKDF2), taşınabilir kullanım için
 internal/lisans     Ed25519 imzalı lisans dosyası (Ekip, Kurumsal), çevrimdışı doğrulama
+internal/kullanici  panel kullanıcıları ve roller (Ekip)
+internal/eposta     şifreli SMTP gönderici (rapor ve uyarı e-postaları)
+internal/zamanli    dönem sonu raporu: arşiv ve e-posta (Ekip)
+internal/uyari      sızıntı uyarıları: e-posta, Slack, Teams (Ekip)
+internal/verbis     VERBİS dışa aktarım paketi (Kurumsal)
+internal/sso        OpenID Connect ile tek oturum açma (Kurumsal)
 ```
 
 ## Yol haritası
@@ -564,11 +570,14 @@ internal/lisans     Ed25519 imzalı lisans dosyası (Ekip, Kurumsal), çevrimdı
 - [x] Karma gerçekçi test seti (TR-Gerçekçi v1) ve Presidio karşılaştırması
 - [x] Türkçe prompt injection ölçümü (TR-PI, eğitim/sınama ayrımıyla) ve genişletilmiş enjeksiyon kuralları
 - [x] Dış kaynaklı iki set: turkish-wikiNER (gerçek metin) ve neonredact-tr
-- [ ] Dışarıdan katkıyla, gerçek iş metinlerinden etiketlenmiş test seti
+- [ ] Dışarıdan katkıyla, gerçek iş metinlerinden etiketlenmiş test seti (rehber hazır: [`bench/KATKI.md`](bench/KATKI.md))
 - [x] Hazır programlar: Windows, macOS, Linux (amd64 + arm64), sağlama toplamlı
 - [x] Denetim raporu: Markdown, HTML (yazdır → PDF), CSV
 - [x] Gömülü yerel web paneli: canlı özet, metin deneme, politika, rapor indirme
 - [x] Panelden politika düzenleme (yeniden başlatmadan, denetim kayıtlı)
+- [x] Ekip: kullanıcılar ve roller, rapor e-postası ve arşivi, sızıntı uyarıları, birden çok ağ geçidi tek panel
+- [x] Kurumsal: kuruma özel kurallar ve sözlükler, VERBİS dışa aktarım paketi, tek oturum açma (OIDC)
+- [ ] Tek kelimelik ve yabancı adlarda daha yüksek duyarlılık (yanlış alarmı artırmadan)
 
 ## Sınırlar
 
