@@ -23,6 +23,9 @@ var (
 	surnames   = loadWords("sozluk/soyadlar.txt")
 	provinces  = loadWords("sozluk/iller.txt")
 	nameStops  = loadWords("sozluk/engel.txt")
+	// commonWords are ordinary words: in the training text they appear in
+	// lower case and are never part of a name.
+	commonWords = loadWords("sozluk/yaygin.txt")
 )
 
 func loadWords(path string) map[string]bool {
@@ -168,7 +171,9 @@ var institutionHeads = toSet(`köprüsü bulvarı caddesi sokağı meydanı park
 	enstitüsü lisesi okulu koleji hastanesi camii camisi türbesi müzesi merkezi kütüphanesi stadyumu salonu
 	havalimanı limanı istasyonu terminali vakfı derneği holding holdingi şirketi grubu mahallesi köyü
 	ilçesi tüneli barajı kampüsü yurdu ödülü kupası festivali ormanı adası tepesi kalesi çarşısı sarayı
-	kışlası köşkü anıtı heykeli vapuru gemisi otoyolu kavşağı`)
+	kışlası köşkü anıtı heykeli vapuru gemisi otoyolu kavşağı
+	ltd şti aş inc llc gmbh corp san tic sanayi ticaret inşaat tekstil otomotiv gıda lojistik bilişim
+	enerji sigorta yazılım teknoloji danışmanlık records associates aircraft`)
 
 func toSet(s string) map[string]bool {
 	m := map[string]bool{}

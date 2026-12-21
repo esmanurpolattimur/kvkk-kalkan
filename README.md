@@ -282,14 +282,14 @@ go run ./cmd/kalkan olc -hatalar 20
 
 ### Dış setler: bizim hazırlamadığımız veriler
 
-İki açık Hugging Face setini aynı biçime çevirip ölçtük. İkisi de detektör yazılırken görülmedi ve sonuçlara bakılarak kural değiştirilmedi.
+İki açık Hugging Face setini aynı biçime çevirip ölçtük. İkisi de ilk ölçümde detektör tarafından görülmemişti. Sonraki sürümde ad modeli turkish-wikiNER'in **train** bölümüyle yeniden eğitildi ve bu setlerdeki hatalardan genellenebilen kurallar eklendi (ayrıntı: [`bench/README.md`](bench/README.md)); sayılar bu yüzden artık tamamen "körlemesine" değildir.
 
 | Set | Ne | Sızıntı | Öne çıkan |
 |---|---|---:|---|
-| [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test | Gerçek Vikipedi cümleleri, 654 kişi adı | %82,0 | Kişi adı duyarlılığı **0,18**, kesinlik 0,66 |
-| [neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) (1000 belge) | Başka ekibin sentetik iş belgeleri, 2010 değer | %13,8 | TCKN, IBAN, kart, e-posta, telefon **tamamı** bulundu; kişi adı 0,92 |
+| [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test | Gerçek Vikipedi cümleleri, 654 kişi adı | %38,8 | Kişi adı duyarlılığı **0,61** (önce 0,18), kesinlik 0,88 (önce 0,66) |
+| [neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) (1000 belge) | Başka ekibin sentetik iş belgeleri, 2010 değer | %12,6 | TCKN, IBAN, kart, e-posta, telefon **tamamı** bulundu; kişi adı 0,96, kesinlik 1,00 |
 
-Vikipedi sonucu gerçek bir zayıflığı gösteriyor: tek kelimelik ve yabancı adlar ("Tonio", "Madeleine", "Eto'o") bulunmuyor. neonredact-tr'deki kayıpların çoğu setin kendisinden: VKN'lerin yalnız 11/83'ü geçerli (11'i de bulundu), tek başına il adları adres sayılmış. Ayrıntı: [`bench/SONUCLAR.md`](bench/SONUCLAR.md), [`bench/README.md`](bench/README.md).
+Vikipedi setinde ad duyarlılığı model yeniden eğitilince 0,18'den 0,61'e çıktı; tek kelimelik ve yabancı adların yaklaşık üçte biri ("Tonio", "Rowling") hâlâ kaçıyor, kişisiz cümlelerin %4,8'inde yanlış maskeleme var. neonredact-tr'deki kayıpların çoğu setin kendisinden: VKN'lerin yalnız 11/83'ü geçerli (11'i de bulundu), tek başına il adları adres sayılmış. Ayrıntı: [`bench/SONUCLAR.md`](bench/SONUCLAR.md), [`bench/README.md`](bench/README.md).
 
 ### Presidio ile karşılaştırma
 
@@ -306,7 +306,7 @@ Presidio'da TCKN/VKN tanıyıcısı ve Türkçe model yoktur; büyük harfli kel
 
 ### Kişi adları: gömülü model
 
-Sözlüğe ek olarak, saf Go ile yazılmış küçük bir istatistiksel ad tanıyıcı ([`internal/ner`](internal/ner/)) çalışır: ortalamalı algılayıcı, karakter üçlüleri, ek ve bağlam özellikleri. Model ikili dosyaya gömülüdür (52 KB). CGo, ek çalışma zamanı ya da indirme gerekmez. Yalnız en az iki kelimelik büyük harfli adları işaretler. Sözlük ve bağlam kuralları çakışmada önceliklidir.
+Sözlüğe ek olarak, saf Go ile yazılmış küçük bir istatistiksel ad tanıyıcı ([`internal/ner`](internal/ner/)) çalışır: ortalamalı algılayıcı, karakter üçlüleri, ek ve bağlam özellikleri. Model ikili dosyaya gömülüdür (~250 KB). CGo, ek çalışma zamanı ya da indirme gerekmez. Büyük harfli adları işaretler; tek kelimelik bir adı ancak çok eminse, cümle başındaysa daha da eminse kabul eder. Eğitim metninde küçük harfle sık geçen bir sözcükle başlayan adayı ("Rutin kontrol") almaz. Sözlük ve bağlam kuralları çakışmada önceliklidir.
 
 Bağımsız, elle yazılmış [TR-NER-Elle v1](bench/veri/tr-ner-elle-v1.tsv) setinde (50 cümlede 58 ad, 40 zor negatif):
 
@@ -316,7 +316,7 @@ Bağımsız, elle yazılmış [TR-NER-Elle v1](bench/veri/tr-ner-elle-v1.tsv) se
 | Kişi adı kesinliği | 0,95 | **0,96** |
 | Zor negatiflerde yanlış maskeleme | 2 / 40 | 2 / 40 |
 
-Bu tablo v0.3.0 içindir. Kalan iki yanlış alarm sözlük yolundan geliyordu ("Fatih Sultan Mehmet Köprüsü"); modelin eklediği yanlış alarm yoktu. Sonradan kurum adlarını eleyen kuralla ikisi de kalktı. Eğitim verisi: [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0, sentetik). Ayrıntılar ve yeniden eğitim: [`internal/detect/model/README.md`](internal/detect/model/README.md).
+Bu tablo v0.3.0 içindir. Kalan iki yanlış alarm sözlük yolundan geliyordu ("Fatih Sultan Mehmet Köprüsü"); modelin eklediği yanlış alarm yoktu. Sonradan kurum adlarını eleyen kuralla ikisi de kalktı. Eğitim verisi: [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0, sentetik) ve [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) train bölümü (CC BY-SA 4.0, gerçek Vikipedi cümleleri). Güncel modelle TR-NER-Elle'de duyarlılık 0,93, kesinlik 1,00. Ayrıntılar ve yeniden eğitim: [`internal/detect/model/README.md`](internal/detect/model/README.md).
 
 > TR-NER-Elle eğitim verisine bakılmadan yazıldı ve eğitimde kullanılmadı. Ancak geliştirme sırasında hataları birkaç kez incelendi, dolayısıyla tamamen kör değil. 58 adlık küçük bir set; sayılar yön gösterir, kesin değildir.
 
@@ -408,7 +408,7 @@ internal/lisans     Ed25519 imzalı lisans dosyası (Ekip, Kurumsal), çevrimdı
 
 ## Sınırlar
 
-- Bağlamsız isim tespiti sözlükteki ~370 yaygın ad ve ~200 soyadla sınırlıdır; nadir adlar ancak bağlamla (`Sayın`, `Ad Soyad:`, `Hanım/Bey`) bulunur. Sözlükler `internal/detect/sozluk/` altında, PR ile genişletilebilir.
+- Bağlamsız isim tespiti sözlük (~370 ad, ~200 soyadı) ve gömülü modele dayanır. Gerçek Vikipedi cümlelerinde (turkish-wikiNER test) kişi adlarının ~%61'i bulunur; tek kelimelik ve yabancı adların bir kısmı kaçar, kişisiz cümlelerin ~%5'inde bir sözcük yanlışlıkla ad sayılır. Sözlükler `internal/detect/sozluk/` altında, PR ile genişletilebilir.
 - Özel nitelikli veri anahtar kelimeyle sinyallenir; bu bilinçli olarak temkinlidir ve yanlış alarm verebilir.
 - KVKK Kalkanı **KVKK uyumunu garanti etmez**; uyuma yardımcı olan teknik bir önlemdir.
 
@@ -416,4 +416,4 @@ internal/lisans     Ed25519 imzalı lisans dosyası (Ekip, Kurumsal), çevrimdı
 
 MIT
 
-Gömülü ad modeli (`internal/detect/model/kisi.ner`), [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) verisinden (CC-BY-4.0) türetilmiştir.
+Kod MIT lisanslıdır. Gömülü ad modeli (`internal/detect/model/kisi.ner`) ve `internal/detect/sozluk/yaygin.txt` ise [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0) ve [turkish-nlp-suite/turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) (CC BY-SA 4.0) verilerinden türetilmiştir; bu iki dosya **CC BY-SA 4.0** ile lisanslıdır.

@@ -36,6 +36,8 @@ func main() {
 	hideRate := flag.Float64("gizle", 0.5, "ad kelimelerinin kimliğini gizleme olasılığı")
 	ctxRate := flag.Float64("baglam", 0.4, "bağlam kelimelerini gizleme olasılığı")
 	negN := flag.Int("negatif", 60000, "üretilecek negatif / ek örnek sayısı")
+	valOut := flag.String("ek-dogrulama", "", "ek verinin doğrulama payını kalkan olc biçiminde bu dosyaya yaz (ayar için)")
+	extra := flag.String("ek", "", "aynı biçimde ek veri (ör. turkish-wikiNER train bölümünden dönüştürülmüş)")
 	flag.Parse()
 
 	f, err := os.Open(*in)
@@ -52,6 +54,29 @@ func main() {
 	cut := len(data) / 10
 	val, train := data[:cut], data[cut:]
 
+	// Ek veri (gerçek cümleler) ayrı bir doğrulama payıyla eklenir, böylece
+	// iki kaynaktaki başarı ayrı görülür.
+	var valExtra []ner.Example
+	if *extra != "" {
+		ef, err := os.Open(*extra)
+		if err != nil {
+			log.Fatal(err)
+		}
+		eh := sha256.New()
+		ed := readBTX(io.TeeReader(ef, eh))
+		ef.Close()
+		log.Printf("ek veri: %d cümle, sha256 %s", len(ed), hex.EncodeToString(eh.Sum(nil))[:16])
+		rng.Shuffle(len(ed), func(i, j int) { ed[i], ed[j] = ed[j], ed[i] })
+		ec := len(ed) / 10
+		valExtra = ed[:ec]
+		train = append(train, ed[ec:]...)
+		if *valOut != "" {
+			if err := writeBench(*valOut, valExtra); err != nil {
+				log.Fatal(err)
+			}
+		}
+	}
+
 	train = append(train, synth(train, *negN, rng)...)
 	log.Printf("eğitim: %d cümle (üretilmiş ek örnekler dahil)", len(train))
 	m := ner.Train(train, *epochs, detect.Lexicon(), *drop, *hideRate, *ctxRate, rng.Float64,
@@ -65,7 +90,7 @@ func main() {
 	fmt.Println("eşik  kesinlik  duyarlılık  F1")
 	for _, th := range []float32{-2, 0, 2, 4, 6, 8, 10, 12, 15, 20} {
 		m.Threshold = th
-		p, r := evaluate(m, val)
+		p, r := evaluate(m, append(append([]ner.Example{}, val...), valExtra...))
 		f1 := 2 * p * r / max(p+r, 1e-9)
 		fmt.Printf("%5.1f  %.3f     %.3f       %.3f\n", th, p, r, f1)
 		if p >= 0.95 && f1 > bestF {
@@ -90,6 +115,11 @@ func main() {
 	re.SetLexicon(detect.Lexicon())
 	p0, r0 := evaluate(m, val)
 	p1, r1 := evaluate(re, val)
+	if len(valExtra) > 0 {
+		pe, re2 := evaluate(m, valExtra)
+		pb, rb := evaluate(m, val)
+		log.Printf("doğrulama: BTX24 kesinlik %.3f duyarlılık %.3f · ek veri kesinlik %.3f duyarlılık %.3f", pb, rb, pe, re2)
+	}
 	log.Printf("kaydet/yükle sonrası: kesinlik %.3f→%.3f duyarlılık %.3f→%.3f", p0, p1, r0, r1)
 	st, _ := os.Stat(*out)
 	log.Printf("model yazıldı: %s (%d KB)", *out, st.Size()/1024)
@@ -284,4 +314,31 @@ func lowerFirstIfCommon(w string) string {
 		return w
 	}
 	return lowerFirst(w)
+}
+
+// writeBench writes examples in the bench TSV format ([[KISI|...]]).
+func writeBench(path string, data []ner.Example) error {
+	var b strings.Builder
+	b.WriteString("# Ek verinin doğrulama payı (eğitimde kullanılmadı); yalnız ayar için.\n")
+	clean := func(s string) string {
+		return strings.NewReplacer("\t", " ", "\n", " ", "\r", " ", "[[", "[ [", "]]", "] ]").Replace(s)
+	}
+	for i, ex := range data {
+		grp := "zor_negatif"
+		if len(ex.Names) > 0 {
+			grp = "pozitif"
+		}
+		fmt.Fprintf(&b, "%s\tek\te%05d\t", grp, i+1)
+		last := 0
+		for _, n := range ex.Names {
+			if n[0] < last {
+				continue
+			}
+			b.WriteString(clean(ex.Text[last:n[0]]))
+			b.WriteString("[[KISI|" + clean(ex.Text[n[0]:n[1]]) + "]]")
+			last = n[1]
+		}
+		b.WriteString(clean(ex.Text[last:]) + "\n")
+	}
+	return os.WriteFile(path, []byte(b.String()), 0o644)
 }

@@ -125,7 +125,7 @@ Actions: `izin` (allow), `maskele` (mask), `engelle` (block), `yerel` (route to 
 ## What it detects
 
 - **Personal:** Turkish national ID (TCKN), tax number (VKN, needs context), IBAN, credit cards, mobile/landline phones, e-mail (also obfuscated: `name [at] example.com`), addresses
-- **Names:** with honorifics (`Sayın`, `Ayşe Hanım`), with context (`Ad Soyad:`, greetings, `X ile Y`), or without context through a Turkish name/surname dictionary and an **embedded statistical name model** (pure Go, 52 KB, no CGo or downloads)
+- **Names:** with honorifics (`Sayın`, `Ayşe Hanım`), with context (`Ad Soyad:`, greetings, `X ile Y`), or without context through a Turkish name/surname dictionary and an **embedded statistical name model** (pure Go, ~250 KB, no CGo or downloads)
 - **Secrets:** Anthropic, OpenAI, AWS, GitHub, Google and Slack keys; JWTs; private key blocks; `password: ...` assignments
 - **Special categories (KVKK art. 6):** health, religion, politics, sexual life, criminal records, biometrics, genetics
 - **Prompt injection** in Turkish and English, including indirect injection hidden in documents and e-mails
@@ -155,10 +155,10 @@ All test sets are open and reproducible under [`bench/`](bench/). "Leak" = a lab
 
 | Set | What | Leak | Notes |
 |---|---|---:|---|
-| [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test | Real Wikipedia sentences, 654 person names | 82.0% | Person recall **0.18**, precision 0.66 |
-| [neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) (1000 docs) | Another team's synthetic business documents, 2010 values | 13.8% | All TCKN, IBAN, card, email and phone values found; person recall 0.92 |
+| [turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test | Real Wikipedia sentences, 654 person names | 38.8% | Person recall **0.61** (was 0.18), precision 0.88 (was 0.66) |
+| [neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) (1000 docs) | Another team's synthetic business documents, 2010 values | 12.6% | All TCKN, IBAN, card, email and phone values found; person recall 0.96, precision 1.00 |
 
-The Wikipedia result shows a real weakness: single-word and foreign names are missed. Most neonredact-tr losses come from the set itself: only 11 of its 83 tax numbers pass the checksum (all 11 found), and bare city names are labeled as addresses. Details: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
+After retraining the name model on the turkish-wikiNER **train** split, person recall on its test split rose from 0.18 to 0.61; about a third of single-word and foreign names are still missed. Most neonredact-tr losses come from the set itself: only 11 of its 83 tax numbers pass the checksum (all 11 found), and bare city names are labeled as addresses. Details: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
 
 A typical LLM request (a few KB) is scanned in well under a millisecond; 1 MB of mixed content takes about 0.7 s.
 
@@ -194,4 +194,4 @@ The free Community edition needs no license. A company that buys the Team or Ent
 
 ## License
 
-MIT. The embedded name model (`internal/detect/model/kisi.ner`) is derived from [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0).
+The code is MIT. The embedded name model (`internal/detect/model/kisi.ner`) and `internal/detect/sozluk/yaygin.txt` are derived from [BTX24/turkish-privacy-pii-ner](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner) (CC-BY-4.0) and [turkish-nlp-suite/turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) (CC BY-SA 4.0); these two files are licensed **CC BY-SA 4.0**.
