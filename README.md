@@ -301,7 +301,7 @@ kalkan denetim rapor -bicim csv -cikti kasim.csv \
 
 Kaçırılanlar: "Raporu Aral Akalın hazırladı" kalıbındaki sözlük dışı adlar. Tam tablo: [`bench/SONUCLAR.md`](bench/SONUCLAR.md).
 
-> **Bu sayılar iyimserdir.** Veri seti detektörle birlikte hazırlandı ve ölçümle bulunan genellenebilir hatalar düzeltildi. Metinler şablon tabanlı. Bağımsız, elle etiketlenmiş bir set için katkıya açığız; ayrıntılar [`bench/README.md`](bench/README.md).
+> **Bu sayılar iyimserdir.** Veri seti detektörle birlikte hazırlandı ve ölçümle bulunan genellenebilir hatalar düzeltildi. Metinler şablon tabanlı. Bağımsız, elle etiketlenmiş bir set için katkıya açığız; nasıl yapılacağı [`bench/KATKI.md`](bench/KATKI.md) dosyasında.
 
 ```bash
 go run ./cmd/kalkan olc -hatalar 20

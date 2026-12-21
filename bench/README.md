@@ -54,7 +54,7 @@ Bu sürümün sınırları:
 
 1. **Veri seti ve detektör aynı ekipten çıktı.** Şablonlar detektör yazılırken hazırlandı. Ölçümle bulunan hatalardan genellenebilir olanlar düzeltildi: il adı olan soyadlar ("Aydın"), noktalı telefon, görünmez karakter, rol bağlamları, "kanserojen". Yani sayılar **iyimserdir**.
 2. **Metinler şablon tabanlı ve kısadır.** Gerçek e-posta, dilekçe ve sohbet metinlerinin çeşitliliğini temsil etmez.
-3. **Bağımsız set küçük.** TR-NER-Elle v1 yalnız kişi adlarını ölçer ve aynı ekipten çıktı (eğitim verisine bakılmadan yazıldı). Detektörü görmemiş kişilerce, gerçek metinlerden hazırlanmış bir setin katkılarına açığız.
+3. **Bağımsız set küçük.** TR-NER-Elle v1 yalnız kişi adlarını ölçer ve aynı ekipten çıktı (eğitim verisine bakılmadan yazıldı). Detektörü görmemiş kişilerce, gerçek metinlerden hazırlanmış bir setin katkılarına açığız: nasıl yapılacağı [`KATKI.md`](KATKI.md) dosyasında.
 4. **Dış setler bu açığı kısmen kapatır, tamamen değil.** turkish-wikiNER gerçek metindir ama kişileri çoğunlukla yabancı ve tarihî adlardır, tek kelimelik adlar ve grup adları (`Queen`) da `PERSON` sayılmıştır; KVKK açısından tipik bir iş metnini temsil etmez. neonredact-tr iş belgesine benzer ama sentetiktir. İkisi de detektör ilk yazılırken görülmedi. KK-07 düzeltmesinde ad modeli turkish-wikiNER'in train bölümüyle eğitildi ve bu iki setin hatalarına bakılarak genel kurallar eklendi: unvan kısaltmaları (`Dr.`, `Av.`), şirket ekleri (`Ltd.`, `Şti.`, `San.`), eğitim metninde küçük harfle sık geçen sözcükler. Eşikler test bölümünde değil, train bölümünden ayrılan doğrulama payında seçildi. Yine de bu setlerdeki sayılar artık tamamen körlemesine değildir.
 
 Dış setlerden okunması gerekenler:
