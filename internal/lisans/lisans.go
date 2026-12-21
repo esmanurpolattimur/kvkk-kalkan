@@ -30,8 +30,9 @@ const (
 	Kurumsal Paket = "kurumsal"
 )
 
-// Ozellik is a paid feature that a license may unlock. Kullanicilar is
-// built (internal/kullanici); the rest are listed as "yakında".
+// Ozellik is a paid feature that a license may unlock. Kullanicilar
+// (internal/kullanici), RaporEposta and Arsiv (internal/zamanli) are
+// built; the rest are listed as "yakında".
 type Ozellik string
 
 const (

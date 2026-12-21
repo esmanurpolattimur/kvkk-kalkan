@@ -115,3 +115,26 @@ func TestLiveConcurrent(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestValidateRaporUyari(t *testing.T) {
+	dir := t.TempDir()
+	for src, ok := range map[string]bool{
+		"rapor: {siklik: aylik, arsiv: arsiv}\n": true,
+		"rapor: {siklik: gunluk}\n":              false,
+		"rapor: {alicilar: [kvkk@ornek.com]}\n":  false, // eposta yok
+		"eposta: {sunucu: 'smtp.ornek.com:587', gonderen: k@ornek.com}\nrapor: {alicilar: [kvkk@ornek.com]}\n": true,
+		"eposta: {sunucu: 'smtp.ornek.com:587', gonderen: k@ornek.com}\nuyari: {alicilar: [bozuk]}\n":          false,
+		"uyari: {slack_webhook_env: SLACK, olaylar: [engel, acik]}\n":                                          true,
+		"uyari: {olaylar: [deprem]}\n": false,
+	} {
+		path := filepath.Join(dir, "k.yaml")
+		os.WriteFile(path, []byte(src), 0o600)
+		p, err := Load(path)
+		if (err == nil) != ok {
+			t.Errorf("%q: %v", src, err)
+		}
+		if err == nil && p.Rapor.Arsiv != "" && !filepath.IsAbs(p.Rapor.Arsiv) {
+			t.Errorf("arşiv yolu politika klasörüne göre çözülmedi: %q", p.Rapor.Arsiv)
+		}
+	}
+}

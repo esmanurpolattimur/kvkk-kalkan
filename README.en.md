@@ -180,7 +180,7 @@ The token → value mapping is the most sensitive thing Kalkan holds. By default
 
 ## Team and Enterprise license file
 
-The free Community edition needs no license. A company that buys the Team or Enterprise edition receives a signed `kalkan.lisans` file; put it next to the program (or next to the policy file), or point `KALKAN_LISANS` at it. `kalkan lisans` shows its status. **Available:** panel users and roles (`kalkan kullanici ekle <name> -rol yonetici|izleyici`; viewers cannot change the policy, policy changes are audited with the user's name). **Coming soon:** multiple gateways, scheduled report email, leak alerts, report archive, SSO, VERBİS export, custom rules.
+The free Community edition needs no license. A company that buys the Team or Enterprise edition receives a signed `kalkan.lisans` file; put it next to the program (or next to the policy file), or point `KALKAN_LISANS` at it. `kalkan lisans` shows its status. **Available:** panel users and roles (`kalkan kullanici ekle <name> -rol yonetici|izleyici`; viewers cannot change the policy, policy changes are audited with the user's name); weekly or monthly report e-mail over encrypted SMTP and a report archive listed in the panel (`eposta:` and `rapor:` in the policy file). **Coming soon:** multiple gateways, leak alerts, SSO, VERBİS export, custom rules.
 
 - The license is signed with **Ed25519** and checked against a public key built into the program, **offline**. Nothing is sent to the vendor.
 - It names the company, edition, number of gateways and expiry date. A file with one changed character is rejected.

@@ -3,7 +3,9 @@
 package policy
 
 import (
+	"errors"
 	"fmt"
+	"net/mail"
 	"os"
 	"path/filepath"
 	"sort"
@@ -12,6 +14,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/eposta"
 )
 
 // Action is what happens to a request that contains a category.
@@ -84,6 +87,39 @@ type Policy struct {
 		AnahtarEnv  string `yaml:"anahtar_env"`
 		KayitSaniye int    `yaml:"kayit_saniye"`
 	} `yaml:"kasa"`
+	// Eposta: rapor ve uyarı e-postaları için SMTP sunucusu (Ekip).
+	Eposta eposta.Ayar `yaml:"eposta"`
+	// Rapor: dönem sonunda denetim raporu arşive yazılır ve e-postayla
+	// gönderilir (Ekip).
+	Rapor Rapor `yaml:"rapor"`
+	// Uyari: engellenen istek, buluta maskesiz giden kişisel veri ve
+	// prompt injection için e-posta, Slack ve Teams uyarıları (Ekip).
+	Uyari Uyari `yaml:"uyari"`
+}
+
+// Rapor is the scheduled report settings.
+type Rapor struct {
+	Siklik   string   `yaml:"siklik"`   // haftalik | aylik (varsayılan)
+	Alicilar []string `yaml:"alicilar"` // boşsa e-posta gönderilmez
+	Arsiv    string   `yaml:"arsiv"`    // klasör; boşsa arşiv kapalı
+	ArsivAy  int      `yaml:"arsiv_ay"` // saklama süresi, ay (varsayılan 12)
+}
+
+// Etkin reports whether any scheduled report output is configured.
+func (r Rapor) Etkin() bool { return len(r.Alicilar) > 0 || r.Arsiv != "" }
+
+// Uyari is the alert settings.
+type Uyari struct {
+	Alicilar        []string `yaml:"alicilar"`          // e-posta alıcıları
+	SlackWebhookEnv string   `yaml:"slack_webhook_env"` // Slack gelen webhook adresinin ortam değişkeni
+	TeamsWebhookEnv string   `yaml:"teams_webhook_env"` // Teams iş akışı webhook adresinin ortam değişkeni
+	// Olaylar: engel, acik, enjeksiyon. Boşsa hepsi.
+	Olaylar []string `yaml:"olaylar"`
+}
+
+// Etkin reports whether any alert channel is configured.
+func (u Uyari) Etkin() bool {
+	return len(u.Alicilar) > 0 || u.SlackWebhookEnv != "" || u.TeamsWebhookEnv != ""
 }
 
 // Default returns a safe built-in policy: personal data is masked,
@@ -137,7 +173,7 @@ func Load(path string) (*Policy, error) {
 // folder holding kalkan.yaml and its data can be moved or run from
 // anywhere (a USB stick, another machine) and still finds its files.
 func (p *Policy) Resolve(dir string) {
-	for _, f := range []*string{&p.Denetim.Dosya, &p.Kasa.Dosya} {
+	for _, f := range []*string{&p.Denetim.Dosya, &p.Kasa.Dosya, &p.Rapor.Arsiv} {
 		if *f != "" && !filepath.IsAbs(*f) {
 			*f = filepath.Join(dir, *f)
 		}
@@ -160,6 +196,32 @@ func (p *Policy) Validate() error {
 	case "", Uyar, Engelle, Izin:
 	default:
 		return fmt.Errorf("ikili_icerik: bilinmeyen eylem %q (uyar | engelle | izin)", p.IkiliIcerik)
+	}
+	if err := p.Eposta.Dogrula(); err != nil {
+		return err
+	}
+	switch p.Rapor.Siklik {
+	case "", "haftalik", "aylik":
+	default:
+		return fmt.Errorf("rapor.siklik: %q (haftalik | aylik)", p.Rapor.Siklik)
+	}
+	if p.Rapor.ArsivAy < 0 {
+		return errors.New("rapor.arsiv_ay negatif olamaz")
+	}
+	for _, o := range p.Uyari.Olaylar {
+		if o != "engel" && o != "acik" && o != "enjeksiyon" {
+			return fmt.Errorf("uyari.olaylar: bilinmeyen olay %q (engel | acik | enjeksiyon)", o)
+		}
+	}
+	for _, list := range [][]string{p.Rapor.Alicilar, p.Uyari.Alicilar} {
+		for _, a := range list {
+			if _, err := mail.ParseAddress(a); err != nil {
+				return fmt.Errorf("e-posta alıcısı %q geçersiz", a)
+			}
+		}
+		if len(list) > 0 && !p.Eposta.Tanimli() {
+			return errors.New("e-posta alıcısı var ama eposta.sunucu ve eposta.gonderen tanımlı değil")
+		}
 	}
 	for name, t := range p.Hedefler {
 		if a := t.APIType(); a != "openai" && a != "anthropic" {

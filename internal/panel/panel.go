@@ -20,6 +20,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -32,6 +33,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/zamanli"
 )
 
 //go:embed web
@@ -112,6 +114,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /panel/api/dene", s.try)
 	mux.HandleFunc("GET /panel/api/rapor", s.report)
 	mux.HandleFunc("GET /panel/api/ben", s.me)
+	mux.HandleFunc("GET /panel/api/arsiv", s.archive)
+	mux.HandleFunc("GET /panel/api/arsiv/{ad}", s.archiveFile)
 	return s.guard(mux)
 }
 
@@ -534,6 +538,66 @@ func (s *Server) pol() *policy.Policy {
 
 func (s *Server) policy(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, s.policyView(s.pol(), kim(r)))
+}
+
+// archiveDir is the report archive, or "" when it is off or unlicensed.
+func (s *Server) archiveDir() string {
+	if !s.License.Var(lisans.Arsiv, s.Now()) {
+		return ""
+	}
+	return s.pol().Rapor.Arsiv
+}
+
+// archive lists the archived reports (Ekip).
+func (s *Server) archive(w http.ResponseWriter, _ *http.Request) {
+	dir := s.archiveDir()
+	if dir == "" {
+		writeJSON(w, map[string]any{"etkin": false})
+		return
+	}
+	files, err := zamanli.Liste(dir)
+	if err != nil {
+		http.Error(w, "arşiv okunamadı: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+	r := s.pol().Rapor
+	ay := r.ArsivAy
+	if ay == 0 {
+		ay = 12
+	}
+	writeJSON(w, map[string]any{"etkin": true, "siklik": cmpOr(r.Siklik, "aylik"), "ay": ay, "dosyalar": files})
+}
+
+func cmpOr(a, b string) string {
+	if a != "" {
+		return a
+	}
+	return b
+}
+
+// archiveFile serves one archived report. Only names that the archive
+// listing returns are served, so the path cannot leave the folder.
+func (s *Server) archiveFile(w http.ResponseWriter, r *http.Request) {
+	dir := s.archiveDir()
+	if dir == "" {
+		http.NotFound(w, r)
+		return
+	}
+	name := r.PathValue("ad")
+	files, err := zamanli.Liste(dir)
+	if err != nil || !slices.ContainsFunc(files, func(f zamanli.Dosya) bool { return f.Ad == name }) {
+		http.NotFound(w, r)
+		return
+	}
+	types := map[string]string{".html": "text/html; charset=utf-8", ".csv": "text/csv; charset=utf-8", ".md": "text/markdown; charset=utf-8"}
+	data, err := os.ReadFile(filepath.Join(dir, name))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", types[filepath.Ext(name)])
+	w.Header().Set("Content-Disposition", `attachment; filename="kalkan-rapor-`+name+`"`)
+	w.Write(data)
 }
 
 // me tells the panel who is signed in.

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -492,5 +493,35 @@ func TestUsersNeedLicense(t *testing.T) {
 	w := do(h, "GET", "/panel/api/ben", "", nil)
 	if !strings.Contains(w.Body.String(), `"kullanicilar":false`) || !strings.Contains(w.Body.String(), `"rol":"yonetici"`) {
 		t.Fatalf("ben: %s", w.Body)
+	}
+}
+
+func TestArchiveEndpoints(t *testing.T) {
+	s, live, _ := usersServer(t, lisans.Ekip)
+	os.Remove(s.Users.Yol) // kullanıcısız: yerel erişim açık
+	dir := filepath.Join(t.TempDir(), "arsiv")
+	os.MkdirAll(dir, 0o700)
+	os.WriteFile(filepath.Join(dir, "2026-11.html"), []byte("<h1>kasım</h1>"), 0o600)
+	os.WriteFile(filepath.Join(dir, "gizli.txt"), []byte("x"), 0o600)
+	p := live.Get().Clone()
+	p.Rapor.Arsiv = dir
+	live.Update(func(q *policy.Policy) error { *q = *p; return nil }, nil)
+	h := s.Handler()
+
+	w := do(h, "GET", "/panel/api/arsiv", "", nil)
+	if !strings.Contains(w.Body.String(), `"etkin":true`) || !strings.Contains(w.Body.String(), "2026-11.html") || strings.Contains(w.Body.String(), "gizli") {
+		t.Fatalf("liste: %s", w.Body)
+	}
+	if w := do(h, "GET", "/panel/api/arsiv/2026-11.html", "", nil); w.Code != 200 || !strings.Contains(w.Body.String(), "kasım") {
+		t.Fatalf("indirme: %d %s", w.Code, w.Body)
+	}
+	for _, bad := range []string{"gizli.txt", "..%2Fkalkan.yaml", "2026-12.html"} {
+		if w := do(h, "GET", "/panel/api/arsiv/"+bad, "", nil); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d", bad, w.Code)
+		}
+	}
+	s.License = nil
+	if w := do(h, "GET", "/panel/api/arsiv", "", nil); !strings.Contains(w.Body.String(), `"etkin":false`) {
+		t.Fatalf("lisanssız arşiv: %s", w.Body)
 	}
 }

@@ -7,6 +7,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -27,6 +28,10 @@ func (p *Policy) Clone() *Policy {
 		c.Kategoriler = map[detect.Category]Action{}
 	}
 	c.Hedefler = maps.Clone(p.Hedefler)
+	c.AracGeriCozme.Izinli = slices.Clone(p.AracGeriCozme.Izinli)
+	c.Rapor.Alicilar = slices.Clone(p.Rapor.Alicilar)
+	c.Uyari.Alicilar = slices.Clone(p.Uyari.Alicilar)
+	c.Uyari.Olaylar = slices.Clone(p.Uyari.Olaylar)
 	return &c
 }
 

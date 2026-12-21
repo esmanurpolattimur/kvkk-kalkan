@@ -54,6 +54,22 @@ ikili_icerik: uyar
 # Token↔değer eşleşmelerini yeniden başlatmalarda korumak için şifreli kasa.
 # Varsayılan: kapalı (eşleşmeler yalnız bellekte). Anahtar ortam değişkeninden
 # (64 hex karakter) ya da otomatik oluşturulan kalkan-kasa.bin.anahtar dosyasından gelir.
+# --- Ekip ve Kurumsal ---
+# Rapor ve uyarı e-postaları için SMTP sunucusu. Bağlantı STARTTLS ya da
+# 465'te TLS ile şifrelenir; kullanıcı adı ve parola ortam değişkenlerinden.
+# eposta:
+#   sunucu: smtp.sirket.com:587
+#   kullanici_env: KALKAN_SMTP_KULLANICI
+#   parola_env: KALKAN_SMTP_PAROLA
+#   gonderen: "KVKK Kalkanı <kalkan@sirket.com>"
+#
+# Dönem sonunda denetim raporu arşive yazılır ve e-postayla gönderilir.
+# rapor:
+#   siklik: aylik            # haftalik | aylik
+#   alicilar: [kvkk@sirket.com]
+#   arsiv: kalkan-arsiv      # klasör; panelin "Denetim raporu" sayfasında listelenir
+#   arsiv_ay: 12             # bu kadar aydan eski raporlar silinir
+
 # kasa:
 #   dosya: kalkan-kasa.bin
 #   anahtar_env: KALKAN_KASA_ANAHTARI

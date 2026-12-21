@@ -405,9 +405,30 @@ kalkan kullanici sil mehmet
 - Docker'da: `docker compose exec -e KALKAN_YENI_PAROLA=... kalkan /kalkan kullanici ekle ayse -rol yonetici`.
 - Lisans süresi dolarsa kullanıcı dosyası yok sayılır ve panel Topluluk kurallarına döner (yalnız bu bilgisayardan ya da `KALKAN_PANEL_PAROLA` ile).
 
+### Rapor e-postası ve arşiv (Ekip)
+
+Her hafta ya da ay bitince o dönemin denetim raporu (HTML, CSV, Markdown) arşiv klasörüne yazılır ve e-postayla gönderilir. Arşivdeki raporlar panelin **Denetim raporu** sayfasında listelenir; `arsiv_ay` aydan eskiler silinir.
+
+```yaml
+eposta:
+  sunucu: smtp.sirket.com:587
+  kullanici_env: KALKAN_SMTP_KULLANICI
+  parola_env: KALKAN_SMTP_PAROLA
+  gonderen: "KVKK Kalkanı <kalkan@sirket.com>"
+rapor:
+  siklik: aylik              # haftalik | aylik
+  alicilar: [kvkk@sirket.com]
+  arsiv: kalkan-arsiv
+  arsiv_ay: 12
+```
+
+- E-posta gövdesinde yalnız sayılar var (istek, maskelenen, engellenen, buluta maskesiz giden, zincir durumu); rapor ekte. Raporlar ham kişisel veri içermez.
+- SMTP bağlantısı STARTTLS ya da 465 portunda TLS ile şifrelenir; şifre sunmayan uzak sunucuya gönderilmez. Parola politika dosyasına değil ortam değişkenine yazılır.
+- Hangi dönemin gönderildiği denetim kaydının yanındaki `.rapor-durum.json` dosyasında tutulur: yeniden başlatma bir dönemi tekrarlamaz ya da atlamaz. Gönderim başarısızsa bir saat sonra yeniden denenir.
+
 > **Yakında:** Diğer Ekip ve Kurumsal özellikleri henüz geliştiriliyor.
 >
-> - **Ekip:** birden çok ağ geçidi tek panel, zamanlanmış rapor e-postası, sızıntı uyarıları (e-posta, Slack, Teams), rapor arşivi.
+> - **Ekip:** birden çok ağ geçidi tek panel, sızıntı uyarıları (e-posta, Slack, Teams).
 > - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi, kuruma özel kurallar ve sözlükler.
 >
 > Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.

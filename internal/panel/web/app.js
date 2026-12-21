@@ -595,6 +595,27 @@ async function raporYukle() {
     : `Zincir doğrulanamadı: ${z.Hata}. ${fmt(z.Dogrulanan)} / ${fmt(z.Toplam)} kayıt sağlam.`;
 }
 
+// Ekip: dönem sonunda arşive yazılan raporlar.
+async function arsivYukle() {
+  let a;
+  try { a = await api("arsiv"); } catch (e) { $("r-arsiv-kutu").hidden = true; return; }
+  $("r-arsiv-kutu").hidden = !a.etkin;
+  if (!a.etkin) return;
+  $("r-arsiv-not").textContent = `${a.siklik === "haftalik" ? "Her hafta" : "Her ay"} otomatik üretilir, ${a.ay} ay saklanır.`;
+  const donemler = new Map();
+  for (const f of a.dosyalar) {
+    if (!donemler.has(f.donem)) donemler.set(f.donem, []);
+    donemler.get(f.donem).push(f);
+  }
+  if (!donemler.size) {
+    clear($("r-arsiv"), el("li", { class: "muted small", text: "Henüz arşivlenmiş rapor yok; ilk rapor dönem bitince yazılır." }));
+    return;
+  }
+  clear($("r-arsiv"), [...donemler].map(([d, fs]) => el("li", null,
+    el("span", { class: "mono", text: d + " " }),
+    ...fs.map((f) => el("a", { class: "lnk small", href: "api/arsiv/" + encodeURIComponent(f.ad), text: " " + f.bicim.toUpperCase() })))));
+}
+
 /* ---------- Yönlendirme ---------- */
 
 function goster() {
@@ -607,7 +628,7 @@ function goster() {
   }
   clearInterval(poll);
   if (t === "genel") { genelYukle(); poll = setInterval(genelYukle, 5000); }
-  if (t === "rapor") raporYukle();
+  if (t === "rapor") { raporYukle(); arsivYukle(); }
   if (t === "politika") { politikaYukle(); localStorage.setItem("kalkan.politikaGoruldu", "1"); }
   if (t === "dene" && !$("d-metin").value) $("d-metin").value = ORNEK;
   if (t === "dene" && location.hash.includes("?ornek")) { $("d-metin").value = ORNEK; dene(); }

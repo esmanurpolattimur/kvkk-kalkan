@@ -32,6 +32,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/zamanli"
 )
 
 var version = "0.1.0-dev"
@@ -240,8 +241,8 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
-	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici)")
-	fmt.Println("Yakında:   çoklu ağ geçidi, rapor e-postası, uyarılar, arşiv, SSO, VERBİS")
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi")
+	fmt.Println("Yakında:   çoklu ağ geçidi, uyarılar, SSO, VERBİS")
 	return nil
 }
 
@@ -365,6 +366,15 @@ func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
 		logger.Warn("ağ geçidi ağa açık dinliyor ve erişim anahtarı yok; ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
 			"Docker'da portu yalnız 127.0.0.1'e yayınlayın (-p 127.0.0.1:8787:8787) ya da önüne erişim denetimi koyun", "adres", *addr)
 	}
+	// Ekip: dönem sonu raporu arşive ve e-postaya.
+	if srv.Audit != nil {
+		sched := &zamanli.Calistirici{Policy: live.Get, AuditPath: p.Denetim.Dosya, AuditKey: srv.Audit.Key(),
+			License: lic, DurumYolu: p.Denetim.Dosya + ".rapor-durum.json", Log: logger}
+		schedDone := make(chan struct{})
+		go func() { sched.Calis(ctx); close(schedDone) }()
+		defer func() { cancel(); <-schedDone }()
+	}
+
 	users := &kullanici.Depo{Yol: usersPath(configPath)}
 	if on, err := users.Etkin(); err != nil {
 		logger.Error("kullanıcı dosyası okunamadı; lisans kapsıyorsa panel kimseyi içeri almaz", "dosya", users.Yol, "hata", err)
