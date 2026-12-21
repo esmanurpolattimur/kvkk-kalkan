@@ -15,7 +15,7 @@ Uygulamanız ile LLM arasına girer. **OpenAI** ve **Anthropic (Claude)** API'le
   <img src="docs/demo.svg" alt="Kullanıcı: Sayın Ayşe Demir, TC 10000000146, IBAN TR33… İadeyi onayla. Model görür: Sayın [KISI_1], TC [TCKN_1], IBAN [IBAN_1]. Model yazar: [KISI_1] adına [IBAN_1] hesabına iade onaylandı. Kullanıcıya döner: Ayşe Demir adına TR33… hesabına iade onaylandı." width="860">
 </p>
 
-Model veriyi hiç görmez, kullanıcı yine tam bir cevap alır. **Gerçek Claude Code ve MCP sunucularıyla denendi**, Windows/macOS/Linux için [hazır program](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest) olarak indirilebilir.
+Model yakalanan veriyi görmez, kullanıcı yine tam bir cevap alır. Tespit kusursuz değildir: yakalanamayan bir değer (ör. tek başına geçen yabancı bir ad) modele açık gider; ayrıntı [Sınırlar](#sınırlar) bölümünde. **Gerçek Claude Code ve MCP sunucularıyla denendi**, Windows/macOS/Linux için [hazır program](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest) olarak indirilebilir.
 
 ## Neden farklı
 
@@ -191,11 +191,25 @@ docker compose up -d
 
 - **Root olmayan kullanıcı**, kabuk ve paket yöneticisi bulunmayan distroless imaj.
 - **Salt okunur dosya sistemi**, tüm Linux yetkileri kaldırılmış, `no-new-privileges`. Yazılabilen tek yer `/veri` biriminde tutulan `kalkan.yaml`, denetim kaydı ve kasa.
-- **Port yalnız `127.0.0.1`'e açılır.** Ağ geçidine ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir; Kalkan ağa açık bir adreste dinlerse başlangıçta uyarır.
+- **Port yalnız `127.0.0.1`'e açılır.** Ağ geçidine ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. Bu yüzden compose dosyası `-anahtarsiz-ag` ile başlatır; portu ağa açacaksanız bu bayrağı kaldırın ve [erişim anahtarı](#ağ-geçidine-erişim-anahtarı) verin.
 - **Panel:** konteynerin içinden bakıldığında tarayıcınız "bu bilgisayar" sayılmaz. Panel bu yüzden yalnız `KALKAN_PANEL_PAROLA` tanımlıysa ve tarayıcı bu parolayla girerse açılır (kullanıcı adı önemsiz). Yanlış denemeler saniyede bire yavaşlatılır. Panele başka bir bilgisayardan erişilecekse önüne HTTPS koyun.
 - Bilgisayardaki Ollama'ya `kalkan.yaml` içinde `http://host.docker.internal:11434/v1` adresiyle ulaşılır.
 
 İmaj her değişiklikte CI'da derlenip bu ayarlarla çalıştırılarak denenir.
+
+### Ağ geçidine erişim anahtarı
+
+Kalkan başka bilgisayarların ya da kullanıcıların erişebileceği bir yerde çalışıyorsa bir erişim anahtarı tanımlayın:
+
+```bash
+export KALKAN_ERISIM_ANAHTARI='en-az-16-karakterlik-anahtar'   # virgülle birden çok
+```
+
+- Anahtar tanımlıysa `/v1` uçları anahtarsız isteğe **401** döner. `/saglik` açık kalır.
+- İstemci anahtarı `X-Kalkan-Anahtar` başlığıyla gönderir. Sağlayıcının API anahtarı `Authorization`'da kalır.
+- Sağlayıcı anahtarı Kalkan'da tanımlıysa (`anahtar_env`), erişim anahtarı doğrudan `Authorization: Bearer …` ya da `X-Api-Key` olarak da gönderilebilir. Kalkan bu başlığı sağlayıcıya iletmez.
+- Ağa açık bir adreste (`0.0.0.0` gibi) anahtar yoksa Kalkan başlamaz. Port yalnız `127.0.0.1`'e yayınlanıyorsa ya da önünde kendi erişim denetiminiz varsa `-anahtarsiz-ag` ile başlatabilirsiniz.
+- Kullanıcı başına kota henüz yok.
 
 ## Politika
 
@@ -315,7 +329,7 @@ Tespit, kuralların her birini metnin her baytında denemez. Her kuralın hangi 
 | Kaynak kod / JSON (kişisel veri yok) | 4,7 sn | 0,48 sn |
 | Karışık: Türkçe metin + kod + kişisel veri içeren CSV | 4,8 sn | 0,74 sn |
 
-Ölçüm: `go test ./internal/detect -bench Scan1MB`. Tipik bir LLM isteği (birkaç KB) milisaniyenin altında taranır.
+Ölçüm: `go test ./internal/detect -bench Scan1MB`; süreler makineye göre değişir (bağımsız denetimde başka bir makinede karışık içerik 1,3–1,7 sn ölçüldü). Tipik bir LLM isteği (birkaç KB) milisaniyenin altında taranır.
 
 ## Şifreli kasa
 

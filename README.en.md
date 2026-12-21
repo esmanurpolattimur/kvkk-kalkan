@@ -17,7 +17,7 @@ Kalkan sits between your application and the model. It speaks the **OpenAI** and
   <img src="docs/demo.svg" alt="User writes: Sayın Ayşe Demir, TC 10000000146, IBAN TR33… The model sees: Sayın [KISI_1], TC [TCKN_1], IBAN [IBAN_1]. The model answers with tokens; the user gets the real values back." width="860">
 </p>
 
-The model never sees the data, and the user still gets a complete answer. Tested with **real Claude Code and MCP servers**. Ready-made binaries for Windows, macOS and Linux are on the [releases page](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest).
+The model does not see the values that are detected, and the user still gets a complete answer. Tested with **real Claude Code and MCP servers**. Ready-made binaries for Windows, macOS and Linux are on the [releases page](https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest).
 
 ## Why another PII tool?
 

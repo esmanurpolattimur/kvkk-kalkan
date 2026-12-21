@@ -121,6 +121,23 @@ func findConfig(given string) (load, save string) {
 	return "", name
 }
 
+// accessKeys splits KALKAN_ERISIM_ANAHTARI: one or more keys separated
+// by commas, each at least 16 characters.
+func accessKeys(v string) ([]string, error) {
+	var out []string
+	for _, k := range strings.Split(v, ",") {
+		k = strings.TrimSpace(k)
+		if k == "" {
+			continue
+		}
+		if len(k) < 16 {
+			return nil, errors.New("KALKAN_ERISIM_ANAHTARI içindeki her anahtar en az 16 karakter olmalı")
+		}
+		out = append(out, k)
+	}
+	return out, nil
+}
+
 // loopbackListen reports whether addr only accepts connections from this
 // computer.
 func loopbackListen(addr string) bool {
@@ -233,13 +250,26 @@ func runServe(args []string) error {
 	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML); boşsa güvenli varsayılanlar")
 	addr := fs.String("adres", "127.0.0.1:8787", "dinlenecek adres")
 	withPanel := fs.Bool("panel", true, "yerel web panelini /panel/ altında sun (yalnız bu bilgisayardan erişilir)")
+	openNet := fs.Bool("anahtarsiz-ag", false, "ağa açık adreste erişim anahtarı olmadan başla (yalnız port 127.0.0.1'e yayınlanmışsa ya da önünde kendi erişim denetiminiz varsa)")
 	fs.Parse(args)
+	accessKeys, err := accessKeys(os.Getenv("KALKAN_ERISIM_ANAHTARI"))
+	if err != nil {
+		return err
+	}
+	if len(accessKeys) == 0 && !loopbackListen(*addr) && !*openNet {
+		return fmt.Errorf("ağ geçidi ağa açık bir adreste (%s) dinleyecek ama erişim anahtarı yok: ona ulaşan herkes tanımlı API anahtarlarınızı kullanabilir. "+
+			"KALKAN_ERISIM_ANAHTARI ortam değişkenine en az 16 karakterlik bir anahtar verin (istemci %s başlığıyla gönderir) "+
+			"ya da port yalnız 127.0.0.1'e yayınlanıyorsa -anahtarsiz-ag ile başlatın", *addr, proxy.AccessHeader)
+	}
 
 	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
 	// Panelden yapılan değişiklikler configPath'e yazılır (bkz. findConfig).
 	p, configPath, err := loadPolicy(*cfg)
 	if err != nil {
 		return err
+	}
+	if len(accessKeys) > 0 {
+		logger.Info("ağ geçidi erişim anahtarı istiyor", "anahtar_sayisi", len(accessKeys), "baslik", proxy.AccessHeader)
 	}
 	if *cfg == "" && configPath != "kalkan.yaml" {
 		logger.Info("programın yanındaki politika dosyası kullanılıyor (taşınabilir kullanım)", "dosya", configPath)
@@ -251,6 +281,8 @@ func runServe(args []string) error {
 		Store:  vault.NewStore(time.Duration(p.OturumDakika) * time.Minute),
 		Client: &http.Client{Timeout: 10 * time.Minute},
 		Log:    logger,
+
+		AccessKeys: accessKeys,
 	}
 	if p.Denetim.Dosya != "" {
 		key, err := audit.LoadKey(p.Denetim.Dosya, p.Denetim.AnahtarEnv)
@@ -295,8 +327,8 @@ func runServe(args []string) error {
 	if panelPass != "" && len([]rune(panelPass)) < 12 {
 		return errors.New("KALKAN_PANEL_PAROLA en az 12 karakter olmalı")
 	}
-	if !loopbackListen(*addr) {
-		logger.Warn("ağ geçidi ağa açık dinliyor: ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
+	if !loopbackListen(*addr) && len(accessKeys) == 0 {
+		logger.Warn("ağ geçidi ağa açık dinliyor ve erişim anahtarı yok; ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
 			"Docker'da portu yalnız 127.0.0.1'e yayınlayın (-p 127.0.0.1:8787:8787) ya da önüne erişim denetimi koyun", "adres", *addr)
 	}
 	handler := srv.Handler()

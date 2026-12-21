@@ -8,8 +8,10 @@ import (
 	"bytes"
 	"crypto/rand"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
@@ -26,6 +28,40 @@ import (
 
 const maxBody = 10 << 20
 
+// maxResponse bounds a provider's JSON answer and maxLine one line of a
+// stream; past them the gateway stops instead of holding it all in memory.
+var (
+	maxResponse = 64 << 20
+	maxLine     = 8 << 20
+)
+
+var errTooLarge = errors.New("hedef modelin yanıtı boyut sınırını aştı")
+
+// readBody reads at most maxResponse bytes of r.
+func readBody(r io.Reader) ([]byte, error) {
+	data, err := io.ReadAll(io.LimitReader(r, int64(maxResponse)+1))
+	if err == nil && len(data) > maxResponse {
+		err = errTooLarge
+	}
+	return data, err
+}
+
+// readLine is bufio.Reader.ReadString('\n') limited to maxLine bytes.
+func readLine(br *bufio.Reader) (string, error) {
+	var b []byte
+	for {
+		chunk, err := br.ReadSlice('\n')
+		if len(b)+len(chunk) > maxLine {
+			return "", errTooLarge
+		}
+		b = append(b, chunk...)
+		if errors.Is(err, bufio.ErrBufferFull) {
+			continue
+		}
+		return string(b), err
+	}
+}
+
 // Server holds the gateway's dependencies.
 type Server struct {
 	Policy *policy.Policy // Live boşsa kullanılır
@@ -34,6 +70,10 @@ type Server struct {
 	Audit  *audit.Log // nil disables auditing
 	Client *http.Client
 	Log    *slog.Logger
+	// AccessKeys, if not empty, are the keys a client must send to use
+	// the gateway (KALKAN_ERISIM_ANAHTARI). Empty: no check, which is
+	// only safe when the gateway listens on loopback.
+	AccessKeys []string
 }
 
 // pol returns the policy for one request.
@@ -59,10 +99,60 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/models", s.models)
 	// Claude Code açılışta HEAD /api/hello ile bağlantıyı yoklar.
 	mux.HandleFunc("HEAD /api/hello", func(http.ResponseWriter, *http.Request) {})
-	mux.HandleFunc("GET /saglik", func(w http.ResponseWriter, _ *http.Request) {
+	open := http.NewServeMux()
+	open.HandleFunc("GET /saglik", func(w http.ResponseWriter, _ *http.Request) {
 		io.WriteString(w, "tamam\n")
 	})
-	return s.logRequests(mux)
+	open.Handle("/", s.requireKey(mux))
+	return s.logRequests(open)
+}
+
+// AccessHeader carries the gateway access key when the client's
+// Authorization header holds the provider's API key.
+const AccessHeader = "X-Kalkan-Anahtar"
+
+// requireKey lets a request through only with one of s.AccessKeys, in
+// AccessHeader, as "Authorization: Bearer <key>" or as X-Api-Key. A key
+// sent in Authorization or X-Api-Key is removed, so it never reaches the
+// provider.
+func (s *Server) requireKey(h http.Handler) http.Handler {
+	if len(s.AccessKeys) == 0 {
+		return h
+	}
+	sums := make([][32]byte, len(s.AccessKeys))
+	for i, k := range s.AccessKeys {
+		sums[i] = sha256.Sum256([]byte(k))
+	}
+	ok := func(k string) bool {
+		if k == "" {
+			return false
+		}
+		got := sha256.Sum256([]byte(k))
+		found := 0
+		for _, s := range sums {
+			found |= subtle.ConstantTimeCompare(got[:], s[:])
+		}
+		return found == 1
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case ok(r.Header.Get(AccessHeader)):
+		case ok(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")):
+			// Oturum anahtarı için başlığa taşınır; sağlayıcıya iletilmez.
+			r.Header.Set(AccessHeader, strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+			r.Header.Del("Authorization")
+		case ok(r.Header.Get("X-Api-Key")):
+			r.Header.Set(AccessHeader, r.Header.Get("X-Api-Key"))
+			r.Header.Del("X-Api-Key")
+		default:
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("WWW-Authenticate", `Bearer realm="kvkk-kalkan"`)
+			w.WriteHeader(http.StatusUnauthorized)
+			io.WriteString(w, `{"error":{"type":"authentication_error","message":"KVKK Kalkanı erişim anahtarı gerekli (`+AccessHeader+` başlığı)"}}`+"\n")
+			return
+		}
+		h.ServeHTTP(w, r)
+	})
 }
 
 type statusWriter struct {
@@ -216,8 +306,8 @@ func sessionKey(sid string, r *http.Request) string {
 	if sid == "" {
 		return ""
 	}
-	cred := r.Header.Get("Authorization") + "\x00" + r.Header.Get("X-Api-Key")
-	if cred == "\x00" {
+	cred := r.Header.Get("Authorization") + "\x00" + r.Header.Get("X-Api-Key") + "\x00" + r.Header.Get(AccessHeader)
+	if cred == "\x00\x00" {
 		return sid
 	}
 	sum := sha256.Sum256([]byte(cred))
@@ -245,7 +335,7 @@ func (s *Server) forward(w http.ResponseWriter, r *http.Request, p *prepared, pa
 		defer resp.Body.Close()
 		w.Header().Set("Content-Type", resp.Header.Get("Content-Type"))
 		w.WriteHeader(resp.StatusCode)
-		io.Copy(w, resp.Body)
+		io.Copy(w, io.LimitReader(resp.Body, int64(maxResponse)))
 		return nil
 	}
 	return resp
@@ -302,7 +392,12 @@ func (s *Server) toolRestore(name, args string) bool {
 }
 
 func (s *Server) relayJSON(w http.ResponseWriter, resp *http.Response, v *vault.Scope) {
-	data, _ := io.ReadAll(resp.Body)
+	data, err := readBody(resp.Body)
+	if err != nil {
+		s.Log.Error("hedef yanıtı okunamadı", "hata", err)
+		writeErr(w, http.StatusBadGateway, "hedef_yaniti_okunamadi", "Hedef modelin yanıtı okunamadı: "+err.Error())
+		return
+	}
 	m, err := decode(data)
 	if err != nil {
 		w.WriteHeader(resp.StatusCode)
@@ -363,7 +458,10 @@ func (s *Server) relayStream(w http.ResponseWriter, resp *http.Response, v *vaul
 	}
 	br := bufio.NewReader(resp.Body)
 	for {
-		line, err := br.ReadString('\n')
+		line, err := readLine(br)
+		if errors.Is(err, errTooLarge) {
+			s.Log.Error("akıştaki satır boyut sınırını aştı; akış kesildi", "sinir_bayt", maxLine)
+		}
 		if line != "" {
 			trimmed := strings.TrimRight(line, "\r\n")
 			if payload, ok := strings.CutPrefix(trimmed, "data:"); ok {

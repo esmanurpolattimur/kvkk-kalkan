@@ -3,6 +3,7 @@ package proxy
 import (
 	"bufio"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"strings"
@@ -130,7 +131,12 @@ func (s *Server) messages(w http.ResponseWriter, r *http.Request) {
 		s.relayAnthropicStream(w, resp, p.scope)
 		return
 	}
-	data, _ := io.ReadAll(resp.Body)
+	data, err := readBody(resp.Body)
+	if err != nil {
+		s.Log.Error("hedef yanıtı okunamadı", "hata", err)
+		writeErr(w, http.StatusBadGateway, "hedef_yaniti_okunamadi", "Hedef modelin yanıtı okunamadı: "+err.Error())
+		return
+	}
 	m, err := decode(data)
 	if err != nil {
 		w.WriteHeader(resp.StatusCode)
@@ -285,7 +291,10 @@ func (s *Server) relayAnthropicStream(w http.ResponseWriter, resp *http.Response
 		io.WriteString(w, strings.Join(event, ""))
 	}
 	for {
-		line, err := br.ReadString('\n')
+		line, err := readLine(br)
+		if errors.Is(err, errTooLarge) {
+			s.Log.Error("akıştaki satır boyut sınırını aştı; akış kesildi", "sinir_bayt", maxLine)
+		}
 		if line != "" {
 			event = append(event, line)
 			if strings.TrimRight(line, "\r\n") == "" {

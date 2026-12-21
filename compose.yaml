@@ -8,6 +8,9 @@ services:
     # Yalnız bu bilgisayardan erişilsin. 0.0.0.0'a açmayın: ağ geçidine
     # ulaşan herkes tanımlı API anahtarlarınızı kullanabilir.
     ports: ["127.0.0.1:8787:8787"]
+    # Port yalnız 127.0.0.1'e yayınlandığı için erişim anahtarsız başlayabilir.
+    # Portu ağa açacaksanız bu bayrağı kaldırıp KALKAN_ERISIM_ANAHTARI verin.
+    command: ["baslat", "-adres", "0.0.0.0:8787", "-anahtarsiz-ag"]
     volumes: ["kalkan-veri:/veri"]   # kalkan.yaml, denetim kaydı, kasa
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -16,6 +19,8 @@ services:
       KALKAN_PAROLA: ${KALKAN_PAROLA:?KALKAN_PAROLA tanımlayın (en az 12 karakter)}
       # Konteyner dışından panele girmek için gerekli.
       KALKAN_PANEL_PAROLA: ${KALKAN_PANEL_PAROLA:-}
+      # Doluysa istemciler bu anahtarı X-Kalkan-Anahtar başlığıyla gönderir.
+      KALKAN_ERISIM_ANAHTARI: ${KALKAN_ERISIM_ANAHTARI:-}
     # Bilgisayardaki Ollama'ya kalkan.yaml içinde http://host.docker.internal:11434/v1 ile ulaşılır.
     extra_hosts: ["host.docker.internal:host-gateway"]
     read_only: true
