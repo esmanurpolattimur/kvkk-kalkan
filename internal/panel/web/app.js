@@ -66,6 +66,11 @@ function hataGoster(msg) {
 
 async function api(path, opts) {
   const r = await fetch("api/" + path, opts);
+  // Tek oturum açma (Kurumsal): oturum yoksa ya da süresi dolduysa girişe.
+  if (r.status === 401 && r.headers.get("X-Kalkan-SSO") === "giris") {
+    location.href = "sso/giris";
+    throw new Error("oturum açılıyor…");
+  }
   if (!r.ok) throw new Error((await r.text()).trim() || r.statusText);
   return r.json();
 }
@@ -87,7 +92,12 @@ async function benYukle() {
     ben = null;
   }
 }
+async function cikisYap() {
+  await fetch("sso/cikis", { method: "POST", headers: { "X-Kalkan-Panel": "1" } });
+  location.href = "sso/giris";
+}
 function benYazi() {
+  $("cikis").hidden = !(ben && ben.sso);
   if (!ben || !ben.kullanicilar) return "";
   return " · " + ben.ad + " (" + (ben.rol === "yonetici" ? "yönetici" : "izleyici") + ")";
 }
@@ -676,6 +686,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       genelYukle();
     });
   }
+  $("cikis").addEventListener("click", cikisYap);
   $("k-atla").addEventListener("click", () => { localStorage.setItem("kalkan.kurulumAtla", String(kurulumAdimi())); kurulumCiz(); });
   $("u-suzgec").addEventListener("click", (e) => {
     e.stopPropagation();

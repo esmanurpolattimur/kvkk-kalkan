@@ -16,6 +16,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"io/fs"
 	"net"
@@ -33,6 +34,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/kullanici"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/verbis"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/zamanli"
@@ -71,7 +73,14 @@ type Server struct {
 	// AccessKey: the gateway requires KALKAN_ERISIM_ANAHTARI (evidence
 	// for the VERBİS package).
 	AccessKey bool
+	// SSO signs users in with the organisation's identity provider
+	// (Kurumsal). With a license that includes lisans.SSO every client,
+	// this computer included, signs in; users from the users file can
+	// still sign in with a password (break-glass).
+	SSO *sso.Istemci
 }
+
+func (s *Server) ssoOn() bool { return s.SSO != nil && s.License.Var(lisans.SSO, s.Now()) }
 
 type ctxKey struct{}
 
@@ -132,14 +141,36 @@ func (s *Server) Handler() http.Handler {
 func (s *Server) guard(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		users, usersErr := s.usersOn()
+		single := s.ssoOn()
 		local := loopbackAddr(r.RemoteAddr) && loopbackHost(r.Host)
-		if users {
-			if usersErr != nil {
+		if users || single {
+			if usersErr != nil && !single {
 				http.Error(w, "kullanıcı dosyası okunamadı: "+usersErr.Error(), http.StatusInternalServerError)
 				return
 			}
 			if !local && r.TLS == nil && r.Header.Get("X-Forwarded-Proto") != "https" && !s.AllowPlainHTTP {
 				http.Error(w, "panele uzaktan yalnız HTTPS ile girilir (kalkan baslat -tls-sertifika/-tls-anahtar ya da önünde HTTPS sunan bir vekil); port yalnız 127.0.0.1'e yayınlanıyorsa KALKAN_PANEL_TLSSIZ=1", http.StatusForbidden)
+				return
+			}
+		}
+		if single && strings.HasPrefix(r.URL.Path, "/panel/sso/") {
+			s.ssoRoutes(w, r)
+			return
+		}
+		if k, ok := s.ssoSession(r, single); ok {
+			r = r.WithContext(context.WithValue(r.Context(), ctxKey{}, oturum{Ad: k.Ad, Rol: kullanici.Rol(k.Rol)}))
+		} else if single && (!users || r.Header.Get("Authorization") == "") {
+			// Oturum yok: sayfa isteği sağlayıcıya, API isteği 401 (panel yönlendirir).
+			if strings.HasPrefix(r.URL.Path, "/panel/api/") {
+				w.Header().Set("X-Kalkan-SSO", "giris")
+				http.Error(w, "oturum açılmamış", http.StatusUnauthorized)
+				return
+			}
+			http.Redirect(w, r, "/panel/sso/giris", http.StatusFound)
+			return
+		} else if users {
+			if usersErr != nil {
+				http.Error(w, "kullanıcı dosyası okunamadı: "+usersErr.Error(), http.StatusInternalServerError)
 				return
 			}
 			if wait := fails.blocked(clientIP(r.RemoteAddr), time.Now()); wait > 0 {
@@ -188,6 +219,46 @@ func (s *Server) guard(h http.Handler) http.Handler {
 		hd.Set("Cache-Control", "no-store")
 		h.ServeHTTP(w, r)
 	})
+}
+
+func (s *Server) ssoSession(r *http.Request, on bool) (sso.Kimlik, bool) {
+	if !on {
+		return sso.Kimlik{}, false
+	}
+	return s.SSO.Oturum(r)
+}
+
+// ssoRoutes serves /panel/sso/: giris (start), donus (redirect URI) and
+// cikis (sign out, POST from the panel).
+func (s *Server) ssoRoutes(w http.ResponseWriter, r *http.Request) {
+	hd := w.Header()
+	hd.Set("Cache-Control", "no-store")
+	hd.Set("Referrer-Policy", "no-referrer")
+	hd.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'")
+	switch {
+	case r.URL.Path == "/panel/sso/giris" && r.Method == http.MethodGet:
+		s.SSO.Baslat(w, r)
+	case r.URL.Path == "/panel/sso/donus" && r.Method == http.MethodGet:
+		k, geri, err := s.SSO.Donus(w, r)
+		if err != nil {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			w.WriteHeader(http.StatusForbidden)
+			fmt.Fprintf(w, `<!DOCTYPE html><meta charset="utf-8"><title>Giriş yapılamadı</title><body style="font:15px system-ui;max-width:560px;margin:60px auto"><h1 style="font-size:20px">Giriş yapılamadı</h1><p>%s</p><p><a href="/panel/sso/giris">Yeniden dene</a></p>`, html.EscapeString(err.Error()))
+			return
+		}
+		_ = k
+		http.Redirect(w, r, geri, http.StatusFound)
+	case r.URL.Path == "/panel/sso/cikis" && r.Method == http.MethodPost:
+		site := r.Header.Get("Sec-Fetch-Site")
+		if r.Header.Get("X-Kalkan-Panel") != "1" || site != "" && site != "same-origin" {
+			http.Error(w, "geçersiz istek kaynağı", http.StatusForbidden)
+			return
+		}
+		s.SSO.Cikis(w, r)
+		w.WriteHeader(http.StatusNoContent)
+	default:
+		http.NotFound(w, r)
+	}
 }
 
 // failures counts wrong passwords per client address. After failFree
@@ -645,7 +716,8 @@ func (s *Server) archiveFile(w http.ResponseWriter, r *http.Request) {
 func (s *Server) me(w http.ResponseWriter, r *http.Request) {
 	o := kim(r)
 	on, _ := s.usersOn()
-	writeJSON(w, map[string]any{"ad": o.Ad, "rol": o.Rol, "kullanicilar": on})
+	single := s.ssoOn()
+	writeJSON(w, map[string]any{"ad": o.Ad, "rol": o.Rol, "kullanicilar": on || single, "sso": single})
 }
 
 // allowed lists the actions the panel offers for each category.

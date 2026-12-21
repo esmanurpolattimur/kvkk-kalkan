@@ -31,6 +31,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/panel"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/uyari"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/verbis"
@@ -257,8 +258,7 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
-	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi, özel kurallar, VERBİS paketi")
-	fmt.Println("Yakında:   SSO (Kurumsal)")
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi, özel kurallar, VERBİS paketi, tek oturum açma (OIDC)")
 	return nil
 }
 
@@ -412,6 +412,14 @@ func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
 	ps := &panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
 		AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic,
 		AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1", Users: users, AccessKey: len(accessKeys) > 0}
+	if p.SSO.Tanimli() {
+		ps.SSO = &sso.Istemci{Ayar: p.SSO}
+		if lic.Var(lisans.SSO, time.Now()) {
+			logger.Info("panele tek oturum açma (OIDC) ile girilir", "saglayici", p.SSO.Saglayici)
+		} else {
+			logger.Warn("tek oturum açma Kurumsal lisans gerektirir; yok sayılıyor")
+		}
+	}
 	mux := http.NewServeMux()
 	// Ekip: merkezi panel bu ağ geçidinin özetini erişim anahtarıyla okur.
 	mux.Handle("GET /kalkan/api/ozet", ps.RemoteSummary(accessKeys))

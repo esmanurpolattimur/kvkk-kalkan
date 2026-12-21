@@ -500,11 +500,34 @@ Panelde **Denetim raporu** sayfasındaki **VERBİS paketini indir** düğmesi ay
 
 Paket bir başvuru değil, taslak ve kanıttır: VERBİS'e ne girileceğine veri sorumlusu karar verir. Kategori eşlemeleri ve ülke tahminleri öneridir. Pakette kişisel veri ya da parmak izi yoktur.
 
-> **Yakında:** Kurumsal özellikleri henüz geliştiriliyor.
->
-> - **Kurumsal:** tek oturum açma (SAML, OIDC).
->
-> Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.
+### Tek oturum açma, OIDC (Kurumsal)
+
+Panele kurumun kimlik sağlayıcısıyla girilir: Microsoft Entra ID (Azure AD), Google Workspace, Okta, Keycloak, ADFS ve OpenID Connect destekleyen diğerleri.
+
+```yaml
+sso:
+  saglayici: https://login.microsoftonline.com/<kiracı-id>/v2.0
+  istemci_id: 00000000-0000-0000-0000-000000000000
+  istemci_sir_env: KALKAN_SSO_SIR          # gizli istemci için
+  donus_adresi: https://kalkan.sirket.local:8787/panel/sso/donus
+  yoneticiler: [ayse@sirket.com, grup:kalkan-yoneticileri]
+  izleyiciler: [alan:sirket.com]           # sirket.com adresli herkes
+  grup_talebi: groups                      # varsayılan
+  oturum_saat: 8                           # varsayılan
+```
+
+1. Kimlik sağlayıcıda bir "web uygulaması" kaydı açın; yönlendirme adresi olarak `donus_adresi` değerini girin.
+2. Rol kuralları üç biçimde yazılır: e-posta adresi, `alan:<alan adı>` ya da `grup:<değer>` (grup talebindeki kimlik ya da ad). Önce yönetici kuralları denenir; hiçbirine uymayan kullanıcı giremez.
+3. `kalkan baslat -panel -tls-sertifika … -tls-anahtar …` ile başlatın. Panel açılınca sağlayıcının giriş sayfasına gider; durum satırında **Çıkış** düğmesi çıkar.
+
+Güvenlik:
+- Yetkilendirme kodu akışı, PKCE (S256), çereze bağlı `state` (giriş CSRF'ine karşı) ve `nonce`. ID token yalnız RS256 ya da ES256 ile, sağlayıcının JWKS'indeki anahtarla imzalıysa ve `iss`, `aud`, `exp`, `nonce` tutuyorsa kabul edilir. Sağlayıcı anahtar değiştirirse JWKS yeniden okunur.
+- Sağlayıcı ve uç noktaları `https` olmalı. `email_verified: false` olan e-posta kurallarda kullanılmaz. Entra ID'de `saglayici` kiracıya özel olmalı (`common` değil); yoksa başka kiracıların kullanıcıları `alan:` kuralına uyabilir.
+- Oturum çerezi `HttpOnly`, `SameSite=Lax`, HTTPS'te `Secure`; sunucuda yalnız özeti tutulur. Program yeniden başlayınca herkes yeniden girer.
+- Kullanıcı dosyasındaki (`kalkan kullanici`) hesaplar parolayla girmeye devam eder: sağlayıcı çökerse acil durum girişi.
+- SAML desteklenmez; SAML kullanan kurumların çoğunun sağlayıcısı OIDC de sunar.
+
+Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir; Ekip ve Kurumsal özellikleri lisans dosyasıyla açılır.
 
 ## Mimari
 

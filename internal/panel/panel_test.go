@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"encoding/base64"
 	"encoding/json"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso/ssotest"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -601,5 +603,93 @@ func TestVerbisExport(t *testing.T) {
 	}
 	if w := do(h, "GET", "/panel/api/ozet", "", nil); !strings.Contains(w.Body.String(), `"verbis":true`) {
 		t.Fatal("özet verbis bayrağı yok")
+	}
+}
+
+func TestSSOPanel(t *testing.T) {
+	prov := ssotest.Yeni(t)
+	s, _, _ := usersServer(t, lisans.Ekip)
+	kur, _ := lisans.YalnizTest(lisans.Bilgi{No: "K-1", Musteri: "Kurum", Paket: lisans.Kurumsal, AgGecidi: 1, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	s.License = kur
+	s.SSO = &sso.Istemci{Ayar: sso.Ayar{Saglayici: prov.URL, IstemciID: prov.ClientID, DonusAdresi: "https://k.ornek/panel/sso/donus",
+		Yoneticiler: []string{"ayse@ornek.com"}, Izleyiciler: []string{"alan:ornek.com"}}}
+	h := s.Handler()
+
+	// Oturumsuz: sayfa girişe, API 401 + işaret.
+	if w := do(h, "GET", "/panel/", "", nil); w.Code != http.StatusFound || w.Header().Get("Location") != "/panel/sso/giris" {
+		t.Fatalf("sayfa: %d %s", w.Code, w.Header())
+	}
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); w.Code != http.StatusUnauthorized || w.Header().Get("X-Kalkan-SSO") != "giris" {
+		t.Fatalf("api: %d", w.Code)
+	}
+	// Acil durum: kullanıcı dosyasındaki yönetici parolayla girebilir.
+	if w := do(h, "GET", "/panel/api/ben", "", map[string]string{"Authorization": basic("ayse", "yonetici-parola-1")}); w.Code != 200 {
+		t.Fatalf("parolayla giriş: %d", w.Code)
+	}
+
+	login := func(email string) *http.Cookie {
+		prov.Claims = map[string]any{"email": email}
+		w := do(h, "GET", "/panel/sso/giris", "", nil)
+		var state *http.Cookie
+		for _, ck := range w.Result().Cookies() {
+			state = ck
+		}
+		q, _ := prov.Onayla(w.Header().Get("Location"))
+		r := httptest.NewRequest("GET", "/panel/sso/donus?code="+q.Get("code")+"&state="+q.Get("state"), nil)
+		r.RemoteAddr = "127.0.0.1:5000"
+		r.Host = "127.0.0.1"
+		r.AddCookie(state)
+		rw := httptest.NewRecorder()
+		h.ServeHTTP(rw, r)
+		if rw.Code != http.StatusFound {
+			t.Fatalf("dönüş: %d %s", rw.Code, rw.Body)
+		}
+		for _, ck := range rw.Result().Cookies() {
+			if ck.Name == sso.OturumCerezi {
+				return ck
+			}
+		}
+		t.Fatal("oturum çerezi yok")
+		return nil
+	}
+	withCookie := func(method, path string, ck *http.Cookie, body string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest(method, path, strings.NewReader(body))
+		r.RemoteAddr, r.Host = "127.0.0.1:5000", "127.0.0.1"
+		r.AddCookie(ck)
+		if method != "GET" {
+			r.Header.Set("X-Kalkan-Panel", "1")
+			r.Header.Set("Content-Type", "application/json")
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w
+	}
+
+	izl := login("mehmet@ornek.com")
+	if w := withCookie("GET", "/panel/api/ben", izl, ""); !strings.Contains(w.Body.String(), `"rol":"izleyici"`) || !strings.Contains(w.Body.String(), `"sso":true`) {
+		t.Fatalf("izleyici: %s", w.Body)
+	}
+	if w := withCookie("PUT", "/panel/api/politika", izl, `{"kategoriler":{"kisisel":"izin"}}`); w.Code != http.StatusForbidden {
+		t.Fatalf("izleyici politikayı değiştirdi: %d", w.Code)
+	}
+	yon := login("ayse@ornek.com")
+	if w := withCookie("PUT", "/panel/api/politika", yon, `{"kategoriler":{"kisisel":"engelle"},"yerelde_maskele":false}`); w.Code != 200 {
+		t.Fatalf("yönetici: %d %s", w.Code, w.Body)
+	}
+	recs, _ := audit.Records(s.AuditPath)
+	if last := recs[len(recs)-1]; !strings.Contains(last.Gerekce, "ayse@ornek.com") {
+		t.Errorf("denetimde değiştiren yok: %+v", last)
+	}
+	if w := withCookie("POST", "/panel/sso/cikis", yon, ""); w.Code != http.StatusNoContent {
+		t.Fatalf("çıkış: %d", w.Code)
+	}
+	if w := withCookie("GET", "/panel/api/ben", yon, ""); w.Code != http.StatusUnauthorized {
+		t.Fatalf("çıkıştan sonra: %d", w.Code)
+	}
+
+	// Lisans Kurumsal değilse SSO devreye girmez; kullanıcı girişi eskisi gibi.
+	s.License, _ = lisans.YalnizTest(lisans.Bilgi{No: "E-1", Musteri: "Ekip", Paket: lisans.Ekip, AgGecidi: 1, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); w.Code != http.StatusUnauthorized || w.Header().Get("WWW-Authenticate") == "" {
+		t.Fatalf("Ekip lisansıyla: %d %s", w.Code, w.Header())
 	}
 }

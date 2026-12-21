@@ -34,6 +34,8 @@ func (p *Policy) Clone() *Policy {
 	c.Uyari.Olaylar = slices.Clone(p.Uyari.Olaylar)
 	c.AgGecitleri = slices.Clone(p.AgGecitleri)
 	c.OzelKurallar = slices.Clone(p.OzelKurallar)
+	c.SSO.Yoneticiler = slices.Clone(p.SSO.Yoneticiler)
+	c.SSO.Izleyiciler = slices.Clone(p.SSO.Izleyiciler)
 	for i := range c.OzelKurallar {
 		c.OzelKurallar[i].Sozluk = slices.Clone(p.OzelKurallar[i].Sozluk)
 	}

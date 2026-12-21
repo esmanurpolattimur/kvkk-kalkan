@@ -103,3 +103,13 @@ ikili_icerik: uyar
 #   dosya: kalkan-kasa.bin
 #   anahtar_env: KALKAN_KASA_ANAHTARI
 #   kayit_saniye: 30
+
+# Tek oturum açma (Kurumsal): panele kurumun kimlik sağlayıcısıyla
+# OpenID Connect üzerinden girilir (Entra ID, Google, Okta, Keycloak, ADFS).
+# sso:
+#   saglayici: https://login.microsoftonline.com/<kiracı-id>/v2.0
+#   istemci_id: <uygulama kimliği>
+#   istemci_sir_env: KALKAN_SSO_SIR
+#   donus_adresi: https://kalkan.sirket.local:8787/panel/sso/donus
+#   yoneticiler: [ayse@sirket.com, grup:kalkan-yoneticileri]
+#   izleyiciler: [alan:sirket.com]

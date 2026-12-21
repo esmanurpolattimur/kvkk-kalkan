@@ -18,6 +18,7 @@ import (
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/eposta"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso"
 )
 
 // Action is what happens to a request that contains a category.
@@ -102,6 +103,8 @@ type Policy struct {
 	AgGecitleri []UzakGecit `yaml:"ag_gecitleri"`
 	// OzelKurallar: kuruma özel desenler ve sözlükler (Kurumsal).
 	OzelKurallar []OzelKural `yaml:"ozel_kurallar"`
+	// SSO: panele kurumun kimlik sağlayıcısıyla giriş, OpenID Connect (Kurumsal).
+	SSO sso.Ayar `yaml:"sso"`
 
 	ozel *detect.Ozel // Validate derler
 }
@@ -316,6 +319,9 @@ func (p *Policy) Validate() error {
 		if len(list) > 0 && !p.Eposta.Tanimli() {
 			return errors.New("e-posta alıcısı var ama eposta.sunucu ve eposta.gonderen tanımlı değil")
 		}
+	}
+	if err := p.SSO.Dogrula(); err != nil {
+		return err
 	}
 	if err := p.compileCustom(); err != nil {
 		return err

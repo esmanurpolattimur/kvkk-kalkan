@@ -33,8 +33,8 @@ const (
 // Ozellik is a paid feature that a license may unlock. Kullanicilar
 // (internal/kullanici), RaporEposta and Arsiv (internal/zamanli),
 // UyariKanallari (internal/uyari) and CokluGecit (panel/gecitler.go) are
-// built, and of Kurumsal OzelKurallar (detect/ozel.go) and Verbis
-// (internal/verbis); SSO is "yakında".
+// built, and of Kurumsal OzelKurallar (detect/ozel.go), Verbis
+// (internal/verbis) and SSO (internal/sso, OIDC): all are built.
 type Ozellik string
 
 const (
@@ -43,7 +43,7 @@ const (
 	RaporEposta    Ozellik = "rapor_eposta"    // zamanlanmış rapor e-postası
 	UyariKanallari Ozellik = "uyari_kanallari" // e-posta, Slack, Teams uyarıları
 	Arsiv          Ozellik = "arsiv"           // rapor arşivi
-	SSO            Ozellik = "sso"             // SAML, OIDC
+	SSO            Ozellik = "sso"             // OpenID Connect
 	Verbis         Ozellik = "verbis"          // VERBİS dışa aktarım paketi
 	OzelKurallar   Ozellik = "ozel_kurallar"   // kuruma özel kurallar ve sözlükler
 )
