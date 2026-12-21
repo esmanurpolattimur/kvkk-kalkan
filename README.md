@@ -441,6 +441,10 @@ internal/lisans     Ed25519 imzalı lisans dosyası (Ekip, Kurumsal), çevrimdı
 - Özel nitelikli veri anahtar kelimeyle sinyallenir; bu bilinçli olarak temkinlidir ve yanlış alarm verebilir.
 - KVKK Kalkanı **KVKK uyumunu garanti etmez**; uyuma yardımcı olan teknik bir önlemdir.
 
+## Güvenlik açığı bildirimi
+
+Açıkları herkese açık konu olarak değil, GitHub'ın özel bildirimiyle ya da e-postayla bildirin: [SECURITY.md](SECURITY.md).
+
 ## Lisans
 
 MIT
