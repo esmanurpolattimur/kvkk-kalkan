@@ -358,6 +358,13 @@ kalkan lisans
 - Dosyada şirket adı, paket, ağ geçidi sayısı ve bitiş tarihi yazar. Tek harfi değişen dosya reddedilir.
 - Süre dolarsa ya da dosya bozuksa ücretli özellikler kapanır, **koruma (tespit, maskeleme, denetim) hiç durmaz**. Bitişe 30 gün kala program ve panel uyarır.
 
+> **Yakında:** Ekip ve Kurumsal özellikleri henüz geliştiriliyor; bu sürümde **hiçbiri yok**. Lisans dosyası şimdilik yalnız doğrulanır ve panelde gösterilir.
+>
+> - **Ekip:** panelde kullanıcı girişi ve roller, birden çok ağ geçidi tek panel, zamanlanmış rapor e-postası, sızıntı uyarıları (e-posta, Slack, Teams), rapor arşivi.
+> - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi, kuruma özel kurallar ve sözlükler.
+>
+> Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.
+
 ## Mimari
 
 ```

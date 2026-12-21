@@ -229,6 +229,7 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
+	fmt.Println("Not:       Ekip ve Kurumsal özellikleri (kullanıcılar, çoklu ağ geçidi, rapor e-postası, uyarılar, arşiv, SSO, VERBİS) yakında; bu sürümde henüz yok.")
 	return nil
 }
 

@@ -30,7 +30,8 @@ const (
 	Kurumsal Paket = "kurumsal"
 )
 
-// Ozellik is a paid feature that a license may unlock.
+// Ozellik is a paid feature that a license may unlock. None of them is
+// built yet: the site and README list them as "yakında" (coming soon).
 type Ozellik string
 
 const (

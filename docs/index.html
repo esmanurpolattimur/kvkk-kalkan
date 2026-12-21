@@ -239,7 +239,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <section id="fiyat" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 48px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h2 class="up" style="margin: 0; font-size: 46px; line-height: 1.04; font-weight: 600">Koruma ücretsiz<br><span style="color: var(--grey)">yönetim ücretli</span></h2>
-<p style="margin: 0; max-width: 440px; font-size: 15.5px; line-height: 1.6; color: var(--muted)">Maskeleme, politika ve denetim kaydı açık kaynak ve MIT lisanslı. Ekipler ve kurumlar için kullanıcılar, merkezi yönetim ve destek.</p>
+<p style="margin: 0; max-width: 440px; font-size: 15.5px; line-height: 1.6; color: var(--muted)">Maskeleme, politika ve denetim kaydı açık kaynak ve MIT lisanslı. Ekipler ve kurumlar için kullanıcılar ve merkezi yönetim yakında; destek bugün de verilir.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
@@ -255,7 +255,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 </div>
 </sc-for>
 </div>
-<div class="mono" style="text-align: center; font-size: 12px; color: var(--muted)">Fiyatlar KDV hariçtir ve TL'dir · Ekip sürümü 14 gün ücretsiz denenebilir, kredi kartı gerekmez · Kullanıcı başı değil, ağ geçidi başı fiyat</div>
+<div class="mono" style="text-align: center; font-size: 12px; color: var(--muted)">Fiyatlar KDV hariçtir ve TL'dir · Ekip ve Kurumsal özellikleri geliştiriliyor: “yakında” yazanlar bu sürümde henüz yok · Kullanıcı başı değil, ağ geçidi başı fiyat</div>
 </section>
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 24px 32px 88px">
@@ -348,26 +348,27 @@ const light = { bg: '#FFFFFF', fg: '#111113', muted: '#5E6068', rule: '#C9C9C4',
 const plans = [
 { ...light, no: '01', badge: '', name: 'Topluluk', who: 'Tek ağ geçidi çalıştıran geliştiriciler ve küçük ekipler', price: '₺0', per: 'her zaman', sub: 'MIT lisansı · ticari kullanım dahil', cta: 'Ücretsiz indir', btn: 'btn-ink', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest',
 items: ['Checksum doğrulamalı TCKN, VKN, IBAN, kart', 'Geri alınabilir maskeleme, streaming dahil', 'OpenAI, Claude, Claude Code ve MCP', 'Özel nitelikli veriyi yerel modele yönlendirme', 'Hash zincirli denetim kaydı ve rapor', 'Web paneli, taşınabilir klasör, Docker'] },
-{ ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺4.900', per: 'ağ geçidi / ay', sub: 'yıllık ödemede ₺3.900 / ay', cta: '14 gün ücretsiz dene', btn: 'btn-acc', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Ekip%20s%C3%BCr%C3%BCm%C3%BC%20denemesi',
-items: ['Topluluk sürümündeki her şey', 'Panelde kullanıcı girişi ve roller', 'Birden çok ağ geçidi, tek panel', 'Haftalık ve aylık rapor e-postası', 'Sızıntı uyarıları: e-posta, Slack, Teams', '1 yıllık rapor arşivi, e-posta desteği'] },
+{ ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺4.900', per: 'ağ geçidi / ay', sub: 'yıllık ödemede ₺3.900 / ay', cta: 'Erken erişime yazılın', btn: 'btn-acc', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Ekip%20s%C3%BCr%C3%BCm%C3%BC%20erken%20eri%C5%9Fim',
+items: ['Topluluk sürümündeki her şey', 'Panelde kullanıcı girişi ve roller (yakında)', 'Birden çok ağ geçidi, tek panel (yakında)', 'Haftalık ve aylık rapor e-postası (yakında)', 'Sızıntı uyarıları: e-posta, Slack, Teams (yakında)', '1 yıllık rapor arşivi (yakında)', 'E-posta desteği'] },
 { bg: '#111111', fg: '#FFFFFF', muted: '#B5B0A9', rule: '#3A3631', cls: 'dots-night', no: '03', badge: '', name: 'Kurumsal', who: 'Bankalar, sağlık kuruluşları ve kamu', price: '₺390.000', per: "/ yıl'dan başlar", sub: 'kurum içi kurulum ve eğitim dahil', cta: 'Satışla görüşün', btn: 'btn-acc', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme',
-items: ['Ekip sürümündeki her şey', 'Tek oturum açma (SAML, OIDC)', 'VERBİS ve KVKK denetimi dışa aktarımı', 'Kuruma özel kurallar ve sözlükler', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
+items: ['Ekip sürümündeki her şey', 'Tek oturum açma: SAML, OIDC (yakında)', 'VERBİS ve KVKK denetimi dışa aktarımı (yakında)', 'Kuruma özel kurallar ve sözlükler (yakında)', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
 ];
 const Y = '■', N = '—', ok = '#FF5A1F', no = '#B8BAC0';
 const f = (name, a, b, c) => ({ feature: true, group: false, name, v1: a, v2: b, v3: c, c1: a === N ? no : (a === Y ? ok : '#111113'), c2: b === N ? no : (b === Y ? ok : '#111113'), c3: c === N ? no : (c === Y ? ok : '#111113') });
 const g = (name) => ({ feature: false, group: true, name });
 const rows = [
 g('Koruma'),
-f('Kişisel veri tespiti ve maskeleme', Y, Y, Y), f('Özel nitelikli veriyi yerel modele yönlendirme', Y, Y, Y), f('Sır ve API anahtarı engelleme', Y, Y, Y), f('Prompt injection uyarısı', Y, Y, Y), f('Kuruma özel kurallar ve sözlükler', N, N, Y),
+f('Kişisel veri tespiti ve maskeleme', Y, Y, Y), f('Özel nitelikli veriyi yerel modele yönlendirme', Y, Y, Y), f('Sır ve API anahtarı engelleme', Y, Y, Y), f('Prompt injection uyarısı', Y, Y, Y), f('Kuruma özel kurallar ve sözlükler (yakında)', N, N, Y),
 g('Kurulum'),
-f('OpenAI, Claude, Claude Code, MCP', Y, Y, Y), f('Taşınabilir klasör ve Docker', Y, Y, Y), f('Birden çok ağ geçidi, tek panel', N, Y, Y),
+f('OpenAI, Claude, Claude Code, MCP', Y, Y, Y), f('Taşınabilir klasör ve Docker', Y, Y, Y), f('Birden çok ağ geçidi, tek panel (yakında)', N, Y, Y),
 g('Denetim'),
-f('Hash zincirli denetim kaydı ve rapor', Y, Y, Y), f('Zamanlanmış rapor e-postası', N, Y, Y), f('Rapor arşivi', N, '1 yıl', 'Sınırsız'), f('VERBİS dışa aktarım paketi', N, N, Y),
+f('Mühürlü denetim kaydı ve rapor', Y, Y, Y), f('Zamanlanmış rapor e-postası (yakında)', N, Y, Y), f('Rapor arşivi (yakında)', N, '1 yıl', 'Sınırsız'), f('VERBİS dışa aktarım paketi (yakında)', N, N, Y),
 g('Ekip ve destek'),
-f('Panel kullanıcıları', '1', '10', 'Sınırsız'), f('Tek oturum açma (SSO)', N, N, Y), f('Destek', 'Topluluk', 'E-posta', 'Öncelikli'), f('SLA', N, N, Y)
+f('Panel kullanıcıları (çoklu: yakında)', '1', '10', 'Sınırsız'), f('Tek oturum açma, SSO (yakında)', N, N, Y), f('Destek', 'Topluluk', 'E-posta', 'Öncelikli'), f('SLA', N, N, Y)
 ];
 const qa = [
 ['Topluluk sürümü gerçekten ücretsiz mi?', 'Evet. Maskeleme, politika, denetim kaydı, rapor, panel ve Docker imajı MIT lisansıyla açık kaynak ve ücretsizdir; ticari kullanım dahil.'],
+['Ekip ve Kurumsal özellikleri hazır mı?', 'Henüz değil. Kullanıcılar ve roller, çoklu ağ geçidi, rapor e-postası, uyarılar, arşiv, SSO ve VERBİS dışa aktarımı geliştiriliyor; listede “yakında” diye işaretli. Bugünkü program Topluluk sürümüdür ve korumanın tamamını içerir.'],
 ['Verilerimiz size gelir mi?', 'Hayır. Kalkan sizin bilgisayarınızda ya da sunucunuzda çalışır; istekler doğrudan seçtiğiniz modele gider.'],
 ['Kalkan KVKK uyumunu sağlar mı?', 'Tek başına sağlamaz. Kişisel verinin yurt dışına aktarılmasını önleyen ve bunu kanıtlayan teknik bir önlemdir; hukuki değerlendirme yine gerekir.'],
 ['Hangi modellerle çalışır?', 'OpenAI uyumlu her API (ChatGPT, Azure OpenAI, Ollama, vLLM), Anthropic Claude ve Claude Code. MCP sunucularının önüne de geçebilir.'],
