@@ -40,8 +40,16 @@ yerelde_maskele: false      # yerel modele giden veri de maskelensin mi?
 denetim:
   dosya: kalkan-denetim.jsonl
   anahtar_env: KALKAN_DENETIM_ANAHTARI
+  # Kayıt yazılamazsa (disk dolu, izin yok) istek iletilmesin (503).
+  zorunlu: false
+  # Her kayıttan sonra diske zorla yaz (fsync). Kapalıyken saniyede bir.
+  her_kayitta_senkron: false
 
 oturum_dakika: 60
+
+# Görsel, PDF ve ses taranamaz. uyar: iletilir, uyarı ve denetim kaydı düşülür.
+# engelle: bulut hedefine gitmez (yerel hedefe gider). izin: sessizce iletilir.
+ikili_icerik: uyar
 
 # Token↔değer eşleşmelerini yeniden başlatmalarda korumak için şifreli kasa.
 # Varsayılan: kapalı (eşleşmeler yalnız bellekte). Anahtar ortam değişkeninden

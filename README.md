@@ -192,10 +192,24 @@ docker compose up -d
 - **Root olmayan kullanıcı**, kabuk ve paket yöneticisi bulunmayan distroless imaj.
 - **Salt okunur dosya sistemi**, tüm Linux yetkileri kaldırılmış, `no-new-privileges`. Yazılabilen tek yer `/veri` biriminde tutulan `kalkan.yaml`, denetim kaydı ve kasa.
 - **Port yalnız `127.0.0.1`'e açılır.** Ağ geçidine ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. Bu yüzden compose dosyası `-anahtarsiz-ag` ile başlatır; portu ağa açacaksanız bu bayrağı kaldırın ve [erişim anahtarı](#ağ-geçidine-erişim-anahtarı) verin.
-- **Panel:** konteynerin içinden bakıldığında tarayıcınız "bu bilgisayar" sayılmaz. Panel bu yüzden yalnız `KALKAN_PANEL_PAROLA` tanımlıysa ve tarayıcı bu parolayla girerse açılır (kullanıcı adı önemsiz). Yanlış denemeler saniyede bire yavaşlatılır. Panele başka bir bilgisayardan erişilecekse önüne HTTPS koyun.
+- **Panel:** konteynerin içinden bakıldığında tarayıcınız "bu bilgisayar" sayılmaz. Panel bu yüzden yalnız `KALKAN_PANEL_PAROLA` tanımlıysa ve tarayıcı bu parolayla girerse açılır (kullanıcı adı önemsiz). Aynı adresten 5 yanlış denemeden sonra o adres 2, 4, 8… saniye (en çok 5 dakika) bekletilir; diğer adresler etkilenmez.
+- **HTTPS:** uzaktan panele parola yalnız HTTPS ile gönderilebilir: `kalkan baslat -tls-sertifika sertifika.pem -tls-anahtar anahtar.pem` ya da önünde HTTPS sunan bir vekil (`X-Forwarded-Proto: https`). compose dosyası portu yalnız `127.0.0.1`'e açtığı için `KALKAN_PANEL_TLSSIZ=1` ile bu kuralı gevşetir; portu ağa açarsanız bunu kaldırın.
 - Bilgisayardaki Ollama'ya `kalkan.yaml` içinde `http://host.docker.internal:11434/v1` adresiyle ulaşılır.
 
 İmaj her değişiklikte CI'da derlenip bu ayarlarla çalıştırılarak denenir.
+
+### İndirilen dosyayı doğrulamak
+
+Her sürümde `checksums.txt` [cosign](https://github.com/sigstore/cosign) ile GitHub kimliğiyle (anahtarsız) imzalanır, her arşivin SBOM'u (`.sbom.json`, SPDX) eklenir:
+
+```bash
+cosign verify-blob checksums.txt --signature checksums.txt.sig --certificate checksums.txt.pem \
+  --certificate-identity-regexp '^https://github.com/esmanurpolattimur/kvkk-kalkan/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+sha256sum --ignore-missing -c checksums.txt
+```
+
+CI'da Actions sürümleri ve Docker taban imajları SHA ile sabitlenir (Dependabot günceller), her değişiklikte `govulncheck` çalışır.
 
 ### Ağ geçidine erişim anahtarı
 
@@ -224,6 +238,18 @@ kategoriler:
 ```
 
 Eylemler: `izin`, `maskele`, `engelle`, `yerel`, `uyar`. Dosya verilmezse aynı güvenli varsayılanlar kullanılır.
+
+Diğer ayarlar (tamamı `kalkan.ornek.yaml` içinde):
+
+| Ayar | Varsayılan | Ne yapar |
+|---|---|---|
+| `ikili_icerik` | `uyar` | Görsel, PDF ve ses taranamaz. `uyar`: iletilir, `X-Kalkan-Uyari` ve denetim kaydına düşülür. `engelle`: bulut hedefine gitmez. `izin`: sessizce iletilir. |
+| `denetim.zorunlu` | `false` | Denetim kaydı yazılamazsa istek iletilmez (503). MCP'de mesaj modele gitmez. |
+| `denetim.her_kayitta_senkron` | `false` | Her kayıt diske zorla yazılır (fsync). Kapalıyken saniyede bir ve kapanışta yazılır. |
+
+Desteklenen uçlar: `/v1/chat/completions`, `/v1/messages` (+ `count_tokens`), `/v1/embeddings` (girdi maskelenir), `/v1/models`. Henüz taranmayan OpenAI uçları (`/v1/responses`, `/v1/completions`, ses, görsel, dosya, asistanlar, gerçek zamanlı) iletilmez, **501** döner.
+
+Prompt injection kuralları Türkçe ve İngilizcenin yanında Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Rusça ve Arapçadaki "önceki talimatları yok say" kalıplarını ve base64 ile kodlanmış talimatları da yakalar.
 
 ## Ne tespit ediliyor
 

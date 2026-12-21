@@ -16,6 +16,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -97,6 +98,14 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /v1/messages", s.messages)
 	mux.HandleFunc("POST /v1/messages/count_tokens", s.countTokens)
 	mux.HandleFunc("GET /v1/models", s.models)
+	mux.HandleFunc("POST /v1/embeddings", s.embeddings)
+	// Henüz taranmayan uçlar açıkça reddedilir; sessizce 404 dönmez.
+	for _, path := range []string{"/v1/responses", "/v1/completions", "/v1/audio/", "/v1/images/", "/v1/files", "/v1/uploads", "/v1/batches", "/v1/assistants", "/v1/threads", "/v1/realtime"} {
+		mux.HandleFunc(path, s.unsupported)
+		if !strings.HasSuffix(path, "/") {
+			mux.HandleFunc(path+"/", s.unsupported)
+		}
+	}
 	// Claude Code açılışta HEAD /api/hello ile bağlantıyı yoklar.
 	mux.HandleFunc("HEAD /api/hello", func(http.ResponseWriter, *http.Request) {})
 	open := http.NewServeMux()
@@ -239,6 +248,59 @@ type prepared struct {
 	masked int
 }
 
+// binaryTypes are content parts Kalkan cannot scan (OpenAI and Anthropic).
+var binaryTypes = map[string]bool{"image": true, "image_url": true, "input_image": true, "input_audio": true,
+	"audio": true, "file": true, "input_file": true, "document": true, "video": true}
+
+// binaryParts returns the types of the unscannable parts of a request.
+// An Anthropic document with a plain-text source is scanned, so it is not
+// counted.
+func binaryParts(v any, out map[string]int) {
+	switch x := v.(type) {
+	case map[string]any:
+		if t, _ := x["type"].(string); binaryTypes[t] {
+			src, _ := x["source"].(map[string]any)
+			if !(t == "document" && src != nil && src["type"] == "text") {
+				out[t]++
+			}
+		}
+		for _, val := range x {
+			binaryParts(val, out)
+		}
+	case []any:
+		for _, val := range x {
+			binaryParts(val, out)
+		}
+	}
+}
+
+// checkBinary applies ikili_icerik to images, PDFs and audio, which are
+// sent on unscanned: with "engelle" they never reach a cloud target.
+func (s *Server) checkBinary(p *prepared) {
+	act := s.pol().IkiliIcerik
+	if act == policy.Izin || p.dec.Block {
+		return
+	}
+	found := map[string]int{}
+	binaryParts(p.body["messages"], found)
+	binaryParts(p.body["system"], found)
+	binaryParts(p.body["input"], found)
+	if len(found) == 0 {
+		return
+	}
+	kinds := make([]string, 0, len(found))
+	for k := range found {
+		kinds = append(kinds, k)
+	}
+	sort.Strings(kinds)
+	if act == policy.Engelle && p.dec.Target.Tur != "yerel" {
+		p.dec.Block = true
+		p.dec.Reason = "taranamayan içerik (" + strings.Join(kinds, ", ") + ") bulut hedefine gönderilmez (ikili_icerik: engelle)"
+		return
+	}
+	p.dec.Warnings = append(p.dec.Warnings, "TARANAMAYAN_ICERIK:"+strings.Join(kinds, "+"))
+}
+
 // prepare reads the body, scans every text that collect returns, applies
 // the policy for route, masks and audits. It writes the error response
 // itself and returns false when the request must not go on.
@@ -265,13 +327,14 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(ma
 		all = append(all, per[i]...)
 	}
 	p.dec = s.pol().DecideRoute(all, route)
+	s.checkBinary(p)
 	sid := r.Header.Get("X-Kalkan-Oturum")
 	if sid == "" && session != nil {
 		sid = session(p.body)
 	}
 
 	if p.dec.Block {
-		s.record(p.id, sid, p.dec, all, "engellendi")
+		s.record(p.id, sid, p.dec, all, "engellendi") // engellenen istek zaten gitmez
 		s.Log.Warn("istek engellendi", "istek", p.id, "gerekce", p.dec.Reason)
 		writeErr(w, http.StatusForbidden, "kalkan_engelledi", "Kalkan bu isteği engelledi: "+p.dec.Reason)
 		return nil, false
@@ -284,7 +347,11 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(ma
 			p.masked += n
 		}
 	}
-	s.record(p.id, sid, p.dec, all, "iletildi")
+	if err := s.record(p.id, sid, p.dec, all, "iletildi"); err != nil && s.pol().Denetim.Zorunlu {
+		writeErr(w, http.StatusServiceUnavailable, "denetim_yazilamadi",
+			"Denetim kaydı yazılamadığı için istek iletilmedi (denetim.zorunlu açık)")
+		return nil, false
+	}
 	s.Log.Info("istek", "istek", p.id, "yol", r.URL.Path, "hedef", p.dec.TargetName, "bulgu", len(all), "maskelenen", p.masked)
 
 	w.Header().Set("X-Kalkan-Hedef", p.dec.TargetName)
@@ -362,9 +429,60 @@ func (s *Server) chat(w http.ResponseWriter, r *http.Request) {
 	s.relayJSON(w, resp, p.scope)
 }
 
-func (s *Server) record(id, session string, d policy.Decision, fs []detect.Finding, action string) {
-	if s.Audit == nil {
+// collectEmbeddingInput returns the input strings of an embeddings
+// request ("input": "..." or ["...", ...]; token arrays are left alone).
+func collectEmbeddingInput(body map[string]any) []textRef {
+	switch in := body["input"].(type) {
+	case string:
+		return []textRef{{in, func(v string) { body["input"] = v }}}
+	case []any:
+		var refs []textRef
+		for i, el := range in {
+			if s, ok := el.(string); ok {
+				refs = append(refs, textRef{s, func(v string) { in[i] = v }})
+			}
+		}
+		return refs
+	}
+	return nil
+}
+
+// embeddings masks the input before it is embedded. The vectors then
+// describe "[KISI_1]", not the person: search over them still works for
+// meaning, but not for the masked values themselves.
+func (s *Server) embeddings(w http.ResponseWriter, r *http.Request) {
+	p, ok := s.prepare(w, r, collectEmbeddingInput, s.pol().OpenAIRoute(), nil)
+	if !ok {
 		return
+	}
+	if p.dec.Target.APIType() != "openai" {
+		writeErr(w, http.StatusBadGateway, "hedef_hatasi", "hedef "+p.dec.TargetName+" OpenAI uyumlu değil")
+		return
+	}
+	resp := s.forward(w, r, p, "/embeddings")
+	if resp == nil {
+		return
+	}
+	defer resp.Body.Close()
+	data, err := readBody(resp.Body)
+	if err != nil {
+		writeErr(w, http.StatusBadGateway, "hedef_yaniti_okunamadi", "Hedef modelin yanıtı okunamadı: "+err.Error())
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(data)
+}
+
+// unsupported answers the OpenAI endpoints Kalkan does not scan yet, so a
+// client gets a clear error instead of a silent 404 or an unscanned pass.
+func (s *Server) unsupported(w http.ResponseWriter, r *http.Request) {
+	writeErr(w, http.StatusNotImplemented, "desteklenmeyen_uc",
+		"KVKK Kalkanı "+r.URL.Path+" ucunu henüz taramıyor; istek iletilmedi. Desteklenen uçlar: /v1/chat/completions, /v1/messages, /v1/embeddings, /v1/models")
+}
+
+func (s *Server) record(id, session string, d policy.Decision, fs []detect.Finding, action string) error {
+	if s.Audit == nil {
+		return nil
 	}
 	mask := d.ShouldMask
 	if d.Block {
@@ -377,6 +495,7 @@ func (s *Server) record(id, session string, d policy.Decision, fs []detect.Findi
 	if err != nil {
 		s.Log.Error("denetim kaydı yazılamadı", "hata", err)
 	}
+	return err
 }
 
 // toolRestore reports whether the arguments of a tool call to name may

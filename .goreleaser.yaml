@@ -24,6 +24,19 @@ archives:
 checksum:
   name_template: checksums.txt
 
+# Her arşiv için SPDX biçiminde yazılım malzeme listesi (syft).
+sboms:
+  - artifacts: archive
+
+# checksums.txt, GitHub OIDC kimliğiyle anahtarsız imzalanır (cosign).
+# Doğrulama: README, "İndirilen dosyayı doğrulamak".
+signs:
+  - cmd: cosign
+    signature: "${artifact}.sig"
+    certificate: "${artifact}.pem"
+    args: ["sign-blob", "--output-signature=${signature}", "--output-certificate=${certificate}", "${artifact}", "--yes"]
+    artifacts: checksum
+
 changelog:
   use: github
   sort: asc
@@ -40,4 +53,4 @@ release:
     | macOS (Intel) | `kalkan_{{ .Version }}_darwin_amd64.tar.gz` |
     | Linux (64 bit) | `kalkan_{{ .Version }}_linux_amd64.tar.gz` |
 
-    Dosyaların bütünlüğünü `checksums.txt` ile doğrulayabilirsiniz. Kurulum ve kullanım: [README](https://github.com/esmanurpolattimur/kvkk-kalkan#hızlı-başlangıç).
+    Dosyaların bütünlüğünü `checksums.txt` ile doğrulayabilirsiniz; `checksums.txt` cosign ile imzalıdır ve her arşivin SBOM'u (`.sbom.json`) ektedir. Kurulum ve kullanım: [README](https://github.com/esmanurpolattimur/kvkk-kalkan#hızlı-başlangıç).

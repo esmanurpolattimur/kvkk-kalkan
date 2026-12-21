@@ -1,0 +1,12 @@
+# Sabitlenmiş sürümleri (Actions SHA, Docker özeti, Go modülleri) haftalık günceller.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+  - package-ecosystem: docker
+    directory: /
+    schedule: {interval: weekly}
+  - package-ecosystem: gomod
+    directory: /
+    schedule: {interval: weekly}

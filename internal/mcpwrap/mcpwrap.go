@@ -35,7 +35,9 @@ type Wrapper struct {
 
 	mu      sync.Mutex
 	pending map[string]string // request id -> method, for requests we must filter
-	n       int
+	// auditErr is the last audit write error of the message being handled.
+	auditErr error
+	n        int
 }
 
 // filtered lists the methods whose results can carry user data.
@@ -286,7 +288,29 @@ func (w *Wrapper) clientMsg(m map[string]any) (map[string]any, bool) {
 
 // fromServer masks every message the server sends towards the model:
 // results, errors, notifications and the server's own requests.
-func (w *Wrapper) fromServer(line []byte) []byte { return w.each(line, w.serverMsg, true) }
+func (w *Wrapper) fromServer(line []byte) []byte { return w.each(line, w.serverMsgChecked, true) }
+
+// serverMsgChecked is serverMsg that, with denetim.zorunlu, does not pass
+// on a message whose audit record could not be written.
+func (w *Wrapper) serverMsgChecked(m map[string]any) (map[string]any, bool) {
+	w.mu.Lock()
+	w.auditErr = nil
+	w.mu.Unlock()
+	out, changed := w.serverMsg(m)
+	w.mu.Lock()
+	failed := w.auditErr != nil
+	w.mu.Unlock()
+	if !failed || !w.Policy.Denetim.Zorunlu {
+		return out, changed
+	}
+	msg := "[KVKK Kalkanı] Denetim kaydı yazılamadığı için bu mesaj modele gönderilmedi"
+	if _, isMsg := m["method"]; isMsg {
+		return nil, true // bildirim ya da sunucu isteği: düşürülür
+	}
+	delete(m, "result")
+	m["error"] = map[string]any{"code": -32001, "message": msg}
+	return m, true
+}
 
 type ref struct {
 	val string
@@ -477,6 +501,9 @@ func (w *Wrapper) recordMask(id, method string, d policy.Decision, fs []detect.F
 	if err := w.Audit.Append(audit.Record{IstekID: id, Hedef: "mcp:" + method, Eylem: action,
 		Gerekce: d.Reason, Uyarilar: d.Warnings, Bulgular: w.Audit.Findings(fs, mask)}); err != nil {
 		w.Log.Error("denetim kaydı yazılamadı", "hata", err)
+		w.mu.Lock()
+		w.auditErr = err
+		w.mu.Unlock()
 	}
 }
 

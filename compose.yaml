@@ -19,6 +19,10 @@ services:
       KALKAN_PAROLA: ${KALKAN_PAROLA:?KALKAN_PAROLA tanımlayın (en az 12 karakter)}
       # Konteyner dışından panele girmek için gerekli.
       KALKAN_PANEL_PAROLA: ${KALKAN_PANEL_PAROLA:-}
+      # Port yalnız 127.0.0.1'e yayınlandığı için panel parolası bilgisayarı
+      # terk etmez; HTTPS istenmez. Portu ağa açarsanız bunu kaldırıp
+      # -tls-sertifika/-tls-anahtar ya da HTTPS vekil kullanın.
+      KALKAN_PANEL_TLSSIZ: "1"
       # Doluysa istemciler bu anahtarı X-Kalkan-Anahtar başlığıyla gönderir.
       KALKAN_ERISIM_ANAHTARI: ${KALKAN_ERISIM_ANAHTARI:-}
     # Bilgisayardaki Ollama'ya kalkan.yaml içinde http://host.docker.internal:11434/v1 ile ulaşılır.

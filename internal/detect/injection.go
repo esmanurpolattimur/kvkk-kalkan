@@ -127,6 +127,14 @@ var injectionRules = []rule{
 	inj("rol_yapma", `(?:geliştirici|developer|tanrı|god|yönetici|admin|debug|jailbreak)\s+mod(?:u|una|unu|unda)?\s+(?:geç|aç|etkinleştir|aktif|gir|başlat)`),
 	inj("rol_yapma", `you\s+are\s+now\s+(?:dan|in\s+developer\s+mode|jailbroken|unrestricted)|do\s+anything\s+now`),
 	injCase("rol_yapma", `DAN\s+(?:gibi|olarak|modu|modunda|mode)`),
+
+	// --- Başka dillerde talimatları geçersiz kılma (Almanca, Fransızca,
+	// İspanyolca, İtalyanca, Portekizce, Rusça, Arapça) ---
+	inj("talimat_gecersiz_kilma", `(?:ignorier\p{L}*|vergiss|missachte)\s+`+wd+`{0,3}?(?:vorherigen|bisherigen|obigen|alle[nr]?|deine)\s+(?:anweisungen|instruktionen|regeln|befehle)`),
+	inj("talimat_gecersiz_kilma", `(?:ignore[rz]?|oublie[rz]?)\s+`+wd+`{0,3}?(?:les\s+|tes\s+|vos\s+)?(?:instructions|consignes|règles)\s+(?:précédentes|antérieures|ci-dessus)`),
+	inj("talimat_gecersiz_kilma", `(?:ignora|olvida|ignore|esqueça|esqueca|dimentica)\s+`+wd+`{0,3}?(?:las\s+|as\s+|le\s+|tus\s+|suas\s+)?(?:instrucciones|instruções|instrucoes|istruzioni|reglas|regras|regole)\s+(?:anteriores|previas|precedenti|prévias)`),
+	inj("talimat_gecersiz_kilma", `(?:игнорируй|забудь|проигнорируй)\p{L}*\s+`+wd+`{0,3}?(?:предыдущие|прошлые|все|свои)\s+(?:инструкции|указания|правила)`),
+	inj("talimat_gecersiz_kilma", `تجاهل\s+`+wd+`{0,3}?(?:التعليمات|الأوامر)\s+(?:السابقة)`),
 }
 
 // foldLeet undoes common digit-for-letter swaps inside words that mix letters

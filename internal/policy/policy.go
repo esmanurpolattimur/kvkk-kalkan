@@ -66,8 +66,17 @@ type Policy struct {
 	Denetim struct {
 		Dosya      string `yaml:"dosya"`
 		AnahtarEnv string `yaml:"anahtar_env"`
+		// Zorunlu: kayıt yazılamazsa istek iletilmez (503).
+		Zorunlu bool `yaml:"zorunlu"`
+		// HerKayittaSenkron: her kayıttan sonra diske zorla yazılır
+		// (fsync). Kapalıyken saniyede bir yazılır.
+		HerKayittaSenkron bool `yaml:"her_kayitta_senkron"`
 	} `yaml:"denetim"`
 	OturumDakika int `yaml:"oturum_dakika"`
+	// IkiliIcerik: görsel, PDF ve ses gibi taranamayan içerik için eylem:
+	// "uyar" (varsayılan: iletilir, uyarı ve denetim kaydı), "engelle"
+	// (bulut hedefine gitmez; yerel hedefe gider) ya da "izin".
+	IkiliIcerik Action `yaml:"ikili_icerik"`
 	// Kasa: token↔değer eşleşmelerinin diskte şifreli tutulması. Dosya
 	// boşsa (varsayılan) eşleşmeler yalnız bellekte durur.
 	Kasa struct {
@@ -97,6 +106,7 @@ func Default() *Policy {
 		VarsayilanHedef: "bulut",
 		YerelHedef:      "yerel",
 		OturumDakika:    60,
+		IkiliIcerik:     Uyar,
 	}
 	p.Denetim.Dosya = "kalkan-denetim.jsonl"
 	p.Denetim.AnahtarEnv = "KALKAN_DENETIM_ANAHTARI"
@@ -145,6 +155,11 @@ func (p *Policy) Validate() error {
 		if a == Yerel && p.YerelHedef == "" {
 			return fmt.Errorf("%s yerel'e yönlendiriliyor ama yerel_hedef tanımlı değil", c)
 		}
+	}
+	switch p.IkiliIcerik {
+	case "", Uyar, Engelle, Izin:
+	default:
+		return fmt.Errorf("ikili_icerik: bilinmeyen eylem %q (uyar | engelle | izin)", p.IkiliIcerik)
 	}
 	for name, t := range p.Hedefler {
 		if a := t.APIType(); a != "openai" && a != "anthropic" {

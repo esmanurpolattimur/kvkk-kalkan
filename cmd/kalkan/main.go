@@ -251,8 +251,17 @@ func runServe(args []string) error {
 	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML); boşsa güvenli varsayılanlar")
 	addr := fs.String("adres", "127.0.0.1:8787", "dinlenecek adres")
 	withPanel := fs.Bool("panel", true, "yerel web panelini /panel/ altında sun (yalnız bu bilgisayardan erişilir)")
+	tlsCert := fs.String("tls-sertifika", "", "HTTPS için sertifika dosyası (PEM); -tls-anahtar ile birlikte")
+	tlsKey := fs.String("tls-anahtar", "", "HTTPS için özel anahtar dosyası (PEM)")
 	openNet := fs.Bool("anahtarsiz-ag", false, "ağa açık adreste erişim anahtarı olmadan başla (yalnız port 127.0.0.1'e yayınlanmışsa ya da önünde kendi erişim denetiminiz varsa)")
 	fs.Parse(args)
+	if (*tlsCert == "") != (*tlsKey == "") {
+		return errors.New("-tls-sertifika ve -tls-anahtar birlikte verilmeli")
+	}
+	scheme := "http"
+	if *tlsCert != "" {
+		scheme = "https"
+	}
 	accessKeys, err := accessKeys(os.Getenv("KALKAN_ERISIM_ANAHTARI"))
 	if err != nil {
 		return err
@@ -295,6 +304,7 @@ func runServe(args []string) error {
 			return err
 		}
 		defer l.Close()
+		l.SyncEach = p.Denetim.HerKayittaSenkron
 		srv.Audit = l
 	}
 
@@ -336,7 +346,8 @@ func runServe(args []string) error {
 	if *withPanel {
 		mux := http.NewServeMux()
 		mux.Handle("/panel/", (&panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
-			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic}).Handler())
+			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic,
+			AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1"}).Handler())
 		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("/", handler)
@@ -349,13 +360,17 @@ func runServe(args []string) error {
 		defer cancel()
 		hs.Shutdown(sh)
 	}()
-	logger.Info("KVKK Kalkanı çalışıyor", "adres", "http://"+*addr+"/v1",
+	logger.Info("KVKK Kalkanı çalışıyor", "adres", scheme+"://"+*addr+"/v1",
 		"varsayilan_hedef", p.VarsayilanHedef, "yerel_hedef", p.YerelHedef, "denetim", p.Denetim.Dosya,
 		"kasa", cmp.Or(p.Kasa.Dosya, "yalnız bellek"))
 	if *withPanel {
-		logger.Info("panel", "adres", "http://"+panelHost(*addr)+"/panel/")
+		logger.Info("panel", "adres", scheme+"://"+panelHost(*addr)+"/panel/")
 	}
-	if err := hs.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+	serve := hs.ListenAndServe
+	if *tlsCert != "" {
+		serve = func() error { return hs.ListenAndServeTLS(*tlsCert, *tlsKey) }
+	}
+	if err := serve(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
 	return nil
@@ -667,6 +682,7 @@ func runMCPWrap(args []string) error {
 			return err
 		}
 		defer l.Close()
+		l.SyncEach = p.Denetim.HerKayittaSenkron
 		w.Audit = l
 	}
 

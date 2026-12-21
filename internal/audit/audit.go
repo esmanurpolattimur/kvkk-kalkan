@@ -65,6 +65,14 @@ type Log struct {
 	key  []byte
 	last string
 	n    int
+
+	// SyncEach makes every Append fsync the file. Otherwise a background
+	// loop syncs once a second, and Close syncs.
+	SyncEach  bool
+	dirty     bool
+	stop      chan struct{}
+	done      chan struct{}
+	closeOnce sync.Once
 }
 
 // Recovery is the action of the record written when Open finds a half
@@ -132,7 +140,7 @@ func Open(path string, key []byte) (*Log, error) {
 	if err != nil {
 		return nil, err
 	}
-	l := &Log{f: f, path: path, key: key, last: last, n: n}
+	l := &Log{f: f, path: path, key: key, last: last, n: n, stop: make(chan struct{}), done: make(chan struct{})}
 	if torn != "" {
 		err = l.Append(Record{IstekID: "kalkan", Eylem: Recovery,
 			Gerekce: "yarım kalmış son satır " + torn + " dosyasına taşındı"})
@@ -144,7 +152,27 @@ func Open(path string, key []byte) (*Log, error) {
 		f.Close()
 		return nil, err
 	}
+	go l.syncLoop()
 	return l, nil
+}
+
+func (l *Log) syncLoop() {
+	defer close(l.done)
+	t := time.NewTicker(time.Second)
+	defer t.Stop()
+	for {
+		select {
+		case <-l.stop:
+			return
+		case <-t.C:
+			l.mu.Lock()
+			if l.dirty {
+				l.f.Sync()
+				l.dirty = false
+			}
+			l.mu.Unlock()
+		}
+	}
 }
 
 // cutTorn moves a last line that has no newline and is not valid JSON out
@@ -178,8 +206,14 @@ func cutTorn(path string) (string, error) {
 // Key returns the log's HMAC key.
 func (l *Log) Key() []byte { return l.key }
 
-// Close closes the file.
-func (l *Log) Close() error { return l.f.Close() }
+// Close syncs and closes the file.
+func (l *Log) Close() error {
+	l.closeOnce.Do(func() { close(l.stop) })
+	<-l.done
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return errors.Join(l.f.Sync(), l.f.Close())
+}
 
 // Fingerprint returns the keyed fingerprint of a sensitive value.
 func Fingerprint(key []byte, value string) string {
@@ -226,6 +260,13 @@ func (l *Log) Append(r Record) error {
 	}
 	if _, err := l.f.Write(append(line, '\n')); err != nil {
 		return err
+	}
+	if l.SyncEach {
+		if err := l.f.Sync(); err != nil {
+			return err
+		}
+	} else {
+		l.dirty = true
 	}
 	l.last = h
 	l.n++

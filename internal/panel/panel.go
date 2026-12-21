@@ -51,6 +51,10 @@ type Server struct {
 	// (Docker, a server): they must send it with HTTP Basic auth. Without
 	// it the panel only answers loopback clients.
 	Password string
+	// AllowPlainHTTP lets remote clients send the password without TLS
+	// (KALKAN_PANEL_TLSSIZ=1). Only for a port published to 127.0.0.1,
+	// as in compose.yaml, where the traffic never leaves the computer.
+	AllowPlainHTTP bool
 	// License is the Ekip/Kurumsal license; nil means Topluluk.
 	License *lisans.Lisans
 }
@@ -88,6 +92,15 @@ func (s *Server) guard(h http.Handler) http.Handler {
 				http.Error(w, "panel yalnız bu bilgisayardan açılabilir; uzaktan erişim için KALKAN_PANEL_PAROLA tanımlayın", http.StatusForbidden)
 				return
 			}
+			if r.TLS == nil && r.Header.Get("X-Forwarded-Proto") != "https" && !s.AllowPlainHTTP {
+				http.Error(w, "panele uzaktan yalnız HTTPS ile girilir (kalkan baslat -tls-sertifika/-tls-anahtar ya da önünde HTTPS sunan bir vekil); port yalnız 127.0.0.1'e yayınlanıyorsa KALKAN_PANEL_TLSSIZ=1", http.StatusForbidden)
+				return
+			}
+			if wait := fails.blocked(clientIP(r.RemoteAddr), time.Now()); wait > 0 {
+				w.Header().Set("Retry-After", strconv.Itoa(int(wait.Seconds())+1))
+				http.Error(w, "çok fazla hatalı deneme; biraz sonra tekrar deneyin", http.StatusTooManyRequests)
+				return
+			}
 			if !s.checkPassword(r) {
 				w.Header().Set("WWW-Authenticate", `Basic realm="KVKK Kalkani", charset="UTF-8"`)
 				http.Error(w, "parola gerekli", http.StatusUnauthorized)
@@ -110,26 +123,87 @@ func (s *Server) guard(h http.Handler) http.Handler {
 	})
 }
 
-// failMu serialises failed logins with a pause: at most one guess a
-// second, whatever the number of connections.
-var failMu sync.Mutex
+// failures counts wrong passwords per client address. After failFree
+// wrong guesses an address waits 2, 4, 8 … seconds (at most failMax)
+// before it may try again; other addresses are not affected, so an
+// attacker cannot lock the real user out.
+type failures struct {
+	mu sync.Mutex
+	m  map[string]*failState
+}
+
+type failState struct {
+	n     int
+	until time.Time
+}
+
+const failFree = 5
+
+var (
+	fails     = &failures{m: map[string]*failState{}}
+	failDelay = time.Second
+	failMax   = 5 * time.Minute
+)
+
+func (f *failures) blocked(ip string, now time.Time) time.Duration {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if st := f.m[ip]; st != nil && now.Before(st.until) {
+		return st.until.Sub(now)
+	}
+	return 0
+}
+
+func (f *failures) fail(ip string, now time.Time) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if len(f.m) > 10000 { // bellek sınırı: eskileri unut
+		for k, st := range f.m {
+			if now.After(st.until) {
+				delete(f.m, k)
+			}
+		}
+	}
+	st := f.m[ip]
+	if st == nil {
+		st = &failState{}
+		f.m[ip] = st
+	}
+	st.n++
+	if st.n > failFree {
+		d := min(time.Second<<min(st.n-failFree, 20), failMax)
+		st.until = now.Add(d)
+	}
+}
+
+func (f *failures) reset(ip string) {
+	f.mu.Lock()
+	delete(f.m, ip)
+	f.mu.Unlock()
+}
+
+func clientIP(addr string) string {
+	if h, _, err := net.SplitHostPort(addr); err == nil {
+		return h
+	}
+	return addr
+}
 
 func (s *Server) checkPassword(r *http.Request) bool {
 	_, pw, ok := r.BasicAuth()
 	want := sha256.Sum256([]byte(s.Password))
 	got := sha256.Sum256([]byte(pw))
+	ip := clientIP(r.RemoteAddr)
 	if ok && subtle.ConstantTimeCompare(want[:], got[:]) == 1 {
+		fails.reset(ip)
 		return true
 	}
-	if ok { // tarayıcının ilk (parolasız) isteği beklemeden yanıtlansın
-		failMu.Lock()
-		time.Sleep(failDelay)
-		failMu.Unlock()
+	if ok { // tarayıcının ilk (parolasız) isteği sayılmaz
+		fails.fail(ip, time.Now())
+		time.Sleep(failDelay) // yalnız bu isteği yavaşlatır, başkalarını değil
 	}
 	return false
 }
-
-var failDelay = time.Second
 
 func loopbackAddr(addr string) bool {
 	host, _, err := net.SplitHostPort(addr)

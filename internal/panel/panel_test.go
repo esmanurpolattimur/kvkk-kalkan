@@ -325,6 +325,11 @@ func TestRemoteNeedsPassword(t *testing.T) {
 		t.Errorf("parola tanımlı değilken uzak istemci %d almalı 403", c)
 	}
 	s.Password = "uzun bir panel parolasi"
+	// TLS'siz uzak erişim reddedilir (KK-18).
+	if c := remote(s.Handler(), "herhangi", "uzun bir panel parolasi", true); c != http.StatusForbidden {
+		t.Errorf("TLS'siz: %d", c)
+	}
+	s.AllowPlainHTTP = true
 	h := s.Handler()
 	if c := remote(h, "", "", false); c != http.StatusUnauthorized {
 		t.Errorf("parolasız: %d", c)
@@ -343,5 +348,42 @@ func TestRemoteNeedsPassword(t *testing.T) {
 	h.ServeHTTP(w, r)
 	if w.Code != http.StatusForbidden {
 		t.Errorf("başlıksız yazma: %d", w.Code)
+	}
+}
+
+// Hatalı denemeler yalnız o adresi bekletir; doğru parolayla gelen başka
+// bir adres etkilenmez (KK-18).
+func TestFailuresPerIP(t *testing.T) {
+	failDelay = 0
+	fails = &failures{m: map[string]*failState{}}
+	s, _ := testServer(t)
+	s.Password, s.AllowPlainHTTP = "uzun bir panel parolasi", true
+	h := s.Handler()
+	try := func(ip, pass string) int {
+		r := httptest.NewRequest("GET", "/panel/api/ozet", nil)
+		r.Host, r.RemoteAddr = "kalkan.sirket.local:8787", ip+":40000"
+		r.SetBasicAuth("x", pass)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	for i := 0; i < failFree+1; i++ {
+		try("10.0.0.9", "yanlis")
+	}
+	if c := try("10.0.0.9", "uzun bir panel parolasi"); c != http.StatusTooManyRequests {
+		t.Errorf("saldırgan adres bekletilmedi: %d", c)
+	}
+	if c := try("10.0.0.5", "uzun bir panel parolasi"); c != http.StatusOK {
+		t.Errorf("başka adres etkilendi: %d", c)
+	}
+	r := httptest.NewRequest("GET", "/panel/api/ozet", nil)
+	r.Host, r.RemoteAddr = "kalkan.sirket.local:8787", "10.0.0.7:40000"
+	r.Header.Set("X-Forwarded-Proto", "https")
+	r.SetBasicAuth("x", "uzun bir panel parolasi")
+	s.AllowPlainHTTP = false
+	w := httptest.NewRecorder()
+	s.Handler().ServeHTTP(w, r)
+	if w.Code != http.StatusOK {
+		t.Errorf("HTTPS vekil arkasında: %d", w.Code)
 	}
 }
