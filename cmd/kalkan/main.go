@@ -31,6 +31,7 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/panel"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/uyari"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/zamanli"
 )
@@ -241,8 +242,8 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
-	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi")
-	fmt.Println("Yakında:   çoklu ağ geçidi, uyarılar, SSO, VERBİS")
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar")
+	fmt.Println("Yakında:   çoklu ağ geçidi, SSO, VERBİS")
 	return nil
 }
 
@@ -366,6 +367,15 @@ func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
 		logger.Warn("ağ geçidi ağa açık dinliyor ve erişim anahtarı yok; ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
 			"Docker'da portu yalnız 127.0.0.1'e yayınlayın (-p 127.0.0.1:8787:8787) ya da önüne erişim denetimi koyun", "adres", *addr)
 	}
+	// Ekip: sızıntı uyarıları (e-posta, Slack, Teams).
+	if srv.Audit != nil {
+		alerts := &uyari.Dagitici{Policy: live.Get, License: lic, Log: logger}
+		srv.Audit.OnAppend = alerts.Kaydet
+		alertsDone := make(chan struct{})
+		go func() { alerts.Calis(ctx); close(alertsDone) }()
+		defer func() { cancel(); <-alertsDone }()
+	}
+
 	// Ekip: dönem sonu raporu arşive ve e-postaya.
 	if srv.Audit != nil {
 		sched := &zamanli.Calistirici{Policy: live.Get, AuditPath: p.Denetim.Dosya, AuditKey: srv.Audit.Key(),
@@ -732,6 +742,14 @@ func runMCPWrap(args []string) error {
 		defer l.Close()
 		l.SyncEach = p.Denetim.HerKayittaSenkron
 		w.Audit = l
+		// Ekip: sızıntı uyarıları; sarmalayıcı kapanırken kalanlar gönderilir.
+		_, save := findConfig(*cfg)
+		alerts := &uyari.Dagitici{Policy: func() *policy.Policy { return p }, License: loadLicenseQuiet(save), Log: logger}
+		l.OnAppend = alerts.Kaydet
+		ctx, stop := context.WithCancel(context.Background())
+		alertsDone := make(chan struct{})
+		go func() { alerts.Calis(ctx); close(alertsDone) }()
+		defer func() { stop(); <-alertsDone }()
 	}
 
 	cmd := exec.Command(cmdArgs[0], cmdArgs[1:]...)

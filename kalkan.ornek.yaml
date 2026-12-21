@@ -69,6 +69,14 @@ ikili_icerik: uyar
 #   alicilar: [kvkk@sirket.com]
 #   arsiv: kalkan-arsiv      # klasör; panelin "Denetim raporu" sayfasında listelenir
 #   arsiv_ay: 12             # bu kadar aydan eski raporlar silinir
+#
+# Sızıntı uyarıları: olaylar dakikada bir toplanıp tek mesajla gönderilir.
+# Webhook adresleri gizli belirteç içerdiği için ortam değişkeninden okunur.
+# uyari:
+#   alicilar: [guvenlik@sirket.com]          # eposta bölümü gerekir
+#   slack_webhook_env: KALKAN_SLACK_WEBHOOK  # Slack "Incoming Webhook"
+#   teams_webhook_env: KALKAN_TEAMS_WEBHOOK  # Teams "Workflows" webhook
+#   olaylar: [engel, acik, enjeksiyon]       # boşsa hepsi
 
 # kasa:
 #   dosya: kalkan-kasa.bin

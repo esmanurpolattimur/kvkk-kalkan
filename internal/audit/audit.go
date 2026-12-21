@@ -68,7 +68,10 @@ type Log struct {
 
 	// SyncEach makes every Append fsync the file. Otherwise a background
 	// loop syncs once a second, and Close syncs.
-	SyncEach  bool
+	SyncEach bool
+	// OnAppend, if set, is called with every record once it is written
+	// (alerts). It must not block and must not call back into the log.
+	OnAppend  func(Record)
 	dirty     bool
 	stop      chan struct{}
 	done      chan struct{}
@@ -270,7 +273,11 @@ func (l *Log) Append(r Record) error {
 	}
 	l.last = h
 	l.n++
-	return l.seal()
+	err = l.seal()
+	if l.OnAppend != nil {
+		l.OnAppend(r)
+	}
+	return err
 }
 
 func hashOf(r Record, key []byte) (string, error) {

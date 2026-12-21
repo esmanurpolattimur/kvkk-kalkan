@@ -426,9 +426,25 @@ rapor:
 - SMTP bağlantısı STARTTLS ya da 465 portunda TLS ile şifrelenir; şifre sunmayan uzak sunucuya gönderilmez. Parola politika dosyasına değil ortam değişkenine yazılır.
 - Hangi dönemin gönderildiği denetim kaydının yanındaki `.rapor-durum.json` dosyasında tutulur: yeniden başlatma bir dönemi tekrarlamaz ya da atlamaz. Gönderim başarısızsa bir saat sonra yeniden denenir.
 
+### Sızıntı uyarıları (Ekip)
+
+Bir istek engellenince, kişisel veri buluta maskelenmeden gidince ya da prompt injection görülünce uyarı gönderilir. Olaylar dakikada bir toplanır ve tek mesaj olur; bir saldırı yüzlerce bildirim üretmez.
+
+```yaml
+uyari:
+  alicilar: [guvenlik@sirket.com]          # eposta bölümü gerekir
+  slack_webhook_env: KALKAN_SLACK_WEBHOOK  # Slack "Incoming Webhook" adresi
+  teams_webhook_env: KALKAN_TEAMS_WEBHOOK  # Teams "Workflows" webhook adresi
+  olaylar: [engel, acik, enjeksiyon]       # boşsa hepsi
+```
+
+- Uyarıda zaman, hedef, olay türü ve politikanın gerekçesi (ör. `engellenen veri: TCKN`) yazar. **Değer ya da parmak izi yazmaz.**
+- Webhook adresleri gizli belirteç taşıdığı için politika dosyasına değil ortam değişkenine konur; yalnız `https://` kabul edilir.
+- Hem ağ geçidi hem `kalkan mcp-sar` uyarı gönderir.
+
 > **Yakında:** Diğer Ekip ve Kurumsal özellikleri henüz geliştiriliyor.
 >
-> - **Ekip:** birden çok ağ geçidi tek panel, sızıntı uyarıları (e-posta, Slack, Teams).
+> - **Ekip:** birden çok ağ geçidi tek panel.
 > - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi, kuruma özel kurallar ve sözlükler.
 >
 > Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.
