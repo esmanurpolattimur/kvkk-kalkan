@@ -17,6 +17,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"text/tabwriter"
 	"time"
 
@@ -24,12 +25,17 @@ import (
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/bench"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/kullanici"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/mcpwrap"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/panel"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/proxy"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/uyari"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/vault"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/verbis"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/zamanli"
 )
 
 var version = "0.1.0-dev"
@@ -43,10 +49,13 @@ Kullanım:
   kalkan denetim ara     [-dosya kalkan-denetim.jsonl] <değer>
   kalkan mcp-sar [-yapilandirma kalkan.yaml] -- <mcp sunucu komutu> [argümanlar]
   kalkan denetim rapor [-bicim md|csv|html] [-cikti dosya] [-bas YYYY-AA-GG] [-son YYYY-AA-GG] [-yapilandirma kalkan.yaml]
+  kalkan denetim verbis [-cikti kalkan-verbis.zip] [-bas YYYY-AA-GG] [-son YYYY-AA-GG]   (Kurumsal)
   kalkan kasa durum|sil <oturum>|imha [-yapilandirma kalkan.yaml]
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan olc     [-hatalar 20] [-bolum egitim|sinama|hepsi] bench/veri/tr-prompt-injection-v0.1.jsonl
   kalkan lisans [-dosya kalkan.lisans]
+  kalkan saglik  [-adres 127.0.0.1:8787] [-https]
+  kalkan kullanici ekle <ad> [-rol yonetici|izleyici] | sil <ad> | liste   (Ekip)
   kalkan surum
 
 Politika dosyası: -yapilandirma verilmezse çalışma klasöründeki, yoksa programın
@@ -57,6 +66,9 @@ Ortam değişkenleri:
                        diske anahtar dosyası yazılmaz (en az 12 karakter)
   KALKAN_PANEL_PAROLA  panele bu bilgisayar dışından (Docker, sunucu) parolayla
                        girilmesine izin verir (en az 12 karakter)
+  KALKAN_KULLANICILAR  panel kullanıcı dosyası (Ekip); verilmezse politika
+                       dosyasının yanındaki kalkan-kullanicilar.json
+  KALKAN_YENI_PAROLA   "kullanici ekle" için parola (verilmezse sorulur)
   KALKAN_LISANS        Ekip/Kurumsal lisans dosyası; verilmezse çalışma
                        klasöründe, politika dosyasının ve programın yanında
                        kalkan.lisans aranır. Lisanssız: ücretsiz Topluluk sürümü
@@ -83,6 +95,10 @@ func main() {
 		err = runBench(os.Args[2:])
 	case "lisans":
 		err = runLicense(os.Args[2:])
+	case "saglik":
+		err = runHealth(os.Args[2:])
+	case "kullanici":
+		err = runUsers(os.Args[2:])
 	case "surum", "version", "-v", "--version":
 		fmt.Println("kalkan", version)
 	case "-h", "--help", "yardim":
@@ -121,6 +137,23 @@ func findConfig(given string) (load, save string) {
 	return "", name
 }
 
+// accessKeys splits KALKAN_ERISIM_ANAHTARI: one or more keys separated
+// by commas, each at least 16 characters.
+func accessKeys(v string) ([]string, error) {
+	var out []string
+	for _, k := range strings.Split(v, ",") {
+		k = strings.TrimSpace(k)
+		if k == "" {
+			continue
+		}
+		if len(k) < 16 {
+			return nil, errors.New("KALKAN_ERISIM_ANAHTARI içindeki her anahtar en az 16 karakter olmalı")
+		}
+		out = append(out, k)
+	}
+	return out, nil
+}
+
 // loopbackListen reports whether addr only accepts connections from this
 // computer.
 func loopbackListen(addr string) bool {
@@ -156,6 +189,19 @@ func findLicense(configPath string) string {
 		}
 	}
 	return ""
+}
+
+// gateCustomRules lets the policy's custom rules run while the license
+// allows them (Kurumsal) and says so once.
+func gateCustomRules(lic *lisans.Lisans, p *policy.Policy, logger *slog.Logger) {
+	policy.SetCustomRulesGate(func() bool { return lic.Var(lisans.OzelKurallar, time.Now()) })
+	if n := len(p.OzelKurallar); n > 0 {
+		if lic.Var(lisans.OzelKurallar, time.Now()) {
+			logger.Info("kuruma özel kurallar açık", "kural", n)
+		} else {
+			logger.Warn("kuruma özel kurallar Kurumsal lisans gerektirir; yok sayılıyor", "kural", n)
+		}
+	}
 }
 
 // loadLicense loads the license findLicense picks. A broken or missing
@@ -212,6 +258,7 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi, özel kurallar, VERBİS paketi, tek oturum açma (OIDC)")
 	return nil
 }
 
@@ -229,11 +276,42 @@ func loadPolicy(given string) (*policy.Policy, string, error) {
 }
 
 func runServe(args []string) error {
+	// Docker ve systemd durdururken SIGTERM gönderir; kasa ve denetim kaydı
+	// kapanışta diske yazılsın diye o da yakalanır.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	return serve(ctx, args, nil)
+}
+
+// serve runs the gateway until ctx ends. ready, if set, gets the listening
+// address once connections are accepted (tests use -adres 127.0.0.1:0).
+func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	fs := flag.NewFlagSet("baslat", flag.ExitOnError)
 	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML); boşsa güvenli varsayılanlar")
 	addr := fs.String("adres", "127.0.0.1:8787", "dinlenecek adres")
 	withPanel := fs.Bool("panel", true, "yerel web panelini /panel/ altında sun (yalnız bu bilgisayardan erişilir)")
+	tlsCert := fs.String("tls-sertifika", "", "HTTPS için sertifika dosyası (PEM); -tls-anahtar ile birlikte")
+	tlsKey := fs.String("tls-anahtar", "", "HTTPS için özel anahtar dosyası (PEM)")
+	openNet := fs.Bool("anahtarsiz-ag", false, "ağa açık adreste erişim anahtarı olmadan başla (yalnız port 127.0.0.1'e yayınlanmışsa ya da önünde kendi erişim denetiminiz varsa)")
 	fs.Parse(args)
+	if (*tlsCert == "") != (*tlsKey == "") {
+		return errors.New("-tls-sertifika ve -tls-anahtar birlikte verilmeli")
+	}
+	scheme := "http"
+	if *tlsCert != "" {
+		scheme = "https"
+	}
+	accessKeys, err := accessKeys(os.Getenv("KALKAN_ERISIM_ANAHTARI"))
+	if err != nil {
+		return err
+	}
+	if len(accessKeys) == 0 && !loopbackListen(*addr) && !*openNet {
+		return fmt.Errorf("ağ geçidi ağa açık bir adreste (%s) dinleyecek ama erişim anahtarı yok: ona ulaşan herkes tanımlı API anahtarlarınızı kullanabilir. "+
+			"KALKAN_ERISIM_ANAHTARI ortam değişkenine en az 16 karakterlik bir anahtar verin (istemci %s başlığıyla gönderir) "+
+			"ya da port yalnız 127.0.0.1'e yayınlanıyorsa -anahtarsiz-ag ile başlatın", *addr, proxy.AccessHeader)
+	}
 
 	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
 	// Panelden yapılan değişiklikler configPath'e yazılır (bkz. findConfig).
@@ -241,16 +319,22 @@ func runServe(args []string) error {
 	if err != nil {
 		return err
 	}
+	if len(accessKeys) > 0 {
+		logger.Info("ağ geçidi erişim anahtarı istiyor", "anahtar_sayisi", len(accessKeys), "baslik", proxy.AccessHeader)
+	}
 	if *cfg == "" && configPath != "kalkan.yaml" {
 		logger.Info("programın yanındaki politika dosyası kullanılıyor (taşınabilir kullanım)", "dosya", configPath)
 	}
 	lic := loadLicense(configPath, logger)
+	gateCustomRules(lic, p, logger)
 	live := policy.NewLive(p)
 	srv := &proxy.Server{
 		Live:   live,
 		Store:  vault.NewStore(time.Duration(p.OturumDakika) * time.Minute),
 		Client: &http.Client{Timeout: 10 * time.Minute},
 		Log:    logger,
+
+		AccessKeys: accessKeys,
 	}
 	if p.Denetim.Dosya != "" {
 		key, err := audit.LoadKey(p.Denetim.Dosya, p.Denetim.AnahtarEnv)
@@ -262,11 +346,9 @@ func runServe(args []string) error {
 			return err
 		}
 		defer l.Close()
+		l.SyncEach = p.Denetim.HerKayittaSenkron
 		srv.Audit = l
 	}
-
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer stop()
 
 	persisted := make(chan struct{})
 	if p.Kasa.Dosya != "" {
@@ -289,25 +371,68 @@ func runServe(args []string) error {
 	} else {
 		close(persisted)
 	}
-	defer func() { <-persisted }() // kapanışta son kayıt bitsin
+	// Kapanışta son kayıt bitsin. Hata ile erken dönüşte de kasa
+	// yazıcısı durdurulur; yoksa dönüş sonsuza dek beklerdi.
+	defer func() { cancel(); <-persisted }()
 
 	panelPass := os.Getenv("KALKAN_PANEL_PAROLA")
 	if panelPass != "" && len([]rune(panelPass)) < 12 {
 		return errors.New("KALKAN_PANEL_PAROLA en az 12 karakter olmalı")
 	}
-	if !loopbackListen(*addr) {
-		logger.Warn("ağ geçidi ağa açık dinliyor: ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
+	if !loopbackListen(*addr) && len(accessKeys) == 0 {
+		logger.Warn("ağ geçidi ağa açık dinliyor ve erişim anahtarı yok; ona ulaşabilen herkes tanımlı API anahtarlarınızla istek gönderebilir. "+
 			"Docker'da portu yalnız 127.0.0.1'e yayınlayın (-p 127.0.0.1:8787:8787) ya da önüne erişim denetimi koyun", "adres", *addr)
 	}
-	handler := srv.Handler()
+	// Ekip: sızıntı uyarıları (e-posta, Slack, Teams).
+	if srv.Audit != nil {
+		alerts := &uyari.Dagitici{Policy: live.Get, License: lic, Log: logger}
+		srv.Audit.OnAppend = alerts.Kaydet
+		alertsDone := make(chan struct{})
+		go func() { alerts.Calis(ctx); close(alertsDone) }()
+		defer func() { cancel(); <-alertsDone }()
+	}
+
+	// Ekip: dönem sonu raporu arşive ve e-postaya.
+	if srv.Audit != nil {
+		sched := &zamanli.Calistirici{Policy: live.Get, AuditPath: p.Denetim.Dosya, AuditKey: srv.Audit.Key(),
+			License: lic, DurumYolu: p.Denetim.Dosya + ".rapor-durum.json", Log: logger}
+		schedDone := make(chan struct{})
+		go func() { sched.Calis(ctx); close(schedDone) }()
+		defer func() { cancel(); <-schedDone }()
+	}
+
+	users := &kullanici.Depo{Yol: usersPath(configPath)}
+	if on, err := users.Etkin(); err != nil {
+		logger.Error("kullanıcı dosyası okunamadı; lisans kapsıyorsa panel kimseyi içeri almaz", "dosya", users.Yol, "hata", err)
+	} else if on && !lic.Var(lisans.Kullanicilar, time.Now()) {
+		logger.Warn("panel kullanıcıları Ekip/Kurumsal lisans gerektirir; yok sayılıyor", "dosya", users.Yol)
+	} else if on {
+		logger.Info("panelde kullanıcı girişi açık", "dosya", users.Yol)
+	}
+	ps := &panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
+		AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic,
+		AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1", Users: users, AccessKey: len(accessKeys) > 0}
+	if p.SSO.Tanimli() {
+		ps.SSO = &sso.Istemci{Ayar: p.SSO}
+		if lic.Var(lisans.SSO, time.Now()) {
+			logger.Info("panele tek oturum açma (OIDC) ile girilir", "saglayici", p.SSO.Saglayici)
+		} else {
+			logger.Warn("tek oturum açma Kurumsal lisans gerektirir; yok sayılıyor")
+		}
+	}
+	mux := http.NewServeMux()
+	// Ekip: merkezi panel bu ağ geçidinin özetini erişim anahtarıyla okur.
+	mux.Handle("GET /kalkan/api/ozet", ps.RemoteSummary(accessKeys))
 	if *withPanel {
-		mux := http.NewServeMux()
-		mux.Handle("/panel/", (&panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
-			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic}).Handler())
+		mux.Handle("/panel/", ps.Handler())
 		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
-		mux.Handle("/", handler)
-		handler = mux
+	}
+	mux.Handle("/", srv.Handler())
+	var handler http.Handler = mux
+	ln, err := net.Listen("tcp", *addr)
+	if err != nil {
+		return err
 	}
 	hs := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 	go func() {
@@ -316,13 +441,20 @@ func runServe(args []string) error {
 		defer cancel()
 		hs.Shutdown(sh)
 	}()
-	logger.Info("KVKK Kalkanı çalışıyor", "adres", "http://"+*addr+"/v1",
+	logger.Info("KVKK Kalkanı çalışıyor", "adres", scheme+"://"+*addr+"/v1",
 		"varsayilan_hedef", p.VarsayilanHedef, "yerel_hedef", p.YerelHedef, "denetim", p.Denetim.Dosya,
 		"kasa", cmp.Or(p.Kasa.Dosya, "yalnız bellek"))
 	if *withPanel {
-		logger.Info("panel", "adres", "http://"+panelHost(*addr)+"/panel/")
+		logger.Info("panel", "adres", scheme+"://"+panelHost(*addr)+"/panel/")
 	}
-	if err := hs.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+	if ready != nil {
+		ready(ln.Addr())
+	}
+	run := func() error { return hs.Serve(ln) }
+	if *tlsCert != "" {
+		run = func() error { return hs.ServeTLS(ln, *tlsCert, *tlsKey) }
+	}
+	if err := run(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
 	return nil
@@ -352,7 +484,11 @@ func runScan(args []string) error {
 	if err != nil {
 		return err
 	}
-	findings := detect.Scan(text)
+	{
+		_, save := findConfig(*cfg)
+		gateCustomRules(loadLicenseQuiet(save), p, slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn})))
+	}
+	findings := p.Scan(text)
 	dec := p.Decide(findings)
 	masked := text
 	if !dec.Block {
@@ -413,7 +549,7 @@ func preview(v string) string {
 
 func runAudit(args []string) error {
 	if len(args) == 0 {
-		return errors.New("alt komut gerekli: dogrula | ara | rapor")
+		return errors.New("alt komut gerekli: dogrula | ara | rapor | verbis")
 	}
 	fs := flag.NewFlagSet("denetim", flag.ExitOnError)
 	file := fs.String("dosya", "kalkan-denetim.jsonl", "denetim kaydı")
@@ -435,7 +571,11 @@ func runAudit(args []string) error {
 	}
 	switch args[0] {
 	case "dogrula":
-		n, err := audit.Verify(*file)
+		key, err := audit.ReadKey(*file, *keyEnv)
+		if err != nil {
+			return err
+		}
+		n, err := audit.Verify(*file, key)
 		if err != nil {
 			return fmt.Errorf("%d kayıt doğrulandı, sonra: %w", n, err)
 		}
@@ -445,7 +585,7 @@ func runAudit(args []string) error {
 		if fs.NArg() == 0 {
 			return errors.New("aranacak değer gerekli")
 		}
-		key, err := audit.LoadKey(*file, *keyEnv)
+		key, err := audit.ReadKey(*file, *keyEnv)
 		if err != nil {
 			return err
 		}
@@ -462,17 +602,75 @@ func runAudit(args []string) error {
 		}
 		return nil
 	case "rapor":
-		return runReport(*file, *format, *outPath, *from, *to, *cfg)
+		return runReport(*file, *keyEnv, *format, *outPath, *from, *to, *cfg)
+	case "verbis":
+		return runVerbis(*file, *keyEnv, *outPath, *from, *to, *cfg)
 	}
 	return fmt.Errorf("bilinmeyen alt komut %q", args[0])
 }
 
-func runReport(file, format, outPath, from, to, cfg string) error {
+// runVerbis writes the VERBİS export package (Kurumsal) as a zip.
+func runVerbis(file, keyEnv, outPath, from, to, cfg string) error {
+	p, _, err := loadPolicy(cfg)
+	if err != nil {
+		return err
+	}
+	_, save := findConfig(cfg)
+	lic := loadLicenseQuiet(save)
+	now := time.Now()
+	if !lic.Var(lisans.Verbis, now) {
+		return errors.New("VERBİS dışa aktarım paketi Kurumsal lisans gerektirir (kalkan lisans durum)")
+	}
+	g := verbis.Girdi{AuditPath: file, Policy: p, Now: now, Surum: version, Musteri: lic.Musteri,
+		ErisimAnahtari: os.Getenv("KALKAN_ERISIM_ANAHTARI") != ""}
+	g.AuditKey, _ = audit.ReadKey(file, keyEnv)
+	if u, err := (&kullanici.Depo{Yol: usersPath(save)}).Etkin(); err == nil {
+		g.KullanicilarAcik = u && lic.Var(lisans.Kullanicilar, now)
+	}
+	g.OzelKurallarAcik = len(p.OzelKurallar) > 0 && lic.Var(lisans.OzelKurallar, now)
+	day := func(s string) (time.Time, error) { return time.ParseInLocation("2006-01-02", s, time.Local) }
+	if from != "" {
+		if g.Bas, err = day(from); err != nil {
+			return fmt.Errorf("-bas: %w", err)
+		}
+	}
+	if to != "" {
+		t, err := day(to)
+		if err != nil {
+			return fmt.Errorf("-son: %w", err)
+		}
+		g.Son = t.AddDate(0, 0, 1)
+	}
+	pk, err := verbis.Olustur(g)
+	if err != nil {
+		return err
+	}
+	if outPath == "" {
+		outPath = "kalkan-verbis-" + now.Format("2006-01-02") + ".zip"
+	}
+	f, err := os.OpenFile(outPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+	if err != nil {
+		return err
+	}
+	if err := pk.Yaz(f); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "VERBİS paketi yazıldı: %s (%d istek, %d veri kategorisi, %d alıcı)\n", outPath, pk.Istek, len(pk.Kategoriler), len(pk.Aktarimlar))
+	return nil
+}
+
+func runReport(file, keyEnv, format, outPath, from, to, cfg string) error {
 	p, _, err := loadPolicy(cfg)
 	if err != nil {
 		return err
 	}
 	o := audit.ReportOptions{Targets: map[string]string{}}
+	// Anahtar yoksa rapor yine üretilir; zincir "doğrulanamadı" görünür.
+	o.Key, _ = audit.ReadKey(file, keyEnv)
 	for name, t := range p.Hedefler {
 		o.Targets[name] = t.Tur
 	}
@@ -617,6 +815,10 @@ func runMCPWrap(args []string) error {
 	}
 	// stdout is the MCP channel: logs must go to stderr only.
 	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	{
+		_, save := findConfig(*cfg)
+		gateCustomRules(loadLicenseQuiet(save), p, logger)
+	}
 	w := &mcpwrap.Wrapper{Policy: p, Log: logger}
 	if p.Denetim.Dosya != "" {
 		key, err := audit.LoadKey(p.Denetim.Dosya, p.Denetim.AnahtarEnv)
@@ -628,7 +830,16 @@ func runMCPWrap(args []string) error {
 			return err
 		}
 		defer l.Close()
+		l.SyncEach = p.Denetim.HerKayittaSenkron
 		w.Audit = l
+		// Ekip: sızıntı uyarıları; sarmalayıcı kapanırken kalanlar gönderilir.
+		_, save := findConfig(*cfg)
+		alerts := &uyari.Dagitici{Policy: func() *policy.Policy { return p }, License: loadLicenseQuiet(save), Log: logger}
+		l.OnAppend = alerts.Kaydet
+		ctx, stop := context.WithCancel(context.Background())
+		alertsDone := make(chan struct{})
+		go func() { alerts.Calis(ctx); close(alertsDone) }()
+		defer func() { stop(); <-alertsDone }()
 	}
 
 	cmd := exec.Command(cmdArgs[0], cmdArgs[1:]...)

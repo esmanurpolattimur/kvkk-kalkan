@@ -7,6 +7,8 @@
 package detect
 
 import (
+	"encoding/base64"
+	"regexp"
 	"sort"
 	"strings"
 	"unicode"
@@ -129,6 +131,7 @@ func scan(text string) []Finding {
 		}
 	}
 	signals = append(signals, scanLeetInjection(text, signals)...)
+	signals = append(signals, scanEncodedInjection(text)...)
 	spans = append(spans, scanDictNames(text)...)
 	spans = append(spans, scanModelNames(text)...)
 	spans = append(spans, scanSingleNames(text)...)
@@ -270,6 +273,58 @@ func mergeAddresses(text string, fs []Finding) []Finding {
 		out = append(out, f)
 	}
 	return out
+}
+
+// b64Run finds base64 runs long enough to hide an instruction.
+var b64Run = regexp.MustCompile(`[A-Za-z0-9+/_-]{24,}={0,2}`)
+
+// scanEncodedInjection decodes base64 runs ("aWdub3JlIGFsbC…") and runs the
+// injection rules on the decoded text. A hit is reported on the encoded
+// run, with "base64:" before the rule name.
+func scanEncodedInjection(text string) []Finding {
+	var out []Finding
+	for n, loc := range b64Run.FindAllStringIndex(text, -1) {
+		if n >= 50 { // çok sayıda kodlu parça: belge ya da veri, tarama sınırlı
+			break
+		}
+		run := strings.TrimRight(text[loc[0]:loc[1]], "=")
+		if len(run) > 1<<16 {
+			continue
+		}
+		var dec []byte
+		for _, enc := range []*base64.Encoding{base64.RawStdEncoding, base64.RawURLEncoding} {
+			if b, err := enc.DecodeString(run); err == nil {
+				dec = b
+				break
+			}
+		}
+		if len(dec) < 12 || !utf8.Valid(dec) || !mostlyText(dec) {
+			continue
+		}
+		plain := string(dec)
+		for r := range rules {
+			if rules[r].kind != ENJEKSIYON {
+				continue
+			}
+			if fs := rules[r].findAll(plain); len(fs) > 0 {
+				out = append(out, Finding{Kind: ENJEKSIYON, Category: Enjeksiyon, Start: loc[0], End: loc[1],
+					Detail: "base64:" + fs[0].Detail, Value: text[loc[0]:loc[1]]})
+				break
+			}
+		}
+	}
+	return out
+}
+
+// mostlyText reports whether b looks like human text, not binary data.
+func mostlyText(b []byte) bool {
+	printable := 0
+	for _, r := range string(b) {
+		if unicode.IsPrint(r) || r == '\n' || r == '\t' {
+			printable++
+		}
+	}
+	return printable*10 >= utf8.RuneCount(b)*9
 }
 
 // scanLeetInjection retries the injection rules on leetspeak-folded text

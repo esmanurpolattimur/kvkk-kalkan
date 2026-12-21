@@ -1,9 +1,14 @@
 package panel
 
 import (
+	"bytes"
+	"encoding/base64"
 	"encoding/json"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso/ssotest"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -11,6 +16,8 @@ import (
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/audit"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/kullanici"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/lisans"
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/policy"
 )
 
@@ -34,7 +41,7 @@ func testServer(t *testing.T) (*Server, string) {
 			t.Fatal(err)
 		}
 	}
-	return &Server{Policy: policy.Default(), AuditPath: path, Version: "test"}, path
+	return &Server{Policy: policy.Default(), AuditPath: path, AuditKey: []byte("anahtar"), Version: "test"}, path
 }
 
 func do(h http.Handler, method, target, body string, hdr map[string]string) *httptest.ResponseRecorder {
@@ -236,7 +243,7 @@ func TestUpdatePolicy(t *testing.T) {
 	if len(recs) != 1 || recs[0].Eylem != audit.PolicyChange || recs[0].Hedef != "panel" {
 		t.Fatalf("denetim kaydı = %+v", recs)
 	}
-	if _, err := audit.Verify(auditPath); err != nil {
+	if _, err := audit.Verify(auditPath, []byte("anahtar")); err != nil {
 		t.Fatal(err)
 	}
 	rep, err := audit.BuildReport(auditPath, audit.ReportOptions{})
@@ -325,6 +332,11 @@ func TestRemoteNeedsPassword(t *testing.T) {
 		t.Errorf("parola tanımlı değilken uzak istemci %d almalı 403", c)
 	}
 	s.Password = "uzun bir panel parolasi"
+	// TLS'siz uzak erişim reddedilir (KK-18).
+	if c := remote(s.Handler(), "herhangi", "uzun bir panel parolasi", true); c != http.StatusForbidden {
+		t.Errorf("TLS'siz: %d", c)
+	}
+	s.AllowPlainHTTP = true
 	h := s.Handler()
 	if c := remote(h, "", "", false); c != http.StatusUnauthorized {
 		t.Errorf("parolasız: %d", c)
@@ -343,5 +355,341 @@ func TestRemoteNeedsPassword(t *testing.T) {
 	h.ServeHTTP(w, r)
 	if w.Code != http.StatusForbidden {
 		t.Errorf("başlıksız yazma: %d", w.Code)
+	}
+}
+
+// Hatalı denemeler yalnız o adresi bekletir; doğru parolayla gelen başka
+// bir adres etkilenmez (KK-18).
+func TestFailuresPerIP(t *testing.T) {
+	failDelay = 0
+	fails = &failures{m: map[string]*failState{}}
+	s, _ := testServer(t)
+	s.Password, s.AllowPlainHTTP = "uzun bir panel parolasi", true
+	h := s.Handler()
+	try := func(ip, pass string) int {
+		r := httptest.NewRequest("GET", "/panel/api/ozet", nil)
+		r.Host, r.RemoteAddr = "kalkan.sirket.local:8787", ip+":40000"
+		r.SetBasicAuth("x", pass)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	for i := 0; i < failFree+1; i++ {
+		try("10.0.0.9", "yanlis")
+	}
+	if c := try("10.0.0.9", "uzun bir panel parolasi"); c != http.StatusTooManyRequests {
+		t.Errorf("saldırgan adres bekletilmedi: %d", c)
+	}
+	if c := try("10.0.0.5", "uzun bir panel parolasi"); c != http.StatusOK {
+		t.Errorf("başka adres etkilendi: %d", c)
+	}
+	r := httptest.NewRequest("GET", "/panel/api/ozet", nil)
+	r.Host, r.RemoteAddr = "kalkan.sirket.local:8787", "10.0.0.7:40000"
+	r.Header.Set("X-Forwarded-Proto", "https")
+	r.SetBasicAuth("x", "uzun bir panel parolasi")
+	s.AllowPlainHTTP = false
+	w := httptest.NewRecorder()
+	s.Handler().ServeHTTP(w, r)
+	if w.Code != http.StatusOK {
+		t.Errorf("HTTPS vekil arkasında: %d", w.Code)
+	}
+}
+
+func usersServer(t *testing.T, paket lisans.Paket) (*Server, *policy.Live, string) {
+	t.Helper()
+	dir := t.TempDir()
+	auditPath := filepath.Join(dir, "denetim.jsonl")
+	l, err := audit.Open(auditPath, []byte("anahtar"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { l.Close() })
+	users := &kullanici.Liste{}
+	users.Ayarla("ayse", "yonetici-parola-1", kullanici.Yonetici)
+	users.Ayarla("mehmet", "izleyici-parola-1", kullanici.Izleyici)
+	upath := filepath.Join(dir, kullanici.DosyaAdi)
+	if err := users.Yaz(upath); err != nil {
+		t.Fatal(err)
+	}
+	var lic *lisans.Lisans
+	if paket != lisans.Topluluk {
+		lic, err = lisans.YalnizTest(lisans.Bilgi{No: "T-1", Musteri: "Test A.Ş.", Paket: paket, AgGecidi: 1, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	live := policy.NewLive(policy.Default())
+	s := &Server{Live: live, Audit: l, AuditPath: auditPath, License: lic, Users: &kullanici.Depo{Yol: upath}}
+	return s, live, auditPath
+}
+
+func basic(user, pw string) string {
+	return "Basic " + base64.StdEncoding.EncodeToString([]byte(user+":"+pw))
+}
+
+// Ekip lisansıyla bu bilgisayardan da kullanıcı adı ve parola istenir;
+// izleyici politikayı göremez değil, değiştiremez; değişiklik kimin
+// yaptığıyla denetime yazılır.
+func TestUsersAndRoles(t *testing.T) {
+	failDelay = 0
+	s, live, auditPath := usersServer(t, lisans.Ekip)
+	h := s.Handler()
+	put := func(auth string) *httptest.ResponseRecorder {
+		return do(h, "PUT", "/panel/api/politika", `{"kategoriler":{"kisisel":"uyar"}}`,
+			map[string]string{"Content-Type": "application/json", "X-Kalkan-Panel": "1", "Authorization": auth})
+	}
+
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); w.Code != http.StatusUnauthorized {
+		t.Fatalf("yerelden girişsiz: %d", w.Code)
+	}
+	if w := do(h, "GET", "/panel/api/ozet", "", map[string]string{"Authorization": basic("ayse", "yanlis-parola-99")}); w.Code != http.StatusUnauthorized {
+		t.Fatalf("yanlış parola: %d", w.Code)
+	}
+	fails.reset("127.0.0.1")
+
+	w := do(h, "GET", "/panel/api/ben", "", map[string]string{"Authorization": basic("mehmet", "izleyici-parola-1")})
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"rol":"izleyici"`) {
+		t.Fatalf("ben: %d %s", w.Code, w.Body)
+	}
+	w = do(h, "GET", "/panel/api/politika", "", map[string]string{"Authorization": basic("mehmet", "izleyici-parola-1")})
+	if !strings.Contains(w.Body.String(), `"duzenlenebilir":false`) {
+		t.Errorf("izleyiciye düzenlenebilir göründü: %s", w.Body)
+	}
+	if w := put(basic("mehmet", "izleyici-parola-1")); w.Code != http.StatusForbidden {
+		t.Fatalf("izleyici politikayı değiştirdi: %d", w.Code)
+	}
+	if live.Get().Action(detect.Kisisel) != policy.Maskele {
+		t.Fatal("reddedilen istek politikayı değiştirdi")
+	}
+	if w := put(basic("ayse", "yonetici-parola-1")); w.Code != http.StatusOK {
+		t.Fatalf("yönetici: %d %s", w.Code, w.Body)
+	}
+	recs, _ := audit.Records(auditPath)
+	if len(recs) != 1 || !strings.Contains(recs[0].Gerekce, "değiştiren: ayse") {
+		t.Fatalf("denetimde değiştiren yok: %+v", recs)
+	}
+
+	// Uzaktan TLS'siz giriş reddedilir (parola ağda açık gitmesin).
+	r := httptest.NewRequest("GET", "/panel/api/ozet", nil)
+	r.Host, r.RemoteAddr = "kalkan.sirket.local", "10.0.0.5:4000"
+	r.Header.Set("Authorization", basic("ayse", "yonetici-parola-1"))
+	rw := httptest.NewRecorder()
+	h.ServeHTTP(rw, r)
+	if rw.Code != http.StatusForbidden {
+		t.Fatalf("uzaktan TLS'siz: %d", rw.Code)
+	}
+	r.Header.Set("X-Forwarded-Proto", "https")
+	rw = httptest.NewRecorder()
+	h.ServeHTTP(rw, r)
+	if rw.Code != http.StatusOK {
+		t.Fatalf("uzaktan HTTPS ile: %d %s", rw.Code, rw.Body)
+	}
+}
+
+// Lisans yoksa kullanıcı dosyası yok sayılır; panel eskisi gibi çalışır.
+func TestUsersNeedLicense(t *testing.T) {
+	s, _, _ := usersServer(t, lisans.Topluluk)
+	h := s.Handler()
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); w.Code != http.StatusOK {
+		t.Fatalf("lisanssız yerel erişim: %d", w.Code)
+	}
+	w := do(h, "GET", "/panel/api/ben", "", nil)
+	if !strings.Contains(w.Body.String(), `"kullanicilar":false`) || !strings.Contains(w.Body.String(), `"rol":"yonetici"`) {
+		t.Fatalf("ben: %s", w.Body)
+	}
+}
+
+func TestArchiveEndpoints(t *testing.T) {
+	s, live, _ := usersServer(t, lisans.Ekip)
+	os.Remove(s.Users.Yol) // kullanıcısız: yerel erişim açık
+	dir := filepath.Join(t.TempDir(), "arsiv")
+	os.MkdirAll(dir, 0o700)
+	os.WriteFile(filepath.Join(dir, "2026-11.html"), []byte("<h1>kasım</h1>"), 0o600)
+	os.WriteFile(filepath.Join(dir, "gizli.txt"), []byte("x"), 0o600)
+	p := live.Get().Clone()
+	p.Rapor.Arsiv = dir
+	live.Update(func(q *policy.Policy) error { *q = *p; return nil }, nil)
+	h := s.Handler()
+
+	w := do(h, "GET", "/panel/api/arsiv", "", nil)
+	if !strings.Contains(w.Body.String(), `"etkin":true`) || !strings.Contains(w.Body.String(), "2026-11.html") || strings.Contains(w.Body.String(), "gizli") {
+		t.Fatalf("liste: %s", w.Body)
+	}
+	if w := do(h, "GET", "/panel/api/arsiv/2026-11.html", "", nil); w.Code != 200 || !strings.Contains(w.Body.String(), "kasım") {
+		t.Fatalf("indirme: %d %s", w.Code, w.Body)
+	}
+	for _, bad := range []string{"gizli.txt", "..%2Fkalkan.yaml", "2026-12.html"} {
+		if w := do(h, "GET", "/panel/api/arsiv/"+bad, "", nil); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d", bad, w.Code)
+		}
+	}
+	s.License = nil
+	if w := do(h, "GET", "/panel/api/arsiv", "", nil); !strings.Contains(w.Body.String(), `"etkin":false`) {
+		t.Fatalf("lisanssız arşiv: %s", w.Body)
+	}
+}
+
+func TestMultiGateway(t *testing.T) {
+	// Uzak ağ geçidi: kendi denetim kaydı, bir kayıt.
+	remote, _, _ := usersServer(t, lisans.Topluluk)
+	remote.Audit.Append(audit.Record{IstekID: "u1", Hedef: "bulut", Eylem: "engellendi",
+		Bulgular: []audit.Finding{{Tur: "TCKN", Kategori: "kisisel"}}})
+	key := "uzak-anahtar-0123456789"
+	rs := httptest.NewServer(remote.RemoteSummary([]string{key}))
+	defer rs.Close()
+
+	// Anahtarsız ve yanlış anahtarla özet verilmez; anahtar tanımsızsa hiç verilmez.
+	for _, k := range []string{"", "yanlis-anahtar-0123456789"} {
+		req, _ := http.NewRequest("GET", rs.URL+"/kalkan/api/ozet", nil)
+		req.Header.Set("X-Kalkan-Anahtar", k)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil || resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("anahtar %q: %v %v", k, err, resp.StatusCode)
+		}
+		resp.Body.Close()
+	}
+	if w := do(remote.RemoteSummary(nil), "GET", "/kalkan/api/ozet", "", nil); w.Code != http.StatusForbidden {
+		t.Fatalf("anahtarsız sunucu: %d", w.Code)
+	}
+
+	s, live, _ := usersServer(t, lisans.Ekip)
+	os.Remove(s.Users.Yol)
+	lic, _ := lisans.YalnizTest(lisans.Bilgi{No: "T-2", Musteri: "Test", Paket: lisans.Ekip, AgGecidi: 2, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	s.License = lic
+	t.Setenv("TEST_UZAK_ANAHTAR", key)
+	live.Update(func(p *policy.Policy) error {
+		p.AgGecitleri = []policy.UzakGecit{
+			{Ad: "ankara", URL: rs.URL, AnahtarEnv: "TEST_UZAK_ANAHTAR"},
+			{Ad: "izmir", URL: "http://127.0.0.1:1", AnahtarEnv: "TEST_UZAK_ANAHTAR"},
+		}
+		return nil
+	}, nil)
+	w := do(s.Handler(), "GET", "/panel/api/gecitler?gun=0", "", nil)
+	var got struct {
+		Etkin    bool
+		Gecitler []Gecit
+	}
+	json.Unmarshal(w.Body.Bytes(), &got)
+	if !got.Etkin || len(got.Gecitler) != 3 {
+		t.Fatalf("geçitler: %s", w.Body)
+	}
+	if g := got.Gecitler[1]; g.Ad != "ankara" || g.Durum != "tamam" || g.Kayit != 1 || g.Engellenen != 1 || g.Uyarilar["engel"] != 1 || !g.ZincirSaglam {
+		t.Errorf("ankara: %+v", g)
+	}
+	// Lisans 2 ağ geçidi: bu + ankara. İzmir sorulmaz.
+	if g := got.Gecitler[2]; g.Durum != "lisans" {
+		t.Errorf("izmir: %+v", g)
+	}
+
+	s.License = nil
+	if w := do(s.Handler(), "GET", "/panel/api/gecitler", "", nil); !strings.Contains(w.Body.String(), `"etkin":false`) {
+		t.Fatalf("lisanssız: %s", w.Body)
+	}
+}
+
+func TestVerbisExport(t *testing.T) {
+	s, _, _ := usersServer(t, lisans.Ekip)
+	os.Remove(s.Users.Yol)
+	s.Audit.Append(audit.Record{IstekID: "v1", Hedef: "bulut", Eylem: "iletildi", Bulgular: []audit.Finding{{Tur: "TCKN", Kategori: "kisisel", Maskelendi: true}}})
+	h := s.Handler()
+	if w := do(h, "GET", "/panel/api/verbis", "", nil); w.Code != http.StatusForbidden {
+		t.Fatalf("Ekip lisansıyla VERBİS: %d", w.Code)
+	}
+	lic, _ := lisans.YalnizTest(lisans.Bilgi{No: "K-1", Musteri: "Kurum A.Ş.", Paket: lisans.Kurumsal, AgGecidi: 1, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	s.License = lic
+	w := do(h, "GET", "/panel/api/verbis?gun=0", "", nil)
+	if w.Code != 200 || w.Header().Get("Content-Type") != "application/zip" || !bytes.HasPrefix(w.Body.Bytes(), []byte("PK")) {
+		t.Fatalf("paket: %d %s", w.Code, w.Header())
+	}
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); !strings.Contains(w.Body.String(), `"verbis":true`) {
+		t.Fatal("özet verbis bayrağı yok")
+	}
+}
+
+func TestSSOPanel(t *testing.T) {
+	prov := ssotest.Yeni(t)
+	s, _, _ := usersServer(t, lisans.Ekip)
+	kur, _ := lisans.YalnizTest(lisans.Bilgi{No: "K-1", Musteri: "Kurum", Paket: lisans.Kurumsal, AgGecidi: 1, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	s.License = kur
+	s.SSO = &sso.Istemci{Ayar: sso.Ayar{Saglayici: prov.URL, IstemciID: prov.ClientID, DonusAdresi: "https://k.ornek/panel/sso/donus",
+		Yoneticiler: []string{"ayse@ornek.com"}, Izleyiciler: []string{"alan:ornek.com"}}}
+	h := s.Handler()
+
+	// Oturumsuz: sayfa girişe, API 401 + işaret.
+	if w := do(h, "GET", "/panel/", "", nil); w.Code != http.StatusFound || w.Header().Get("Location") != "/panel/sso/giris" {
+		t.Fatalf("sayfa: %d %s", w.Code, w.Header())
+	}
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); w.Code != http.StatusUnauthorized || w.Header().Get("X-Kalkan-SSO") != "giris" {
+		t.Fatalf("api: %d", w.Code)
+	}
+	// Acil durum: kullanıcı dosyasındaki yönetici parolayla girebilir.
+	if w := do(h, "GET", "/panel/api/ben", "", map[string]string{"Authorization": basic("ayse", "yonetici-parola-1")}); w.Code != 200 {
+		t.Fatalf("parolayla giriş: %d", w.Code)
+	}
+
+	login := func(email string) *http.Cookie {
+		prov.Claims = map[string]any{"email": email}
+		w := do(h, "GET", "/panel/sso/giris", "", nil)
+		var state *http.Cookie
+		for _, ck := range w.Result().Cookies() {
+			state = ck
+		}
+		q, _ := prov.Onayla(w.Header().Get("Location"))
+		r := httptest.NewRequest("GET", "/panel/sso/donus?code="+q.Get("code")+"&state="+q.Get("state"), nil)
+		r.RemoteAddr = "127.0.0.1:5000"
+		r.Host = "127.0.0.1"
+		r.AddCookie(state)
+		rw := httptest.NewRecorder()
+		h.ServeHTTP(rw, r)
+		if rw.Code != http.StatusFound {
+			t.Fatalf("dönüş: %d %s", rw.Code, rw.Body)
+		}
+		for _, ck := range rw.Result().Cookies() {
+			if ck.Name == sso.OturumCerezi {
+				return ck
+			}
+		}
+		t.Fatal("oturum çerezi yok")
+		return nil
+	}
+	withCookie := func(method, path string, ck *http.Cookie, body string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest(method, path, strings.NewReader(body))
+		r.RemoteAddr, r.Host = "127.0.0.1:5000", "127.0.0.1"
+		r.AddCookie(ck)
+		if method != "GET" {
+			r.Header.Set("X-Kalkan-Panel", "1")
+			r.Header.Set("Content-Type", "application/json")
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w
+	}
+
+	izl := login("mehmet@ornek.com")
+	if w := withCookie("GET", "/panel/api/ben", izl, ""); !strings.Contains(w.Body.String(), `"rol":"izleyici"`) || !strings.Contains(w.Body.String(), `"sso":true`) {
+		t.Fatalf("izleyici: %s", w.Body)
+	}
+	if w := withCookie("PUT", "/panel/api/politika", izl, `{"kategoriler":{"kisisel":"izin"}}`); w.Code != http.StatusForbidden {
+		t.Fatalf("izleyici politikayı değiştirdi: %d", w.Code)
+	}
+	yon := login("ayse@ornek.com")
+	if w := withCookie("PUT", "/panel/api/politika", yon, `{"kategoriler":{"kisisel":"engelle"},"yerelde_maskele":false}`); w.Code != 200 {
+		t.Fatalf("yönetici: %d %s", w.Code, w.Body)
+	}
+	recs, _ := audit.Records(s.AuditPath)
+	if last := recs[len(recs)-1]; !strings.Contains(last.Gerekce, "ayse@ornek.com") {
+		t.Errorf("denetimde değiştiren yok: %+v", last)
+	}
+	if w := withCookie("POST", "/panel/sso/cikis", yon, ""); w.Code != http.StatusNoContent {
+		t.Fatalf("çıkış: %d", w.Code)
+	}
+	if w := withCookie("GET", "/panel/api/ben", yon, ""); w.Code != http.StatusUnauthorized {
+		t.Fatalf("çıkıştan sonra: %d", w.Code)
+	}
+
+	// Lisans Kurumsal değilse SSO devreye girmez; kullanıcı girişi eskisi gibi.
+	s.License, _ = lisans.YalnizTest(lisans.Bilgi{No: "E-1", Musteri: "Ekip", Paket: lisans.Ekip, AgGecidi: 1, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	if w := do(h, "GET", "/panel/api/ozet", "", nil); w.Code != http.StatusUnauthorized || w.Header().Get("WWW-Authenticate") == "" {
+		t.Fatalf("Ekip lisansıyla: %d %s", w.Code, w.Header())
 	}
 }

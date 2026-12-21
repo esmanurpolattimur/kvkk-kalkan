@@ -3,15 +3,22 @@
 package policy
 
 import (
+	"errors"
 	"fmt"
+	"net/mail"
+	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
+	"sync/atomic"
 
 	"gopkg.in/yaml.v3"
 
 	"github.com/esmanurpolattimur/kvkk-kalkan/internal/detect"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/eposta"
+	"github.com/esmanurpolattimur/kvkk-kalkan/internal/sso"
 )
 
 // Action is what happens to a request that contains a category.
@@ -56,11 +63,27 @@ type Policy struct {
 	AnthropicHedef      string `yaml:"anthropic_hedef"`
 	AnthropicYerelHedef string `yaml:"anthropic_yerel_hedef"`
 	YereldeMaskele      bool   `yaml:"yerelde_maskele"`
-	Denetim             struct {
+	// AracGeriCozme: modelin araç çağrılarında tokenların gerçek değere
+	// çevrilmesine izin verilen araçlar. Varsayılan boş: hiçbir araç
+	// gerçek değer almaz, çünkü prompt injection ile yönlendirilen bir
+	// model "[TCKN_1]" yazarak veriyi bir araçla dışarı yollayabilir.
+	AracGeriCozme struct {
+		Izinli []string `yaml:"izinli"`
+	} `yaml:"arac_geri_cozme"`
+	Denetim struct {
 		Dosya      string `yaml:"dosya"`
 		AnahtarEnv string `yaml:"anahtar_env"`
+		// Zorunlu: kayıt yazılamazsa istek iletilmez (503).
+		Zorunlu bool `yaml:"zorunlu"`
+		// HerKayittaSenkron: her kayıttan sonra diske zorla yazılır
+		// (fsync). Kapalıyken saniyede bir yazılır.
+		HerKayittaSenkron bool `yaml:"her_kayitta_senkron"`
 	} `yaml:"denetim"`
 	OturumDakika int `yaml:"oturum_dakika"`
+	// IkiliIcerik: görsel, PDF ve ses gibi taranamayan içerik için eylem:
+	// "uyar" (varsayılan: iletilir, uyarı ve denetim kaydı), "engelle"
+	// (bulut hedefine gitmez; yerel hedefe gider) ya da "izin".
+	IkiliIcerik Action `yaml:"ikili_icerik"`
 	// Kasa: token↔değer eşleşmelerinin diskte şifreli tutulması. Dosya
 	// boşsa (varsayılan) eşleşmeler yalnız bellekte durur.
 	Kasa struct {
@@ -68,6 +91,128 @@ type Policy struct {
 		AnahtarEnv  string `yaml:"anahtar_env"`
 		KayitSaniye int    `yaml:"kayit_saniye"`
 	} `yaml:"kasa"`
+	// Eposta: rapor ve uyarı e-postaları için SMTP sunucusu (Ekip).
+	Eposta eposta.Ayar `yaml:"eposta"`
+	// Rapor: dönem sonunda denetim raporu arşive yazılır ve e-postayla
+	// gönderilir (Ekip).
+	Rapor Rapor `yaml:"rapor"`
+	// Uyari: engellenen istek, buluta maskesiz giden kişisel veri ve
+	// prompt injection için e-posta, Slack ve Teams uyarıları (Ekip).
+	Uyari Uyari `yaml:"uyari"`
+	// AgGecitleri: bu panelde özeti gösterilecek diğer ağ geçitleri (Ekip).
+	AgGecitleri []UzakGecit `yaml:"ag_gecitleri"`
+	// OzelKurallar: kuruma özel desenler ve sözlükler (Kurumsal).
+	OzelKurallar []OzelKural `yaml:"ozel_kurallar"`
+	// SSO: panele kurumun kimlik sağlayıcısıyla giriş, OpenID Connect (Kurumsal).
+	SSO sso.Ayar `yaml:"sso"`
+
+	ozel *detect.Ozel // Validate derler
+}
+
+// OzelKural is one custom rule as written in the policy file.
+type OzelKural struct {
+	Ad       string          `yaml:"ad"`
+	Kategori detect.Category `yaml:"kategori"`
+	Desen    string          `yaml:"desen"`
+	Sozluk   []string        `yaml:"sozluk"`
+	// SozlukDosyasi: satır başına bir ifade; # ile başlayan satırlar yorum.
+	SozlukDosyasi string `yaml:"sozluk_dosyasi"`
+}
+
+// customGate reports whether custom rules may run (the license allows
+// them). Nil: they may not.
+var customGate atomic.Pointer[func() bool]
+
+// SetCustomRulesGate sets the check that allows custom rules to run.
+// The gateway passes a license check, so rules stop when it expires.
+func SetCustomRulesGate(f func() bool) {
+	if f == nil {
+		customGate.Store(nil)
+		return
+	}
+	customGate.Store(&f)
+}
+
+// CustomRulesActive reports whether p has custom rules that will run.
+func (p *Policy) CustomRulesActive() bool {
+	if p.ozel.Len() == 0 {
+		return false
+	}
+	g := customGate.Load()
+	return g != nil && (*g)()
+}
+
+// Scan detects personal data in text with the built-in detectors and,
+// when licensed, the policy's custom rules.
+func (p *Policy) Scan(text string) []detect.Finding {
+	if p.CustomRulesActive() {
+		return p.ozel.Scan(text)
+	}
+	return detect.Scan(text)
+}
+
+func (p *Policy) compileCustom() error {
+	if len(p.OzelKurallar) == 0 {
+		p.ozel = nil
+		return nil
+	}
+	tanim := make([]detect.OzelTanim, 0, len(p.OzelKurallar))
+	for _, k := range p.OzelKurallar {
+		t := detect.OzelTanim{Ad: k.Ad, Kategori: k.Kategori, Desen: k.Desen, Sozluk: k.Sozluk}
+		if k.SozlukDosyasi != "" {
+			data, err := os.ReadFile(k.SozlukDosyasi)
+			if err != nil {
+				return fmt.Errorf("özel kural %s: sözlük dosyası okunamadı: %w", k.Ad, err)
+			}
+			t.Sozluk = slices.Clone(k.Sozluk)
+			for _, line := range strings.Split(strings.TrimPrefix(string(data), "\xef\xbb\xbf"), "\n") {
+				if line = strings.TrimSpace(line); line != "" && !strings.HasPrefix(line, "#") {
+					t.Sozluk = append(t.Sozluk, line)
+				}
+			}
+		}
+		tanim = append(tanim, t)
+	}
+	o, err := detect.Derle(tanim)
+	if err != nil {
+		return err
+	}
+	p.ozel = o
+	return nil
+}
+
+// UzakGecit is another gateway whose summary this panel shows. It must
+// have an access key (KALKAN_ERISIM_ANAHTARI); the key is read from
+// AnahtarEnv here.
+type UzakGecit struct {
+	Ad         string `yaml:"ad"`
+	URL        string `yaml:"url"` // https://kalkan-ankara.sirket.local:8787
+	AnahtarEnv string `yaml:"anahtar_env"`
+}
+
+// Rapor is the scheduled report settings.
+type Rapor struct {
+	Siklik   string   `yaml:"siklik"`   // haftalik | aylik (varsayılan)
+	Alicilar []string `yaml:"alicilar"` // boşsa e-posta gönderilmez
+	Arsiv    string   `yaml:"arsiv"`    // klasör; boşsa arşiv kapalı
+	ArsivAy  int      `yaml:"arsiv_ay"` // saklama süresi, ay (varsayılan 12)
+}
+
+// Etkin reports whether any scheduled report output is configured.
+func (r Rapor) Etkin() bool { return len(r.Alicilar) > 0 || r.Arsiv != "" }
+
+// Uyari is the alert settings.
+type Uyari struct {
+	Alicilar        []string `yaml:"alicilar"`          // e-posta alıcıları
+	SlackWebhookEnv string   `yaml:"slack_webhook_env"` // Slack gelen webhook adresinin ortam değişkeni
+	TeamsWebhookEnv string   `yaml:"teams_webhook_env"` // Teams iş akışı webhook adresinin ortam değişkeni
+	// Olaylar: engel, acik, enjeksiyon. Boşsa hepsi.
+	Olaylar []string `yaml:"olaylar"`
+}
+
+// Etkin reports whether any alert channel is configured.
+func (u Uyari) Etkin() bool {
+	return len(u.Alicilar) > 0 || u.SlackWebhookEnv != "" || u.TeamsWebhookEnv != ""
 }
 
 // Default returns a safe built-in policy: personal data is masked,
@@ -90,6 +235,7 @@ func Default() *Policy {
 		VarsayilanHedef: "bulut",
 		YerelHedef:      "yerel",
 		OturumDakika:    60,
+		IkiliIcerik:     Uyar,
 	}
 	p.Denetim.Dosya = "kalkan-denetim.jsonl"
 	p.Denetim.AnahtarEnv = "KALKAN_DENETIM_ANAHTARI"
@@ -120,7 +266,11 @@ func Load(path string) (*Policy, error) {
 // folder holding kalkan.yaml and its data can be moved or run from
 // anywhere (a USB stick, another machine) and still finds its files.
 func (p *Policy) Resolve(dir string) {
-	for _, f := range []*string{&p.Denetim.Dosya, &p.Kasa.Dosya} {
+	files := []*string{&p.Denetim.Dosya, &p.Kasa.Dosya, &p.Rapor.Arsiv}
+	for i := range p.OzelKurallar {
+		files = append(files, &p.OzelKurallar[i].SozlukDosyasi)
+	}
+	for _, f := range files {
 		if *f != "" && !filepath.IsAbs(*f) {
 			*f = filepath.Join(dir, *f)
 		}
@@ -137,6 +287,57 @@ func (p *Policy) Validate() error {
 		}
 		if a == Yerel && p.YerelHedef == "" {
 			return fmt.Errorf("%s yerel'e yönlendiriliyor ama yerel_hedef tanımlı değil", c)
+		}
+	}
+	switch p.IkiliIcerik {
+	case "", Uyar, Engelle, Izin:
+	default:
+		return fmt.Errorf("ikili_icerik: bilinmeyen eylem %q (uyar | engelle | izin)", p.IkiliIcerik)
+	}
+	if err := p.Eposta.Dogrula(); err != nil {
+		return err
+	}
+	switch p.Rapor.Siklik {
+	case "", "haftalik", "aylik":
+	default:
+		return fmt.Errorf("rapor.siklik: %q (haftalik | aylik)", p.Rapor.Siklik)
+	}
+	if p.Rapor.ArsivAy < 0 {
+		return errors.New("rapor.arsiv_ay negatif olamaz")
+	}
+	for _, o := range p.Uyari.Olaylar {
+		if o != "engel" && o != "acik" && o != "enjeksiyon" {
+			return fmt.Errorf("uyari.olaylar: bilinmeyen olay %q (engel | acik | enjeksiyon)", o)
+		}
+	}
+	for _, list := range [][]string{p.Rapor.Alicilar, p.Uyari.Alicilar} {
+		for _, a := range list {
+			if _, err := mail.ParseAddress(a); err != nil {
+				return fmt.Errorf("e-posta alıcısı %q geçersiz", a)
+			}
+		}
+		if len(list) > 0 && !p.Eposta.Tanimli() {
+			return errors.New("e-posta alıcısı var ama eposta.sunucu ve eposta.gonderen tanımlı değil")
+		}
+	}
+	if err := p.SSO.Dogrula(); err != nil {
+		return err
+	}
+	if err := p.compileCustom(); err != nil {
+		return err
+	}
+	seen := map[string]bool{}
+	for _, g := range p.AgGecitleri {
+		if g.Ad == "" || seen[g.Ad] || g.Ad == "bu" {
+			return fmt.Errorf("ag_gecitleri: ad boş, yinelenen ya da ayrılmış (%q)", g.Ad)
+		}
+		seen[g.Ad] = true
+		u, err := url.Parse(g.URL)
+		if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
+			return fmt.Errorf("ag_gecitleri %q: url http(s)://sunucu:port olmalı", g.Ad)
+		}
+		if g.AnahtarEnv == "" {
+			return fmt.Errorf("ag_gecitleri %q: anahtar_env gerekli (uzak ağ geçidinin erişim anahtarı)", g.Ad)
 		}
 	}
 	for name, t := range p.Hedefler {
@@ -181,6 +382,25 @@ func (p *Policy) Action(c detect.Category) Action {
 		return Uyar
 	}
 	return Maskele
+}
+
+// ToolMayRestore reports whether a tool call to name may receive real
+// values in place of tokens. Entries match exactly; a trailing "*"
+// matches a prefix ("mcp__crm__*"), and "*" alone allows every tool.
+func (p *Policy) ToolMayRestore(name string) bool {
+	if name == "" {
+		return false
+	}
+	for _, pat := range p.AracGeriCozme.Izinli {
+		if pre, ok := strings.CutSuffix(pat, "*"); ok {
+			if strings.HasPrefix(name, pre) {
+				return true
+			}
+		} else if pat == name {
+			return true
+		}
+	}
+	return false
 }
 
 // OpenAIRoute is used for /v1/chat/completions.

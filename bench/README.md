@@ -54,13 +54,13 @@ Bu sürümün sınırları:
 
 1. **Veri seti ve detektör aynı ekipten çıktı.** Şablonlar detektör yazılırken hazırlandı. Ölçümle bulunan hatalardan genellenebilir olanlar düzeltildi: il adı olan soyadlar ("Aydın"), noktalı telefon, görünmez karakter, rol bağlamları, "kanserojen". Yani sayılar **iyimserdir**.
 2. **Metinler şablon tabanlı ve kısadır.** Gerçek e-posta, dilekçe ve sohbet metinlerinin çeşitliliğini temsil etmez.
-3. **Bağımsız set küçük.** TR-NER-Elle v1 yalnız kişi adlarını ölçer ve aynı ekipten çıktı (eğitim verisine bakılmadan yazıldı). Detektörü görmemiş kişilerce, gerçek metinlerden hazırlanmış bir setin katkılarına açığız.
-4. **Dış setler bu açığı kısmen kapatır, tamamen değil.** turkish-wikiNER gerçek metindir ama kişileri çoğunlukla yabancı ve tarihî adlardır, tek kelimelik adlar ve grup adları (`Queen`) da `PERSON` sayılmıştır; KVKK açısından tipik bir iş metnini temsil etmez. neonredact-tr iş belgesine benzer ama sentetiktir. İkisi de detektör yazılırken görülmedi; bu sürümde onlara bakılarak kural değiştirilmedi.
+3. **Bağımsız set küçük.** TR-NER-Elle v1 yalnız kişi adlarını ölçer ve aynı ekipten çıktı (eğitim verisine bakılmadan yazıldı). Detektörü görmemiş kişilerce, gerçek metinlerden hazırlanmış bir setin katkılarına açığız: nasıl yapılacağı [`KATKI.md`](KATKI.md) dosyasında.
+4. **Dış setler bu açığı kısmen kapatır, tamamen değil.** turkish-wikiNER gerçek metindir ama kişileri çoğunlukla yabancı ve tarihî adlardır, tek kelimelik adlar ve grup adları (`Queen`) da `PERSON` sayılmıştır; KVKK açısından tipik bir iş metnini temsil etmez. neonredact-tr iş belgesine benzer ama sentetiktir. İkisi de detektör ilk yazılırken görülmedi. KK-07 düzeltmesinde ad modeli turkish-wikiNER'in train bölümüyle eğitildi ve bu iki setin hatalarına bakılarak genel kurallar eklendi: unvan kısaltmaları (`Dr.`, `Av.`), şirket ekleri (`Ltd.`, `Şti.`, `San.`), eğitim metninde küçük harfle sık geçen sözcükler. Eşikler test bölümünde değil, train bölümünden ayrılan doğrulama payında seçildi. Yine de bu setlerdeki sayılar artık tamamen körlemesine değildir.
 
 Dış setlerden okunması gerekenler:
 
 - neonredact-tr'de VKN duyarlılığı 0,13 görünür: setteki 83 VKN'nin yalnız 11'i resmî kontrol basamağından geçer ve 11'i de bulunur. Gerçek bir VKN her zaman geçer.
 - neonredact-tr tek başına il adını (`İzmir'de yaşıyor`) adres sayar; Kalkan bilinçli olarak maskelemez. Adres duyarlılığı bu yüzden 0,55'tir.
-- turkish-wikiNER'de kişi adı duyarlılığı 0,18: tek kelimelik ve yabancı adlar sözlükte yok, gömülü model en az iki kelimelik adlara bakar. Gerçek zayıflık budur.
+- turkish-wikiNER'de kişi adı duyarlılığı 0,18'den 0,61'e çıktı (kesinlik 0,66 → 0,88): model gerçek cümlelerle eğitildi ve yeterince emin olduğu tek kelimelik adları da bulur. Tek kelimelik ve yabancı adların üçte biri hâlâ kaçıyor; kişisiz cümlelerin %4,8'inde yanlış maskeleme var.
 
 Sayılar şunu gösterir: checksum'lı kimliklerde yanlış alarm pratikte yok. Zayıf noktalar sözlük dışı adlar, yazıyla yazılmış rakamlar ve gizlenmiş e-postalar.

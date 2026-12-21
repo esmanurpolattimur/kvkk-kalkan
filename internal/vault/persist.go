@@ -287,12 +287,18 @@ func (s *Store) Stats() (sessions, values int) {
 	return len(s.m), values
 }
 
-// Delete forgets one session.
+// Delete forgets one session. The gateway keys sessions as
+// "<oturum>|<kimlik özeti>", so id also removes every such key.
 func (s *Store) Delete(id string) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	_, ok := s.m[id]
-	delete(s.m, id)
+	ok := false
+	for k := range s.m {
+		if k == id || strings.HasPrefix(k, id+"|") {
+			delete(s.m, k)
+			ok = true
+		}
+	}
 	return ok
 }
 

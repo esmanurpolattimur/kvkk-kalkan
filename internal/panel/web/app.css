@@ -304,3 +304,7 @@ a{color:var(--acc-d)} a:hover{color:var(--ink)}
 .ic-enj{background:#5E6068}
 .dot{border-radius:0}
 .status{font-family:var(--mono);font-size:12px}
+
+/* Metin bağlantısı ve bağlantı görünümlü düğme (arşiv, çıkış) */
+.lnk{background:none;border:0;padding:0 2px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-family:inherit}
+.lnk:hover{color:var(--muted)}

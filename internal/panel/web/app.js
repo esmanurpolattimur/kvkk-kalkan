@@ -66,6 +66,11 @@ function hataGoster(msg) {
 
 async function api(path, opts) {
   const r = await fetch("api/" + path, opts);
+  // Tek oturum açma (Kurumsal): oturum yoksa ya da süresi dolduysa girişe.
+  if (r.status === 401 && r.headers.get("X-Kalkan-SSO") === "giris") {
+    location.href = "sso/giris";
+    throw new Error("oturum açılıyor…");
+  }
   if (!r.ok) throw new Error((await r.text()).trim() || r.statusText);
   return r.json();
 }
@@ -76,6 +81,25 @@ function lisansYazi(l) {
   if (l.doldu) return " · lisans süresi doldu (Topluluk)";
   if (l.paket === "topluluk") return " · Topluluk";
   return " · " + l.ad + (l.yakinda ? " · " + l.kalan_gun + " gün kaldı" : "");
+}
+
+// Kullanıcı girişi açıksa (Ekip) kim olduğun sürüm yazısının yanında görünür.
+let ben = null;
+async function benYukle() {
+  try {
+    ben = await api("ben");
+  } catch (e) {
+    ben = null;
+  }
+}
+async function cikisYap() {
+  await fetch("sso/cikis", { method: "POST", headers: { "X-Kalkan-Panel": "1" } });
+  location.href = "sso/giris";
+}
+function benYazi() {
+  $("cikis").hidden = !(ben && ben.sso);
+  if (!ben || !ben.kullanicilar) return "";
+  return " · " + ben.ad + " (" + (ben.rol === "yonetici" ? "yönetici" : "izleyici") + ")";
 }
 
 function durum(ok, surum) {
@@ -175,11 +199,13 @@ async function genelYukle() {
     return;
   }
   sonOzet = o;
-  durum(true, (o.surum || "") + lisansYazi(o.lisans));
+  if (ben === null) await benYukle();
+  durum(true, (o.surum || "") + lisansYazi(o.lisans) + benYazi());
   for (const b of document.querySelectorAll("[data-aralik]")) b.setAttribute("aria-pressed", String(b.dataset.aralik === aralik));
   $("g-eyebrow").textContent = ARALIK[aralik][1];
   kurulumCiz();
   uyarilarCiz();
+  gecitlerYukle();
 
   if (!o.denetim) {
     $("g-baslik").textContent = "Denetim kaydı kapalı.";
@@ -460,7 +486,9 @@ function politikaCiz() {
   const edit = politika.duzenlenebilir;
   $("p-aciklama").textContent = edit
     ? `Değişiklikler kaydedildiği anda yürürlüğe girer, ${politika.dosya || "yapılandırma"} dosyasına yazılır ve denetim kaydına işlenir.`
-    : "Bu modda politika yalnız görüntülenir.";
+    : ben && ben.kullanicilar && ben.rol !== "yonetici"
+      ? "İzleyici rolündesiniz: politikayı görebilir, değiştiremezsiniz. Değişiklik için yönetici rolünde bir kullanıcıyla girin."
+      : "Bu modda politika yalnız görüntülenir.";
   $("p-hazir-kutu").hidden = !edit;
   $("p-yerelde").disabled = !edit;
   $("p-yerelde").checked = taslak.yerelde_maskele;
@@ -489,6 +517,14 @@ function politikaCiz() {
     rota("OpenAI uyumlu", politika.openai),
     rota("Anthropic", politika.anthropic),
     el("div", { class: "row" }, el("div", null, el("div", { class: "name", text: "Denetim kaydı" }), el("div", { class: "sub", text: "HMAC zincirli, değer yazılmaz" })), el("div", { class: "mono", text: politika.denetim || "kapalı" })));
+  const oz = politika.ozel_kurallar || [];
+  $("p-ozel-kutu").hidden = !oz.length;
+  $("p-ozel-not").textContent = politika.ozel_etkin
+    ? "Kategorisinin eylemi uygulanır. Kurallar politika dosyasında değiştirilir."
+    : "Kurumsal lisans gerektirir; şu an çalışmıyor.";
+  clear($("p-ozel"), oz.map((k) => el("div", { class: "row" },
+    el("div", null, el("div", { class: "name mono", text: k.ad }), el("div", { class: "sub", text: k.bicim })),
+    el("div", { class: "muted", text: (KATEGORI[k.kategori] || [k.kategori])[0] }))));
   clear($("p-hedefler"), politika.hedefler.map((h) =>
     el("div", { class: "row" },
       el("div", null, el("div", { class: "name", text: h.Ad }), el("div", { class: "sub mono", text: h.URL })),
@@ -542,6 +578,29 @@ async function politikaYukle() {
   politikaCiz();
 }
 
+/* ---------- Ağ geçitleri (Ekip) ---------- */
+
+let gecitZamani = 0, gecitAralik = "";
+async function gecitlerYukle() {
+  // Uzak ağ geçitleri 30 saniyede bir sorulur; dönem değişince hemen.
+  if (Date.now() - gecitZamani < 30000 && gecitAralik === aralik) return;
+  gecitZamani = Date.now(); gecitAralik = aralik;
+  let a;
+  try { a = await api("gecitler?" + ARALIK[aralik][0]); } catch (e) { return; }
+  $("g-gecit-kart").hidden = !a.etkin;
+  if (!a.etkin) return;
+  clear($("g-gecit"), a.gecitler.map((g) => {
+    const ok = g.durum === "tamam";
+    const durumYazi = ok ? (g.zincir_saglam ? "Çalışıyor" : "Zincir sorunlu") : (g.hata || "Hata");
+    return el("tr", null,
+      el("th", { scope: "row", class: "l", title: g.url || "", text: g.ad }),
+      el("td", { text: ok ? fmt(g.kayit) : "–" }), el("td", { text: ok ? fmt(g.maskelenen) : "–" }),
+      el("td", { text: ok ? fmt(g.engellenen) : "–" }),
+      el("td", { class: ok && g.buluta_acik ? "bad" : "", text: ok ? fmt(g.buluta_acik) : "–" }),
+      el("td", { class: "l" }, el("span", { class: "pill " + (ok && g.zincir_saglam ? "ok" : "bad"), text: durumYazi })));
+  }));
+}
+
 /* ---------- Rapor ---------- */
 
 async function raporYukle() {
@@ -552,6 +611,8 @@ async function raporYukle() {
   try { o = await api("ozet?gun=" + g); } catch (e) { hataGoster("Özet okunamadı: " + e.message); return; }
   $("r-donem").textContent = donemYazi(g) + "\nKVKK Kalkanı " + (o.surum || "");
   $("r-indir").toggleAttribute("aria-disabled", !o.denetim);
+  $("r-verbis").href = `api/verbis?gun=${g}`;
+  $("r-verbis").hidden = $("r-verbis-not").hidden = !(o.verbis && o.denetim);
   if (!o.denetim || o.bos || !o.kayit) {
     $("r-ozet").textContent = o.denetim ? "Bu dönemde kayıt yok." : "Denetim kaydı kapalı.";
     clear($("r-tablo")); clear($("r-toplam")); $("r-zincir").textContent = "";
@@ -578,6 +639,27 @@ async function raporYukle() {
     : `Zincir doğrulanamadı: ${z.Hata}. ${fmt(z.Dogrulanan)} / ${fmt(z.Toplam)} kayıt sağlam.`;
 }
 
+// Ekip: dönem sonunda arşive yazılan raporlar.
+async function arsivYukle() {
+  let a;
+  try { a = await api("arsiv"); } catch (e) { $("r-arsiv-kutu").hidden = true; return; }
+  $("r-arsiv-kutu").hidden = !a.etkin;
+  if (!a.etkin) return;
+  $("r-arsiv-not").textContent = `${a.siklik === "haftalik" ? "Her hafta" : "Her ay"} otomatik üretilir, ${a.ay} ay saklanır.`;
+  const donemler = new Map();
+  for (const f of a.dosyalar) {
+    if (!donemler.has(f.donem)) donemler.set(f.donem, []);
+    donemler.get(f.donem).push(f);
+  }
+  if (!donemler.size) {
+    clear($("r-arsiv"), el("li", { class: "muted small", text: "Henüz arşivlenmiş rapor yok; ilk rapor dönem bitince yazılır." }));
+    return;
+  }
+  clear($("r-arsiv"), [...donemler].map(([d, fs]) => el("li", null,
+    el("span", { class: "mono", text: d + " " }),
+    ...fs.map((f) => el("a", { class: "lnk small", href: "api/arsiv/" + encodeURIComponent(f.ad), text: " " + f.bicim.toUpperCase() })))));
+}
+
 /* ---------- Yönlendirme ---------- */
 
 function goster() {
@@ -590,7 +672,7 @@ function goster() {
   }
   clearInterval(poll);
   if (t === "genel") { genelYukle(); poll = setInterval(genelYukle, 5000); }
-  if (t === "rapor") raporYukle();
+  if (t === "rapor") { raporYukle(); arsivYukle(); }
   if (t === "politika") { politikaYukle(); localStorage.setItem("kalkan.politikaGoruldu", "1"); }
   if (t === "dene" && !$("d-metin").value) $("d-metin").value = ORNEK;
   if (t === "dene" && location.hash.includes("?ornek")) { $("d-metin").value = ORNEK; dene(); }
@@ -604,6 +686,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       genelYukle();
     });
   }
+  $("cikis").addEventListener("click", cikisYap);
   $("k-atla").addEventListener("click", () => { localStorage.setItem("kalkan.kurulumAtla", String(kurulumAdimi())); kurulumCiz(); });
   $("u-suzgec").addEventListener("click", (e) => {
     e.stopPropagation();

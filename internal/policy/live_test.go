@@ -115,3 +115,57 @@ func TestLiveConcurrent(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestValidateRaporUyari(t *testing.T) {
+	dir := t.TempDir()
+	for src, ok := range map[string]bool{
+		"rapor: {siklik: aylik, arsiv: arsiv}\n": true,
+		"rapor: {siklik: gunluk}\n":              false,
+		"rapor: {alicilar: [kvkk@ornek.com]}\n":  false, // eposta yok
+		"eposta: {sunucu: 'smtp.ornek.com:587', gonderen: k@ornek.com}\nrapor: {alicilar: [kvkk@ornek.com]}\n": true,
+		"eposta: {sunucu: 'smtp.ornek.com:587', gonderen: k@ornek.com}\nuyari: {alicilar: [bozuk]}\n":          false,
+		"uyari: {slack_webhook_env: SLACK, olaylar: [engel, acik]}\n":                                          true,
+		"uyari: {olaylar: [deprem]}\n": false,
+		"ag_gecitleri: [{ad: ankara, url: 'https://k.ornek:8787', anahtar_env: K}]\n":                                true,
+		"ag_gecitleri: [{ad: ankara, url: 'https://k.ornek:8787'}]\n":                                                false,
+		"ag_gecitleri: [{ad: a, url: 'https://x:1', anahtar_env: K}, {ad: a, url: 'https://y:1', anahtar_env: K}]\n": false,
+		"ag_gecitleri: [{ad: b, url: 'ftp://x', anahtar_env: K}]\n":                                                  false,
+	} {
+		path := filepath.Join(dir, "k.yaml")
+		os.WriteFile(path, []byte(src), 0o600)
+		p, err := Load(path)
+		if (err == nil) != ok {
+			t.Errorf("%q: %v", src, err)
+		}
+		if err == nil && p.Rapor.Arsiv != "" && !filepath.IsAbs(p.Rapor.Arsiv) {
+			t.Errorf("arşiv yolu politika klasörüne göre çözülmedi: %q", p.Rapor.Arsiv)
+		}
+	}
+}
+
+func TestOzelKuralSozlukDosyasi(t *testing.T) {
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "projeler.txt"), []byte("\xef\xbb\xbf# proje adları\nAtlas\n\nMavi Işık\n"), 0o600)
+	os.WriteFile(filepath.Join(dir, "k.yaml"), []byte("ozel_kurallar:\n  - {ad: PROJE, kategori: sir, sozluk_dosyasi: projeler.txt}\n"), 0o600)
+	p, err := Load(filepath.Join(dir, "k.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	SetCustomRulesGate(func() bool { return true })
+	defer SetCustomRulesGate(nil)
+	fs := p.Scan("Mavi ışık ve atlas")
+	if len(fs) != 2 || fs[0].Kind != "PROJE" {
+		t.Fatalf("%+v", fs)
+	}
+	if c := p.Clone(); !c.CustomRulesActive() {
+		t.Fatal("kopya özel kuralları kaybetti")
+	}
+	SetCustomRulesGate(nil)
+	if len(p.Scan("atlas")) != 0 {
+		t.Fatal("kapı kapalıyken çalıştı")
+	}
+	os.WriteFile(filepath.Join(dir, "k.yaml"), []byte("ozel_kurallar:\n  - {ad: PROJE, kategori: sir, sozluk_dosyasi: yok.txt}\n"), 0o600)
+	if _, err := Load(filepath.Join(dir, "k.yaml")); err == nil {
+		t.Fatal("eksik sözlük dosyası kabul edildi")
+	}
+}

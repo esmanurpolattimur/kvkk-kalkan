@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://esmanurpolattimur.github.io/kvkk-kalkan/sitemap.xml

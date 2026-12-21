@@ -30,7 +30,11 @@ const (
 	Kurumsal Paket = "kurumsal"
 )
 
-// Ozellik is a paid feature that a license may unlock.
+// Ozellik is a paid feature that a license may unlock. Kullanicilar
+// (internal/kullanici), RaporEposta and Arsiv (internal/zamanli),
+// UyariKanallari (internal/uyari) and CokluGecit (panel/gecitler.go) are
+// built, and of Kurumsal OzelKurallar (detect/ozel.go), Verbis
+// (internal/verbis) and SSO (internal/sso, OIDC): all are built.
 type Ozellik string
 
 const (
@@ -39,7 +43,7 @@ const (
 	RaporEposta    Ozellik = "rapor_eposta"    // zamanlanmış rapor e-postası
 	UyariKanallari Ozellik = "uyari_kanallari" // e-posta, Slack, Teams uyarıları
 	Arsiv          Ozellik = "arsiv"           // rapor arşivi
-	SSO            Ozellik = "sso"             // SAML, OIDC
+	SSO            Ozellik = "sso"             // OpenID Connect
 	Verbis         Ozellik = "verbis"          // VERBİS dışa aktarım paketi
 	OzelKurallar   Ozellik = "ozel_kurallar"   // kuruma özel kurallar ve sözlükler
 )
@@ -258,4 +262,14 @@ func (l *Lisans) Ozetle(now time.Time) Ozet {
 	o.Doldu = !l.Gecerli(now)
 	o.Yakinda = !o.Doldu && o.KalanGun <= UyariGun
 	return o
+}
+
+// YalnizTest returns a license with the given content without a signature.
+// It is for other packages' tests: a running program only ever gets a
+// license from Load or Parse, which check the signature.
+func YalnizTest(b Bilgi) (*Lisans, error) {
+	if b.Surum == 0 {
+		b.Surum = 1
+	}
+	return check(b)
 }

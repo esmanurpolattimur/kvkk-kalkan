@@ -3,12 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KVKK Kalkanı</title>
+<title>KVKK Kalkanı: LLM ve yapay zekâ için kişisel veri maskeleme ağ geçidi</title>
+<meta name="description" content="KVKK Kalkanı, ChatGPT, Claude ve yerel modellere giden isteklerdeki TC kimlik, IBAN, ad soyad gibi kişisel verileri maskeleyen açık kaynak ağ geçididir. MCP desteği, denetim kaydı, çevrimdışı tek dosya.">
 <meta name="claude:search" content="KVKK Kalkanı açık kaynak yapay zekâ güvenlik ağ geçidinin tanıtım sitesi. Açık gri noktalı zeminde kesikli çerçeveler, turuncu vurgu ve izometrik kalkan çizimiyle blueprint tarzı bir açılış sayfası. Ölçümler, katman sekmeleri, fiyat paketleri, karşılaştırma tablosu ve sık sorulan sorular içerir.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://esmanurpolattimur.github.io/kvkk-kalkan/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FF5A1F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="KVKK Kalkanı">
+<meta property="og:title" content="KVKK Kalkanı: LLM ve yapay zekâ için kişisel veri maskeleme">
+<meta property="og:description" content="Modele giden istekteki kişisel veriyi maskeler, cevapta geri koyar ve her isteği denetim kaydına yazar. Açık kaynak, Türkçe'ye özel.">
+<meta property="og:url" content="https://esmanurpolattimur.github.io/kvkk-kalkan/">
+<meta property="og:image" content="https://esmanurpolattimur.github.io/kvkk-kalkan/img/genel.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KVKK Kalkanı","applicationCategory":"SecurityApplication","operatingSystem":"Windows, macOS, Linux","description":"LLM isteklerindeki kişisel verileri maskeleyen, cevapta geri koyan ve denetim kaydı tutan açık kaynak ağ geçidi.","url":"https://esmanurpolattimur.github.io/kvkk-kalkan/","downloadUrl":"https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest","license":"https://opensource.org/licenses/MIT","inLanguage":"tr","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY","name":"Topluluk"}}
+</script>
 <style>
+/* Yazı tipleri sitenin kendisinden verilir; ziyaretçinin IP adresi üçüncü tarafa gitmez (SIL OFL 1.1, fonts/). */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-tight-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 body{margin:0;background:#EDEDEB}
 .bp{--paper:#F6F6F4;--card:#FFFFFF;--ink:#111113;--muted:#5E6068;--grey:#A3A5AB;--line:#D8D8D4;--dash:#C9C9C4;--acc:#FF5A1F;--acc-d:#D9430E;--night:#111111;--night2:#1A1714;font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
@@ -79,7 +96,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <span class="tick" style="top: 50%; left: -3px"></span><span class="tick" style="top: 50%; right: -3px"></span><span class="tick" style="top: -3px; left: 50%"></span>
 <div class="mono" style="font-size: 12px; color: var(--muted); border: 1px dashed var(--dash); background: var(--card); padding: 6px 12px">// v0.9.0 · açık kaynak · Türkçe öncelikli</div>
 <h1 class="up" style="margin: 0; max-width: 1000px; font-size: 66px; line-height: 1.02; font-weight: 600">Kişisel veri <span style="color: var(--grey)">yapay zekâya ulaşmadan</span> maskelenir</h1>
-<p style="margin: 0; max-width: 600px; font-size: 17px; line-height: 1.6; color: var(--muted)">Kalkan, uygulamanız ile ChatGPT, Claude ya da yerel modeliniz arasına girer. TC kimlik, IBAN, ad soyad ve sağlık verisini yakalar; model veriyi görmez, çalışan cevabı eksiksiz alır.</p>
+<p style="margin: 0; max-width: 600px; font-size: 17px; line-height: 1.6; color: var(--muted)">Kalkan, uygulamanız ile ChatGPT, Claude ya da yerel modeliniz arasına girer. TC kimlik, IBAN, ad soyad ve sağlık verisini yakalar; model yakalanan veriyi görmez, çalışan cevabı eksiksiz alır.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
 <a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest" target="_blank" rel="noopener">Ücretsiz indir <span aria-hidden="true">→</span></a>
 <a class="mono lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#docker-ile" target="_blank" rel="noopener" title="Docker ile kurulum" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px dashed var(--dash); background: var(--card); font-size: 13px; color: #2A2B30"><span style="color: var(--grey); margin-right: 8px">$</span>docker compose up -d</a>
@@ -239,7 +256,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <section id="fiyat" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 48px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h2 class="up" style="margin: 0; font-size: 46px; line-height: 1.04; font-weight: 600">Koruma ücretsiz<br><span style="color: var(--grey)">yönetim ücretli</span></h2>
-<p style="margin: 0; max-width: 440px; font-size: 15.5px; line-height: 1.6; color: var(--muted)">Maskeleme, politika ve denetim kaydı açık kaynak ve MIT lisanslı. Ekipler ve kurumlar için kullanıcılar, merkezi yönetim ve destek.</p>
+<p style="margin: 0; max-width: 440px; font-size: 15.5px; line-height: 1.6; color: var(--muted)">Maskeleme, politika ve denetim kaydı açık kaynak ve MIT lisanslı. Ekipler ve kurumlar için kullanıcılar ve roller, merkezi yönetim, uyarılar, tek oturum açma ve VERBİS paketi lisansla açılır.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
 <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
@@ -255,7 +272,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 </div>
 </sc-for>
 </div>
-<div class="mono" style="text-align: center; font-size: 12px; color: var(--muted)">Fiyatlar KDV hariçtir ve TL'dir · Ekip sürümü 14 gün ücretsiz denenebilir, kredi kartı gerekmez · Kullanıcı başı değil, ağ geçidi başı fiyat</div>
+<div class="mono" style="text-align: center; font-size: 12px; color: var(--muted)">Fiyatlar KDV hariçtir ve TL'dir · Ekip ve Kurumsal özellikleri aynı programdadır, lisans dosyasıyla açılır · Kullanıcı başı değil, ağ geçidi başı fiyat</div>
 </section>
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 24px 32px 88px">
@@ -291,7 +308,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
 <h2 class="up" style="margin: 0; font-size: 48px; line-height: 1.04; font-weight: 600">İlk maskelenen veriyi<br><span style="color: var(--acc)">beş dakikada</span> görün</h2>
 <p style="margin: 0; font-size: 16px; color: #B5B0A9">Tek dosya indirin, uygulamanızın adresini değiştirin. Panel kendiliğinden açılır.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px"><a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest" target="_blank" rel="noopener">Ücretsiz indir →</a><a class="mono" href="https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px dashed #5A544C; font-size: 13.5px; font-weight: 600">Satışla görüşün</a></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px"><a class="btn-acc" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest" target="_blank" rel="noopener">Ücretsiz indir →</a><a class="mono" href="mailto:polattimuresmanur@gmail.com?subject=KVKK%20Kalkan%C4%B1%20-%20Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px dashed #5A544C; font-size: 13.5px; font-weight: 600">Satışla görüşün</a></div>
 </div>
 <div class="mono" style="flex: 0 1 420px; font-size: 13.5px; line-height: 2; background: #0C0B0A; border: 1px dashed #3A3631; padding: 20px 22px; color: #EDE8E1"><span style="color: #7C766E">$</span> kalkan baslat<br><span style="color: var(--acc)">■</span> KVKK Kalkanı çalışıyor <span style="color: #7C766E">:8787/v1</span><br><span style="color: var(--acc)">■</span> panel <span style="color: #7C766E">127.0.0.1:8787/panel/</span><br><span style="color: var(--acc)">■</span> kasa şifreli · zincir sağlam</div>
 </div>
@@ -305,7 +322,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <div style="display: flex; flex-wrap: wrap; gap: 56px">
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// ÜRÜN</div><a class="lnk" href="#nasil" style="color: var(--muted)">Özellikler</a><a class="lnk" href="#fiyat" style="color: var(--muted)">Fiyatlar</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan/releases" target="_blank" rel="noopener" style="color: var(--muted)">Sürüm notları</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// BELGELER</div><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7" target="_blank" rel="noopener" style="color: var(--muted)">Hızlı başlangıç</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#docker-ile" target="_blank" rel="noopener" style="color: var(--muted)">Docker ile</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#mcp-sunucular%C4%B1n%C4%B1-sarmalamak" target="_blank" rel="noopener" style="color: var(--muted)">MCP sarmalama</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// YASAL</div><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#s%C4%B1n%C4%B1rlar" target="_blank" rel="noopener" style="color: var(--muted)">Sınırlar</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#%C5%9Fifreli-kasa" target="_blank" rel="noopener" style="color: var(--muted)">Şifreleme</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan/blob/main/LICENSE" target="_blank" rel="noopener" style="color: var(--muted)">MIT lisansı</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mono" style="font-size: 12px; font-weight: 600; color: var(--acc)">// YASAL</div><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#s%C4%B1n%C4%B1rlar" target="_blank" rel="noopener" style="color: var(--muted)">Sınırlar</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan#%C5%9Fifreli-kasa" target="_blank" rel="noopener" style="color: var(--muted)">Şifreleme</a><a class="lnk" href="https://github.com/esmanurpolattimur/kvkk-kalkan/blob/main/LICENSE" target="_blank" rel="noopener" style="color: var(--muted)">MIT lisansı</a><a class="lnk" href="gizlilik.html" style="color: var(--muted)">Gizlilik ve KVKK (taslak)</a><a class="lnk" href="kullanim-kosullari.html" style="color: var(--muted)">Kullanım koşulları (taslak)</a><a class="lnk" href="lisans-sozlesmesi.html" style="color: var(--muted)">Lisans sözleşmesi (taslak)</a><a class="lnk" href="veri-isleme-sozlesmesi.html" style="color: var(--muted)">Veri işleme sözleşmesi (taslak)</a></div>
 </div>
 </footer>
 </div>
@@ -324,9 +341,9 @@ const pad = (n) => String(n).padStart(2, '0');
 const ticks = Array.from({ length: 40 }, (_, i) => ({ a: i * 9, o: i < 34 ? 1 : 0.18 }));
 const L = [
 { name: 'Kişisel veri tespiti', glyph: 'TC', title: 'Doğrulanmadan maskelenmez', short: 'TCKN, VKN, IBAN, kart, telefon, e-posta, adres, ad soyad.', text: 'Numaralar resmî kontrol basamağından geçmeden kabul edilmez. Sözlükte olmayan adlar programa gömülü küçük bir modelle bulunur; internet ya da GPU gerekmez.', code: '10000000146 → TCKN ✓   12345678901 → sipariş no', cta: 'Metin dene', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#bir-metni-denemek' },
-{ name: 'Geri alınabilir maskeleme', glyph: '[K]', title: 'Model görmez, cevap bozulmaz', short: 'Model [KISI_1] görür, çalışan gerçek adı okur.', text: 'Her değer sabit bir etiketle değiştirilir ve cevapta geri konur. Parça parça gelen akış cevaplarında bölünmüş etiketler de birleştirilip düzeltilir.', code: 'Ayşe Demir → [KISI_1] → Ayşe Demir', cta: 'Nasıl çalışır', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7' },
+{ name: 'Geri alınabilir maskeleme', glyph: '[K]', title: 'Model etiketi görür, cevap bozulmaz', short: 'Model [KISI_1] görür, çalışan gerçek adı okur.', text: 'Her değer sabit bir etiketle değiştirilir ve cevapta geri konur. Parça parça gelen akış cevaplarında bölünmüş etiketler de birleştirilip düzeltilir.', code: 'Ayşe Demir → [KISI_1] → Ayşe Demir', cta: 'Nasıl çalışır', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7' },
 { name: 'Yerel modele yönlendirme', glyph: '§6', title: 'Sağlık verisi buluta çıkmaz', short: 'KVKK md. 6 kapsamındaki istekler şirket içinde kalır.', text: 'Özel nitelikli veri içeren istekler buluta gönderilmez; Ollama gibi şirket içindeki modelinize yönlendirilir. Yerel model tanımlı değilse istek engellenir.', code: 'ozel_nitelikli: yerel  →  gemma3:4b @ 127.0.0.1', cta: 'Politikayı gör', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#politika' },
-{ name: 'Değiştirilemez denetim kaydı', glyph: '#', title: 'Denetçiye hazır kanıt', short: 'Hash zinciri, yalnız parmak izi, tek tıkla rapor.', text: 'Her istek bir öncekinin hash\'ini taşıyan kayda yazılır; satır değişirse zincir kırılır. Gerçek değer yazılmaz, HMAC parmak izi saklanır.', code: 'kalkan denetim dogrula  →  ✓ zincir sağlam', cta: 'Örnek rapor', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#denetim-raporu' },
+{ name: 'Mühürlü denetim kaydı', glyph: '#', title: 'Denetçiye hazır kanıt', short: 'Anahtarlı zincir, yalnız parmak izi, tek tıkla rapor.', text: 'Her istek bir öncekinin anahtarlı (HMAC) özetini taşıyan kayda yazılır; satır değişir ya da sondan silinirse doğrulama bunu gösterir. Gerçek değer yazılmaz, HMAC parmak izi saklanır.', code: 'kalkan denetim dogrula  →  ✓ zincir sağlam', cta: 'Örnek rapor', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#denetim-raporu' },
 { name: 'Web paneli', glyph: '▦', title: 'Ne oldu, bir bakışta', short: 'Grafikler, uyarılar, canlı politika düzenleme.', text: 'Zaman aralığına göre istek ve veri grafikleri, süzülebilir uyarılar, kurulum adımları. Politika yeniden başlatmadan değişir ve kayda işlenir.', code: 'http://127.0.0.1:8787/panel/', cta: 'Paneli gör', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#web-paneli' },
 { name: 'Taşınabilir ve Docker', glyph: '⌁', title: 'İstediğiniz yerde çalışır', short: 'USB klasörü ya da salt okunur konteyner.', text: 'Klasörü taşıyın; anahtarlar paroladan PBKDF2 ile türetilir, diske yazılmaz. Ya da root olmayan, salt okunur Docker imajıyla sunucuda çalıştırın.', code: 'KALKAN_PAROLA=… docker compose up -d', cta: 'Kurulum', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan#ta%C5%9F%C4%B1nabilir-kullan%C4%B1m' }
 ];
@@ -348,10 +365,10 @@ const light = { bg: '#FFFFFF', fg: '#111113', muted: '#5E6068', rule: '#C9C9C4',
 const plans = [
 { ...light, no: '01', badge: '', name: 'Topluluk', who: 'Tek ağ geçidi çalıştıran geliştiriciler ve küçük ekipler', price: '₺0', per: 'her zaman', sub: 'MIT lisansı · ticari kullanım dahil', cta: 'Ücretsiz indir', btn: 'btn-ink', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/releases/latest',
 items: ['Checksum doğrulamalı TCKN, VKN, IBAN, kart', 'Geri alınabilir maskeleme, streaming dahil', 'OpenAI, Claude, Claude Code ve MCP', 'Özel nitelikli veriyi yerel modele yönlendirme', 'Hash zincirli denetim kaydı ve rapor', 'Web paneli, taşınabilir klasör, Docker'] },
-{ ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺4.900', per: 'ağ geçidi / ay', sub: 'yıllık ödemede ₺3.900 / ay', cta: '14 gün ücretsiz dene', btn: 'btn-acc', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Ekip%20s%C3%BCr%C3%BCm%C3%BC%20denemesi',
-items: ['Topluluk sürümündeki her şey', 'Panelde kullanıcı girişi ve roller', 'Birden çok ağ geçidi, tek panel', 'Haftalık ve aylık rapor e-postası', 'Sızıntı uyarıları: e-posta, Slack, Teams', '1 yıllık rapor arşivi, e-posta desteği'] },
-{ bg: '#111111', fg: '#FFFFFF', muted: '#B5B0A9', rule: '#3A3631', cls: 'dots-night', no: '03', badge: '', name: 'Kurumsal', who: 'Bankalar, sağlık kuruluşları ve kamu', price: '₺390.000', per: "/ yıl'dan başlar", sub: 'kurum içi kurulum ve eğitim dahil', cta: 'Satışla görüşün', btn: 'btn-acc', href: 'https://github.com/esmanurpolattimur/kvkk-kalkan/issues/new?title=Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme',
-items: ['Ekip sürümündeki her şey', 'Tek oturum açma (SAML, OIDC)', 'VERBİS ve KVKK denetimi dışa aktarımı', 'Kuruma özel kurallar ve sözlükler', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
+{ ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺4.900', per: 'ağ geçidi / ay', sub: 'yıllık ödemede ₺3.900 / ay', cta: 'Erken erişime yazılın', btn: 'btn-acc', href: 'mailto:polattimuresmanur@gmail.com?subject=KVKK%20Kalkan%C4%B1%20-%20Ekip%20s%C3%BCr%C3%BCm%C3%BC%20erken%20eri%C5%9Fim',
+items: ['Topluluk sürümündeki her şey', 'Panelde kullanıcı girişi ve roller', 'Birden çok ağ geçidi, tek panel', 'Haftalık ve aylık rapor e-postası', 'Sızıntı uyarıları: e-posta, Slack, Teams', '1 yıllık rapor arşivi', 'E-posta desteği'] },
+{ bg: '#111111', fg: '#FFFFFF', muted: '#B5B0A9', rule: '#3A3631', cls: 'dots-night', no: '03', badge: '', name: 'Kurumsal', who: 'Bankalar, sağlık kuruluşları ve kamu', price: 'Özel teklif', per: 'kapsama göre', sub: 'kurum içi kurulum ve eğitim dahil', cta: 'Satışla görüşün', btn: 'btn-acc', href: 'mailto:polattimuresmanur@gmail.com?subject=KVKK%20Kalkan%C4%B1%20-%20Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme',
+items: ['Ekip sürümündeki her şey', 'Tek oturum açma (OIDC: Entra ID, Google, Okta, Keycloak)', 'VERBİS ve KVKK denetimi dışa aktarımı', 'Kuruma özel kurallar ve sözlükler', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
 ];
 const Y = '■', N = '—', ok = '#FF5A1F', no = '#B8BAC0';
 const f = (name, a, b, c) => ({ feature: true, group: false, name, v1: a, v2: b, v3: c, c1: a === N ? no : (a === Y ? ok : '#111113'), c2: b === N ? no : (b === Y ? ok : '#111113'), c3: c === N ? no : (c === Y ? ok : '#111113') });
@@ -362,12 +379,13 @@ f('Kişisel veri tespiti ve maskeleme', Y, Y, Y), f('Özel nitelikli veriyi yere
 g('Kurulum'),
 f('OpenAI, Claude, Claude Code, MCP', Y, Y, Y), f('Taşınabilir klasör ve Docker', Y, Y, Y), f('Birden çok ağ geçidi, tek panel', N, Y, Y),
 g('Denetim'),
-f('Hash zincirli denetim kaydı ve rapor', Y, Y, Y), f('Zamanlanmış rapor e-postası', N, Y, Y), f('Rapor arşivi', N, '1 yıl', 'Sınırsız'), f('VERBİS dışa aktarım paketi', N, N, Y),
+f('Mühürlü denetim kaydı ve rapor', Y, Y, Y), f('Zamanlanmış rapor e-postası', N, Y, Y), f('Rapor arşivi', N, '1 yıl', 'Sınırsız'), f('VERBİS dışa aktarım paketi', N, N, Y),
 g('Ekip ve destek'),
-f('Panel kullanıcıları', '1', '10', 'Sınırsız'), f('Tek oturum açma (SSO)', N, N, Y), f('Destek', 'Topluluk', 'E-posta', 'Öncelikli'), f('SLA', N, N, Y)
+f('Panel kullanıcıları ve roller', '1', 'Sınırsız', 'Sınırsız'), f('Tek oturum açma (OIDC)', N, N, Y), f('Destek', 'Topluluk', 'E-posta', 'Öncelikli'), f('SLA', N, N, Y)
 ];
 const qa = [
 ['Topluluk sürümü gerçekten ücretsiz mi?', 'Evet. Maskeleme, politika, denetim kaydı, rapor, panel ve Docker imajı MIT lisansıyla açık kaynak ve ücretsizdir; ticari kullanım dahil.'],
+['Ekip ve Kurumsal özellikleri hazır mı?', 'Evet. Kullanıcılar ve roller, çoklu ağ geçidi, rapor e-postası ve arşivi, sızıntı uyarıları, kuruma özel kurallar, VERBİS dışa aktarım paketi ve tek oturum açma (OIDC) aynı programda; lisans dosyası yüklenince açılır. Lisans olmadan program Topluluk sürümü olarak çalışır ve korumanın tamamını içerir.'],
 ['Verilerimiz size gelir mi?', 'Hayır. Kalkan sizin bilgisayarınızda ya da sunucunuzda çalışır; istekler doğrudan seçtiğiniz modele gider.'],
 ['Kalkan KVKK uyumunu sağlar mı?', 'Tek başına sağlamaz. Kişisel verinin yurt dışına aktarılmasını önleyen ve bunu kanıtlayan teknik bir önlemdir; hukuki değerlendirme yine gerekir.'],
 ['Hangi modellerle çalışır?', 'OpenAI uyumlu her API (ChatGPT, Azure OpenAI, Ollama, vLLM), Anthropic Claude ve Claude Code. MCP sunucularının önüne de geçebilir.'],

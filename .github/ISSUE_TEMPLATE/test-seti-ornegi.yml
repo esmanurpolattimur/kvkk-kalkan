@@ -1,0 +1,33 @@
+name: Test seti örneği
+description: Kişisel veri tespitini ölçmek için elle etiketlenmiş birkaç örnek gönderin
+title: "[Test seti] "
+labels: ["test-seti"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu konu herkese açıktır. **Gerçek kişisel veri yazmayın:** metin gerçek bir e-postayı ya da kaydı örnek alabilir, ama içindeki her ad, numara ve adres uydurma olmalı. Ayrıntılar: `bench/KATKI.md`.
+  - type: checkboxes
+    id: onay
+    attributes:
+      label: Onay
+      options:
+        - label: Örneklerdeki bütün değerler uydurmadır; gerçek bir kişiye ya da kuruma ait veri yoktur.
+          required: true
+        - label: Etiketleri detektörü çalıştırmadan, kendim yazdım.
+          required: true
+        - label: Örneklerin CC BY 4.0 ile yayımlanmasını kabul ediyorum.
+          required: true
+  - type: textarea
+    id: ornekler
+    attributes:
+      label: Örnekler
+      description: "Satır başına bir belge: grup <TAB> alan <TAB> id <TAB> metin; değerler [[TUR|değer]] biçiminde."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: not
+    attributes:
+      label: Not
+      description: Metinler hangi tür belgelerden esinlendi? Ölçerken dikkat edilmesi gereken bir şey var mı?

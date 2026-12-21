@@ -42,7 +42,7 @@ func reportLog(t *testing.T) string {
 }
 
 var opts = ReportOptions{Targets: map[string]string{"bulut": "bulut", "yerel": "yerel"},
-	Now: time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC)}
+	Now: time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC), Key: []byte("k")}
 
 func TestReportCounts(t *testing.T) {
 	r, err := BuildReport(reportLog(t), opts)

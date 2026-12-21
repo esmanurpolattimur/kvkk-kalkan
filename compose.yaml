@@ -8,6 +8,9 @@ services:
     # Yalnız bu bilgisayardan erişilsin. 0.0.0.0'a açmayın: ağ geçidine
     # ulaşan herkes tanımlı API anahtarlarınızı kullanabilir.
     ports: ["127.0.0.1:8787:8787"]
+    # Port yalnız 127.0.0.1'e yayınlandığı için erişim anahtarsız başlayabilir.
+    # Portu ağa açacaksanız bu bayrağı kaldırıp KALKAN_ERISIM_ANAHTARI verin.
+    command: ["baslat", "-adres", "0.0.0.0:8787", "-anahtarsiz-ag"]
     volumes: ["kalkan-veri:/veri"]   # kalkan.yaml, denetim kaydı, kasa
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -16,12 +19,34 @@ services:
       KALKAN_PAROLA: ${KALKAN_PAROLA:?KALKAN_PAROLA tanımlayın (en az 12 karakter)}
       # Konteyner dışından panele girmek için gerekli.
       KALKAN_PANEL_PAROLA: ${KALKAN_PANEL_PAROLA:-}
+      # Port yalnız 127.0.0.1'e yayınlandığı için panel parolası bilgisayarı
+      # terk etmez; HTTPS istenmez. Portu ağa açarsanız bunu kaldırıp
+      # -tls-sertifika/-tls-anahtar ya da HTTPS vekil kullanın.
+      KALKAN_PANEL_TLSSIZ: "1"
+      # Doluysa istemciler bu anahtarı X-Kalkan-Anahtar başlığıyla gönderir.
+      KALKAN_ERISIM_ANAHTARI: ${KALKAN_ERISIM_ANAHTARI:-}
     # Bilgisayardaki Ollama'ya kalkan.yaml içinde http://host.docker.internal:11434/v1 ile ulaşılır.
     extra_hosts: ["host.docker.internal:host-gateway"]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    # İmajda kabuk ya da curl yok; sağlık yoklamasını programın kendisi yapar.
+    healthcheck:
+      test: ["CMD", "/kalkan", "saglik"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    # Kaynak sınırları. İstek gövdesi 10 MB, sağlayıcı cevabı 64 MB ile
+    # sınırlı; 1 GB birkaç eşzamanlı büyük istek için pay bırakır.
+    mem_limit: 1g
+    cpus: 2
+    pids_limit: 256
+    # Konteyner günlükleri diski doldurmasın.
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
 
 volumes:
   kalkan-veri: {}

@@ -6,3 +6,6 @@ kalkan-denetim.jsonl*
 # müşteri lisansları ve satıcının özel anahtarı asla repoya girmez
 *.lisans
 *lisans-ozel*
+
+# Yerel proje notu; depoya girmez
+docs/PROJE-VE-SITE.md

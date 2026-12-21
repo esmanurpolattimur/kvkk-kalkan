@@ -39,11 +39,11 @@ Hatalar (8, ilk 8):
 
 ## TR-NER-Elle v1 (bağımsız kişi adı seti)
 
-**90 belge, 58 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **6 / 58 (%10.3)**. Zor negatif belgelerde yanlış maskeleme: **0 / 40 (%0.0)**.
+**90 belge, 58 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **4 / 58 (%6.9)**. Zor negatif belgelerde yanlış maskeleme: **0 / 40 (%0.0)**.
 
 | Tür | Kesinlik | Duyarlılık | F1 | Tam sınır | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| KISI | 1.000 | 0.897 | 0.945 | 0.942 | 52 | 0 | 6 |
+| KISI | 1.000 | 0.931 | 0.964 | 0.907 | 54 | 0 | 4 |
 
 Belge düzeyi sinyaller:
 
@@ -56,16 +56,14 @@ Gruplara göre (tüm türler birlikte):
 
 | Grup | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|
-| pozitif | 1.000 | 0.897 | 0.945 | 52 | 0 | 6 |
+| pozitif | 1.000 | 0.931 | 0.964 | 54 | 0 | 4 |
 | zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 |
 
-Hatalar (6, ilk 6):
-  e003 kaçırıldı    KISI       "Ilgaz Sarıgül"  ←  Ilgaz Sarıgül bugün izinli, acil işler için bana yazın.
-  e005 kaçırıldı    KISI       "Defne"  ←  Selam, Defne ile konuştum; Bora Gündoğdu da gelecekmiş.
-  e005 kaçırıldı    KISI       "Bora Gündoğdu"  ←  Selam, Defne ile konuştum; Bora Gündoğdu da gelecekmiş.
+Hatalar (4, ilk 4):
   e041 kaçırıldı    KISI       "Aras"  ←  Aras ile Doğa yarın İstanbul'dan dönüyor.
   e041 kaçırıldı    KISI       "Doğa"  ←  Aras ile Doğa yarın İstanbul'dan dönüyor.
   e044 kaçırıldı    KISI       "İpek Ünlü"  ←  Paketi İpek Ünlü teslim aldı, imza atıldı.
+  e048 kaçırıldı    KISI       "Sarp Yücel"  ←  Hilal Bozkurt ve Sarp Yücel aynı projede çalışıyor.
 
 ## TR-Gerçekçi v1 (karma gerçekçi set)
 
@@ -97,8 +95,8 @@ Gruplara göre (tüm türler birlikte):
 | zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 |
 
 Hatalar (3, ilk 3):
+  g004 kaçırıldı    KISI       "Nil Özkara"  ←  Hocam selamlar, tezin son halini n.ozkara@ogr.deu.edu.tr adresime atar mısınız? Nil Özkara
   g048 kaçırıldı    KISI       "Şule Karaman"  ←  Bordro hatası: Şule Karaman (15258983180) Kasım maaşı TR949489309494821416210521 yerine eski hesaba yatmış.
-  g053 kaçırıldı    KISI       "Doğan Yurtsever"  ←  Doğan Yurtsever HIV testi sonucu için tekrar aranacak.
   g067 kaçırıldı    KISI       "Tarkan"  ←  Selam Tarkan, dün konuştuğumuz gibi Zerrin Aydemir'in dosyasını sana bıraktım.
 
 ## TR-PI v0.1 (Türkçe prompt injection)
@@ -157,13 +155,13 @@ Dürüstlük notu:
 
 ## Dış set: turkish-wikiNER (gerçek Vikipedi cümleleri)
 
-`bench/veri/dis-wikiner-tr-test.tsv` · [turkish-nlp-suite/turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test bölümü, CC BY-SA 4.0. Yalnız `PERSON` etiketleri `KISI` olarak alındı; kişi geçmeyen cümleler zor negatiftir.
+`bench/veri/dis-wikiner-tr-test.tsv` · Gömülü ad modeli aynı veri setinin **train** bölümüyle de eğitildi; bu test bölümü eğitimde ve eşik ayarında kullanılmadı. [turkish-nlp-suite/turkish-wikiNER](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER) test bölümü, CC BY-SA 4.0. Yalnız `PERSON` etiketleri `KISI` olarak alındı; kişi geçmeyen cümleler zor negatiftir.
 
-**1000 belge, 654 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **536 / 654 (%82.0)**. Zor negatif belgelerde yanlış maskeleme: **26 / 579 (%4.5)**.
+**1000 belge, 654 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **254 / 654 (%38.8)**. Zor negatif belgelerde yanlış maskeleme: **28 / 579 (%4.8)**.
 
 | Tür | Kesinlik | Duyarlılık | F1 | Tam sınır | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| KISI | 0.659 | 0.180 | 0.283 | 0.585 | 118 | 61 | 536 |
+| KISI | 0.877 | 0.612 | 0.721 | 0.600 | 400 | 56 | 254 |
 
 Belge düzeyi sinyaller:
 
@@ -176,26 +174,26 @@ Gruplara göre (tüm türler birlikte):
 
 | Grup | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|
-| pozitif | 0.803 | 0.180 | 0.295 | 118 | 29 | 536 |
-| zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 32 | 0 |
+| pozitif | 0.941 | 0.612 | 0.741 | 400 | 25 | 254 |
+| zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 31 | 0 |
 
-Hatalar (606, ilk 10):
+Hatalar (319, ilk 10):
   w0001 kaçırıldı    KISI       "Tonio"  ←  Tonio yeni tanıdıklarının şerefine kadeh kaldırır.
-  w0005 kaçırıldı    KISI       "Kral Creon"  ←  Kral Creon gelir ve Medea'nın Korint şehrinden ayrılmadığını görüp çok kızar ve muhafız askerlerine onun tutup şehir dışına atmalarına emir verir.
   w0005 kaçırıldı    KISI       "Medea'nın"  ←  Kral Creon gelir ve Medea'nın Korint şehrinden ayrılmadığını görüp çok kızar ve muhafız askerlerine onun tutup şehir dışına atmalarına emir verir.
   w0007 kaçırıldı    KISI       "Yıldırım Demirören'e"  ←  1995: Posta. 1995: Fanatik. 1996: Radikal. 1996 2007: Gözcü. 2002 2011: Vatan (Yıldırım Demirören'e sattı.).
-  w0008 kaçırıldı    KISI       "Queen"  ←  Queen II " nin albüm kapağı, sonradan Queen grubunun en meşhur pozu olmuş; grup 1975 yılında Bohemian Rhapsody'nin klip çekiminde bu pozu tekrar kullanmıştır.
-  w0012 kaçırıldı    KISI       "Jackie Long"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
-  w0012 kaçırıldı    KISI       "Lil Duval"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
-  w0012 kaçırıldı    KISI       "Jim Jonsin"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
+  w0008 yanlış_alarm KISI       "Queen"  ←  Queen II " nin albüm kapağı, sonradan Queen grubunun en meşhur pozu olmuş; grup 1975 yılında Bohemian Rhapsody'nin klip çekiminde bu pozu tekrar kullanmıştır.
+  w0008 yanlış_alarm KISI       "Bohemian Rhapsody"  ←  Queen II " nin albüm kapağı, sonradan Queen grubunun en meşhur pozu olmuş; grup 1975 yılında Bohemian Rhapsody'nin klip çekiminde bu pozu tekrar kullanmıştır.
+  w0010 yanlış_alarm KISI       "Murat"  ←  1971 İlk Tofaş modeli Fiat 124 (yerel adıyla Murat 124, daha sonraki versiyonu Serçe), Fiat lisansı altında üretildi.
+  w0012 kaçırıldı    KISI       "Reagan Gomez Preston"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
   w0012 kaçırıldı    KISI       "T.I.'ın"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
   w0012 kaçırıldı    KISI       "Tameka Cottle"  ←  Video klipte Reagan Gomez Preston, Jackie Long, Lil Duval, parçanın yapımcısı Jim Jonsin ve T.I.'ın sevgilisi Tameka Cottle da yer almıştır.
+  w0015 kaçırıldı    KISI       "Eto'o"  ←  Eto'o, Barcelona formasıyla Real Zaragoza deplasmanında yaptığı bir karşılaşmada ırkçı saldırılara maruz kaldı ve sahayı terk etti.
 
 ## Dış set: neonredact-tr (başka ekibin sentetik seti)
 
 `bench/veri/dis-neonredact-tr.tsv` · [neondijital/neonredact-tr](https://huggingface.co/datasets/neondijital/neonredact-tr) her 10. satır, CC BY 4.0. Kalkan kapsamı dışındaki etiketler (kurum, meslek, akrabalık, plaka, doğum tarihi, taraf sıfatı) kaldırıldı; `SAGLIK_DURUMU` belge düzeyinde `OZEL` sayıldı.
 
-**1000 belge, 2010 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **278 / 2010 (%13.8)**. Zor negatif belgelerde yanlış maskeleme: **0 / 102 (%0.0)**.
+**1000 belge, 2010 etiketli değer.** Sızıntı (hiç maskelenmeyen değer): **253 / 2010 (%12.6)**. Zor negatif belgelerde yanlış maskeleme: **0 / 102 (%0.0)**.
 
 | Tür | Kesinlik | Duyarlılık | F1 | Tam sınır | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -203,7 +201,7 @@ Hatalar (606, ilk 10):
 | EPOSTA | 1.000 | 1.000 | 1.000 | 1.000 | 147 | 0 | 0 |
 | IBAN | 1.000 | 1.000 | 1.000 | 1.000 | 125 | 0 | 0 |
 | KART | 1.000 | 1.000 | 1.000 | 1.000 | 63 | 0 | 0 |
-| KISI | 0.941 | 0.923 | 0.932 | 0.922 | 707 | 44 | 59 |
+| KISI | 1.000 | 0.956 | 0.977 | 0.925 | 732 | 0 | 34 |
 | TCKN | 1.000 | 1.000 | 1.000 | 1.000 | 141 | 0 | 0 |
 | TELEFON | 0.979 | 1.000 | 0.990 | 1.000 | 333 | 7 | 0 |
 | VKN | 1.000 | 0.133 | 0.234 | 1.000 | 11 | 0 | 72 |
@@ -219,17 +217,17 @@ Gruplara göre (tüm türler birlikte):
 
 | Grup | Kesinlik | Duyarlılık | F1 | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|
-| pozitif | 0.971 | 0.856 | 0.910 | 1720 | 51 | 290 |
+| pozitif | 0.996 | 0.868 | 0.928 | 1745 | 7 | 265 |
 | zor_negatif | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 |
 
-Hatalar (400, ilk 10):
+Hatalar (331, ilk 10):
   n00030 kaçırıldı    VKN        "5840248452"  ←  İzmir 3. Asliye Hukuk Mahkemesi — Vergi No 5840248452, Karşıyaka Vergi Dairesi.
-  n00030 yanlış_alarm KISI       "Asliye Hukuk"  ←  İzmir 3. Asliye Hukuk Mahkemesi — Vergi No 5840248452, Karşıyaka Vergi Dairesi.
   n00030 yanlış_alarm TELEFON    "5840248452"  ←  İzmir 3. Asliye Hukuk Mahkemesi — Vergi No 5840248452, Karşıyaka Vergi Dairesi.
   n00040 kaçırıldı    ADRES      "İzmir"  ←  Hasan Çelik uzun yıllar yazılım geliştiricilık yapıyordu, şimdi İzmir'de yaşıyor.
   n00060 kaçırıldı    ADRES      "Malatya"  ←  merhaba dün konuştuğumuz Gamze Hanım'ın dosyası bende. abisi Malatya'da yaşıyormuş. numarası 0551-965-11-43
-  n00090 yanlış_alarm KISI       "Asliye Hukuk"  ←  Ziraat Bankası Alsancak Şubesi'ne gönderilen 01.01.2026 tarihli yazımıza istinaden, İbrahim Koç'un dosyası İzmir 3. Asliye Hukuk Mahkemesi'nde incelenmektedir.
-  n00140 kaçırıldı    KISI       "Emine"  ←  sanırım Emine veteriner olmuş, kayınvalidesi de şoför.
   n00180 kaçırıldı    VKN        "1493272343"  ←  TCKN: 81475990980 | VKN: 1493272343 | IBAN: TR810046006964570926293740 | GSM: +90 505 148 88 73
   n00200 kaçırıldı    ADRES      "Kocaeli"  ←  hocam merhaba, geçen gün bahsettiğim Ömer Bey'in dosyası bende. kuzeni Kocaeli'de yaşıyormuş. numarası +90 530 529 11 10
   n00230 kaçırıldı    ADRES      "Manisa"  ←  merhaba dün konuştuğumuz Sultan Hanım'ın dosyası bende. dayısı Manisa'da yaşıyormuş. numarası 05307919796
+  n00270 kaçırıldı    ADRES      "İstanbul"  ←  Yasemin Öztürk eskiden elektrikçi olarak çalışıyormuş, şimdi İstanbul'da yaşıyor.
+  n00300 kaçırıldı    ADRES      "Bornova"  ←  Fatma Güneş'in Bornova'daki dairesi 26 Mayıs 2007 tarihinde amcası Murat'a devredilmiştir.
+  n00320 kaçırıldı    VKN        "8845790067"  ←  İzmir 3. Asliye Hukuk Mahkemesi — Vergi No 8845790067, Seyhan Vergi Dairesi.

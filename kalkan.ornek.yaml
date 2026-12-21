@@ -29,16 +29,87 @@ anthropic_hedef: anthropic
 #                             # özel nitelikli veri içeren istekler buluta gitmez, engellenir.
 yerelde_maskele: false      # yerel modele giden veri de maskelensin mi?
 
+# Modelin araç çağrılarında tokenların gerçek değere çevrileceği araçlar.
+# Varsayılan boş: hiçbir araç gerçek değer almaz (prompt injection ile veri
+# dışarı yollanamasın). URL içindeki tokenlar hiçbir zaman geri çevrilmez.
+# arac_geri_cozme:
+#   izinli:
+#     - eposta_gonder
+#     - mcp__crm__*        # önek eşleşmesi
+
 denetim:
   dosya: kalkan-denetim.jsonl
   anahtar_env: KALKAN_DENETIM_ANAHTARI
+  # Kayıt yazılamazsa (disk dolu, izin yok) istek iletilmesin (503).
+  zorunlu: false
+  # Her kayıttan sonra diske zorla yaz (fsync). Kapalıyken saniyede bir.
+  her_kayitta_senkron: false
 
 oturum_dakika: 60
+
+# Görsel, PDF ve ses taranamaz. uyar: iletilir, uyarı ve denetim kaydı düşülür.
+# engelle: bulut hedefine gitmez (yerel hedefe gider). izin: sessizce iletilir.
+ikili_icerik: uyar
 
 # Token↔değer eşleşmelerini yeniden başlatmalarda korumak için şifreli kasa.
 # Varsayılan: kapalı (eşleşmeler yalnız bellekte). Anahtar ortam değişkeninden
 # (64 hex karakter) ya da otomatik oluşturulan kalkan-kasa.bin.anahtar dosyasından gelir.
+# --- Ekip ve Kurumsal ---
+# Rapor ve uyarı e-postaları için SMTP sunucusu. Bağlantı STARTTLS ya da
+# 465'te TLS ile şifrelenir; kullanıcı adı ve parola ortam değişkenlerinden.
+# eposta:
+#   sunucu: smtp.sirket.com:587
+#   kullanici_env: KALKAN_SMTP_KULLANICI
+#   parola_env: KALKAN_SMTP_PAROLA
+#   gonderen: "KVKK Kalkanı <kalkan@sirket.com>"
+#
+# Dönem sonunda denetim raporu arşive yazılır ve e-postayla gönderilir.
+# rapor:
+#   siklik: aylik            # haftalik | aylik
+#   alicilar: [kvkk@sirket.com]
+#   arsiv: kalkan-arsiv      # klasör; panelin "Denetim raporu" sayfasında listelenir
+#   arsiv_ay: 12             # bu kadar aydan eski raporlar silinir
+#
+# Sızıntı uyarıları: olaylar dakikada bir toplanıp tek mesajla gönderilir.
+# Webhook adresleri gizli belirteç içerdiği için ortam değişkeninden okunur.
+# uyari:
+#   alicilar: [guvenlik@sirket.com]          # eposta bölümü gerekir
+#   slack_webhook_env: KALKAN_SLACK_WEBHOOK  # Slack "Incoming Webhook"
+#   teams_webhook_env: KALKAN_TEAMS_WEBHOOK  # Teams "Workflows" webhook
+#   olaylar: [engel, acik, enjeksiyon]       # boşsa hepsi
+#
+# Birden çok ağ geçidi, tek panel: bu panelin "Genel bakış" sayfasında diğer
+# ağ geçitlerinin özeti de görünür. Uzak ağ geçidinde KALKAN_ERISIM_ANAHTARI
+# tanımlı olmalı; aynı anahtar burada anahtar_env'deki değişkene konur.
+# ag_gecitleri:
+#   - ad: ankara
+#     url: https://kalkan-ankara.sirket.local:8787
+#     anahtar_env: KALKAN_ANKARA_ANAHTARI
+
+# --- Kurumsal ---
+# Kuruma özel kurallar: müşteri numarası, proje kod adı gibi yerleşik
+# dedektörlerin bilmediği veriler. Bulgu, kategorisinin eylemini alır
+# (yukarıdaki kategoriler). Token adı kuralın adıdır: [MUSTERI_NO_1].
+# ozel_kurallar:
+#   - ad: MUSTERI_NO               # 2–14 büyük harf ya da _
+#     kategori: kisisel            # kisisel | ozel_nitelikli | sir
+#     desen: 'MUS-\d{8}'           # RE2 düzenli ifadesi
+#   - ad: PROJE
+#     kategori: sir
+#     sozluk: [Atlas, Mavi Işık]   # büyük/küçük harf ve ı/i farkı gözetilmez
+#     sozluk_dosyasi: projeler.txt # satır başına bir ifade, # yorum
+
 # kasa:
 #   dosya: kalkan-kasa.bin
 #   anahtar_env: KALKAN_KASA_ANAHTARI
 #   kayit_saniye: 30
+
+# Tek oturum açma (Kurumsal): panele kurumun kimlik sağlayıcısıyla
+# OpenID Connect üzerinden girilir (Entra ID, Google, Okta, Keycloak, ADFS).
+# sso:
+#   saglayici: https://login.microsoftonline.com/<kiracı-id>/v2.0
+#   istemci_id: <uygulama kimliği>
+#   istemci_sir_env: KALKAN_SSO_SIR
+#   donus_adresi: https://kalkan.sirket.local:8787/panel/sso/donus
+#   yoneticiler: [ayse@sirket.com, grup:kalkan-yoneticileri]
+#   izleyiciler: [alan:sirket.com]
