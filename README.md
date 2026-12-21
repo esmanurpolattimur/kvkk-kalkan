@@ -195,6 +195,7 @@ docker compose up -d
 - **Panel:** konteynerin içinden bakıldığında tarayıcınız "bu bilgisayar" sayılmaz. Panel bu yüzden yalnız `KALKAN_PANEL_PAROLA` tanımlıysa ve tarayıcı bu parolayla girerse açılır (kullanıcı adı önemsiz). Aynı adresten 5 yanlış denemeden sonra o adres 2, 4, 8… saniye (en çok 5 dakika) bekletilir; diğer adresler etkilenmez.
 - **HTTPS:** uzaktan panele parola yalnız HTTPS ile gönderilebilir: `kalkan baslat -tls-sertifika sertifika.pem -tls-anahtar anahtar.pem` ya da önünde HTTPS sunan bir vekil (`X-Forwarded-Proto: https`). compose dosyası portu yalnız `127.0.0.1`'e açtığı için `KALKAN_PANEL_TLSSIZ=1` ile bu kuralı gevşetir; portu ağa açarsanız bunu kaldırın.
 - Bilgisayardaki Ollama'ya `kalkan.yaml` içinde `http://host.docker.internal:11434/v1` adresiyle ulaşılır.
+- **Sağlık ve sınırlar:** imaj ve compose dosyası `kalkan saglik` ile 30 saniyede bir yoklar (`docker ps` "healthy" gösterir). Konteyner 1 GB bellek, 2 çekirdek ve 256 süreçle sınırlıdır; günlükler 10 MB'lık 3 dosyada döner. `docker stop` gönderdiği SIGTERM ile düzgün kapanır: kasa ve denetim kaydı diske yazılır.
 
 İmaj her değişiklikte CI'da derlenip bu ayarlarla çalıştırılarak denenir.
 
@@ -350,12 +351,14 @@ Bu tablo v0.3.0 içindir. Kalan iki yanlış alarm sözlük yolundan geliyordu (
 
 Tespit, kuralların her birini metnin her baytında denemez. Her kuralın hangi harflerle başlayabileceği ve hangi sabit parçayı içermek zorunda olduğu (`Mah`, `@`) regex'in sözdizimi ağacından çıkarılır; regex yalnızca bu koşulu sağlayan konumlarda, başa sabitlenmiş olarak çalıştırılır. Sonuçlar düz regex aramasıyla birebir aynıdır (`TestFastMatchEqualsRegexp`).
 
-| 1 MB içerik | Önce | Şimdi |
-|---|---:|---:|
-| Kaynak kod / JSON (kişisel veri yok) | 4,7 sn | 0,48 sn |
-| Karışık: Türkçe metin + kod + kişisel veri içeren CSV | 4,8 sn | 0,74 sn |
+1 MB karışık içerik (Türkçe metin + kod + kişisel veri içeren CSV), `go test ./internal/detect -run '^$' -bench Scan1MB -benchtime 5x -count 5`:
 
-Ölçüm: `go test ./internal/detect -bench Scan1MB`; süreler makineye göre değişir (bağımsız denetimde başka bir makinede karışık içerik 1,3–1,7 sn ölçüldü). Tipik bir LLM isteği (birkaç KB) milisaniyenin altında taranır.
+| Ortam | 1 MB tarama süresi |
+|---|---:|
+| Intel Core Ultra 7 155H (16 çekirdek / 22 iş parçacığı), 16 GB RAM, Windows 11, Go 1.26.12, prize takılı dizüstü, 21 Aralık 2026 | 1,25–2,33 sn (ortanca 1,85 sn) |
+| Bağımsız denetim makinesi, 19 Aralık 2026 | 1,3–1,7 sn |
+
+Tarama tek iş parçacığında çalışır; süre işlemci hızına ve arka plan yüküne göre değişir, dizüstünde ölçümler arasında iki kata yakın fark görüldü. Bu ön eleme eklenmeden önce 1 MB 4,7–4,8 sn sürüyordu; daha önce burada yazan 0,74 sn de aynı geliştirme makinesinde ölçülmüştü. O ölçümlerin donanımı kaydedilmediği ve 0,74 sn yukarıdaki makinelerde tekrarlanamadığı için bu sayılar kaldırıldı. Tipik bir LLM isteği (birkaç KB) çoğunlukla milisaniyenin altında taranır; denetimde 1 KB kişisel veri yoğun metinde p95 7,6 ms ölçüldü.
 
 ## Şifreli kasa
 
@@ -394,7 +397,7 @@ kalkan lisans
 ## Mimari
 
 ```
-cmd/kalkan          CLI: baslat, tara, mcp-sar, kasa, denetim, olc, lisans
+cmd/kalkan          CLI: baslat, tara, mcp-sar, kasa, denetim, olc, lisans, saglik
 cmd/kalkan-lisans   lisans üretme aracı (yalnız satıcı kullanır, dağıtılmaz)
 internal/detect     tespit motoru (checksum doğrulamalı) + Türkçe ad/soyad/il sözlükleri
 internal/vault      geri alınabilir maskeleme, streaming, oturumlar, şifreli kasa

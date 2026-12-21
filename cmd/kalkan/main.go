@@ -17,6 +17,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"text/tabwriter"
 	"time"
 
@@ -47,6 +48,7 @@ Kullanım:
   kalkan olc     [-hatalar 20] [bench/veri/tr-pii-bench-v1.tsv ...]
   kalkan olc     [-hatalar 20] [-bolum egitim|sinama|hepsi] bench/veri/tr-prompt-injection-v0.1.jsonl
   kalkan lisans [-dosya kalkan.lisans]
+  kalkan saglik  [-adres 127.0.0.1:8787] [-https]
   kalkan surum
 
 Politika dosyası: -yapilandirma verilmezse çalışma klasöründeki, yoksa programın
@@ -83,6 +85,8 @@ func main() {
 		err = runBench(os.Args[2:])
 	case "lisans":
 		err = runLicense(os.Args[2:])
+	case "saglik":
+		err = runHealth(os.Args[2:])
 	case "surum", "version", "-v", "--version":
 		fmt.Println("kalkan", version)
 	case "-h", "--help", "yardim":
@@ -247,6 +251,18 @@ func loadPolicy(given string) (*policy.Policy, string, error) {
 }
 
 func runServe(args []string) error {
+	// Docker ve systemd durdururken SIGTERM gönderir; kasa ve denetim kaydı
+	// kapanışta diske yazılsın diye o da yakalanır.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	return serve(ctx, args, nil)
+}
+
+// serve runs the gateway until ctx ends. ready, if set, gets the listening
+// address once connections are accepted (tests use -adres 127.0.0.1:0).
+func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	fs := flag.NewFlagSet("baslat", flag.ExitOnError)
 	cfg := fs.String("yapilandirma", "", "politika dosyası (YAML); boşsa güvenli varsayılanlar")
 	addr := fs.String("adres", "127.0.0.1:8787", "dinlenecek adres")
@@ -308,9 +324,6 @@ func runServe(args []string) error {
 		srv.Audit = l
 	}
 
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer stop()
-
 	persisted := make(chan struct{})
 	if p.Kasa.Dosya != "" {
 		key, err := vault.LoadKey(p.Kasa.Dosya, p.Kasa.AnahtarEnv)
@@ -332,7 +345,9 @@ func runServe(args []string) error {
 	} else {
 		close(persisted)
 	}
-	defer func() { <-persisted }() // kapanışta son kayıt bitsin
+	// Kapanışta son kayıt bitsin. Hata ile erken dönüşte de kasa
+	// yazıcısı durdurulur; yoksa dönüş sonsuza dek beklerdi.
+	defer func() { cancel(); <-persisted }()
 
 	panelPass := os.Getenv("KALKAN_PANEL_PAROLA")
 	if panelPass != "" && len([]rune(panelPass)) < 12 {
@@ -353,6 +368,10 @@ func runServe(args []string) error {
 		mux.Handle("/", handler)
 		handler = mux
 	}
+	ln, err := net.Listen("tcp", *addr)
+	if err != nil {
+		return err
+	}
 	hs := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 	go func() {
 		<-ctx.Done()
@@ -366,11 +385,14 @@ func runServe(args []string) error {
 	if *withPanel {
 		logger.Info("panel", "adres", scheme+"://"+panelHost(*addr)+"/panel/")
 	}
-	serve := hs.ListenAndServe
-	if *tlsCert != "" {
-		serve = func() error { return hs.ListenAndServeTLS(*tlsCert, *tlsKey) }
+	if ready != nil {
+		ready(ln.Addr())
 	}
-	if err := serve(); !errors.Is(err, http.ErrServerClosed) {
+	run := func() error { return hs.Serve(ln) }
+	if *tlsCert != "" {
+		run = func() error { return hs.ServeTLS(ln, *tlsCert, *tlsKey) }
+	}
+	if err := run(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
 	return nil

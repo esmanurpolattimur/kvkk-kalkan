@@ -27,5 +27,8 @@ WORKDIR /veri
 VOLUME /veri
 EXPOSE 8787
 USER 65532:65532
+# Kabuk yok; sağlık yoklamasını program yapar. HTTPS ile başlatılan
+# konteynerde (-tls-sertifika) compose'da test'e "-https" ekleyin.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["/kalkan", "saglik"]
 ENTRYPOINT ["/kalkan"]
 CMD ["baslat", "-adres", "0.0.0.0:8787"]
