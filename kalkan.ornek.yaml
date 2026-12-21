@@ -77,6 +77,14 @@ ikili_icerik: uyar
 #   slack_webhook_env: KALKAN_SLACK_WEBHOOK  # Slack "Incoming Webhook"
 #   teams_webhook_env: KALKAN_TEAMS_WEBHOOK  # Teams "Workflows" webhook
 #   olaylar: [engel, acik, enjeksiyon]       # boşsa hepsi
+#
+# Birden çok ağ geçidi, tek panel: bu panelin "Genel bakış" sayfasında diğer
+# ağ geçitlerinin özeti de görünür. Uzak ağ geçidinde KALKAN_ERISIM_ANAHTARI
+# tanımlı olmalı; aynı anahtar burada anahtar_env'deki değişkene konur.
+# ag_gecitleri:
+#   - ad: ankara
+#     url: https://kalkan-ankara.sirket.local:8787
+#     anahtar_env: KALKAN_ANKARA_ANAHTARI
 
 # kasa:
 #   dosya: kalkan-kasa.bin

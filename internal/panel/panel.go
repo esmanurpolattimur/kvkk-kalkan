@@ -115,6 +115,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /panel/api/rapor", s.report)
 	mux.HandleFunc("GET /panel/api/ben", s.me)
 	mux.HandleFunc("GET /panel/api/arsiv", s.archive)
+	mux.HandleFunc("GET /panel/api/gecitler", s.gateways)
 	mux.HandleFunc("GET /panel/api/arsiv/{ad}", s.archiveFile)
 	return s.guard(mux)
 }

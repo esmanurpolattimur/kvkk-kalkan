@@ -242,8 +242,8 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
-	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar")
-	fmt.Println("Yakında:   çoklu ağ geçidi, SSO, VERBİS")
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi")
+	fmt.Println("Yakında:   SSO, VERBİS, özel kurallar (Kurumsal)")
 	return nil
 }
 
@@ -393,17 +393,19 @@ func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
 	} else if on {
 		logger.Info("panelde kullanıcı girişi açık", "dosya", users.Yol)
 	}
-	handler := srv.Handler()
+	ps := &panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
+		AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic,
+		AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1", Users: users}
+	mux := http.NewServeMux()
+	// Ekip: merkezi panel bu ağ geçidinin özetini erişim anahtarıyla okur.
+	mux.Handle("GET /kalkan/api/ozet", ps.RemoteSummary(accessKeys))
 	if *withPanel {
-		mux := http.NewServeMux()
-		mux.Handle("/panel/", (&panel.Server{Live: live, ConfigPath: configPath, Audit: srv.Audit,
-			AuditPath: p.Denetim.Dosya, Version: version, Password: panelPass, License: lic,
-			AllowPlainHTTP: os.Getenv("KALKAN_PANEL_TLSSIZ") == "1", Users: users}).Handler())
+		mux.Handle("/panel/", ps.Handler())
 		mux.Handle("GET /panel", http.RedirectHandler("/panel/", http.StatusFound))
 		mux.Handle("GET /{$}", http.RedirectHandler("/panel/", http.StatusFound))
-		mux.Handle("/", handler)
-		handler = mux
 	}
+	mux.Handle("/", srv.Handler())
+	var handler http.Handler = mux
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil {
 		return err

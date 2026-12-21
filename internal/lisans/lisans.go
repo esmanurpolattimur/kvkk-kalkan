@@ -31,8 +31,9 @@ const (
 )
 
 // Ozellik is a paid feature that a license may unlock. Kullanicilar
-// (internal/kullanici), RaporEposta and Arsiv (internal/zamanli) and
-// UyariKanallari (internal/uyari) are built; the rest are "yakında".
+// (internal/kullanici), RaporEposta and Arsiv (internal/zamanli),
+// UyariKanallari (internal/uyari) and CokluGecit (panel/gecitler.go) are
+// built; the Kurumsal ones are "yakında".
 type Ozellik string
 
 const (

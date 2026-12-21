@@ -442,9 +442,24 @@ uyari:
 - Webhook adresleri gizli belirteç taşıdığı için politika dosyasına değil ortam değişkenine konur; yalnız `https://` kabul edilir.
 - Hem ağ geçidi hem `kalkan mcp-sar` uyarı gönderir.
 
-> **Yakında:** Diğer Ekip ve Kurumsal özellikleri henüz geliştiriliyor.
+### Birden çok ağ geçidi, tek panel (Ekip)
+
+Şubelerde ya da ekiplerde ayrı ağ geçitleri çalışıyorsa, biri merkezi panel olur ve diğerlerinin özetini **Genel bakış** sayfasında tablo olarak gösterir: istek, maskelenen, engellenen, buluta maskesiz giden, zincir durumu.
+
+```yaml
+ag_gecitleri:
+  - ad: ankara
+    url: https://kalkan-ankara.sirket.local:8787
+    anahtar_env: KALKAN_ANKARA_ANAHTARI   # ankara'nın KALKAN_ERISIM_ANAHTARI değeri
+```
+
+- Her ağ geçidi özetini `GET /kalkan/api/ozet` adresinde, yalnız `X-Kalkan-Anahtar` başlığında erişim anahtarı gelirse verir. Anahtar tanımlı değilse kimseye vermez.
+- Gelen yalnız sayılardır; değer, parmak izi ya da istek içeriği gelmez.
+- Lisanstaki ağ geçidi sayısı (merkezi panel dahil) kadar ağ geçidi sorulur; fazlası tabloda "lisans" olarak görünür.
+- Uzak adres `https://` olmalı; `http://` ile anahtar açık ağda gider.
+
+> **Yakında:** Kurumsal özellikleri henüz geliştiriliyor.
 >
-> - **Ekip:** birden çok ağ geçidi tek panel.
 > - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi, kuruma özel kurallar ve sözlükler.
 >
 > Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.

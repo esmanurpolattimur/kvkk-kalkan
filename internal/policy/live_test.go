@@ -126,6 +126,10 @@ func TestValidateRaporUyari(t *testing.T) {
 		"eposta: {sunucu: 'smtp.ornek.com:587', gonderen: k@ornek.com}\nuyari: {alicilar: [bozuk]}\n":          false,
 		"uyari: {slack_webhook_env: SLACK, olaylar: [engel, acik]}\n":                                          true,
 		"uyari: {olaylar: [deprem]}\n": false,
+		"ag_gecitleri: [{ad: ankara, url: 'https://k.ornek:8787', anahtar_env: K}]\n":                                true,
+		"ag_gecitleri: [{ad: ankara, url: 'https://k.ornek:8787'}]\n":                                                false,
+		"ag_gecitleri: [{ad: a, url: 'https://x:1', anahtar_env: K}, {ad: a, url: 'https://y:1', anahtar_env: K}]\n": false,
+		"ag_gecitleri: [{ad: b, url: 'ftp://x', anahtar_env: K}]\n":                                                  false,
 	} {
 		path := filepath.Join(dir, "k.yaml")
 		os.WriteFile(path, []byte(src), 0o600)

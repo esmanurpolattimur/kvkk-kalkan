@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/mail"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
@@ -95,6 +96,17 @@ type Policy struct {
 	// Uyari: engellenen istek, buluta maskesiz giden kişisel veri ve
 	// prompt injection için e-posta, Slack ve Teams uyarıları (Ekip).
 	Uyari Uyari `yaml:"uyari"`
+	// AgGecitleri: bu panelde özeti gösterilecek diğer ağ geçitleri (Ekip).
+	AgGecitleri []UzakGecit `yaml:"ag_gecitleri"`
+}
+
+// UzakGecit is another gateway whose summary this panel shows. It must
+// have an access key (KALKAN_ERISIM_ANAHTARI); the key is read from
+// AnahtarEnv here.
+type UzakGecit struct {
+	Ad         string `yaml:"ad"`
+	URL        string `yaml:"url"` // https://kalkan-ankara.sirket.local:8787
+	AnahtarEnv string `yaml:"anahtar_env"`
 }
 
 // Rapor is the scheduled report settings.
@@ -221,6 +233,20 @@ func (p *Policy) Validate() error {
 		}
 		if len(list) > 0 && !p.Eposta.Tanimli() {
 			return errors.New("e-posta alıcısı var ama eposta.sunucu ve eposta.gonderen tanımlı değil")
+		}
+	}
+	seen := map[string]bool{}
+	for _, g := range p.AgGecitleri {
+		if g.Ad == "" || seen[g.Ad] || g.Ad == "bu" {
+			return fmt.Errorf("ag_gecitleri: ad boş, yinelenen ya da ayrılmış (%q)", g.Ad)
+		}
+		seen[g.Ad] = true
+		u, err := url.Parse(g.URL)
+		if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
+			return fmt.Errorf("ag_gecitleri %q: url http(s)://sunucu:port olmalı", g.Ad)
+		}
+		if g.AnahtarEnv == "" {
+			return fmt.Errorf("ag_gecitleri %q: anahtar_env gerekli (uzak ağ geçidinin erişim anahtarı)", g.Ad)
 		}
 	}
 	for name, t := range p.Hedefler {

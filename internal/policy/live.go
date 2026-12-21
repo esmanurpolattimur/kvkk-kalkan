@@ -32,6 +32,7 @@ func (p *Policy) Clone() *Policy {
 	c.Rapor.Alicilar = slices.Clone(p.Rapor.Alicilar)
 	c.Uyari.Alicilar = slices.Clone(p.Uyari.Alicilar)
 	c.Uyari.Olaylar = slices.Clone(p.Uyari.Olaylar)
+	c.AgGecitleri = slices.Clone(p.AgGecitleri)
 	return &c
 }
 

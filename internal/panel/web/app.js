@@ -195,6 +195,7 @@ async function genelYukle() {
   $("g-eyebrow").textContent = ARALIK[aralik][1];
   kurulumCiz();
   uyarilarCiz();
+  gecitlerYukle();
 
   if (!o.denetim) {
     $("g-baslik").textContent = "Denetim kaydı kapalı.";
@@ -557,6 +558,29 @@ async function politikaYukle() {
   durum(true, politika.surum);
   if (!taslak || !farklar().length) taslakSifirla();
   politikaCiz();
+}
+
+/* ---------- Ağ geçitleri (Ekip) ---------- */
+
+let gecitZamani = 0, gecitAralik = "";
+async function gecitlerYukle() {
+  // Uzak ağ geçitleri 30 saniyede bir sorulur; dönem değişince hemen.
+  if (Date.now() - gecitZamani < 30000 && gecitAralik === aralik) return;
+  gecitZamani = Date.now(); gecitAralik = aralik;
+  let a;
+  try { a = await api("gecitler?" + ARALIK[aralik][0]); } catch (e) { return; }
+  $("g-gecit-kart").hidden = !a.etkin;
+  if (!a.etkin) return;
+  clear($("g-gecit"), a.gecitler.map((g) => {
+    const ok = g.durum === "tamam";
+    const durumYazi = ok ? (g.zincir_saglam ? "Çalışıyor" : "Zincir sorunlu") : (g.hata || "Hata");
+    return el("tr", null,
+      el("th", { scope: "row", class: "l", title: g.url || "", text: g.ad }),
+      el("td", { text: ok ? fmt(g.kayit) : "–" }), el("td", { text: ok ? fmt(g.maskelenen) : "–" }),
+      el("td", { text: ok ? fmt(g.engellenen) : "–" }),
+      el("td", { class: ok && g.buluta_acik ? "bad" : "", text: ok ? fmt(g.buluta_acik) : "–" }),
+      el("td", { class: "l" }, el("span", { class: "pill " + (ok && g.zincir_saglam ? "ok" : "bad"), text: durumYazi })));
+  }));
 }
 
 /* ---------- Rapor ---------- */

@@ -525,3 +525,61 @@ func TestArchiveEndpoints(t *testing.T) {
 		t.Fatalf("lisanssız arşiv: %s", w.Body)
 	}
 }
+
+func TestMultiGateway(t *testing.T) {
+	// Uzak ağ geçidi: kendi denetim kaydı, bir kayıt.
+	remote, _, _ := usersServer(t, lisans.Topluluk)
+	remote.Audit.Append(audit.Record{IstekID: "u1", Hedef: "bulut", Eylem: "engellendi",
+		Bulgular: []audit.Finding{{Tur: "TCKN", Kategori: "kisisel"}}})
+	key := "uzak-anahtar-0123456789"
+	rs := httptest.NewServer(remote.RemoteSummary([]string{key}))
+	defer rs.Close()
+
+	// Anahtarsız ve yanlış anahtarla özet verilmez; anahtar tanımsızsa hiç verilmez.
+	for _, k := range []string{"", "yanlis-anahtar-0123456789"} {
+		req, _ := http.NewRequest("GET", rs.URL+"/kalkan/api/ozet", nil)
+		req.Header.Set("X-Kalkan-Anahtar", k)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil || resp.StatusCode != http.StatusUnauthorized {
+			t.Fatalf("anahtar %q: %v %v", k, err, resp.StatusCode)
+		}
+		resp.Body.Close()
+	}
+	if w := do(remote.RemoteSummary(nil), "GET", "/kalkan/api/ozet", "", nil); w.Code != http.StatusForbidden {
+		t.Fatalf("anahtarsız sunucu: %d", w.Code)
+	}
+
+	s, live, _ := usersServer(t, lisans.Ekip)
+	os.Remove(s.Users.Yol)
+	lic, _ := lisans.YalnizTest(lisans.Bilgi{No: "T-2", Musteri: "Test", Paket: lisans.Ekip, AgGecidi: 2, Verilis: "2026-01-01", Bitis: "2099-12-31"})
+	s.License = lic
+	t.Setenv("TEST_UZAK_ANAHTAR", key)
+	live.Update(func(p *policy.Policy) error {
+		p.AgGecitleri = []policy.UzakGecit{
+			{Ad: "ankara", URL: rs.URL, AnahtarEnv: "TEST_UZAK_ANAHTAR"},
+			{Ad: "izmir", URL: "http://127.0.0.1:1", AnahtarEnv: "TEST_UZAK_ANAHTAR"},
+		}
+		return nil
+	}, nil)
+	w := do(s.Handler(), "GET", "/panel/api/gecitler?gun=0", "", nil)
+	var got struct {
+		Etkin    bool
+		Gecitler []Gecit
+	}
+	json.Unmarshal(w.Body.Bytes(), &got)
+	if !got.Etkin || len(got.Gecitler) != 3 {
+		t.Fatalf("geçitler: %s", w.Body)
+	}
+	if g := got.Gecitler[1]; g.Ad != "ankara" || g.Durum != "tamam" || g.Kayit != 1 || g.Engellenen != 1 || g.Uyarilar["engel"] != 1 || !g.ZincirSaglam {
+		t.Errorf("ankara: %+v", g)
+	}
+	// Lisans 2 ağ geçidi: bu + ankara. İzmir sorulmaz.
+	if g := got.Gecitler[2]; g.Durum != "lisans" {
+		t.Errorf("izmir: %+v", g)
+	}
+
+	s.License = nil
+	if w := do(s.Handler(), "GET", "/panel/api/gecitler", "", nil); !strings.Contains(w.Body.String(), `"etkin":false`) {
+		t.Fatalf("lisanssız: %s", w.Body)
+	}
+}
