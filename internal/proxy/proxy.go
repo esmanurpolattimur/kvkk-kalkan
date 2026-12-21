@@ -323,7 +323,7 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, collect func(ma
 	per := make([][]detect.Finding, len(refs))
 	var all []detect.Finding
 	for i, ref := range refs {
-		per[i] = detect.Scan(ref.val)
+		per[i] = s.pol().Scan(ref.val)
 		all = append(all, per[i]...)
 	}
 	p.dec = s.pol().DecideRoute(all, route)

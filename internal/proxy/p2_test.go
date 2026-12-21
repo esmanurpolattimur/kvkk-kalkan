@@ -120,3 +120,52 @@ func TestEmbeddingsAndUnsupported(t *testing.T) {
 		t.Errorf("desteklenmeyen uç iletildi: %v", up.hits)
 	}
 }
+
+func TestCustomRuleMaskAndRestore(t *testing.T) {
+	var seen string
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		seen = string(b)
+		var req struct {
+			Messages []struct{ Content string } `json:"messages"`
+		}
+		json.Unmarshal(b, &req)
+		w.Header().Set("Content-Type", "application/json")
+		out, _ := json.Marshal(map[string]any{"choices": []any{map[string]any{"index": 0,
+			"message": map[string]any{"role": "assistant", "content": "Aldım: " + req.Messages[0].Content}}}})
+		w.Write(out)
+	}))
+	defer up.Close()
+	body := `{"model":"m","messages":[{"role":"user","content":"MUS-123456 kaydını Atlas projesine bağla"}]}`
+	edit := func(p *policy.Policy) {
+		p.OzelKurallar = []policy.OzelKural{
+			{Ad: "MUSTERI_NO", Kategori: "kisisel", Desen: `MUS-\d{6}`},
+			{Ad: "PROJE", Kategori: "sir", Sozluk: []string{"atlas"}},
+		}
+		p.Kategoriler["sir"] = policy.Maskele
+		p.AnthropicHedef, p.AnthropicYerelHedef = "", ""
+		if err := p.Validate(); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	policy.SetCustomRulesGate(func() bool { return true })
+	defer policy.SetCustomRulesGate(nil)
+	g := p2Server(t, up.URL, edit, nil)
+	code, resp := p2Post(t, g.URL+"/v1/chat/completions", body)
+	if code != 200 || strings.Contains(seen, "MUS-123456") || strings.Contains(seen, "Atlas") ||
+		!strings.Contains(seen, "[MUSTERI_NO_1]") || !strings.Contains(seen, "[PROJE_1]") {
+		t.Fatalf("model gördü: %s", seen)
+	}
+	if !strings.Contains(resp, "Aldım: MUS-123456 kaydını Atlas projesine") {
+		t.Fatalf("geri çevrilmedi: %s", resp)
+	}
+
+	// Lisans yoksa özel kurallar çalışmaz.
+	policy.SetCustomRulesGate(func() bool { return false })
+	g2 := p2Server(t, up.URL, edit, nil)
+	p2Post(t, g2.URL+"/v1/chat/completions", body)
+	if !strings.Contains(seen, "MUS-123456") {
+		t.Fatalf("lisanssız özel kural çalıştı: %s", seen)
+	}
+}

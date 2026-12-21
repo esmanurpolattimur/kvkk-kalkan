@@ -94,7 +94,7 @@ func (v *Vault) mask(text string, fs []detect.Finding, should func(detect.Findin
 	return b.String(), len(sel)
 }
 
-var tokenRe = regexp.MustCompile(`(?i)\[\s*(TCKN|VKN|IBAN|KART|TELEFON|EPOSTA|KISI|ADRES|SIR)_(\d+)\s*\]`)
+var tokenRe = regexp.MustCompile(`(?i)\[\s*([A-Z][A-Z_]{1,13}?)_(\d+)\s*\]`)
 
 // Unmask restores original values for every known token in text.
 // Unknown tokens, and tokens inside a URL, are left untouched.

@@ -142,3 +142,30 @@ func TestValidateRaporUyari(t *testing.T) {
 		}
 	}
 }
+
+func TestOzelKuralSozlukDosyasi(t *testing.T) {
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "projeler.txt"), []byte("\xef\xbb\xbf# proje adları\nAtlas\n\nMavi Işık\n"), 0o600)
+	os.WriteFile(filepath.Join(dir, "k.yaml"), []byte("ozel_kurallar:\n  - {ad: PROJE, kategori: sir, sozluk_dosyasi: projeler.txt}\n"), 0o600)
+	p, err := Load(filepath.Join(dir, "k.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	SetCustomRulesGate(func() bool { return true })
+	defer SetCustomRulesGate(nil)
+	fs := p.Scan("Mavi ışık ve atlas")
+	if len(fs) != 2 || fs[0].Kind != "PROJE" {
+		t.Fatalf("%+v", fs)
+	}
+	if c := p.Clone(); !c.CustomRulesActive() {
+		t.Fatal("kopya özel kuralları kaybetti")
+	}
+	SetCustomRulesGate(nil)
+	if len(p.Scan("atlas")) != 0 {
+		t.Fatal("kapı kapalıyken çalıştı")
+	}
+	os.WriteFile(filepath.Join(dir, "k.yaml"), []byte("ozel_kurallar:\n  - {ad: PROJE, kategori: sir, sozluk_dosyasi: yok.txt}\n"), 0o600)
+	if _, err := Load(filepath.Join(dir, "k.yaml")); err == nil {
+		t.Fatal("eksik sözlük dosyası kabul edildi")
+	}
+}

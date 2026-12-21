@@ -368,14 +368,14 @@ items: ['Checksum doğrulamalı TCKN, VKN, IBAN, kart', 'Geri alınabilir maskel
 { ...light, no: '02', badge: 'EKİPLER İÇİN', name: 'Ekip', who: 'Birden çok ekibin yapay zekâ kullandığı şirketler', price: '₺4.900', per: 'ağ geçidi / ay', sub: 'yıllık ödemede ₺3.900 / ay', cta: 'Erken erişime yazılın', btn: 'btn-acc', href: 'mailto:polattimuresmanur@gmail.com?subject=KVKK%20Kalkan%C4%B1%20-%20Ekip%20s%C3%BCr%C3%BCm%C3%BC%20erken%20eri%C5%9Fim',
 items: ['Topluluk sürümündeki her şey', 'Panelde kullanıcı girişi ve roller', 'Birden çok ağ geçidi, tek panel', 'Haftalık ve aylık rapor e-postası', 'Sızıntı uyarıları: e-posta, Slack, Teams', '1 yıllık rapor arşivi', 'E-posta desteği'] },
 { bg: '#111111', fg: '#FFFFFF', muted: '#B5B0A9', rule: '#3A3631', cls: 'dots-night', no: '03', badge: '', name: 'Kurumsal', who: 'Bankalar, sağlık kuruluşları ve kamu', price: 'Özel teklif', per: 'kapsama göre', sub: 'kurum içi kurulum ve eğitim dahil', cta: 'Satışla görüşün', btn: 'btn-acc', href: 'mailto:polattimuresmanur@gmail.com?subject=KVKK%20Kalkan%C4%B1%20-%20Kurumsal%20g%C3%B6r%C3%BC%C5%9Fme',
-items: ['Ekip sürümündeki her şey', 'Tek oturum açma: SAML, OIDC (yakında)', 'VERBİS ve KVKK denetimi dışa aktarımı (yakında)', 'Kuruma özel kurallar ve sözlükler (yakında)', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
+items: ['Ekip sürümündeki her şey', 'Tek oturum açma: SAML, OIDC (yakında)', 'VERBİS ve KVKK denetimi dışa aktarımı (yakında)', 'Kuruma özel kurallar ve sözlükler', 'Kurum içi kurulum ve eğitim', 'SLA ve atanmış mühendis'] }
 ];
 const Y = '■', N = '—', ok = '#FF5A1F', no = '#B8BAC0';
 const f = (name, a, b, c) => ({ feature: true, group: false, name, v1: a, v2: b, v3: c, c1: a === N ? no : (a === Y ? ok : '#111113'), c2: b === N ? no : (b === Y ? ok : '#111113'), c3: c === N ? no : (c === Y ? ok : '#111113') });
 const g = (name) => ({ feature: false, group: true, name });
 const rows = [
 g('Koruma'),
-f('Kişisel veri tespiti ve maskeleme', Y, Y, Y), f('Özel nitelikli veriyi yerel modele yönlendirme', Y, Y, Y), f('Sır ve API anahtarı engelleme', Y, Y, Y), f('Prompt injection uyarısı', Y, Y, Y), f('Kuruma özel kurallar ve sözlükler (yakında)', N, N, Y),
+f('Kişisel veri tespiti ve maskeleme', Y, Y, Y), f('Özel nitelikli veriyi yerel modele yönlendirme', Y, Y, Y), f('Sır ve API anahtarı engelleme', Y, Y, Y), f('Prompt injection uyarısı', Y, Y, Y), f('Kuruma özel kurallar ve sözlükler', N, N, Y),
 g('Kurulum'),
 f('OpenAI, Claude, Claude Code, MCP', Y, Y, Y), f('Taşınabilir klasör ve Docker', Y, Y, Y), f('Birden çok ağ geçidi, tek panel', N, Y, Y),
 g('Denetim'),

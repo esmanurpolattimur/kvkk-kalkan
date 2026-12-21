@@ -86,6 +86,19 @@ ikili_icerik: uyar
 #     url: https://kalkan-ankara.sirket.local:8787
 #     anahtar_env: KALKAN_ANKARA_ANAHTARI
 
+# --- Kurumsal ---
+# Kuruma özel kurallar: müşteri numarası, proje kod adı gibi yerleşik
+# dedektörlerin bilmediği veriler. Bulgu, kategorisinin eylemini alır
+# (yukarıdaki kategoriler). Token adı kuralın adıdır: [MUSTERI_NO_1].
+# ozel_kurallar:
+#   - ad: MUSTERI_NO               # 2–14 büyük harf ya da _
+#     kategori: kisisel            # kisisel | ozel_nitelikli | sir
+#     desen: 'MUS-\d{8}'           # RE2 düzenli ifadesi
+#   - ad: PROJE
+#     kategori: sir
+#     sozluk: [Atlas, Mavi Işık]   # büyük/küçük harf ve ı/i farkı gözetilmez
+#     sozluk_dosyasi: projeler.txt # satır başına bir ifade, # yorum
+
 # kasa:
 #   dosya: kalkan-kasa.bin
 #   anahtar_env: KALKAN_KASA_ANAHTARI

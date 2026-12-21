@@ -9,8 +9,10 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
+	"sync/atomic"
 
 	"gopkg.in/yaml.v3"
 
@@ -98,6 +100,82 @@ type Policy struct {
 	Uyari Uyari `yaml:"uyari"`
 	// AgGecitleri: bu panelde özeti gösterilecek diğer ağ geçitleri (Ekip).
 	AgGecitleri []UzakGecit `yaml:"ag_gecitleri"`
+	// OzelKurallar: kuruma özel desenler ve sözlükler (Kurumsal).
+	OzelKurallar []OzelKural `yaml:"ozel_kurallar"`
+
+	ozel *detect.Ozel // Validate derler
+}
+
+// OzelKural is one custom rule as written in the policy file.
+type OzelKural struct {
+	Ad       string          `yaml:"ad"`
+	Kategori detect.Category `yaml:"kategori"`
+	Desen    string          `yaml:"desen"`
+	Sozluk   []string        `yaml:"sozluk"`
+	// SozlukDosyasi: satır başına bir ifade; # ile başlayan satırlar yorum.
+	SozlukDosyasi string `yaml:"sozluk_dosyasi"`
+}
+
+// customGate reports whether custom rules may run (the license allows
+// them). Nil: they may not.
+var customGate atomic.Pointer[func() bool]
+
+// SetCustomRulesGate sets the check that allows custom rules to run.
+// The gateway passes a license check, so rules stop when it expires.
+func SetCustomRulesGate(f func() bool) {
+	if f == nil {
+		customGate.Store(nil)
+		return
+	}
+	customGate.Store(&f)
+}
+
+// CustomRulesActive reports whether p has custom rules that will run.
+func (p *Policy) CustomRulesActive() bool {
+	if p.ozel.Len() == 0 {
+		return false
+	}
+	g := customGate.Load()
+	return g != nil && (*g)()
+}
+
+// Scan detects personal data in text with the built-in detectors and,
+// when licensed, the policy's custom rules.
+func (p *Policy) Scan(text string) []detect.Finding {
+	if p.CustomRulesActive() {
+		return p.ozel.Scan(text)
+	}
+	return detect.Scan(text)
+}
+
+func (p *Policy) compileCustom() error {
+	if len(p.OzelKurallar) == 0 {
+		p.ozel = nil
+		return nil
+	}
+	tanim := make([]detect.OzelTanim, 0, len(p.OzelKurallar))
+	for _, k := range p.OzelKurallar {
+		t := detect.OzelTanim{Ad: k.Ad, Kategori: k.Kategori, Desen: k.Desen, Sozluk: k.Sozluk}
+		if k.SozlukDosyasi != "" {
+			data, err := os.ReadFile(k.SozlukDosyasi)
+			if err != nil {
+				return fmt.Errorf("özel kural %s: sözlük dosyası okunamadı: %w", k.Ad, err)
+			}
+			t.Sozluk = slices.Clone(k.Sozluk)
+			for _, line := range strings.Split(strings.TrimPrefix(string(data), "\xef\xbb\xbf"), "\n") {
+				if line = strings.TrimSpace(line); line != "" && !strings.HasPrefix(line, "#") {
+					t.Sozluk = append(t.Sozluk, line)
+				}
+			}
+		}
+		tanim = append(tanim, t)
+	}
+	o, err := detect.Derle(tanim)
+	if err != nil {
+		return err
+	}
+	p.ozel = o
+	return nil
 }
 
 // UzakGecit is another gateway whose summary this panel shows. It must
@@ -185,7 +263,11 @@ func Load(path string) (*Policy, error) {
 // folder holding kalkan.yaml and its data can be moved or run from
 // anywhere (a USB stick, another machine) and still finds its files.
 func (p *Policy) Resolve(dir string) {
-	for _, f := range []*string{&p.Denetim.Dosya, &p.Kasa.Dosya, &p.Rapor.Arsiv} {
+	files := []*string{&p.Denetim.Dosya, &p.Kasa.Dosya, &p.Rapor.Arsiv}
+	for i := range p.OzelKurallar {
+		files = append(files, &p.OzelKurallar[i].SozlukDosyasi)
+	}
+	for _, f := range files {
 		if *f != "" && !filepath.IsAbs(*f) {
 			*f = filepath.Join(dir, *f)
 		}
@@ -234,6 +316,9 @@ func (p *Policy) Validate() error {
 		if len(list) > 0 && !p.Eposta.Tanimli() {
 			return errors.New("e-posta alıcısı var ama eposta.sunucu ve eposta.gonderen tanımlı değil")
 		}
+	}
+	if err := p.compileCustom(); err != nil {
+		return err
 	}
 	seen := map[string]bool{}
 	for _, g := range p.AgGecitleri {

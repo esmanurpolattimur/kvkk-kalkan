@@ -633,7 +633,26 @@ func (s *Server) policyView(p *policy.Policy, o oturum) map[string]any {
 		cats[string(c)] = string(p.Action(c))
 		izinli[string(c)] = allowed[c]
 	}
+	// Kuruma özel kurallar yalnız ad, kategori ve biçimiyle görünür;
+	// desen ve sözlük içeriği panelde gösterilmez (sözlük gizli ad içerebilir).
+	type ozel struct {
+		Ad       string `json:"ad"`
+		Kategori string `json:"kategori"`
+		Bicim    string `json:"bicim"`
+	}
+	var oz []ozel
+	for _, k := range p.OzelKurallar {
+		var b []string
+		if k.Desen != "" {
+			b = append(b, "desen")
+		}
+		if len(k.Sozluk) > 0 || k.SozlukDosyasi != "" {
+			b = append(b, "sözlük")
+		}
+		oz = append(oz, ozel{k.Ad, string(k.Kategori), strings.Join(b, " + ")})
+	}
 	return map[string]any{
+		"ozel_kurallar": nonNil(oz), "ozel_etkin": p.CustomRulesActive(),
 		"duzenlenebilir": s.Live != nil && o.Rol == kullanici.Yonetici, "dosya": s.ConfigPath, "izinli": izinli,
 		"surum": s.Version, "kategoriler": cats, "hedefler": ts,
 		"openai":          map[string]string{"varsayilan": p.VarsayilanHedef, "yerel": p.YerelHedef},
@@ -761,7 +780,7 @@ func (s *Server) try(w http.ResponseWriter, r *http.Request) {
 		route = pol.AnthropicRoute()
 	}
 	start := time.Now()
-	fs := detect.Scan(in.Metin)
+	fs := s.pol().Scan(in.Metin)
 	dec := pol.DecideRoute(fs, route)
 	orig, masked := Segments(in.Metin, fs, dec)
 	writeJSON(w, map[string]any{

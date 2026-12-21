@@ -340,7 +340,7 @@ func (w *Wrapper) serverMsg(m map[string]any) (map[string]any, bool) {
 	}
 
 	if e, isErr := m["error"].(map[string]any); isErr {
-		refs, per, all := scan(e, nil)
+		refs, per, all := scan(e, nil, w.Policy.Scan)
 		dec := w.Policy.DecideRoute(all, policy.Route{})
 		label := w.nextID()
 		if dec.Block {
@@ -363,7 +363,7 @@ func (w *Wrapper) serverMsg(m map[string]any) (map[string]any, bool) {
 
 	var refs []ref
 	collect := func(v any) {
-		r, _, _ := scan(v, nil)
+		r, _, _ := scan(v, nil, w.Policy.Scan)
 		refs = append(refs, r...)
 	}
 	switch method {
@@ -378,7 +378,7 @@ func (w *Wrapper) serverMsg(m map[string]any) (map[string]any, bool) {
 	per := make([][]detect.Finding, len(refs))
 	var all []detect.Finding
 	for i, r := range refs {
-		per[i] = detect.Scan(r.val)
+		per[i] = w.Policy.Scan(r.val)
 		all = append(all, per[i]...)
 	}
 	dec := w.Policy.DecideRoute(all, policy.Route{})
@@ -417,13 +417,13 @@ func (w *Wrapper) nextID() string {
 
 // scan collects the strings under v (only those under a key in only,
 // when only is not nil) and their findings.
-func scan(v any, only map[string]bool) ([]ref, [][]detect.Finding, []detect.Finding) {
+func scan(v any, only map[string]bool, find func(string) []detect.Finding) ([]ref, [][]detect.Finding, []detect.Finding) {
 	var refs []ref
 	walkKeys(v, "", only, func(s string, set func(string)) { refs = append(refs, ref{s, set}) })
 	per := make([][]detect.Finding, len(refs))
 	var all []detect.Finding
 	for i, r := range refs {
-		per[i] = detect.Scan(r.val)
+		per[i] = find(r.val)
 		all = append(all, per[i]...)
 	}
 	return refs, per, all
@@ -455,7 +455,7 @@ func (w *Wrapper) apply(label, method string, dec policy.Decision, refs []ref, p
 // action, because a notification or a list answer cannot be refused
 // without breaking the session. Secrets are masked too.
 func (w *Wrapper) maskAll(method string, v any, only map[string]bool) bool {
-	refs, per, all := scan(v, only)
+	refs, per, all := scan(v, only, w.Policy.Scan)
 	if len(all) == 0 {
 		return false
 	}

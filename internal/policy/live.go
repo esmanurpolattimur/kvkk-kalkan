@@ -33,6 +33,10 @@ func (p *Policy) Clone() *Policy {
 	c.Uyari.Alicilar = slices.Clone(p.Uyari.Alicilar)
 	c.Uyari.Olaylar = slices.Clone(p.Uyari.Olaylar)
 	c.AgGecitleri = slices.Clone(p.AgGecitleri)
+	c.OzelKurallar = slices.Clone(p.OzelKurallar)
+	for i := range c.OzelKurallar {
+		c.OzelKurallar[i].Sozluk = slices.Clone(p.OzelKurallar[i].Sozluk)
+	}
 	return &c
 }
 

@@ -458,9 +458,30 @@ ag_gecitleri:
 - Lisanstaki ağ geçidi sayısı (merkezi panel dahil) kadar ağ geçidi sorulur; fazlası tabloda "lisans" olarak görünür.
 - Uzak adres `https://` olmalı; `http://` ile anahtar açık ağda gider.
 
+### Kuruma özel kurallar ve sözlükler (Kurumsal)
+
+Yerleşik dedektörlerin bilmediği verileri (müşteri numarası, sözleşme numarası, proje kod adı, gizli ürün adı) kendi desenleriniz ve sözlüklerinizle yakalayın:
+
+```yaml
+ozel_kurallar:
+  - ad: MUSTERI_NO           # token adı: [MUSTERI_NO_1]
+    kategori: kisisel        # kisisel | ozel_nitelikli | sir
+    desen: 'MUS-\d{8}'
+  - ad: PROJE
+    kategori: sir
+    sozluk: [Atlas, Mavi Işık]
+    sozluk_dosyasi: projeler.txt
+```
+
+- Bulgu, kategorisi için seçilen eylemi alır: maskelenir, engellenir ya da yerel modele gider. Maskelenen değer cevapta geri çevrilir.
+- Sözlükte büyük/küçük harf ve ı/i farkı gözetilmez; çok kelimeli ifadeler eşleşir, ama satır sonunu aşmaz. 200.000 ifadeye kadar.
+- Desen bir RE2 düzenli ifadesidir; kelimenin ortasında eşleşmez. Tam genişlikli rakam ve görünmez karakter hileleri burada da işe yaramaz.
+- Özel bulgu yerleşik bir bulguyla çakışırsa uzun olan kazanır; eşitse yerleşik olan. Gevşek bir desen bir TCKN'yi başka türe çeviremez.
+- Panelin **Politika** sayfasında kuralların adı ve kategorisi görünür; desen ve sözlük içeriği gösterilmez.
+
 > **Yakında:** Kurumsal özellikleri henüz geliştiriliyor.
 >
-> - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi, kuruma özel kurallar ve sözlükler.
+> - **Kurumsal:** tek oturum açma (SAML, OIDC), VERBİS dışa aktarım paketi.
 >
 > Bugün indirilen program Topluluk sürümüdür ve korumanın tamamını içerir.
 

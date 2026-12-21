@@ -188,6 +188,19 @@ func findLicense(configPath string) string {
 	return ""
 }
 
+// gateCustomRules lets the policy's custom rules run while the license
+// allows them (Kurumsal) and says so once.
+func gateCustomRules(lic *lisans.Lisans, p *policy.Policy, logger *slog.Logger) {
+	policy.SetCustomRulesGate(func() bool { return lic.Var(lisans.OzelKurallar, time.Now()) })
+	if n := len(p.OzelKurallar); n > 0 {
+		if lic.Var(lisans.OzelKurallar, time.Now()) {
+			logger.Info("kuruma özel kurallar açık", "kural", n)
+		} else {
+			logger.Warn("kuruma özel kurallar Kurumsal lisans gerektirir; yok sayılıyor", "kural", n)
+		}
+	}
+}
+
 // loadLicense loads the license findLicense picks. A broken or missing
 // license never stops the gateway: it runs as Topluluk and says why.
 func loadLicense(configPath string, logger *slog.Logger) *lisans.Lisans {
@@ -242,8 +255,8 @@ func runLicense(args []string) error {
 	default:
 		fmt.Printf("Durum:     geçerli, %d gün kaldı\n", o.KalanGun)
 	}
-	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi")
-	fmt.Println("Yakında:   SSO, VERBİS, özel kurallar (Kurumsal)")
+	fmt.Println("Hazır:     panel kullanıcıları ve roller (kalkan kullanici), rapor e-postası, rapor arşivi, uyarılar, çoklu ağ geçidi, özel kurallar")
+	fmt.Println("Yakında:   SSO, VERBİS (Kurumsal)")
 	return nil
 }
 
@@ -311,6 +324,7 @@ func serve(ctx context.Context, args []string, ready func(net.Addr)) error {
 		logger.Info("programın yanındaki politika dosyası kullanılıyor (taşınabilir kullanım)", "dosya", configPath)
 	}
 	lic := loadLicense(configPath, logger)
+	gateCustomRules(lic, p, logger)
 	live := policy.NewLive(p)
 	srv := &proxy.Server{
 		Live:   live,
@@ -460,7 +474,11 @@ func runScan(args []string) error {
 	if err != nil {
 		return err
 	}
-	findings := detect.Scan(text)
+	{
+		_, save := findConfig(*cfg)
+		gateCustomRules(loadLicenseQuiet(save), p, slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn})))
+	}
+	findings := p.Scan(text)
 	dec := p.Decide(findings)
 	masked := text
 	if !dec.Block {
@@ -731,6 +749,10 @@ func runMCPWrap(args []string) error {
 	}
 	// stdout is the MCP channel: logs must go to stderr only.
 	logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	{
+		_, save := findConfig(*cfg)
+		gateCustomRules(loadLicenseQuiet(save), p, logger)
+	}
 	w := &mcpwrap.Wrapper{Policy: p, Log: logger}
 	if p.Denetim.Dosya != "" {
 		key, err := audit.LoadKey(p.Denetim.Dosya, p.Denetim.AnahtarEnv)

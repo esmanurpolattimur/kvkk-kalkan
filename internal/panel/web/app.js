@@ -507,6 +507,14 @@ function politikaCiz() {
     rota("OpenAI uyumlu", politika.openai),
     rota("Anthropic", politika.anthropic),
     el("div", { class: "row" }, el("div", null, el("div", { class: "name", text: "Denetim kaydı" }), el("div", { class: "sub", text: "HMAC zincirli, değer yazılmaz" })), el("div", { class: "mono", text: politika.denetim || "kapalı" })));
+  const oz = politika.ozel_kurallar || [];
+  $("p-ozel-kutu").hidden = !oz.length;
+  $("p-ozel-not").textContent = politika.ozel_etkin
+    ? "Kategorisinin eylemi uygulanır. Kurallar politika dosyasında değiştirilir."
+    : "Kurumsal lisans gerektirir; şu an çalışmıyor.";
+  clear($("p-ozel"), oz.map((k) => el("div", { class: "row" },
+    el("div", null, el("div", { class: "name mono", text: k.ad }), el("div", { class: "sub", text: k.bicim })),
+    el("div", { class: "muted", text: (KATEGORI[k.kategori] || [k.kategori])[0] }))));
   clear($("p-hedefler"), politika.hedefler.map((h) =>
     el("div", { class: "row" },
       el("div", null, el("div", { class: "name", text: h.Ad }), el("div", { class: "sub mono", text: h.URL })),
