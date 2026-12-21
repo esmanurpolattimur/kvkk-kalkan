@@ -44,6 +44,7 @@ type Server struct {
 	ConfigPath string         // değişikliklerin yazılacağı YAML dosyası
 	Audit      *audit.Log     // politika değişiklikleri buraya kaydedilir
 	AuditPath  string         // boşsa denetim kapalı
+	AuditKey   []byte         // zinciri doğrulamak için; boşsa Audit'in anahtarı
 	Version    string
 	Now        func() time.Time
 	// Password, if set, also lets clients that are not on this computer in
@@ -52,6 +53,13 @@ type Server struct {
 	Password string
 	// License is the Ekip/Kurumsal license; nil means Topluluk.
 	License *lisans.Lisans
+}
+
+func (s *Server) auditKey() []byte {
+	if s.AuditKey == nil && s.Audit != nil {
+		return s.Audit.Key()
+	}
+	return s.AuditKey
 }
 
 // Handler returns the panel routes, all under /panel/.
@@ -274,7 +282,7 @@ func (s *Server) summary(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	from, days := s.period(r)
-	opts := audit.ReportOptions{From: from, Targets: s.targets(), Now: s.Now()}
+	opts := audit.ReportOptions{From: from, Targets: s.targets(), Now: s.Now(), Key: s.auditKey()}
 	rep, err := audit.BuildReport(s.AuditPath, opts)
 	if errors.Is(err, os.ErrNotExist) {
 		out["bos"] = true
@@ -292,6 +300,9 @@ func (s *Server) summary(w http.ResponseWriter, r *http.Request) {
 	total := 0
 	for i := len(recs) - 1; i >= 0; i-- {
 		rec := recs[i]
+		if rec.Eylem == audit.Recovery {
+			continue
+		}
 		if rec.Eylem == audit.PolicyChange {
 			if (from.IsZero() || !rec.Zaman.Before(from)) && len(last) < 30 {
 				last = append(last, toRecent(rec, opts))
@@ -587,7 +598,7 @@ func (s *Server) report(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	from, _ := s.period(r)
-	rep, err := audit.BuildReport(s.AuditPath, audit.ReportOptions{From: from, Targets: s.targets(), Now: s.Now()})
+	rep, err := audit.BuildReport(s.AuditPath, audit.ReportOptions{From: from, Targets: s.targets(), Now: s.Now(), Key: s.auditKey()})
 	if err != nil {
 		http.Error(w, "rapor üretilemedi: "+err.Error(), http.StatusInternalServerError)
 		return

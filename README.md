@@ -25,7 +25,7 @@ Model veriyi hiç görmez, kullanıcı yine tam bir cevap alır. **Gerçek Claud
 | Maskeleme | Veriyi siler, cevap bozulur | **Geri alınabilir** token, aynı değer hep aynı token |
 | Streaming | Genelde desteklenmez | Parçalara bölünmüş tokenler (`[TC` + `KN_1]`) bile geri çevrilir |
 | Özel nitelikli veri | Bilinmez | Sağlık, din, biyometrik… **yerel modele yönlendirilir**, buluta çıkmaz |
-| Denetim | Ham veri loglanır ya da hiç log yok | **Hash zincirli** log, ham veri yerine HMAC parmak izi |
+| Denetim | Ham veri loglanır ya da hiç log yok | **Anahtarlı (HMAC) zincir** ve mühür, ham veri yerine HMAC parmak izi |
 | Dil | İngilizce odaklı | Türkçe ekler, hitaplar (`Ayşe Hanım`), `Demir'in` gibi kesme işaretleri |
 
 ## Hızlı başlangıç
@@ -222,6 +222,11 @@ Eylemler: `izin`, `maskele`, `engelle`, `yerel`, `uyar`. Dosya verilmezse aynı 
 ## Denetim kaydı
 
 Her istek `kalkan-denetim.jsonl` dosyasına zincirlenerek yazılır. Ham veri yazılmaz.
+
+- Her kaydın özeti denetim anahtarıyla (HMAC) alınır. Anahtarı bilmeyen biri kaydı değiştirip zinciri yeniden kuramaz.
+- `kalkan-denetim.jsonl.muhur` dosyası kayıt sayısını ve son özeti imzalı tutar. Sondan kayıt silmek de böylece fark edilir.
+- Çökme sonrası yarım kalan son satır `*.yarim-<zaman>` dosyasına taşınır ve kayda "kurtarma" olarak yazılır.
+- Doğrulama için anahtar gerekir. Anahtar kaydın yanındaki `.anahtar` dosyasındaysa, dosyalara erişen biri onu da okuyabilir; parola ya da ortam değişkeni kullanın (aşağıya bakın).
 
 ```bash
 kalkan denetim dogrula                 # kayıt silinmiş veya değiştirilmiş mi?

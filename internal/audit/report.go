@@ -18,6 +18,7 @@ type ReportOptions struct {
 	From, To time.Time         // [From, To); zero means unbounded
 	Targets  map[string]string // target name -> "bulut" | "yerel" (from the policy)
 	Now      time.Time
+	Key      []byte // denetim anahtarı: zinciri doğrulamak için gerekli
 }
 
 // PolicyChange is the action recorded when the policy is changed at
@@ -102,7 +103,7 @@ func BuildReport(path string, o ReportOptions) (*Report, error) {
 		o.Now = time.Now()
 	}
 	r := &Report{Dosya: path, Uretildi: o.Now, opts: o}
-	n, verr := Verify(path)
+	n, verr := Verify(path, o.Key)
 	r.Zincir = ChainStatus{Saglam: verr == nil, Dogrulanan: n, Toplam: len(all)}
 	if verr != nil {
 		r.Zincir.Hata = verr.Error()
@@ -118,6 +119,9 @@ func BuildReport(path string, o ReportOptions) (*Report, error) {
 			continue
 		}
 		r.records = append(r.records, rec)
+		if rec.Eylem == Recovery {
+			continue
+		}
 		if rec.Eylem == PolicyChange {
 			r.Politika = append(r.Politika, PolicyEvent{rec.Zaman, rec.Gerekce})
 			continue

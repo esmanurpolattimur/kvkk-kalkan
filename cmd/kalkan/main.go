@@ -435,7 +435,11 @@ func runAudit(args []string) error {
 	}
 	switch args[0] {
 	case "dogrula":
-		n, err := audit.Verify(*file)
+		key, err := audit.ReadKey(*file, *keyEnv)
+		if err != nil {
+			return err
+		}
+		n, err := audit.Verify(*file, key)
 		if err != nil {
 			return fmt.Errorf("%d kayıt doğrulandı, sonra: %w", n, err)
 		}
@@ -445,7 +449,7 @@ func runAudit(args []string) error {
 		if fs.NArg() == 0 {
 			return errors.New("aranacak değer gerekli")
 		}
-		key, err := audit.LoadKey(*file, *keyEnv)
+		key, err := audit.ReadKey(*file, *keyEnv)
 		if err != nil {
 			return err
 		}
@@ -462,17 +466,19 @@ func runAudit(args []string) error {
 		}
 		return nil
 	case "rapor":
-		return runReport(*file, *format, *outPath, *from, *to, *cfg)
+		return runReport(*file, *keyEnv, *format, *outPath, *from, *to, *cfg)
 	}
 	return fmt.Errorf("bilinmeyen alt komut %q", args[0])
 }
 
-func runReport(file, format, outPath, from, to, cfg string) error {
+func runReport(file, keyEnv, format, outPath, from, to, cfg string) error {
 	p, _, err := loadPolicy(cfg)
 	if err != nil {
 		return err
 	}
 	o := audit.ReportOptions{Targets: map[string]string{}}
+	// Anahtar yoksa rapor yine üretilir; zincir "doğrulanamadı" görünür.
+	o.Key, _ = audit.ReadKey(file, keyEnv)
 	for name, t := range p.Hedefler {
 		o.Targets[name] = t.Tur
 	}

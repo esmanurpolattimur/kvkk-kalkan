@@ -104,7 +104,7 @@ func TestMaskAndUnmask(t *testing.T) {
 	if resp.Header.Get("X-Kalkan-Maskelenen") != "2" {
 		t.Errorf("başlık: %v", resp.Header)
 	}
-	if n, err := audit.Verify(logPath); err != nil || n != 1 {
+	if n, err := audit.Verify(logPath, []byte("k")); err != nil || n != 1 {
 		t.Errorf("denetim: %d %v", n, err)
 	}
 }

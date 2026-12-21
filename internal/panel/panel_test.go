@@ -34,7 +34,7 @@ func testServer(t *testing.T) (*Server, string) {
 			t.Fatal(err)
 		}
 	}
-	return &Server{Policy: policy.Default(), AuditPath: path, Version: "test"}, path
+	return &Server{Policy: policy.Default(), AuditPath: path, AuditKey: []byte("anahtar"), Version: "test"}, path
 }
 
 func do(h http.Handler, method, target, body string, hdr map[string]string) *httptest.ResponseRecorder {
@@ -236,7 +236,7 @@ func TestUpdatePolicy(t *testing.T) {
 	if len(recs) != 1 || recs[0].Eylem != audit.PolicyChange || recs[0].Hedef != "panel" {
 		t.Fatalf("denetim kaydı = %+v", recs)
 	}
-	if _, err := audit.Verify(auditPath); err != nil {
+	if _, err := audit.Verify(auditPath, []byte("anahtar")); err != nil {
 		t.Fatal(err)
 	}
 	rep, err := audit.BuildReport(auditPath, audit.ReportOptions{})

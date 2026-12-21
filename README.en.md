@@ -164,7 +164,7 @@ A typical LLM request (a few KB) is scanned in well under a millisecond; 1 MB of
 
 ## Audit log and reports
 
-Every request is appended to a hash-chained JSONL log. Raw values are never written, only HMAC fingerprints.
+Every request is appended to a JSONL log chained with keyed hashes (HMAC); a signed seal file catches records deleted from the end, and a half-written line left by a crash is moved aside. Raw values are never written, only HMAC fingerprints.
 
 ```bash
 kalkan denetim dogrula                   # verify: was anything deleted or changed?
